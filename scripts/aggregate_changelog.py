@@ -15,7 +15,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from changeset_paths import REPO_ROOT, _VERSION_RE, pkg_name
 
-_CHANGESET_RE = re.compile(r"\A\s*---\n(.*?)\n---\n(.*)\Z", re.DOTALL)
+# The frontmatter is empty in a changeset that announces something without releasing a package.
+_CHANGESET_RE = re.compile(r"\A\s*---\n(.*?\n)?---\n(.*)\Z", re.DOTALL)
 _RELEASE_RE = re.compile(r"^[ \t]*\S+[ \t]*:[ \t]*(?:major|minor|patch)[ \t]*$", re.MULTILINE)
 
 
@@ -60,7 +61,8 @@ def consumed_changesets(repo_root: Path) -> List[Tuple[str, int]]:
     consumed, oldest first.
 
     `changeset version` deletes the changeset files from the working tree, but
-    HEAD still has them. Changesets that release no package are skipped.
+    HEAD still has them. A changeset that releases no package has a count of 0:
+    it announces something that ships outside the packages, such as an agent skill.
     """
     def git(*args: str) -> str:
         return subprocess.run(
@@ -77,9 +79,9 @@ def consumed_changesets(repo_root: Path) -> List[Tuple[str, int]]:
         m = _CHANGESET_RE.match(git("show", f"HEAD:{path}"))
         if not m:
             continue
-        packages = len(_RELEASE_RE.findall(m.group(1)))
+        packages = len(_RELEASE_RE.findall(m.group(1) or ""))
         summary = m.group(2).strip()
-        if packages and summary:
+        if summary:
             result.append((summary, packages))
     return result
 
@@ -93,7 +95,8 @@ def render_highlight(summary: str, packages: int) -> str:
     """
     first, *rest = summary.splitlines()
     noun = "package" if packages == 1 else "packages"
-    return "\n".join([f"- {first} ({packages} {noun})"] + [f"  {line}".rstrip() for line in rest])
+    count = f" ({packages} {noun})" if packages else ""
+    return "\n".join([f"- {first}{count}"] + [f"  {line}".rstrip() for line in rest])
 
 
 def generate_root_changelog(

@@ -83,7 +83,7 @@ def test_consumed_changesets_reads_deleted_from_head_oldest_first(tmp_path):
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "older")
     (cs / "aaa.md").write_text('---\n"aws-sdk-s3": patch\n---\n\nfix: one\n')
-    (cs / "empty.md").write_text("---\n---\n\ndocs only\n")
+    (cs / "empty.md").write_text("---\n---\n\nfeat: an agent skill\n")
     (cs / "pending.md").write_text('---\n"aws-sdk-ec2": minor\n---\n\nnot consumed\n')
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "newer")
@@ -95,6 +95,7 @@ def test_consumed_changesets_reads_deleted_from_head_oldest_first(tmp_path):
     assert consumed_changesets(repo) == [
         ("feat: anonymous mode\n\nUse `anonymous=True`.", 2),
         ("fix: one", 1),
+        ("feat: an agent skill", 0),
     ]
 
 
@@ -105,7 +106,7 @@ def test_generate_root_changelog_with_highlights(tmp_path):
         {"s3": "0.3.0", "iam": "0.2.0"},
         out,
         "2026-06-14",
-        [(body, 2), ("fix: one", 1)],
+        [(body, 2), ("fix: one", 1), ("feat: an agent skill", 0)],
     )
     assert (
         out.read_text()
@@ -123,6 +124,7 @@ def test_generate_root_changelog_with_highlights(tmp_path):
   client = S3Client(anonymous=True)
   ```
 - fix: one (1 package)
+- feat: an agent skill
 
 ### Packages
 
