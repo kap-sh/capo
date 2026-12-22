@@ -99,7 +99,6 @@ from ._transfer import Downloaded as Downloaded
 from ._transfer import DownloadRequest as DownloadRequest
 from ._transfer import FileDownloadFailed as FileDownloadFailed
 from ._transfer import FileUploadFailed as FileUploadFailed
-from ._transfer import SourceFileChangedError as SourceFileChangedError
 from ._transfer import TransferConfig as TransferConfig
 from ._transfer import TransferManager as TransferManager
 from ._transfer import Transferred as Transferred

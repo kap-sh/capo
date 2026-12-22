@@ -19,6 +19,12 @@ from ._base import (
     ServiceError as ServiceError,
 )
 from ._base import (
+    SourceFileChangedError as SourceFileChangedError,
+)
+from ._base import (
+    TransferError as TransferError,
+)
+from ._base import (
     UnknownServiceError as UnknownServiceError,
 )
 from ._base import (

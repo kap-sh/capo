@@ -18,6 +18,8 @@ from urllib.parse import quote, urlencode
 import anyio
 from typing_extensions import Required, TypedDict
 
+from capo_s3.errors import SourceFileChangedError, TransferError
+
 if TYPE_CHECKING:
     import capo_s3.types.account_id
     import capo_s3.types.bucket_key_enabled
@@ -220,10 +222,6 @@ class UploadCheckpoint(TypedDict, total=False, closed=True):
     part_size: int
     # the source as its parts were read; a change starts the upload over
     source_size: int
-    # Readable in older JSON checkpoints. Neither value identifies content
-    # across chmod or a filesystem remount.
-    source_changed_ns: int
-    source_device: int
     source_inode: int
     source_modified_ns: int
     # the parts S3 has, in no particular order
@@ -436,14 +434,10 @@ _MAX_PART_SIZE = 5 * 1024**3
 _MAX_PUT_OBJECT_BYTES = 5 * 1024**3
 
 
-class SourceFileChangedError(OSError):
-    """The source file changed between starting and finishing an upload."""
-
-
 def _multipart_size(total: int, target: int) -> int:
     size = max(_MIN_PART_SIZE, target, -(-total // _MAX_PARTS))
     if size > _MAX_PART_SIZE:
-        raise ValueError("Object exceeds the S3 multipart upload size limit")
+        raise TransferError("Object exceeds the S3 multipart upload size limit")
     return size
 
 
@@ -472,9 +466,9 @@ def _directory_parent(root: Path, destination: Path) -> tuple[Path, int | None]:
     try:
         relative = destination.relative_to(root)
     except ValueError:
-        raise ValueError(f"{destination} is outside {root}") from None
+        raise TransferError(f"{destination} is outside {root}") from None
     if not relative.parts or ".." in relative.parts:
-        raise ValueError(f"{destination} is outside {root}")
+        raise TransferError(f"{destination} is outside {root}")
 
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -501,7 +495,7 @@ def _directory_parent(root: Path, destination: Path) -> tuple[Path, int | None]:
     for name in relative.parts[:-1]:
         parent /= name
         if parent.is_symlink() or parent.resolve() != parent:
-            raise ValueError(f"Unsafe download directory: {parent}")
+            raise TransferError(f"Unsafe download directory: {parent}")
         parent.mkdir(exist_ok=True)
     return parent, None
 
@@ -529,7 +523,7 @@ def _prefix_crc32(fd: int, length: int) -> int:
     while length:
         chunk = os.read(fd, min(length, 1024 * 1024))
         if not chunk:
-            raise OSError("Short read while verifying a partial download")
+            raise TransferError("Short read while verifying a partial download")
         result = crc32(chunk, result)
         length -= len(chunk)
     return result
@@ -605,7 +599,7 @@ class _StagedFile:
         self.fd = os.open(candidate, flags)
         opened = os.fstat(self.fd)
         if not os.path.samestat(info, opened) or opened.st_nlink != 1:
-            raise OSError("Temporary file changed while resuming")
+            raise TransferError("Temporary file changed while resuming")
         self.temporary = candidate
         confirmed = state.get("transferred_bytes", 0)
         if confirmed < 0 or confirmed > state.get("total_bytes", opened.st_size):
@@ -617,12 +611,7 @@ class _StagedFile:
             and opened.st_mtime_ns == state.get("file_modified_ns")
         )
         valid = opened.st_size >= confirmed
-        if valid and "prefix_crc32" not in state:
-            # Older checkpoints can only establish a baseline on an exact match.
-            valid = unchanged
-            if valid:
-                state["prefix_crc32"] = _prefix_crc32(self.fd, confirmed)
-        elif valid and not unchanged:
+        if valid and not unchanged:
             # A periodic JSON save may lag the disk. Only completed bytes
             # count. A longer file alone cannot prove those bytes are intact.
             valid = _prefix_crc32(self.fd, confirmed) == state["prefix_crc32"]
@@ -642,7 +631,7 @@ class _StagedFile:
     def _open_sink(self, info: os.stat_result, descriptor: int | None = None) -> None:
         """Only explicit descriptors and special files may bypass staging."""
         if self.root is not None:
-            raise ValueError(f"Expected a regular destination: {self.destination}")
+            raise TransferError(f"Expected a regular destination: {self.destination}")
         if stat_mode.S_ISDIR(info.st_mode):
             raise IsADirectoryError(str(self.destination))
         if self.checkpoint is not None:
@@ -661,7 +650,7 @@ class _StagedFile:
             )
             self.fd = os.open(self.destination, flags)
         if not os.path.samestat(info, os.fstat(self.fd)):
-            raise OSError("Destination changed during open")
+            raise TransferError("Destination changed during open")
 
     def _create(self) -> None:
         self.temporary = self.destination.with_name(
@@ -743,7 +732,7 @@ class _StagedFile:
         while data:
             written = os.write(self.fd, data)
             if not written:
-                raise OSError("Short write to download file")
+                raise TransferError("Short write to download file")
             data = data[written:]
         if self.checkpoint is not None and not self.direct:
             self._record()
@@ -791,7 +780,7 @@ class _StagedFile:
                         and info.st_mtime_ns != self.snapshot.st_mtime_ns
                     )
                 ):
-                    raise OSError("Download file changed before commit")
+                    raise TransferError("Download file changed before commit")
                 if self.root is not None:
                     parent = self.destination.parent
                     if parent.resolve() != parent or (
@@ -800,7 +789,9 @@ class _StagedFile:
                             parent.stat(), os.fstat(self.parent_fd)
                         )
                     ):
-                        raise OSError("Download directory changed during transfer")
+                        raise TransferError(
+                            "Download directory changed during transfer"
+                        )
                 os.replace(
                     self._location(self.temporary),
                     self._location(self.destination),
@@ -1119,32 +1110,30 @@ class Upload:
                 not self.total_bytes
                 or checkpoint.get("source_size") != stat.st_size
                 or checkpoint.get("source_modified_ns") != stat.st_mtime_ns
-                or checkpoint.get("source_inode", stat.st_ino) != stat.st_ino
+                or checkpoint.get("source_inode") != stat.st_ino
             ):
                 # the file changed since its parts were sent, so they are of no use;
                 # the saved request stays, for the restart to be resumed or aborted
-                self._client.abort_multipart_upload(
-                    bucket=self._bucket,
-                    key=self._key,
-                    upload_id=self.upload_id,
-                    config_overrides=self._config_overrides,
-                    request_payer=self._request_payer,
-                    expected_bucket_owner=self._expected_bucket_owner,
-                )
+                try:
+                    self._client.abort_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        config_overrides=self._config_overrides,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
+                except Exception:
+                    # As in Java: the old upload may be gone already.
+                    pass
                 self.upload_id = None
                 checkpoint.pop("upload_id", None)
                 checkpoint.pop("part_size", None)
                 checkpoint.pop("source_size", None)
                 checkpoint.pop("source_modified_ns", None)
-                checkpoint.pop("source_changed_ns", None)
-                checkpoint.pop("source_device", None)
                 checkpoint.pop("source_inode", None)
                 checkpoint.pop("parts", None)
             else:
-                # Device numbers need not survive a remount. Live handles still
-                # use samestat, and resume retains the inode, size and mtime checks.
-                checkpoint.pop("source_changed_ns", None)
-                checkpoint.pop("source_device", None)
                 # the parts already sent fix the part size
                 self._part_size = checkpoint["part_size"]
                 if self.total_bytes > self._part_size * _MAX_PARTS or (
@@ -1586,6 +1575,11 @@ class Copy:
         ) = None
 
     def __enter__(self) -> Copy:
+        # A copy entered again starts over: the parts it has belong to the last attempt.
+        self._parts = []
+        self._all_parts_sent = False
+        self.upload_id = None
+        self.output = None
         head = self._client.head_object(
             bucket=self._source_bucket,
             key=self._source_key,
@@ -1604,7 +1598,8 @@ class Copy:
         assert "content_length" in head
         self.total_bytes = head["content_length"]
         self._e_tag = head.get("e_tag")
-        if self.total_bytes <= _MIN_PART_SIZE or (
+        # As in Java, an object that fits in one part is not worth a multipart upload.
+        if self.total_bytes <= max(self._part_size, _MIN_PART_SIZE) or (
             self.total_bytes < self._multipart_threshold
             and self.total_bytes <= _MAX_COPY_OBJECT_BYTES
         ):
@@ -1850,6 +1845,9 @@ class Download:
         self._total = 0
 
     def __enter__(self) -> Download:
+        # The events are spent after one run: another would publish an empty file.
+        if self._file is not None:
+            raise RuntimeError("A download cannot be entered again")
         self._file = _StagedFile(
             Path(self.request["destination"]), self._root, self._checkpoint
         )
@@ -1886,7 +1884,7 @@ class TransferManager:
     Args:
         client: The client every request goes through, with its credentials, region and retries. The manager does not open or close it.
         target_part_size_bytes: Positive target of at most 5 GiB. Multipart uploads and copies raise it to at least 5 MiB and enough to stay within 10,000 parts. Range downloads use the exact target.
-        multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies of at most 5 MiB always use CopyObject. Single PUTs buffer the file in memory.
+        multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies that fit in one part always use CopyObject. Single PUTs buffer the file in memory.
         multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
     """
 
@@ -2412,7 +2410,7 @@ class TransferManager:
                         if "e_tag" in out:
                             e_tag = state["e_tag"] = out["e_tag"]
                     elif e_tag is not None and out.get("e_tag", e_tag) != e_tag:
-                        raise OSError("S3 object changed during download")
+                        raise TransferError("S3 object changed during download")
                     for chunk in out["body"]:
                         transferred += len(chunk)
                         yield Downloaded(chunk, offset, transferred, total)
@@ -3043,9 +3041,15 @@ class TransferManager:
         ``follow_symbolic_links``; ``max_depth`` 1 takes only the files directly in ``source``.
         ``transform`` changes the arguments of one.
 
+        Of the files that end up with the same bucket and key, only the first is uploaded: the others fail.
+
         Carries on past one that fails, as Java does, and returns those.
         """
         failed: list[FileUploadFailed] = []
+        # As in Java: only a delimiter that a file name can hold gives two files one key.
+        sources: dict[tuple[str, str], Path] | None = (
+            None if delimiter in ("/", os.sep) else {}
+        )
         for upload in self.upload_directory_iter(
             source,
             bucket,
@@ -3058,6 +3062,16 @@ class TransferManager:
             transfer_config_overrides=transfer_config_overrides,
         ):
             try:
+                if sources is not None:
+                    request = upload.request
+                    path = request["source"]
+                    earlier = sources.setdefault(
+                        (request["bucket"], request["key"]), path
+                    )
+                    if earlier is not path:
+                        raise TransferError(
+                            f"{path} has the key of {earlier}: {request['key']}"
+                        )
                 with upload:
                     for _ in upload:
                         pass
@@ -3483,32 +3497,30 @@ class AsyncUpload:
                 not self.total_bytes
                 or checkpoint.get("source_size") != stat.st_size
                 or checkpoint.get("source_modified_ns") != stat.st_mtime_ns
-                or checkpoint.get("source_inode", stat.st_ino) != stat.st_ino
+                or checkpoint.get("source_inode") != stat.st_ino
             ):
                 # the file changed since its parts were sent, so they are of no use;
                 # the saved request stays, for the restart to be resumed or aborted
-                await self._client.abort_multipart_upload(
-                    bucket=self._bucket,
-                    key=self._key,
-                    upload_id=self.upload_id,
-                    config_overrides=self._config_overrides,
-                    request_payer=self._request_payer,
-                    expected_bucket_owner=self._expected_bucket_owner,
-                )
+                try:
+                    await self._client.abort_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        config_overrides=self._config_overrides,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
+                except Exception:
+                    # As in Java: the old upload may be gone already.
+                    pass
                 self.upload_id = None
                 checkpoint.pop("upload_id", None)
                 checkpoint.pop("part_size", None)
                 checkpoint.pop("source_size", None)
                 checkpoint.pop("source_modified_ns", None)
-                checkpoint.pop("source_changed_ns", None)
-                checkpoint.pop("source_device", None)
                 checkpoint.pop("source_inode", None)
                 checkpoint.pop("parts", None)
             else:
-                # Device numbers need not survive a remount. Live handles still
-                # use samestat, and resume retains the inode, size and mtime checks.
-                checkpoint.pop("source_changed_ns", None)
-                checkpoint.pop("source_device", None)
                 # the parts already sent fix the part size
                 self._part_size = checkpoint["part_size"]
                 if self.total_bytes > self._part_size * _MAX_PARTS or (
@@ -3951,6 +3963,11 @@ class AsyncCopy:
         ) = None
 
     async def __aenter__(self) -> AsyncCopy:
+        # A copy entered again starts over: the parts it has belong to the last attempt.
+        self._parts = []
+        self._all_parts_sent = False
+        self.upload_id = None
+        self.output = None
         head = await self._client.head_object(
             bucket=self._source_bucket,
             key=self._source_key,
@@ -3969,7 +3986,8 @@ class AsyncCopy:
         assert "content_length" in head
         self.total_bytes = head["content_length"]
         self._e_tag = head.get("e_tag")
-        if self.total_bytes <= _MIN_PART_SIZE or (
+        # As in Java, an object that fits in one part is not worth a multipart upload.
+        if self.total_bytes <= max(self._part_size, _MIN_PART_SIZE) or (
             self.total_bytes < self._multipart_threshold
             and self.total_bytes <= _MAX_COPY_OBJECT_BYTES
         ):
@@ -4215,6 +4233,9 @@ class AsyncDownload:
         self._total = 0
 
     async def __aenter__(self) -> AsyncDownload:
+        # The events are spent after one run: another would publish an empty file.
+        if self._file is not None:
+            raise RuntimeError("A download cannot be entered again")
         self._file = _StagedFile(
             Path(self.request["destination"]), self._root, self._checkpoint
         )
@@ -4252,7 +4273,7 @@ class AsyncTransferManager:
     Args:
         client: The client every request goes through, with its credentials, region and retries. The manager does not open or close it.
         target_part_size_bytes: Positive target of at most 5 GiB. Multipart uploads and copies raise it to at least 5 MiB and enough to stay within 10,000 parts. Range downloads use the exact target.
-        multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies of at most 5 MiB always use CopyObject. Single PUTs buffer the file in memory.
+        multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies that fit in one part always use CopyObject. Single PUTs buffer the file in memory.
         multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
     """
 
@@ -4778,7 +4799,7 @@ class AsyncTransferManager:
                         if "e_tag" in out:
                             e_tag = state["e_tag"] = out["e_tag"]
                     elif e_tag is not None and out.get("e_tag", e_tag) != e_tag:
-                        raise OSError("S3 object changed during download")
+                        raise TransferError("S3 object changed during download")
                     async for chunk in out["body"]:
                         transferred += len(chunk)
                         yield Downloaded(chunk, offset, transferred, total)
@@ -5411,9 +5432,15 @@ class AsyncTransferManager:
         ``follow_symbolic_links``; ``max_depth`` 1 takes only the files directly in ``source``.
         ``transform`` changes the arguments of one.
 
+        Of the files that end up with the same bucket and key, only the first is uploaded: the others fail.
+
         Carries on past one that fails, as Java does, and returns those.
         """
         failed: list[FileUploadFailed] = []
+        # As in Java: only a delimiter that a file name can hold gives two files one key.
+        sources: dict[tuple[str, str], Path] | None = (
+            None if delimiter in ("/", os.sep) else {}
+        )
         async for upload in self.upload_directory_iter(
             source,
             bucket,
@@ -5426,6 +5453,16 @@ class AsyncTransferManager:
             transfer_config_overrides=transfer_config_overrides,
         ):
             try:
+                if sources is not None:
+                    request = upload.request
+                    path = request["source"]
+                    earlier = sources.setdefault(
+                        (request["bucket"], request["key"]), path
+                    )
+                    if earlier is not path:
+                        raise TransferError(
+                            f"{path} has the key of {earlier}: {request['key']}"
+                        )
                 async with upload:
                     async for _ in upload:
                         pass

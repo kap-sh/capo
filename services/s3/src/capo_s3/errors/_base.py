@@ -113,3 +113,11 @@ class ChecksumMismatch(S3Error):
         self.algorithm = algorithm
         self.expected = expected
         self.actual = actual
+
+
+class TransferError(S3Error):
+    """Raised when the transfer manager itself fails a transfer. Errors from S3 and from the connection are raised unchanged."""
+
+
+class SourceFileChangedError(TransferError):
+    """The source file changed between starting and finishing an upload."""

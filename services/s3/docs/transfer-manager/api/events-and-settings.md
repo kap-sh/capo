@@ -31,7 +31,3 @@ title: Events and settings
 ::: capo_s3._transfer.FileDownloadFailed
     options:
       heading_level: 2
-
-::: capo_s3._transfer.SourceFileChangedError
-    options:
-      heading_level: 2

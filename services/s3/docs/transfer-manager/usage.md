@@ -105,8 +105,9 @@ S3 takes parts of at least 5 MiB, and at most 10,000 of them, so the manager rai
 `target_part_size_bytes` where it is too small for the file. An empty file always goes up
 in a single `put_object`, and a file over 5 GiB always in parts.
 
-A file that changes while it is uploaded fails the upload with `SourceFileChangedError`, an
-`OSError`, rather than leaving an object made of two versions of it.
+A file that changes while it is uploaded fails the upload with `SourceFileChangedError`
+rather than leaving an object made of two versions of it. It is a `TransferError`, like every
+failure the transfer manager raises itself; both are in `capo_s3.errors`.
 
 ## Download an object
 
@@ -156,8 +157,7 @@ of `copy_object`.
 `copy_object` alone stops at 5 GiB. The manager copies an object of
 `multipart_upload_threshold_bytes` or more, and any object over 5 GiB, in parts with
 `upload_part_copy`, raising the part size if that is what it takes to stay within 10,000
-parts. An object of 5 MiB or less is always copied with a single `copy_object`: S3 takes
-no smaller part.
+parts. An object that fits in one part is always copied with a single `copy_object`.
 
 A copy keeps the source's content type, metadata and other headers unless you pass
 `metadata_directive="REPLACE"` with new ones, and its tags unless you pass
@@ -318,6 +318,10 @@ directory, after `prefix`: with `prefix="backup"`, `photos/2026/cat.jpg` goes up
 
 A file that fails does not stop the others. It comes back in the returned list, with the
 arguments it was uploaded with and the error, and an empty list means every file made it.
+
+With a `delimiter` other than `/`, two files can end up with the same key: with
+`delimiter="-"`, both `a/b` and `a-b` go up as `a-b`. Only the first is uploaded, and the
+others come back as failed.
 
 `download_directory` does the reverse: every object under `prefix` is written below the
 destination, at its key after the prefix. A key ending in `/` is the marker of a folder and
