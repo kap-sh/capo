@@ -24,6 +24,7 @@ nav = [
     { "Caching" = "caching.md" },
     { "Forward Compatibility" = "forward-compatibility.md" },
     { "WASM (Pyodide)" = "wasm.md" },
+    { "AI agent skill" = "agent-skill.md" },
   ] },
   { "Reference" = [
     { "Services" = "services.md" },

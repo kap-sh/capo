@@ -1,0 +1,9 @@
+{
+  "name": "capo",
+  "description": "Install Capo AWS SDK packages and look up their client methods, arguments, return fields, errors and types from the installed code.",
+  "author": {"name": "Karen Petrosyan"},
+  "homepage": "https://capo-sdk.dev/agent-skill/",
+  "repository": "https://github.com/kap-sh/capo",
+  "license": "MIT",
+  "keywords": ["aws", "sdk", "python", "capo"]
+}

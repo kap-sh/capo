@@ -1,0 +1,13 @@
+{
+  "name": "capo",
+  "owner": {
+    "name": "Karen Petrosyan"
+  },
+  "plugins": [
+    {
+      "name": "capo",
+      "source": "./plugins/capo",
+      "description": "Install Capo AWS SDK packages and look up their client methods, arguments, return fields, errors and types from the installed code."
+    }
+  ]
+}

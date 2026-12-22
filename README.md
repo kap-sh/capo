@@ -54,5 +54,16 @@ uv add capo-s3 capo-dynamodb capo-bedrock-runtime
 
 Find the one you need in the [service list](https://capo-sdk.dev/services/). Every service has its own API reference site too, such as [capo-s3](https://capo-sdk.dev/services/s3/).
 
+## Use it with a coding agent
+
+The `capo` skill lets Claude Code, Codex and other agents look up clients, arguments and types in the packages you have installed. In Claude Code:
+
+```
+/plugin marketplace add kap-sh/capo
+/plugin install capo@capo
+```
+
+For other agents: `npx skills add kap-sh/capo --skill capo`. See the [guide](https://capo-sdk.dev/agent-skill/).
+
 > [!NOTE]
 > capo is pre-1.0. The API is mostly stable, but pin your versions until 1.0.
