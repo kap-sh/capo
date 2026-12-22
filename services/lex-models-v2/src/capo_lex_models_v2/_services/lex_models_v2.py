@@ -517,10 +517,10 @@ class LexModelsV2Client:
         """<p>Create a batch of custom vocabulary items for a given bot locale's custom vocabulary.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot associated with this custom vocabulary.</p>
-            bot_version: <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
-            locale_id: <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html"> Supported Languages </a>.</p>
-            custom_vocabulary_item_list: <p>A list of new custom vocabulary items. Each entry must contain a phrase and can optionally contain a displayAs and/or a weight.</p>
+            bot_id (str): <p>The identifier of the bot associated with this custom vocabulary.</p>
+            bot_version (str): <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
+            locale_id (str): <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html"> Supported Languages </a>.</p>
+            custom_vocabulary_item_list (list[capo_lex_models_v2.types.new_custom_vocabulary_item.NewCustomVocabularyItem]): <p>A list of new custom vocabulary items. Each entry must contain a phrase and can optionally contain a displayAs and/or a weight.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -575,10 +575,10 @@ class LexModelsV2Client:
         """<p>Delete a batch of custom vocabulary items for a given bot locale's custom vocabulary.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot associated with this custom vocabulary.</p>
-            bot_version: <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
-            locale_id: <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html"> Supported Languages </a>.</p>
-            custom_vocabulary_item_list: <p>A list of custom vocabulary items requested to be deleted. Each entry must contain the unique custom vocabulary entry identifier.</p>
+            bot_id (str): <p>The identifier of the bot associated with this custom vocabulary.</p>
+            bot_version (str): <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
+            locale_id (str): <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html"> Supported Languages </a>.</p>
+            custom_vocabulary_item_list (list[capo_lex_models_v2.types.custom_vocabulary_entry_id.CustomVocabularyEntryId]): <p>A list of custom vocabulary items requested to be deleted. Each entry must contain the unique custom vocabulary entry identifier.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -633,10 +633,10 @@ class LexModelsV2Client:
         """<p>Update a batch of custom vocabulary items for a given bot locale's custom vocabulary.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot associated with this custom vocabulary</p>
-            bot_version: <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
-            locale_id: <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html"> Supported Languages </a>.</p>
-            custom_vocabulary_item_list: <p>A list of custom vocabulary items with updated fields. Each entry must contain a phrase and can optionally contain a displayAs and/or a weight.</p>
+            bot_id (str): <p>The identifier of the bot associated with this custom vocabulary</p>
+            bot_version (str): <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
+            locale_id (str): <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html"> Supported Languages </a>.</p>
+            custom_vocabulary_item_list (list[capo_lex_models_v2.types.custom_vocabulary_item.CustomVocabularyItem]): <p>A list of custom vocabulary items with updated fields. Each entry must contain a phrase and can optionally contain a displayAs and/or a weight.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -690,9 +690,9 @@ class LexModelsV2Client:
         """<p>Builds a bot, its intents, and its slot types into a specific locale. A bot can be built into multiple locales. At runtime the locale is used to choose a specific build of the bot.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to build. The identifier is returned in the response from the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateBot.html">CreateBot</a> operation.</p>
-            bot_version: <p>The version of the bot to build. This can only be the draft version of the bot.</p>
-            locale_id: <p>The identifier of the language and locale that the bot will be used in. The string must match one of the supported locales. All of the intents, slot types, and slots used in the bot must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            bot_id (str): <p>The identifier of the bot to build. The identifier is returned in the response from the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateBot.html">CreateBot</a> operation.</p>
+            bot_version (str): <p>The version of the bot to build. This can only be the draft version of the bot.</p>
+            locale_id (str): <p>The identifier of the language and locale that the bot will be used in. The string must match one of the supported locales. All of the intents, slot types, and slots used in the bot must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -757,16 +757,16 @@ class LexModelsV2Client:
         """<p>Creates an Amazon Lex conversational bot. </p>
 
         Args:
-            bot_name: <p>The name of the bot. The bot name must be unique in the account that creates the bot.</p>
-            description: <p>A description of the bot. It appears in lists to help you identify a particular bot.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that has permission to access the bot.</p>
-            data_privacy: <p>Provides information on additional privacy protections Amazon Lex should use with the bot's data.</p>
-            idle_session_ttl_in_seconds: <p>The time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot. </p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Lex deletes any data provided before the timeout.</p> <p>You can specify between 60 (1 minute) and 86,400 (24 hours) seconds.</p>
-            bot_tags: <p>A list of tags to add to the bot. You can only add tags when you create a bot. You can't use the <code>UpdateBot</code> operation to update tags. To update tags, use the <code>TagResource</code> operation.</p>
-            test_bot_alias_tags: <p>A list of tags to add to the test alias for a bot. You can only add tags when you create a bot. You can't use the <code>UpdateAlias</code> operation to update tags. To update tags on the test alias, use the <code>TagResource</code> operation.</p>
-            bot_type: <p>The type of a bot to create.</p>
-            bot_members: <p>The list of bot members in a network to be created.</p>
-            error_log_settings: <p>Specifies the configuration for error logging during bot creation.</p>
+            bot_name (str): <p>The name of the bot. The bot name must be unique in the account that creates the bot.</p>
+            description (str, optional): <p>A description of the bot. It appears in lists to help you identify a particular bot.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role that has permission to access the bot.</p>
+            data_privacy (capo_lex_models_v2.types.data_privacy.DataPrivacy): <p>Provides information on additional privacy protections Amazon Lex should use with the bot's data.</p>
+            idle_session_ttl_in_seconds (int): <p>The time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot. </p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Lex deletes any data provided before the timeout.</p> <p>You can specify between 60 (1 minute) and 86,400 (24 hours) seconds.</p>
+            bot_tags (dict[str, str], optional): <p>A list of tags to add to the bot. You can only add tags when you create a bot. You can't use the <code>UpdateBot</code> operation to update tags. To update tags, use the <code>TagResource</code> operation.</p>
+            test_bot_alias_tags (dict[str, str], optional): <p>A list of tags to add to the test alias for a bot. You can only add tags when you create a bot. You can't use the <code>UpdateAlias</code> operation to update tags. To update tags on the test alias, use the <code>TagResource</code> operation.</p>
+            bot_type (capo_lex_models_v2.types.bot_type.BotType, optional): <p>The type of a bot to create.</p>
+            bot_members (list[capo_lex_models_v2.types.bot_member.BotMember], optional): <p>The list of bot members in a network to be created.</p>
+            error_log_settings (capo_lex_models_v2.types.error_log_settings.ErrorLogSettings, optional): <p>Specifies the configuration for error logging during bot creation.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -848,13 +848,13 @@ class LexModelsV2Client:
         """<p>Creates an alias for the specified version of a bot. Use an alias to enable you to change the version of a bot without updating applications that use the bot.</p> <p>For example, you can create an alias called "PROD" that your applications use to call the Amazon Lex bot. </p>
 
         Args:
-            bot_alias_name: <p>The alias to create. The name must be unique for the bot.</p>
-            description: <p>A description of the alias. Use this description to help identify the alias.</p>
-            bot_version: <p>The version of the bot that this alias points to. You can use the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_UpdateBotAlias.html">UpdateBotAlias</a> operation to change the bot version associated with the alias.</p>
-            bot_alias_locale_settings: <p>Maps configuration information to a specific locale. You can use this parameter to specify a specific Lambda function to run different functions in different locales.</p>
-            conversation_log_settings: <p>Specifies whether Amazon Lex logs text and audio for a conversation with the bot. When you enable conversation logs, text logs store text input, transcripts of audio input, and associated metadata in Amazon CloudWatch Logs. Audio logs store audio input in Amazon S3.</p>
-            bot_id: <p>The unique identifier of the bot that the alias applies to.</p>
-            tags: <p>A list of tags to add to the bot alias. You can only add tags when you create an alias, you can't use the <code>UpdateBotAlias</code> operation to update the tags on a bot alias. To update tags, use the <code>TagResource</code> operation.</p>
+            bot_alias_name (str): <p>The alias to create. The name must be unique for the bot.</p>
+            description (str, optional): <p>A description of the alias. Use this description to help identify the alias.</p>
+            bot_version (str, optional): <p>The version of the bot that this alias points to. You can use the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_UpdateBotAlias.html">UpdateBotAlias</a> operation to change the bot version associated with the alias.</p>
+            bot_alias_locale_settings (dict[str, capo_lex_models_v2.types.bot_alias_locale_settings.BotAliasLocaleSettings], optional): <p>Maps configuration information to a specific locale. You can use this parameter to specify a specific Lambda function to run different functions in different locales.</p>
+            conversation_log_settings (capo_lex_models_v2.types.conversation_log_settings.ConversationLogSettings, optional): <p>Specifies whether Amazon Lex logs text and audio for a conversation with the bot. When you enable conversation logs, text logs store text input, transcripts of audio input, and associated metadata in Amazon CloudWatch Logs. Audio logs store audio input in Amazon S3.</p>
+            bot_id (str): <p>The unique identifier of the bot that the alias applies to.</p>
+            tags (dict[str, str], optional): <p>A list of tags to add to the bot alias. You can only add tags when you create an alias, you can't use the <code>UpdateBotAlias</code> operation to update the tags on a bot alias. To update tags, use the <code>TagResource</code> operation.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -944,17 +944,17 @@ class LexModelsV2Client:
         """<p>Creates a locale in the bot. The locale contains the intents and slot types that the bot uses in conversations with users in the specified language and locale. You must add a locale to a bot before you can add intents and slot types to the bot.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to create the locale for.</p>
-            bot_version: <p>The version of the bot to create the locale for. This can only be the draft version of the bot.</p>
-            locale_id: <p>The identifier of the language and locale that the bot will be used in. The string must match one of the supported locales. All of the intents, slot types, and slots used in the bot must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            description: <p>A description of the bot locale. Use this to help identify the bot locale in lists.</p>
-            nlu_intent_confidence_threshold: <p>Determines the threshold where Amazon Lex will insert the <code>AMAZON.FallbackIntent</code>, <code>AMAZON.KendraSearchIntent</code>, or both when returning alternative intents. <code>AMAZON.FallbackIntent</code> and <code>AMAZON.KendraSearchIntent</code> are only inserted if they are configured for the bot.</p> <p>For example, suppose a bot is configured with the confidence threshold of 0.80 and the <code>AMAZON.FallbackIntent</code>. Amazon Lex returns three alternative intents with the following confidence scores: IntentA (0.70), IntentB (0.60), IntentC (0.50). The response from the <code>RecognizeText</code> operation would be:</p> <ul> <li> <p>AMAZON.FallbackIntent</p> </li> <li> <p>IntentA</p> </li> <li> <p>IntentB</p> </li> <li> <p>IntentC</p> </li> </ul>
-            voice_settings: <p>The Amazon Polly voice ID that Amazon Lex uses for voice interaction with the user.</p>
-            unified_speech_settings: <p>Unified speech settings to configure for the new bot locale.</p>
-            audio_filler_settings: <p>Audio filler settings to configure for the new bot locale. When enabled, Amazon Lex plays a brief background audio filler during speech-to-speech interactions to mask processing delays. Requires <code>unifiedSpeechSettings</code> (speech-to-speech) to be configured on the bot locale.</p>
-            speech_recognition_settings: <p>Speech-to-text settings to configure for the new bot locale.</p>
-            speech_detection_sensitivity: <p>The sensitivity level for voice activity detection (VAD) in the bot locale. This setting helps optimize speech recognition accuracy by adjusting how the system responds to background noise during voice interactions.</p>
-            speaker_diarization_settings: <p>The speaker diarization settings to configure for the new bot locale. When enabled, Amazon Lex restricts speech detection to the primary (loudest) speaker during streaming audio conversations.</p>
+            bot_id (str): <p>The identifier of the bot to create the locale for.</p>
+            bot_version (str): <p>The version of the bot to create the locale for. This can only be the draft version of the bot.</p>
+            locale_id (str): <p>The identifier of the language and locale that the bot will be used in. The string must match one of the supported locales. All of the intents, slot types, and slots used in the bot must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            description (str, optional): <p>A description of the bot locale. Use this to help identify the bot locale in lists.</p>
+            nlu_intent_confidence_threshold (float): <p>Determines the threshold where Amazon Lex will insert the <code>AMAZON.FallbackIntent</code>, <code>AMAZON.KendraSearchIntent</code>, or both when returning alternative intents. <code>AMAZON.FallbackIntent</code> and <code>AMAZON.KendraSearchIntent</code> are only inserted if they are configured for the bot.</p> <p>For example, suppose a bot is configured with the confidence threshold of 0.80 and the <code>AMAZON.FallbackIntent</code>. Amazon Lex returns three alternative intents with the following confidence scores: IntentA (0.70), IntentB (0.60), IntentC (0.50). The response from the <code>RecognizeText</code> operation would be:</p> <ul> <li> <p>AMAZON.FallbackIntent</p> </li> <li> <p>IntentA</p> </li> <li> <p>IntentB</p> </li> <li> <p>IntentC</p> </li> </ul>
+            voice_settings (capo_lex_models_v2.types.voice_settings.VoiceSettings, optional): <p>The Amazon Polly voice ID that Amazon Lex uses for voice interaction with the user.</p>
+            unified_speech_settings (capo_lex_models_v2.types.unified_speech_settings.UnifiedSpeechSettings, optional): <p>Unified speech settings to configure for the new bot locale.</p>
+            audio_filler_settings (capo_lex_models_v2.types.audio_filler_settings.AudioFillerSettings, optional): <p>Audio filler settings to configure for the new bot locale. When enabled, Amazon Lex plays a brief background audio filler during speech-to-speech interactions to mask processing delays. Requires <code>unifiedSpeechSettings</code> (speech-to-speech) to be configured on the bot locale.</p>
+            speech_recognition_settings (capo_lex_models_v2.types.speech_recognition_settings.SpeechRecognitionSettings, optional): <p>Speech-to-text settings to configure for the new bot locale.</p>
+            speech_detection_sensitivity (capo_lex_models_v2.types.speech_detection_sensitivity.SpeechDetectionSensitivity, optional): <p>The sensitivity level for voice activity detection (VAD) in the bot locale. This setting helps optimize speech recognition accuracy by adjusting how the system responds to background noise during voice interactions.</p>
+            speaker_diarization_settings (capo_lex_models_v2.types.speaker_diarization_settings.SpeakerDiarizationSettings, optional): <p>The speaker diarization settings to configure for the new bot locale. When enabled, Amazon Lex restricts speech detection to the primary (loudest) speaker during streaming audio conversations.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1026,8 +1026,8 @@ class LexModelsV2Client:
         """<p>Action to create a replication of the source bot in the secondary region.</p>
 
         Args:
-            bot_id: <p>The request for the unique bot ID of the source bot to be replicated in the secondary region.</p>
-            replica_region: <p>The request for the secondary region that will be used in the replication of the source bot.</p>
+            bot_id (str): <p>The request for the unique bot ID of the source bot to be replicated in the secondary region.</p>
+            replica_region (str): <p>The request for the secondary region that will be used in the replication of the source bot.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1084,9 +1084,9 @@ class LexModelsV2Client:
         """<p>Creates an immutable version of the bot. When you create the first version of a bot, Amazon Lex sets the version number to 1. Subsequent bot versions increase in an increment of 1. The version number will always represent the total number of versions created of the bot, not the current number of versions. If a bot version is deleted, that bot version number will not be reused.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to create the version for.</p>
-            description: <p>A description of the version. Use the description to help identify the version in lists.</p>
-            bot_version_locale_specification: <p>Specifies the locales that Amazon Lex adds to this version. You can choose the <code>Draft</code> version or any other previously published version for each locale. When you specify a source version, the locale data is copied from the source version to the new version.</p>
+            bot_id (str): <p>The identifier of the bot to create the version for.</p>
+            description (str, optional): <p>A description of the version. Use the description to help identify the version in lists.</p>
+            bot_version_locale_specification (dict[str, capo_lex_models_v2.types.bot_version_locale_details.BotVersionLocaleDetails]): <p>Specifies the locales that Amazon Lex adds to this version. You can choose the <code>Draft</code> version or any other previously published version for each locale. When you specify a source version, the locale data is copied from the source version to the new version.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1143,9 +1143,9 @@ class LexModelsV2Client:
         """<p>Creates a zip archive containing the contents of a bot or a bot locale. The archive contains a directory structure that contains JSON files that define the bot.</p> <p>You can create an archive that contains the complete definition of a bot, or you can specify that the archive contain only the definition of a single bot locale.</p> <p>For more information about exporting bots, and about the structure of the export archive, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/importing-exporting.html"> Importing and exporting bots </a> </p>
 
         Args:
-            resource_specification: <p>Specifies the type of resource to export, either a bot or a bot locale. You can only specify one type of resource to export.</p>
-            file_format: <p>The file format of the bot or bot locale definition files.</p>
-            file_password: <p>An password to use to encrypt the exported archive. Using a password is optional, but you should encrypt the archive to protect the data in transit between Amazon Lex and your local computer.</p>
+            resource_specification (capo_lex_models_v2.types.export_resource_specification.ExportResourceSpecification): <p>Specifies the type of resource to export, either a bot or a bot locale. You can only specify one type of resource to export.</p>
+            file_format (capo_lex_models_v2.types.import_export_file_format.ImportExportFileFormat): <p>The file format of the bot or bot locale definition files.</p>
+            file_password (str, optional): <p>An password to use to encrypt the exported archive. Using a password is optional, but you should encrypt the archive to protect the data in transit between Amazon Lex and your local computer.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1253,24 +1253,24 @@ class LexModelsV2Client:
         """<p>Creates an intent.</p> <p>To define the interaction between the user and your bot, you define one or more intents. For example, for a pizza ordering bot you would create an <code>OrderPizza</code> intent.</p> <p>When you create an intent, you must provide a name. You can optionally provide the following:</p> <ul> <li> <p>Sample utterances. For example, "I want to order a pizza" and "Can I order a pizza." You can't provide utterances for built-in intents.</p> </li> <li> <p>Information to be gathered. You specify slots for the information that you bot requests from the user. You can specify standard slot types, such as date and time, or custom slot types for your application.</p> </li> <li> <p>How the intent is fulfilled. You can provide a Lambda function or configure the intent to return the intent information to your client application. If you use a Lambda function, Amazon Lex invokes the function when all of the intent information is available.</p> </li> <li> <p>A confirmation prompt to send to the user to confirm an intent. For example, "Shall I order your pizza?"</p> </li> <li> <p>A conclusion statement to send to the user after the intent is fulfilled. For example, "I ordered your pizza."</p> </li> <li> <p>A follow-up prompt that asks the user for additional activity. For example, "Do you want a drink with your pizza?"</p> </li> </ul>
 
         Args:
-            intent_name: <p>The name of the intent. Intent names must be unique in the locale that contains the intent and cannot match the name of any built-in intent.</p>
-            intent_display_name: <p>A display name for the intent. If configured, This name will be shown to users during Intent Disambiguation instead of the intent name. Display names should be user-friendly, descriptive and match the intent's purpose to improve user experience during disambiguation.</p>
-            description: <p>A description of the intent. Use the description to help identify the intent in lists.</p>
-            parent_intent_signature: <p>A unique identifier for the built-in intent to base this intent on.</p>
-            sample_utterances: <p>An array of strings that a user might say to signal the intent. For example, "I want a pizza", or "I want a {PizzaSize} pizza". </p> <p>In an utterance, slot names are enclosed in curly braces ("{", "}") to indicate where they should be displayed in the utterance shown to the user.. </p>
-            dialog_code_hook: <p>Specifies that Amazon Lex invokes the alias Lambda function for each user input. You can invoke this Lambda function to personalize user interaction.</p> <p>For example, suppose that your bot determines that the user's name is John. You Lambda function might retrieve John's information from a backend database and prepopulate some of the values. For example, if you find that John is gluten intolerant, you might set the corresponding intent slot, <code>glutenIntolerant</code> to <code>true</code>. You might find John's phone number and set the corresponding session attribute.</p>
-            fulfillment_code_hook: <p>Specifies that Amazon Lex invokes the alias Lambda function when the intent is ready for fulfillment. You can invoke this function to complete the bot's transaction with the user.</p> <p>For example, in a pizza ordering bot, the Lambda function can look up the closest pizza restaurant to the customer's location and then place an order on the customer's behalf.</p>
-            intent_confirmation_setting: <p>Provides prompts that Amazon Lex sends to the user to confirm the completion of an intent. If the user answers "no," the settings contain a statement that is sent to the user to end the intent.</p>
-            intent_closing_setting: <p>Sets the response that Amazon Lex sends to the user when the intent is closed.</p>
-            input_contexts: <p>A list of contexts that must be active for this intent to be considered by Amazon Lex.</p> <p>When an intent has an input context list, Amazon Lex only considers using the intent in an interaction with the user when the specified contexts are included in the active context list for the session. If the contexts are not active, then Amazon Lex will not use the intent.</p> <p>A context can be automatically activated using the <code>outputContexts</code> property or it can be set at runtime.</p> <p> For example, if there are two intents with different input contexts that respond to the same utterances, only the intent with the active context will respond.</p> <p>An intent may have up to 5 input contexts. If an intent has multiple input contexts, all of the contexts must be active to consider the intent.</p>
-            output_contexts: <p>A lists of contexts that the intent activates when it is fulfilled.</p> <p>You can use an output context to indicate the intents that Amazon Lex should consider for the next turn of the conversation with a customer. </p> <p>When you use the <code>outputContextsList</code> property, all of the contexts specified in the list are activated when the intent is fulfilled. You can set up to 10 output contexts. You can also set the number of conversation turns that the context should be active, or the length of time that the context should be active.</p>
-            kendra_configuration: <p>Configuration information required to use the <code>AMAZON.KendraSearchIntent</code> intent to connect to an Amazon Kendra index. The <code>AMAZON.KendraSearchIntent</code> intent is called when Amazon Lex can't determine another intent to invoke.</p>
-            bot_id: <p>The identifier of the bot associated with this intent.</p>
-            bot_version: <p>The version of the bot associated with this intent.</p>
-            locale_id: <p>The identifier of the language and locale where this intent is used. All of the bots, slot types, and slots used by the intent must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            initial_response_setting: <p>Configuration settings for the response that is sent to the user at the beginning of a conversation, before eliciting slot values.</p>
-            qn_a_intent_configuration: <p>Specifies the configuration of the built-in <code>Amazon.QnAIntent</code>. The <code>AMAZON.QnAIntent</code> intent is called when Amazon Lex V2 can't determine another intent to invoke. If you specify this field, you can't specify the <code>kendraConfiguration</code> field.</p>
-            q_in_connect_intent_configuration: <p>Qinconnect intent configuration details for the create intent request.</p>
+            intent_name (str): <p>The name of the intent. Intent names must be unique in the locale that contains the intent and cannot match the name of any built-in intent.</p>
+            intent_display_name (str, optional): <p>A display name for the intent. If configured, This name will be shown to users during Intent Disambiguation instead of the intent name. Display names should be user-friendly, descriptive and match the intent's purpose to improve user experience during disambiguation.</p>
+            description (str, optional): <p>A description of the intent. Use the description to help identify the intent in lists.</p>
+            parent_intent_signature (str, optional): <p>A unique identifier for the built-in intent to base this intent on.</p>
+            sample_utterances (list[capo_lex_models_v2.types.sample_utterance.SampleUtterance], optional): <p>An array of strings that a user might say to signal the intent. For example, "I want a pizza", or "I want a {PizzaSize} pizza". </p> <p>In an utterance, slot names are enclosed in curly braces ("{", "}") to indicate where they should be displayed in the utterance shown to the user.. </p>
+            dialog_code_hook (capo_lex_models_v2.types.dialog_code_hook_settings.DialogCodeHookSettings, optional): <p>Specifies that Amazon Lex invokes the alias Lambda function for each user input. You can invoke this Lambda function to personalize user interaction.</p> <p>For example, suppose that your bot determines that the user's name is John. You Lambda function might retrieve John's information from a backend database and prepopulate some of the values. For example, if you find that John is gluten intolerant, you might set the corresponding intent slot, <code>glutenIntolerant</code> to <code>true</code>. You might find John's phone number and set the corresponding session attribute.</p>
+            fulfillment_code_hook (capo_lex_models_v2.types.fulfillment_code_hook_settings.FulfillmentCodeHookSettings, optional): <p>Specifies that Amazon Lex invokes the alias Lambda function when the intent is ready for fulfillment. You can invoke this function to complete the bot's transaction with the user.</p> <p>For example, in a pizza ordering bot, the Lambda function can look up the closest pizza restaurant to the customer's location and then place an order on the customer's behalf.</p>
+            intent_confirmation_setting (capo_lex_models_v2.types.intent_confirmation_setting.IntentConfirmationSetting, optional): <p>Provides prompts that Amazon Lex sends to the user to confirm the completion of an intent. If the user answers "no," the settings contain a statement that is sent to the user to end the intent.</p>
+            intent_closing_setting (capo_lex_models_v2.types.intent_closing_setting.IntentClosingSetting, optional): <p>Sets the response that Amazon Lex sends to the user when the intent is closed.</p>
+            input_contexts (list[capo_lex_models_v2.types.input_context.InputContext], optional): <p>A list of contexts that must be active for this intent to be considered by Amazon Lex.</p> <p>When an intent has an input context list, Amazon Lex only considers using the intent in an interaction with the user when the specified contexts are included in the active context list for the session. If the contexts are not active, then Amazon Lex will not use the intent.</p> <p>A context can be automatically activated using the <code>outputContexts</code> property or it can be set at runtime.</p> <p> For example, if there are two intents with different input contexts that respond to the same utterances, only the intent with the active context will respond.</p> <p>An intent may have up to 5 input contexts. If an intent has multiple input contexts, all of the contexts must be active to consider the intent.</p>
+            output_contexts (list[capo_lex_models_v2.types.output_context.OutputContext], optional): <p>A lists of contexts that the intent activates when it is fulfilled.</p> <p>You can use an output context to indicate the intents that Amazon Lex should consider for the next turn of the conversation with a customer. </p> <p>When you use the <code>outputContextsList</code> property, all of the contexts specified in the list are activated when the intent is fulfilled. You can set up to 10 output contexts. You can also set the number of conversation turns that the context should be active, or the length of time that the context should be active.</p>
+            kendra_configuration (capo_lex_models_v2.types.kendra_configuration.KendraConfiguration, optional): <p>Configuration information required to use the <code>AMAZON.KendraSearchIntent</code> intent to connect to an Amazon Kendra index. The <code>AMAZON.KendraSearchIntent</code> intent is called when Amazon Lex can't determine another intent to invoke.</p>
+            bot_id (str): <p>The identifier of the bot associated with this intent.</p>
+            bot_version (str): <p>The version of the bot associated with this intent.</p>
+            locale_id (str): <p>The identifier of the language and locale where this intent is used. All of the bots, slot types, and slots used by the intent must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            initial_response_setting (capo_lex_models_v2.types.initial_response_setting.InitialResponseSetting, optional): <p>Configuration settings for the response that is sent to the user at the beginning of a conversation, before eliciting slot values.</p>
+            qn_a_intent_configuration (capo_lex_models_v2.types.qn_a_intent_configuration.QnAIntentConfiguration, optional): <p>Specifies the configuration of the built-in <code>Amazon.QnAIntent</code>. The <code>AMAZON.QnAIntent</code> intent is called when Amazon Lex V2 can't determine another intent to invoke. If you specify this field, you can't specify the <code>kendraConfiguration</code> field.</p>
+            q_in_connect_intent_configuration (capo_lex_models_v2.types.q_in_connect_intent_configuration.QInConnectIntentConfiguration, optional): <p>Qinconnect intent configuration details for the create intent request.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1354,8 +1354,8 @@ class LexModelsV2Client:
         """<p>Creates a new resource policy with the specified policy statements.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
-            policy: <p>A resource policy to add to the resource. The policy is a JSON structure that contains one or more statements that define the policy. The policy must follow the IAM syntax. For more information about the contents of a JSON policy document, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html"> IAM JSON policy reference </a>. </p> <p>If the policy isn't valid, Amazon Lex returns a validation exception.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
+            policy (str): <p>A resource policy to add to the resource. The policy is a JSON structure that contains one or more statements that define the policy. The policy must follow the IAM syntax. For more information about the contents of a JSON policy document, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html"> IAM JSON policy reference </a>. </p> <p>If the policy isn't valid, Amazon Lex returns a validation exception.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -1416,13 +1416,13 @@ class LexModelsV2Client:
         """<p>Adds a new resource policy statement to a bot or bot alias. If a resource policy exists, the statement is added to the current resource policy. If a policy doesn't exist, a new policy is created.</p> <p>You can't create a resource policy statement that allows cross-account access.</p> <p>You need to add the <code>CreateResourcePolicy</code> or <code>UpdateResourcePolicy</code> action to the bot role in order to call the API.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
-            statement_id: <p>The name of the statement. The ID is the same as the <code>Sid</code> IAM property. The statement name must be unique within the policy. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html">IAM JSON policy elements: Sid</a>. </p>
-            effect: <p>Determines whether the statement allows or denies access to the resource.</p>
-            principal: <p>An IAM principal, such as an IAM user, IAM role, or Amazon Web Services services that is allowed or denied access to a resource. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html">Amazon Web Services JSON policy elements: Principal</a>.</p>
-            action: <p>The Amazon Lex action that this policy either allows or denies. The action must apply to the resource type of the specified ARN. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonlexv2.html"> Actions, resources, and condition keys for Amazon Lex V2</a>.</p>
-            condition: <p>Specifies a condition when the policy is in effect. If the principal of the policy is a service principal, you must provide two condition blocks, one with a SourceAccount global condition key and one with a SourceArn global condition key.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html">IAM JSON policy elements: Condition </a>.</p>
-            expected_revision_id: <p>The identifier of the revision of the policy to edit. If this revision ID doesn't match the current revision ID, Amazon Lex throws an exception.</p> <p>If you don't specify a revision, Amazon Lex overwrites the contents of the policy with the new values.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
+            statement_id (str): <p>The name of the statement. The ID is the same as the <code>Sid</code> IAM property. The statement name must be unique within the policy. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html">IAM JSON policy elements: Sid</a>. </p>
+            effect (capo_lex_models_v2.types.effect.Effect): <p>Determines whether the statement allows or denies access to the resource.</p>
+            principal (list[capo_lex_models_v2.types.principal.Principal]): <p>An IAM principal, such as an IAM user, IAM role, or Amazon Web Services services that is allowed or denied access to a resource. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html">Amazon Web Services JSON policy elements: Principal</a>.</p>
+            action (list[str]): <p>The Amazon Lex action that this policy either allows or denies. The action must apply to the resource type of the specified ARN. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonlexv2.html"> Actions, resources, and condition keys for Amazon Lex V2</a>.</p>
+            condition (dict[str, dict[str, str]], optional): <p>Specifies a condition when the policy is in effect. If the principal of the policy is a service principal, you must provide two condition blocks, one with a SourceAccount global condition key and one with a SourceArn global condition key.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html">IAM JSON policy elements: Condition </a>.</p>
+            expected_revision_id (str, optional): <p>The identifier of the revision of the policy to edit. If this revision ID doesn't match the current revision ID, Amazon Lex throws an exception.</p> <p>If you don't specify a revision, Amazon Lex overwrites the contents of the policy with the new values.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1501,17 +1501,17 @@ class LexModelsV2Client:
         """<p>Creates a slot in an intent. A slot is a variable needed to fulfill an intent. For example, an <code>OrderPizza</code> intent might need slots for size, crust, and number of pizzas. For each slot, you define one or more utterances that Amazon Lex uses to elicit a response from the user. </p>
 
         Args:
-            slot_name: <p>The name of the slot. Slot names must be unique within the bot that contains the slot.</p>
-            description: <p>A description of the slot. Use this to help identify the slot in lists.</p>
-            slot_type_id: <p>The unique identifier for the slot type associated with this slot. The slot type determines the values that can be entered into the slot.</p>
-            value_elicitation_setting: <p>Specifies prompts that Amazon Lex sends to the user to elicit a response that provides the value for the slot. </p>
-            obfuscation_setting: <p>Determines how slot values are used in Amazon CloudWatch logs. If the value of the <code>obfuscationSetting</code> parameter is <code>DefaultObfuscation</code>, slot values are obfuscated in the log output. If the value is <code>None</code>, the actual value is present in the log output.</p> <p>The default is to obfuscate values in the CloudWatch logs.</p>
-            bot_id: <p>The identifier of the bot associated with the slot.</p>
-            bot_version: <p>The version of the bot associated with the slot.</p>
-            locale_id: <p>The identifier of the language and locale that the slot will be used in. The string must match one of the supported locales. All of the bots, intents, slot types used by the slot must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            intent_id: <p>The identifier of the intent that contains the slot.</p>
-            multiple_values_setting: <p>Indicates whether the slot returns multiple values in one response. Multi-value slots are only available in the <code>en-US</code> locale. If you set this value to <code>true</code> in any other locale, Amazon Lex throws a <code>ValidationException</code>. </p> <p>If the <code>multipleValuesSetting</code> is not set, the default value is <code>false</code>.</p>
-            sub_slot_setting: <p>Specifications for the constituent sub slots and the expression for the composite slot.</p>
+            slot_name (str): <p>The name of the slot. Slot names must be unique within the bot that contains the slot.</p>
+            description (str, optional): <p>A description of the slot. Use this to help identify the slot in lists.</p>
+            slot_type_id (str, optional): <p>The unique identifier for the slot type associated with this slot. The slot type determines the values that can be entered into the slot.</p>
+            value_elicitation_setting (capo_lex_models_v2.types.slot_value_elicitation_setting.SlotValueElicitationSetting): <p>Specifies prompts that Amazon Lex sends to the user to elicit a response that provides the value for the slot. </p>
+            obfuscation_setting (capo_lex_models_v2.types.obfuscation_setting.ObfuscationSetting, optional): <p>Determines how slot values are used in Amazon CloudWatch logs. If the value of the <code>obfuscationSetting</code> parameter is <code>DefaultObfuscation</code>, slot values are obfuscated in the log output. If the value is <code>None</code>, the actual value is present in the log output.</p> <p>The default is to obfuscate values in the CloudWatch logs.</p>
+            bot_id (str): <p>The identifier of the bot associated with the slot.</p>
+            bot_version (str): <p>The version of the bot associated with the slot.</p>
+            locale_id (str): <p>The identifier of the language and locale that the slot will be used in. The string must match one of the supported locales. All of the bots, intents, slot types used by the slot must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The identifier of the intent that contains the slot.</p>
+            multiple_values_setting (capo_lex_models_v2.types.multiple_values_setting.MultipleValuesSetting, optional): <p>Indicates whether the slot returns multiple values in one response. Multi-value slots are only available in the <code>en-US</code> locale. If you set this value to <code>true</code> in any other locale, Amazon Lex throws a <code>ValidationException</code>. </p> <p>If the <code>multipleValuesSetting</code> is not set, the default value is <code>false</code>.</p>
+            sub_slot_setting (capo_lex_models_v2.types.sub_slot_setting.SubSlotSetting, optional): <p>Specifications for the constituent sub slots and the expression for the composite slot.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1597,16 +1597,16 @@ class LexModelsV2Client:
         """<p>Creates a custom slot type</p> <p> To create a custom slot type, specify a name for the slot type and a set of enumeration values, the values that a slot of this type can assume. </p>
 
         Args:
-            slot_type_name: <p>The name for the slot. A slot type name must be unique within the intent.</p>
-            description: <p>A description of the slot type. Use the description to help identify the slot type in lists.</p>
-            slot_type_values: <p>A list of <code>SlotTypeValue</code> objects that defines the values that the slot type can take. Each value can have a list of synonyms, additional values that help train the machine learning model about the values that it resolves for a slot.</p>
-            value_selection_setting: <p>Determines the strategy that Amazon Lex uses to select a value from the list of possible values. The field can be set to one of the following values:</p> <ul> <li> <p> <code>ORIGINAL_VALUE</code> - Returns the value entered by the user, if the user value is similar to the slot value.</p> </li> <li> <p> <code>TOP_RESOLUTION</code> - If there is a resolution list for the slot, return the first value in the resolution list. If there is no resolution list, return null.</p> </li> </ul> <p>If you don't specify the <code>valueSelectionSetting</code> parameter, the default is <code>ORIGINAL_VALUE</code>.</p>
-            parent_slot_type_signature: <p>The built-in slot type used as a parent of this slot type. When you define a parent slot type, the new slot type has the configuration of the parent slot type.</p> <p>Only <code>AMAZON.AlphaNumeric</code> is supported.</p>
-            bot_id: <p>The identifier of the bot associated with this slot type.</p>
-            bot_version: <p>The identifier of the bot version associated with this slot type.</p>
-            locale_id: <p>The identifier of the language and locale that the slot type will be used in. The string must match one of the supported locales. All of the bots, intents, and slots used by the slot type must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            external_source_setting: <p>Sets the type of external information used to create the slot type.</p>
-            composite_slot_type_setting: <p>Specifications for a composite slot type.</p>
+            slot_type_name (str): <p>The name for the slot. A slot type name must be unique within the intent.</p>
+            description (str, optional): <p>A description of the slot type. Use the description to help identify the slot type in lists.</p>
+            slot_type_values (list[capo_lex_models_v2.types.slot_type_value.SlotTypeValue], optional): <p>A list of <code>SlotTypeValue</code> objects that defines the values that the slot type can take. Each value can have a list of synonyms, additional values that help train the machine learning model about the values that it resolves for a slot.</p>
+            value_selection_setting (capo_lex_models_v2.types.slot_value_selection_setting.SlotValueSelectionSetting, optional): <p>Determines the strategy that Amazon Lex uses to select a value from the list of possible values. The field can be set to one of the following values:</p> <ul> <li> <p> <code>ORIGINAL_VALUE</code> - Returns the value entered by the user, if the user value is similar to the slot value.</p> </li> <li> <p> <code>TOP_RESOLUTION</code> - If there is a resolution list for the slot, return the first value in the resolution list. If there is no resolution list, return null.</p> </li> </ul> <p>If you don't specify the <code>valueSelectionSetting</code> parameter, the default is <code>ORIGINAL_VALUE</code>.</p>
+            parent_slot_type_signature (str, optional): <p>The built-in slot type used as a parent of this slot type. When you define a parent slot type, the new slot type has the configuration of the parent slot type.</p> <p>Only <code>AMAZON.AlphaNumeric</code> is supported.</p>
+            bot_id (str): <p>The identifier of the bot associated with this slot type.</p>
+            bot_version (str): <p>The identifier of the bot version associated with this slot type.</p>
+            locale_id (str): <p>The identifier of the language and locale that the slot type will be used in. The string must match one of the supported locales. All of the bots, intents, and slots used by the slot type must have the same locale. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            external_source_setting (capo_lex_models_v2.types.external_source_setting.ExternalSourceSetting, optional): <p>Sets the type of external information used to create the slot type.</p>
+            composite_slot_type_setting (capo_lex_models_v2.types.composite_slot_type_setting.CompositeSlotTypeSetting, optional): <p>Specifications for a composite slot type.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1672,8 +1672,8 @@ class LexModelsV2Client:
         """<p>Create a report that describes the differences between the bot and the test set.</p>
 
         Args:
-            test_set_id: <p>The test set Id for the test set discrepancy report.</p>
-            target: <p>The target bot for the test set discrepancy report.</p>
+            test_set_id (str): <p>The test set Id for the test set discrepancy report.</p>
+            target (capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.TestSetDiscrepancyReportResourceTarget): <p>The target bot for the test set discrepancy report.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1768,8 +1768,8 @@ class LexModelsV2Client:
         """<p>Deletes all versions of a bot, including the <code>Draft</code> version. To delete a specific version, use the <code>DeleteBotVersion</code> operation.</p> <p>When you delete a bot, all of the resources contained in the bot are also deleted. Deleting a bot removes all locales, intents, slot, and slot types defined for the bot.</p> <p>If a bot has an alias, the <code>DeleteBot</code> operation returns a <code>ResourceInUseException</code> exception. If you want to delete the bot and the alias, set the <code>skipResourceInUseCheck</code> parameter to <code>true</code>.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to delete. </p>
-            skip_resource_in_use_check: <p>By default, Amazon Lex checks if any other resource, such as an alias or bot network, is using the bot version before it is deleted and throws a <code>ResourceInUseException</code> exception if the bot is being used by another resource. Set this parameter to <code>true</code> to skip this check and remove the bot even if it is being used by another resource.</p>
+            bot_id (str): <p>The identifier of the bot to delete. </p>
+            skip_resource_in_use_check (bool, optional): <p>By default, Amazon Lex checks if any other resource, such as an alias or bot network, is using the bot version before it is deleted and throws a <code>ResourceInUseException</code> exception if the bot is being used by another resource. Set this parameter to <code>true</code> to skip this check and remove the bot even if it is being used by another resource.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1825,9 +1825,9 @@ class LexModelsV2Client:
         """<p>Deletes the specified bot alias.</p>
 
         Args:
-            bot_alias_id: <p>The unique identifier of the bot alias to delete.</p>
-            bot_id: <p>The unique identifier of the bot associated with the alias to delete.</p>
-            skip_resource_in_use_check: <p>By default, Amazon Lex checks if any other resource, such as a bot network, is using the bot alias before it is deleted and throws a <code>ResourceInUseException</code> exception if the alias is being used by another resource. Set this parameter to <code>true</code> to skip this check and remove the alias even if it is being used by another resource.</p>
+            bot_alias_id (str): <p>The unique identifier of the bot alias to delete.</p>
+            bot_id (str): <p>The unique identifier of the bot associated with the alias to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, Amazon Lex checks if any other resource, such as a bot network, is using the bot alias before it is deleted and throws a <code>ResourceInUseException</code> exception if the alias is being used by another resource. Set this parameter to <code>true</code> to skip this check and remove the alias even if it is being used by another resource.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1881,8 +1881,8 @@ class LexModelsV2Client:
         """<p>Permanently deletes the recommendations and analysis results for a specific bot analysis request. This operation is provided for GDPR compliance and cannot be undone.</p> <p>After deletion, the analysis results cannot be retrieved. The analysis request ID will still appear in the history list, but attempting to describe the recommendations will return a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot.</p>
-            bot_analyzer_request_id: <p>The unique identifier of the analysis request whose recommendations should be deleted.</p>
+            bot_id (str): <p>The unique identifier of the bot.</p>
+            bot_analyzer_request_id (str): <p>The unique identifier of the analysis request whose recommendations should be deleted.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -1933,9 +1933,9 @@ class LexModelsV2Client:
         """<p>Removes a locale from a bot.</p> <p>When you delete a locale, all intents, slots, and slot types defined for the locale are also deleted.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the locale.</p>
-            bot_version: <p>The version of the bot that contains the locale. </p>
-            locale_id: <p>The identifier of the language and locale that will be deleted. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the locale.</p>
+            bot_version (str): <p>The version of the bot that contains the locale. </p>
+            locale_id (str): <p>The identifier of the language and locale that will be deleted. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -1990,8 +1990,8 @@ class LexModelsV2Client:
         """<p>The action to delete the replicated bot in the secondary region.</p>
 
         Args:
-            bot_id: <p>The unique ID of the replicated bot to be deleted from the secondary region</p>
-            replica_region: <p>The secondary region of the replicated bot that will be deleted.</p>
+            bot_id (str): <p>The unique ID of the replicated bot to be deleted from the secondary region</p>
+            replica_region (str): <p>The secondary region of the replicated bot that will be deleted.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2048,9 +2048,9 @@ class LexModelsV2Client:
         """<p>Deletes a specific version of a bot. To delete all versions of a bot, use the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_DeleteBot.html">DeleteBot</a> operation.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot that contains the version.</p>
-            bot_version: <p>The version of the bot to delete.</p>
-            skip_resource_in_use_check: <p>By default, Amazon Lex checks if any other resource, such as an alias or bot network, is using the bot version before it is deleted and throws a <code>ResourceInUseException</code> exception if the version is being used by another resource. Set this parameter to <code>true</code> to skip this check and remove the version even if it is being used by another resource.</p>
+            bot_id (str): <p>The identifier of the bot that contains the version.</p>
+            bot_version (str): <p>The version of the bot to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, Amazon Lex checks if any other resource, such as an alias or bot network, is using the bot version before it is deleted and throws a <code>ResourceInUseException</code> exception if the version is being used by another resource. Set this parameter to <code>true</code> to skip this check and remove the version even if it is being used by another resource.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2105,9 +2105,9 @@ class LexModelsV2Client:
         """<p>Removes a custom vocabulary from the specified locale in the specified bot.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot to remove the custom vocabulary from.</p>
-            bot_version: <p>The version of the bot to remove the custom vocabulary from.</p>
-            locale_id: <p>The locale identifier for the locale that contains the custom vocabulary to remove.</p>
+            bot_id (str): <p>The unique identifier of the bot to remove the custom vocabulary from.</p>
+            bot_version (str): <p>The version of the bot to remove the custom vocabulary from.</p>
+            locale_id (str): <p>The locale identifier for the locale that contains the custom vocabulary to remove.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2159,7 +2159,7 @@ class LexModelsV2Client:
         """<p>Removes a previous export and the associated files stored in an S3 bucket.</p>
 
         Args:
-            export_id: <p>The unique identifier of the export to delete.</p>
+            export_id (str): <p>The unique identifier of the export to delete.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2208,7 +2208,7 @@ class LexModelsV2Client:
         """<p>Removes a previous import and the associated file stored in an S3 bucket.</p>
 
         Args:
-            import_id: <p>The unique identifier of the import to delete.</p>
+            import_id (str): <p>The unique identifier of the import to delete.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2260,10 +2260,10 @@ class LexModelsV2Client:
         """<p>Removes the specified intent.</p> <p>Deleting an intent also deletes the slots associated with the intent.</p>
 
         Args:
-            intent_id: <p>The unique identifier of the intent to delete.</p>
-            bot_id: <p>The identifier of the bot associated with the intent.</p>
-            bot_version: <p>The version of the bot associated with the intent.</p>
-            locale_id: <p>The identifier of the language and locale where the bot will be deleted. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The unique identifier of the intent to delete.</p>
+            bot_id (str): <p>The identifier of the bot associated with the intent.</p>
+            bot_version (str): <p>The version of the bot associated with the intent.</p>
+            locale_id (str): <p>The identifier of the language and locale where the bot will be deleted. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2317,8 +2317,8 @@ class LexModelsV2Client:
         """<p>Removes an existing policy from a bot or bot alias. If the resource doesn't have a policy attached, Amazon Lex returns an exception.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot or bot alias that has the resource policy attached.</p>
-            expected_revision_id: <p>The identifier of the revision to edit. If this ID doesn't match the current revision number, Amazon Lex returns an exception</p> <p>If you don't specify a revision ID, Amazon Lex will delete the current policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot or bot alias that has the resource policy attached.</p>
+            expected_revision_id (str, optional): <p>The identifier of the revision to edit. If this ID doesn't match the current revision number, Amazon Lex returns an exception</p> <p>If you don't specify a revision ID, Amazon Lex will delete the current policy.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2372,9 +2372,9 @@ class LexModelsV2Client:
         """<p>Deletes a policy statement from a resource policy. If you delete the last statement from a policy, the policy is deleted. If you specify a statement ID that doesn't exist in the policy, or if the bot or bot alias doesn't have a policy attached, Amazon Lex returns an exception.</p> <p>You need to add the <code>DeleteResourcePolicy</code> or <code>UpdateResourcePolicy</code> action to the bot role in order to call the API.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
-            statement_id: <p>The name of the statement (SID) to delete from the policy.</p>
-            expected_revision_id: <p>The identifier of the revision of the policy to delete the statement from. If this revision ID doesn't match the current revision ID, Amazon Lex throws an exception.</p> <p>If you don't specify a revision, Amazon Lex removes the current contents of the statement. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
+            statement_id (str): <p>The name of the statement (SID) to delete from the policy.</p>
+            expected_revision_id (str, optional): <p>The identifier of the revision of the policy to delete the statement from. If this revision ID doesn't match the current revision ID, Amazon Lex throws an exception.</p> <p>If you don't specify a revision, Amazon Lex removes the current contents of the statement. </p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2429,11 +2429,11 @@ class LexModelsV2Client:
         """<p>Deletes the specified slot from an intent.</p>
 
         Args:
-            slot_id: <p>The identifier of the slot to delete. </p>
-            bot_id: <p>The identifier of the bot associated with the slot to delete.</p>
-            bot_version: <p>The version of the bot associated with the slot to delete.</p>
-            locale_id: <p>The identifier of the language and locale that the slot will be deleted from. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            intent_id: <p>The identifier of the intent associated with the slot.</p>
+            slot_id (str): <p>The identifier of the slot to delete. </p>
+            bot_id (str): <p>The identifier of the bot associated with the slot to delete.</p>
+            bot_version (str): <p>The version of the bot associated with the slot to delete.</p>
+            locale_id (str): <p>The identifier of the language and locale that the slot will be deleted from. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The identifier of the intent associated with the slot.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2491,11 +2491,11 @@ class LexModelsV2Client:
         """<p>Deletes a slot type from a bot locale.</p> <p>If a slot is using the slot type, Amazon Lex throws a <code>ResourceInUseException</code> exception. To avoid the exception, set the <code>skipResourceInUseCheck</code> parameter to <code>true</code>.</p>
 
         Args:
-            slot_type_id: <p>The identifier of the slot type to delete.</p>
-            bot_id: <p>The identifier of the bot associated with the slot type.</p>
-            bot_version: <p>The version of the bot associated with the slot type.</p>
-            locale_id: <p>The identifier of the language and locale that the slot type will be deleted from. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            skip_resource_in_use_check: <p>By default, the <code>DeleteSlotType</code> operations throws a <code>ResourceInUseException</code> exception if you try to delete a slot type used by a slot. Set the <code>skipResourceInUseCheck</code> parameter to <code>true</code> to skip this check and remove the slot type even if a slot uses it.</p>
+            slot_type_id (str): <p>The identifier of the slot type to delete.</p>
+            bot_id (str): <p>The identifier of the bot associated with the slot type.</p>
+            bot_version (str): <p>The version of the bot associated with the slot type.</p>
+            locale_id (str): <p>The identifier of the language and locale that the slot type will be deleted from. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, the <code>DeleteSlotType</code> operations throws a <code>ResourceInUseException</code> exception if you try to delete a slot type used by a slot. Set the <code>skipResourceInUseCheck</code> parameter to <code>true</code> to skip this check and remove the slot type even if a slot uses it.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2548,7 +2548,7 @@ class LexModelsV2Client:
         """<p>The action to delete the selected test set.</p>
 
         Args:
-            test_set_id: <p>The test set Id of the test set to be deleted.</p>
+            test_set_id (str): <p>The test set Id of the test set to be deleted.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -2598,9 +2598,9 @@ class LexModelsV2Client:
         """<p>Deletes stored utterances.</p> <p>Amazon Lex stores the utterances that users send to your bot. Utterances are stored for 15 days for use with the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_ListAggregatedUtterances.html">ListAggregatedUtterances</a> operation, and then stored indefinitely for use in improving the ability of your bot to respond to user input..</p> <p>Use the <code>DeleteUtterances</code> operation to manually delete utterances for a specific session. When you use the <code>DeleteUtterances</code> operation, utterances stored for improving your bot's ability to respond to user input are deleted immediately. Utterances stored for use with the <code>ListAggregatedUtterances</code> operation are deleted after 15 days.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the utterances.</p>
-            locale_id: <p>The identifier of the language and locale where the utterances were collected. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            session_id: <p>The unique identifier of the session with the user. The ID is returned in the response from the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_runtime_RecognizeText.html">RecognizeText</a> and <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_runtime_RecognizeUtterance.html">RecognizeUtterance</a> operations.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the utterances.</p>
+            locale_id (str, optional): <p>The identifier of the language and locale where the utterances were collected. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            session_id (str, optional): <p>The unique identifier of the session with the user. The ID is returned in the response from the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_runtime_RecognizeText.html">RecognizeText</a> and <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_runtime_RecognizeUtterance.html">RecognizeUtterance</a> operations.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2651,7 +2651,7 @@ class LexModelsV2Client:
         """<p>Provides metadata information about a bot. </p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot to describe.</p>
+            bot_id (str): <p>The unique identifier of the bot to describe.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2703,10 +2703,10 @@ class LexModelsV2Client:
         """Wait until a bot is available
 
         Args:
-            bot_id: <p>The unique identifier of the bot to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The unique identifier of the bot to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2769,8 +2769,8 @@ class LexModelsV2Client:
         """<p>Get information about a specific bot alias.</p>
 
         Args:
-            bot_alias_id: <p>The identifier of the bot alias to describe.</p>
-            bot_id: <p>The identifier of the bot associated with the bot alias to describe.</p>
+            bot_alias_id (str): <p>The identifier of the bot alias to describe.</p>
+            bot_id (str): <p>The identifier of the bot associated with the bot alias to describe.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2826,11 +2826,11 @@ class LexModelsV2Client:
         """Wait until a bot alias is available
 
         Args:
-            bot_alias_id: <p>The identifier of the bot alias to describe.</p>
-            bot_id: <p>The identifier of the bot associated with the bot alias to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bot_alias_id (str): <p>The identifier of the bot alias to describe.</p>
+            bot_id (str): <p>The identifier of the bot associated with the bot alias to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2892,10 +2892,10 @@ class LexModelsV2Client:
         """<p>Retrieves the analysis results and recommendations for bot optimization. The analysis must be in <code>Available</code> status before recommendations can be retrieved.</p> <p>Recommendations are returned with pagination support. Each recommendation includes the issue location, priority level, detailed description, and proposed fix.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot.</p>
-            bot_analyzer_request_id: <p>The unique identifier of the analysis request.</p>
-            next_token: <p>If the response from a previous request was truncated, the <code>nextToken</code> value is used to retrieve the next page of recommendations.</p>
-            max_results: <p>The maximum number of recommendations to return in the response. The default is 5.</p>
+            bot_id (str): <p>The unique identifier of the bot.</p>
+            bot_analyzer_request_id (str): <p>The unique identifier of the analysis request.</p>
+            next_token (str, optional): <p>If the response from a previous request was truncated, the <code>nextToken</code> value is used to retrieve the next page of recommendations.</p>
+            max_results (int, optional): <p>The maximum number of recommendations to return in the response. The default is 5.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -2976,9 +2976,9 @@ class LexModelsV2Client:
         """<p>Describes the settings that a bot has for a specific locale. </p>
 
         Args:
-            bot_id: <p>The identifier of the bot associated with the locale.</p>
-            bot_version: <p>The version of the bot associated with the locale.</p>
-            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3034,12 +3034,12 @@ class LexModelsV2Client:
         """Wait until a bot locale is built
 
         Args:
-            bot_id: <p>The identifier of the bot associated with the locale.</p>
-            bot_version: <p>The version of the bot associated with the locale.</p>
-            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3113,12 +3113,12 @@ class LexModelsV2Client:
         """Wait unit a bot locale is created
 
         Args:
-            bot_id: <p>The identifier of the bot associated with the locale.</p>
-            bot_version: <p>The version of the bot associated with the locale.</p>
-            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3195,12 +3195,12 @@ class LexModelsV2Client:
         """Wait until a bot locale build is ready for express testing
 
         Args:
-            bot_id: <p>The identifier of the bot associated with the locale.</p>
-            bot_version: <p>The version of the bot associated with the locale.</p>
-            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3280,10 +3280,10 @@ class LexModelsV2Client:
         """<p>Provides metadata information about a bot recommendation. This information will enable you to get a description on the request inputs, to download associated transcripts after processing is complete, and to download intents and slot-types generated by the bot recommendation.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot associated with the bot recommendation.</p>
-            bot_version: <p>The version of the bot associated with the bot recommendation.</p>
-            locale_id: <p>The identifier of the language and locale of the bot recommendation to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            bot_recommendation_id: <p>The identifier of the bot recommendation to describe.</p>
+            bot_id (str): <p>The unique identifier of the bot associated with the bot recommendation.</p>
+            bot_version (str): <p>The version of the bot associated with the bot recommendation.</p>
+            locale_id (str): <p>The identifier of the language and locale of the bot recommendation to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            bot_recommendation_id (str): <p>The identifier of the bot recommendation to describe.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3345,8 +3345,8 @@ class LexModelsV2Client:
         """<p>Monitors the bot replication status through the UI console.</p>
 
         Args:
-            bot_id: <p>The request for the unique bot ID of the replicated bot being monitored.</p>
-            replica_region: <p>The request for the region of the replicated bot being monitored.</p>
+            bot_id (str): <p>The request for the unique bot ID of the replicated bot being monitored.</p>
+            replica_region (str): <p>The request for the region of the replicated bot being monitored.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3399,10 +3399,10 @@ class LexModelsV2Client:
         """<p>Returns information about a request to generate a bot through natural language description, made through the <code>StartBotResource</code> API. Use the <code>generatedBotLocaleUrl</code> to retrieve the Amazon S3 object containing the bot locale configuration. You can then modify and import this configuration.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot for which to return the generation details.</p>
-            bot_version: <p>The version of the bot for which to return the generation details.</p>
-            locale_id: <p>The locale of the bot for which to return the generation details.</p>
-            generation_id: <p>The unique identifier of the generation request for which to return the generation details.</p>
+            bot_id (str): <p>The unique identifier of the bot for which to return the generation details.</p>
+            bot_version (str): <p>The version of the bot for which to return the generation details.</p>
+            locale_id (str): <p>The locale of the bot for which to return the generation details.</p>
+            generation_id (str): <p>The unique identifier of the generation request for which to return the generation details.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3454,8 +3454,8 @@ class LexModelsV2Client:
         """<p>Provides metadata about a version of a bot.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot containing the version to return metadata for.</p>
-            bot_version: <p>The version of the bot to return metadata for.</p>
+            bot_id (str): <p>The identifier of the bot containing the version to return metadata for.</p>
+            bot_version (str): <p>The version of the bot to return metadata for.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3509,11 +3509,11 @@ class LexModelsV2Client:
         """Wait until a bot version is available
 
         Args:
-            bot_id: <p>The identifier of the bot containing the version to return metadata for.</p>
-            bot_version: <p>The version of the bot to return metadata for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot containing the version to return metadata for.</p>
+            bot_version (str): <p>The version of the bot to return metadata for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3572,9 +3572,9 @@ class LexModelsV2Client:
         """<p>Provides metadata information about a custom vocabulary.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the custom vocabulary.</p>
-            bot_version: <p>The bot version of the bot to return metadata for.</p>
-            locale_id: <p>The locale to return the custom vocabulary information for. The locale must be <code>en_GB</code>.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the custom vocabulary.</p>
+            bot_version (str): <p>The bot version of the bot to return metadata for.</p>
+            locale_id (str): <p>The locale to return the custom vocabulary information for. The locale must be <code>en_GB</code>.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3625,7 +3625,7 @@ class LexModelsV2Client:
         """<p>Gets information about a specific export.</p>
 
         Args:
-            export_id: <p>The unique identifier of the export to describe.</p>
+            export_id (str): <p>The unique identifier of the export to describe.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3676,10 +3676,10 @@ class LexModelsV2Client:
         """Wait until a bot has been exported
 
         Args:
-            export_id: <p>The unique identifier of the export to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            export_id (str): <p>The unique identifier of the export to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3732,7 +3732,7 @@ class LexModelsV2Client:
         """<p>Gets information about a specific import.</p>
 
         Args:
-            import_id: <p>The unique identifier of the import to describe.</p>
+            import_id (str): <p>The unique identifier of the import to describe.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3783,10 +3783,10 @@ class LexModelsV2Client:
         """Wait until a bot has been imported
 
         Args:
-            import_id: <p>The unique identifier of the import to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            import_id (str): <p>The unique identifier of the import to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3842,10 +3842,10 @@ class LexModelsV2Client:
         """<p>Returns metadata about an intent.</p>
 
         Args:
-            intent_id: <p>The identifier of the intent to describe.</p>
-            bot_id: <p>The identifier of the bot associated with the intent.</p>
-            bot_version: <p>The version of the bot associated with the intent.</p>
-            locale_id: <p>The identifier of the language and locale of the intent to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The identifier of the intent to describe.</p>
+            bot_id (str): <p>The identifier of the bot associated with the intent.</p>
+            bot_version (str): <p>The version of the bot associated with the intent.</p>
+            locale_id (str): <p>The identifier of the language and locale of the intent to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3897,7 +3897,7 @@ class LexModelsV2Client:
         """<p>Gets the resource policy and policy revision for a bot or bot alias.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -3948,11 +3948,11 @@ class LexModelsV2Client:
         """<p>Gets metadata information about a slot.</p>
 
         Args:
-            slot_id: <p>The unique identifier for the slot.</p>
-            bot_id: <p>The identifier of the bot associated with the slot.</p>
-            bot_version: <p>The version of the bot associated with the slot.</p>
-            locale_id: <p>The identifier of the language and locale of the slot to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            intent_id: <p>The identifier of the intent that contains the slot.</p>
+            slot_id (str): <p>The unique identifier for the slot.</p>
+            bot_id (str): <p>The identifier of the bot associated with the slot.</p>
+            bot_version (str): <p>The version of the bot associated with the slot.</p>
+            locale_id (str): <p>The identifier of the language and locale of the slot to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The identifier of the intent that contains the slot.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4010,10 +4010,10 @@ class LexModelsV2Client:
         """<p>Gets metadata information about a slot type.</p>
 
         Args:
-            slot_type_id: <p>The identifier of the slot type.</p>
-            bot_id: <p>The identifier of the bot associated with the slot type.</p>
-            bot_version: <p>The version of the bot associated with the slot type.</p>
-            locale_id: <p>The identifier of the language and locale of the slot type to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            slot_type_id (str): <p>The identifier of the slot type.</p>
+            bot_id (str): <p>The identifier of the bot associated with the slot type.</p>
+            bot_version (str): <p>The version of the bot associated with the slot type.</p>
+            locale_id (str): <p>The identifier of the language and locale of the slot type to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4065,7 +4065,7 @@ class LexModelsV2Client:
         """<p>Gets metadata information about the test execution.</p>
 
         Args:
-            test_execution_id: <p>The execution Id of the test set execution.</p>
+            test_execution_id (str): <p>The execution Id of the test set execution.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4114,7 +4114,7 @@ class LexModelsV2Client:
         """<p>Gets metadata information about the test set.</p>
 
         Args:
-            test_set_id: <p>The test set Id for the test set request.</p>
+            test_set_id (str): <p>The test set Id for the test set request.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4163,7 +4163,7 @@ class LexModelsV2Client:
         """<p>Gets metadata information about the test set discrepancy report.</p>
 
         Args:
-            test_set_discrepancy_report_id: <p>The unique identifier of the test set discrepancy report.</p>
+            test_set_discrepancy_report_id (str): <p>The unique identifier of the test set discrepancy report.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4212,7 +4212,7 @@ class LexModelsV2Client:
         """<p>Gets metadata information about the test set generation.</p>
 
         Args:
-            test_set_generation_id: <p>The unique identifier of the test set generation.</p>
+            test_set_generation_id (str): <p>The unique identifier of the test set generation.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4264,10 +4264,10 @@ class LexModelsV2Client:
         """<p>Generates sample utterances for an intent.</p>
 
         Args:
-            intent_id: <p>The intent unique Id for the bot request to generate utterances.</p>
-            bot_id: <p>The bot unique Id for the bot request to generate utterances.</p>
-            bot_version: <p>The bot version for the bot request to generate utterances.</p>
-            locale_id: <p>The unique locale Id for the bot request to generate utterances.</p>
+            intent_id (str): <p>The intent unique Id for the bot request to generate utterances.</p>
+            bot_id (str): <p>The bot unique Id for the bot request to generate utterances.</p>
+            bot_version (str): <p>The bot version for the bot request to generate utterances.</p>
+            locale_id (str): <p>The unique locale Id for the bot request to generate utterances.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -4321,7 +4321,7 @@ class LexModelsV2Client:
         """<p>The pre-signed Amazon S3 URL to download the test execution result artifacts.</p>
 
         Args:
-            test_execution_id: <p>The unique identifier of the completed test execution.</p>
+            test_execution_id (str): <p>The unique identifier of the completed test execution.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4384,15 +4384,15 @@ class LexModelsV2Client:
         """<p>Provides a list of utterances that users have sent to the bot.</p> <p>Utterances are aggregated by the text of the utterance. For example, all instances where customers used the phrase "I want to order pizza" are aggregated into the same line in the response.</p> <p>You can see both detected utterances and missed utterances. A detected utterance is where the bot properly recognized the utterance and activated the associated intent. A missed utterance was not recognized by the bot and didn't activate an intent.</p> <p>Utterances can be aggregated for a bot alias or for a bot version, but not both at the same time.</p> <p>Utterances statistics are not generated under the following conditions:</p> <ul> <li> <p>The <code>childDirected</code> field was set to true when the bot was created.</p> </li> <li> <p>You are using slot obfuscation with one or more slots.</p> </li> <li> <p>You opted out of participating in improving Amazon Lex.</p> </li> </ul>
 
         Args:
-            bot_id: <p>The unique identifier of the bot associated with this request.</p>
-            bot_alias_id: <p>The identifier of the bot alias associated with this request. If you specify the bot alias, you can't specify the bot version.</p>
-            bot_version: <p>The identifier of the bot version associated with this request. If you specify the bot version, you can't specify the bot alias.</p>
-            locale_id: <p>The identifier of the language and locale where the utterances were collected. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            aggregation_duration: <p>The time window for aggregating the utterance information. You can specify a time between one hour and two weeks.</p>
-            sort_by: <p>Specifies sorting parameters for the list of utterances. You can sort by the hit count, the missed count, or the number of distinct sessions the utterance appeared in.</p>
-            filters: <p>Provides the specification of a filter used to limit the utterances in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
-            max_results: <p>The maximum number of utterances to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned. If you don't specify the <code>maxResults</code> parameter, 1,000 results are returned.</p>
-            next_token: <p>If the response from the <code>ListAggregatedUtterances</code> operation contains more results that specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            bot_id (str): <p>The unique identifier of the bot associated with this request.</p>
+            bot_alias_id (str, optional): <p>The identifier of the bot alias associated with this request. If you specify the bot alias, you can't specify the bot version.</p>
+            bot_version (str, optional): <p>The identifier of the bot version associated with this request. If you specify the bot version, you can't specify the bot alias.</p>
+            locale_id (str): <p>The identifier of the language and locale where the utterances were collected. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            aggregation_duration (capo_lex_models_v2.types.utterance_aggregation_duration.UtteranceAggregationDuration): <p>The time window for aggregating the utterance information. You can specify a time between one hour and two weeks.</p>
+            sort_by (capo_lex_models_v2.types.aggregated_utterances_sort_by.AggregatedUtterancesSortBy, optional): <p>Specifies sorting parameters for the list of utterances. You can sort by the hit count, the missed count, or the number of distinct sessions the utterance appeared in.</p>
+            filters (list[capo_lex_models_v2.types.aggregated_utterances_filter.AggregatedUtterancesFilter], optional): <p>Provides the specification of a filter used to limit the utterances in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of utterances to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned. If you don't specify the <code>maxResults</code> parameter, 1,000 results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListAggregatedUtterances</code> operation contains more results that specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4496,9 +4496,9 @@ class LexModelsV2Client:
         """<p>Gets a list of aliases for the specified bot.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to list aliases for.</p>
-            max_results: <p>The maximum number of aliases to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListBotAliases</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            bot_id (str): <p>The identifier of the bot to list aliases for.</p>
+            max_results (int, optional): <p>The maximum number of aliases to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListBotAliases</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4575,10 +4575,10 @@ class LexModelsV2Client:
         """<p>The action to list the replicated bots created from the source bot alias.</p>
 
         Args:
-            bot_id: <p>The request for the unique bot ID of the replicated bot created from the source bot alias.</p>
-            replica_region: <p>The request for the secondary region of the replicated bot created from the source bot alias.</p>
-            max_results: <p>The request for maximum results to list the replicated bots created from the source bot alias.</p>
-            next_token: <p>The request for the next token for the replicated bot created from the source bot alias.</p>
+            bot_id (str): <p>The request for the unique bot ID of the replicated bot created from the source bot alias.</p>
+            replica_region (str): <p>The request for the secondary region of the replicated bot created from the source bot alias.</p>
+            max_results (int, optional): <p>The request for maximum results to list the replicated bots created from the source bot alias.</p>
+            next_token (str, optional): <p>The request for the next token for the replicated bot created from the source bot alias.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4661,11 +4661,11 @@ class LexModelsV2Client:
         """<p>Retrieves a list of historical bot analysis executions for a specific bot. You can filter the results by locale and bot version.</p> <p>The history includes all analysis executions regardless of their status, allowing you to track past analyses and their outcomes.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot.</p>
-            locale_id: <p>The locale identifier to filter the history. If not specified, returns history for all locales.</p>
-            bot_version: <p>The bot version to filter the history. If not specified, defaults to <code>DRAFT</code>.</p>
-            next_token: <p>If the response from a previous request was truncated, the <code>nextToken</code> value is used to retrieve the next page of history entries.</p>
-            max_results: <p>The maximum number of history entries to return in the response. The default is 10.</p>
+            bot_id (str): <p>The unique identifier of the bot.</p>
+            locale_id (str, optional): <p>The locale identifier to filter the history. If not specified, returns history for all locales.</p>
+            bot_version (str, optional): <p>The bot version to filter the history. If not specified, defaults to <code>DRAFT</code>.</p>
+            next_token (str, optional): <p>If the response from a previous request was truncated, the <code>nextToken</code> value is used to retrieve the next page of history entries.</p>
+            max_results (int, optional): <p>The maximum number of history entries to return in the response. The default is 10.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4760,12 +4760,12 @@ class LexModelsV2Client:
         """<p>Gets a list of locales for the specified bot.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to list locales for.</p>
-            bot_version: <p>The version of the bot to list locales for.</p>
-            sort_by: <p>Specifies sorting parameters for the list of locales. You can sort by locale name in ascending or descending order.</p>
-            filters: <p>Provides the specification for a filter used to limit the response to only those locales that match the filter specification. You can only specify one filter and one value to filter on.</p>
-            max_results: <p>The maximum number of aliases to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListBotLocales</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token as the <code>nextToken</code> parameter to return the next page of results. </p>
+            bot_id (str): <p>The identifier of the bot to list locales for.</p>
+            bot_version (str): <p>The version of the bot to list locales for.</p>
+            sort_by (capo_lex_models_v2.types.bot_locale_sort_by.BotLocaleSortBy, optional): <p>Specifies sorting parameters for the list of locales. You can sort by locale name in ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.bot_locale_filter.BotLocaleFilter], optional): <p>Provides the specification for a filter used to limit the response to only those locales that match the filter specification. You can only specify one filter and one value to filter on.</p>
+            max_results (int, optional): <p>The maximum number of aliases to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListBotLocales</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token as the <code>nextToken</code> parameter to return the next page of results. </p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4858,11 +4858,11 @@ class LexModelsV2Client:
         """<p>Get a list of bot recommendations that meet the specified criteria.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the bot recommendation list.</p>
-            bot_version: <p>The version of the bot that contains the bot recommendation list.</p>
-            locale_id: <p>The identifier of the language and locale of the bot recommendation list.</p>
-            max_results: <p>The maximum number of bot recommendations to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListBotRecommendation operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the bot recommendation list.</p>
+            bot_version (str): <p>The version of the bot that contains the bot recommendation list.</p>
+            locale_id (str): <p>The identifier of the language and locale of the bot recommendation list.</p>
+            max_results (int, optional): <p>The maximum number of bot recommendations to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListBotRecommendation operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4942,7 +4942,7 @@ class LexModelsV2Client:
         """<p>The action to list the replicated bots.</p>
 
         Args:
-            bot_id: <p>The request for the unique bot IDs in the list of replicated bots.</p>
+            bot_id (str): <p>The request for the unique bot IDs in the list of replicated bots.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -4997,12 +4997,12 @@ class LexModelsV2Client:
         """<p>Lists the generation requests made for a bot locale.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot whose generation requests you want to view.</p>
-            bot_version: <p>The version of the bot whose generation requests you want to view.</p>
-            locale_id: <p>The locale of the bot whose generation requests you want to view.</p>
-            sort_by: <p>An object containing information about the attribute and the method by which to sort the results</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>If the total number of results is greater than the number specified in the <code>maxResults</code>, the response returns a token in the <code>nextToken</code> field. Use this token when making a request to return the next batch of results.</p>
+            bot_id (str): <p>The unique identifier of the bot whose generation requests you want to view.</p>
+            bot_version (str): <p>The version of the bot whose generation requests you want to view.</p>
+            locale_id (str): <p>The locale of the bot whose generation requests you want to view.</p>
+            sort_by (capo_lex_models_v2.types.generation_sort_by.GenerationSortBy, optional): <p>An object containing information about the attribute and the method by which to sort the results</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the number specified in the <code>maxResults</code>, the response returns a token in the <code>nextToken</code> field. Use this token when making a request to return the next batch of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5091,10 +5091,10 @@ class LexModelsV2Client:
         """<p>Gets a list of available bots.</p>
 
         Args:
-            sort_by: <p>Specifies sorting parameters for the list of bots. You can specify that the list be sorted by bot name in ascending or descending order.</p>
-            filters: <p>Provides the specification of a filter used to limit the bots in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
-            max_results: <p>The maximum number of bots to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListBots</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. </p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListBots</code> request to return the next page of results. For a complete set of results, call the <code>ListBots</code> operation until the <code>nextToken</code> returned in the response is null.</p>
+            sort_by (capo_lex_models_v2.types.bot_sort_by.BotSortBy, optional): <p>Specifies sorting parameters for the list of bots. You can specify that the list be sorted by bot name in ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.bot_filter.BotFilter], optional): <p>Provides the specification of a filter used to limit the bots in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of bots to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListBots</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. </p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListBots</code> request to return the next page of results. For a complete set of results, call the <code>ListBots</code> operation until the <code>nextToken</code> returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5178,11 +5178,11 @@ class LexModelsV2Client:
         """<p>Contains information about all the versions replication statuses applicable for Global Resiliency.</p>
 
         Args:
-            bot_id: <p>The request for the unique ID in the list of replicated bots.</p>
-            replica_region: <p>The request for the region used in the list of replicated bots.</p>
-            max_results: <p>The maximum results given in the list of replicated bots.</p>
-            next_token: <p>The next token given in the list of replicated bots.</p>
-            sort_by: <p>The requested sort category for the list of replicated bots.</p>
+            bot_id (str): <p>The request for the unique ID in the list of replicated bots.</p>
+            replica_region (str): <p>The request for the region used in the list of replicated bots.</p>
+            max_results (int, optional): <p>The maximum results given in the list of replicated bots.</p>
+            next_token (str, optional): <p>The next token given in the list of replicated bots.</p>
+            sort_by (capo_lex_models_v2.types.bot_version_replica_sort_by.BotVersionReplicaSortBy, optional): <p>The requested sort category for the list of replicated bots.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5270,10 +5270,10 @@ class LexModelsV2Client:
         """<p>Gets information about all of the versions of a bot.</p> <p>The <code>ListBotVersions</code> operation returns a summary of each version of a bot. For example, if a bot has three numbered versions, the <code>ListBotVersions</code> operation returns for summaries, one for each numbered version and one for the <code>DRAFT</code> version.</p> <p>The <code>ListBotVersions</code> operation always returns at least one version, the <code>DRAFT</code> version.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot to list versions for.</p>
-            sort_by: <p>Specifies sorting parameters for the list of versions. You can specify that the list be sorted by version name in either ascending or descending order.</p>
-            max_results: <p>The maximum number of versions to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response to the <code>ListBotVersion</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            bot_id (str): <p>The identifier of the bot to list versions for.</p>
+            sort_by (capo_lex_models_v2.types.bot_version_sort_by.BotVersionSortBy, optional): <p>Specifies sorting parameters for the list of versions. You can specify that the list be sorted by version name in either ascending or descending order.</p>
+            max_results (int, optional): <p>The maximum number of versions to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response to the <code>ListBotVersion</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5360,10 +5360,10 @@ class LexModelsV2Client:
         """<p>Gets a list of built-in intents provided by Amazon Lex that you can use in your bot. </p> <p>To use a built-in intent as a the base for your own intent, include the built-in intent signature in the <code>parentIntentSignature</code> parameter when you call the <code>CreateIntent</code> operation. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateIntent.html">CreateIntent</a>.</p>
 
         Args:
-            locale_id: <p>The identifier of the language and locale of the intents to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            sort_by: <p>Specifies sorting parameters for the list of built-in intents. You can specify that the list be sorted by the built-in intent signature in either ascending or descending order.</p>
-            max_results: <p>The maximum number of built-in intents to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListBuiltInIntents</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            locale_id (str): <p>The identifier of the language and locale of the intents to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            sort_by (capo_lex_models_v2.types.built_in_intent_sort_by.BuiltInIntentSortBy, optional): <p>Specifies sorting parameters for the list of built-in intents. You can specify that the list be sorted by the built-in intent signature in either ascending or descending order.</p>
+            max_results (int, optional): <p>The maximum number of built-in intents to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListBuiltInIntents</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5452,10 +5452,10 @@ class LexModelsV2Client:
         """<p>Gets a list of built-in slot types that meet the specified criteria.</p>
 
         Args:
-            locale_id: <p>The identifier of the language and locale of the slot types to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            sort_by: <p>Determines the sort order for the response from the <code>ListBuiltInSlotTypes</code> operation. You can choose to sort by the slot type signature in either ascending or descending order.</p>
-            max_results: <p>The maximum number of built-in slot types to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListBuiltInSlotTypes</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            locale_id (str): <p>The identifier of the language and locale of the slot types to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            sort_by (capo_lex_models_v2.types.built_in_slot_type_sort_by.BuiltInSlotTypeSortBy, optional): <p>Determines the sort order for the response from the <code>ListBuiltInSlotTypes</code> operation. You can choose to sort by the slot type signature in either ascending or descending order.</p>
+            max_results (int, optional): <p>The maximum number of built-in slot types to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListBuiltInSlotTypes</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5541,11 +5541,11 @@ class LexModelsV2Client:
         """<p>Paginated list of custom vocabulary items for a given bot locale's custom vocabulary.</p>
 
         Args:
-            bot_id: <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
-            bot_version: <p>The bot version of the bot to the list custom vocabulary request.</p>
-            locale_id: <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see Supported languages (https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html).</p>
-            max_results: <p>The maximum number of items returned by the list operation.</p>
-            next_token: <p>The nextToken identifier to the list custom vocabulary request.</p>
+            bot_id (str): <p>The identifier of the version of the bot associated with this custom vocabulary.</p>
+            bot_version (str): <p>The bot version of the bot to the list custom vocabulary request.</p>
+            locale_id (str): <p>The identifier of the language and locale where this custom vocabulary is used. The string must match one of the supported locales. For more information, see Supported languages (https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html).</p>
+            max_results (int, optional): <p>The maximum number of items returned by the list operation.</p>
+            next_token (str, optional): <p>The nextToken identifier to the list custom vocabulary request.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5636,13 +5636,13 @@ class LexModelsV2Client:
         """<p>Lists the exports for a bot, bot locale, or custom vocabulary. Exports are kept in the list for 7 days.</p>
 
         Args:
-            bot_id: <p>The unique identifier that Amazon Lex assigned to the bot.</p>
-            bot_version: <p>The version of the bot to list exports for. </p>
-            sort_by: <p>Determines the field that the list of exports is sorted by. You can sort by the <code>LastUpdatedDateTime</code> field in ascending or descending order.</p>
-            filters: <p>Provides the specification of a filter used to limit the exports in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
-            max_results: <p>The maximum number of exports to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListExports</code> operation contains more results that specified in the <code>maxResults</code> parameter, a token is returned in the response. </p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListExports</code> request to return the next page of results. For a complete set of results, call the <code>ListExports</code> operation until the <code>nextToken</code> returned in the response is null.</p>
-            locale_id: <p>Specifies the resources that should be exported. If you don't specify a resource type in the <code>filters</code> parameter, both bot locales and custom vocabularies are exported.</p>
+            bot_id (str, optional): <p>The unique identifier that Amazon Lex assigned to the bot.</p>
+            bot_version (str, optional): <p>The version of the bot to list exports for. </p>
+            sort_by (capo_lex_models_v2.types.export_sort_by.ExportSortBy, optional): <p>Determines the field that the list of exports is sorted by. You can sort by the <code>LastUpdatedDateTime</code> field in ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.export_filter.ExportFilter], optional): <p>Provides the specification of a filter used to limit the exports in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of exports to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListExports</code> operation contains more results that specified in the <code>maxResults</code> parameter, a token is returned in the response. </p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListExports</code> request to return the next page of results. For a complete set of results, call the <code>ListExports</code> operation until the <code>nextToken</code> returned in the response is null.</p>
+            locale_id (str, optional): <p>Specifies the resources that should be exported. If you don't specify a resource type in the <code>filters</code> parameter, both bot locales and custom vocabularies are exported.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5747,13 +5747,13 @@ class LexModelsV2Client:
         """<p>Lists the imports for a bot, bot locale, or custom vocabulary. Imports are kept in the list for 7 days.</p>
 
         Args:
-            bot_id: <p>The unique identifier that Amazon Lex assigned to the bot.</p>
-            bot_version: <p>The version of the bot to list imports for.</p>
-            sort_by: <p>Determines the field that the list of imports is sorted by. You can sort by the <code>LastUpdatedDateTime</code> field in ascending or descending order.</p>
-            filters: <p>Provides the specification of a filter used to limit the bots in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
-            max_results: <p>The maximum number of imports to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListImports</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response.</p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListImports</code> request to return the next page of results. For a complete set of results, call the <code>ListImports</code> operation until the <code>nextToken</code> returned in the response is null.</p>
-            locale_id: <p>Specifies the locale that should be present in the list. If you don't specify a resource type in the <code>filters</code> parameter, the list contains both bot locales and custom vocabularies.</p>
+            bot_id (str, optional): <p>The unique identifier that Amazon Lex assigned to the bot.</p>
+            bot_version (str, optional): <p>The version of the bot to list imports for.</p>
+            sort_by (capo_lex_models_v2.types.import_sort_by.ImportSortBy, optional): <p>Determines the field that the list of imports is sorted by. You can sort by the <code>LastUpdatedDateTime</code> field in ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.import_filter.ImportFilter], optional): <p>Provides the specification of a filter used to limit the bots in the response to only those that match the filter specification. You can only specify one filter and one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of imports to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListImports</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response.</p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListImports</code> request to return the next page of results. For a complete set of results, call the <code>ListImports</code> operation until the <code>nextToken</code> returned in the response is null.</p>
+            locale_id (str, optional): <p>Specifies the locale that should be present in the list. If you don't specify a resource type in the <code>filters</code> parameter, the list contains both bot locales and custom vocabularies.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5862,15 +5862,15 @@ class LexModelsV2Client:
         """<p>Retrieves summary metrics for the intents in your bot. The following fields are required:</p> <ul> <li> <p> <code>metrics</code> – A list of <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_AnalyticsIntentMetric.html">AnalyticsIntentMetric</a> objects. In each object, use the <code>name</code> field to specify the metric to calculate, the <code>statistic</code> field to specify whether to calculate the <code>Sum</code>, <code>Average</code>, or <code>Max</code> number, and the <code>order</code> field to specify whether to sort the results in <code>Ascending</code> or <code>Descending</code> order.</p> </li> <li> <p> <code>startDateTime</code> and <code>endDateTime</code> – Define a time range for which you want to retrieve results.</p> </li> </ul> <p>Of the optional fields, you can organize the results in the following ways:</p> <ul> <li> <p>Use the <code>filters</code> field to filter the results, the <code>groupBy</code> field to specify categories by which to group the results, and the <code>binBy</code> field to specify time intervals by which to group the results.</p> </li> <li> <p>Use the <code>maxResults</code> field to limit the number of results to return in a single response and the <code>nextToken</code> field to return the next batch of results if the response does not return the full set of results.</p> </li> </ul> <p>Note that an <code>order</code> field exists in both <code>binBy</code> and <code>metrics</code>. You can specify only one <code>order</code> in a given request.</p>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve intent metrics.</p>
-            start_date_time: <p>The timestamp that marks the beginning of the range of time for which you want to see intent metrics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see intent metrics.</p>
-            metrics: <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the order by which to organize the results.</p>
-            bin_by: <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
-            group_by: <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>IntentName</code> – The name of the intent.</p> </li> <li> <p> <code>IntentEndState</code> – The final state of the intent. The possible end states are detailed in <a href="https://docs.aws.amazon.com/analytics-key-definitions-intents">Key definitions</a> in the user guide.</p> </li> </ul>
-            filters: <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
-            max_results: <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListIntentMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListIntentMetrics request to return the next page of results. For a complete set of results, call the ListIntentMetrics operation until the nextToken returned in the response is null.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve intent metrics.</p>
+            start_date_time (datetime.datetime): <p>The timestamp that marks the beginning of the range of time for which you want to see intent metrics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see intent metrics.</p>
+            metrics (list[capo_lex_models_v2.types.analytics_intent_metric.AnalyticsIntentMetric]): <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the order by which to organize the results.</p>
+            bin_by (list[capo_lex_models_v2.types.analytics_bin_by_specification.AnalyticsBinBySpecification], optional): <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
+            group_by (list[capo_lex_models_v2.types.analytics_intent_group_by_specification.AnalyticsIntentGroupBySpecification], optional): <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>IntentName</code> – The name of the intent.</p> </li> <li> <p> <code>IntentEndState</code> – The final state of the intent. The possible end states are detailed in <a href="https://docs.aws.amazon.com/analytics-key-definitions-intents">Key definitions</a> in the user guide.</p> </li> </ul>
+            filters (list[capo_lex_models_v2.types.analytics_intent_filter.AnalyticsIntentFilter], optional): <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListIntentMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListIntentMetrics request to return the next page of results. For a complete set of results, call the ListIntentMetrics operation until the nextToken returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -5978,11 +5978,11 @@ class LexModelsV2Client:
         """<p>Retrieves summary statistics for a path of intents that users take over sessions with your bot. The following fields are required:</p> <ul> <li> <p> <code>startDateTime</code> and <code>endDateTime</code> – Define a time range for which you want to retrieve results.</p> </li> <li> <p> <code>intentPath</code> – Define an order of intents for which you want to retrieve metrics. Separate intents in the path with a forward slash. For example, populate the <code>intentPath</code> field with <code>/BookCar/BookHotel</code> to see details about how many times users invoked the <code>BookCar</code> and <code>BookHotel</code> intents in that order.</p> </li> </ul> <p>Use the optional <code>filters</code> field to filter the results.</p>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve intent path metrics.</p>
-            start_date_time: <p>The date and time that marks the beginning of the range of time for which you want to see intent path metrics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see intent path metrics.</p>
-            intent_path: <p>The intent path for which you want to retrieve metrics. Use a forward slash to separate intents in the path. For example:</p> <ul> <li> <p>/BookCar</p> </li> <li> <p>/BookCar/BookHotel</p> </li> <li> <p>/BookHotel/BookCar</p> </li> </ul>
-            filters: <p>A list of objects, each describes a condition by which you want to filter the results.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve intent path metrics.</p>
+            start_date_time (datetime.datetime): <p>The date and time that marks the beginning of the range of time for which you want to see intent path metrics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see intent path metrics.</p>
+            intent_path (str): <p>The intent path for which you want to retrieve metrics. Use a forward slash to separate intents in the path. For example:</p> <ul> <li> <p>/BookCar</p> </li> <li> <p>/BookCar/BookHotel</p> </li> <li> <p>/BookHotel/BookCar</p> </li> </ul>
+            filters (list[capo_lex_models_v2.types.analytics_path_filter.AnalyticsPathFilter], optional): <p>A list of objects, each describes a condition by which you want to filter the results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6046,13 +6046,13 @@ class LexModelsV2Client:
         """<p>Get a list of intents that meet the specified criteria.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the intent.</p>
-            bot_version: <p>The version of the bot that contains the intent.</p>
-            locale_id: <p>The identifier of the language and locale of the intents to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            sort_by: <p>Determines the sort order for the response from the <code>ListIntents</code> operation. You can choose to sort by the intent name or last updated date in either ascending or descending order.</p>
-            filters: <p>Provides the specification of a filter used to limit the intents in the response to only those that match the filter specification. You can only specify one filter and only one string to filter on.</p>
-            max_results: <p>The maximum number of intents to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListIntents</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response.</p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListIntents</code> request to return the next page of results. For a complete set of results, call the <code>ListIntents</code> operation until the <code>nextToken</code> returned in the response is null.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the intent.</p>
+            bot_version (str): <p>The version of the bot that contains the intent.</p>
+            locale_id (str): <p>The identifier of the language and locale of the intents to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            sort_by (capo_lex_models_v2.types.intent_sort_by.IntentSortBy, optional): <p>Determines the sort order for the response from the <code>ListIntents</code> operation. You can choose to sort by the intent name or last updated date in either ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.intent_filter.IntentFilter], optional): <p>Provides the specification of a filter used to limit the intents in the response to only those that match the filter specification. You can only specify one filter and only one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of intents to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListIntents</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response.</p> <p>Use the returned token in the <code>nextToken</code> parameter of a <code>ListIntents</code> request to return the next page of results. For a complete set of results, call the <code>ListIntents</code> operation until the <code>nextToken</code> returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6158,15 +6158,15 @@ class LexModelsV2Client:
         """<p>Retrieves summary metrics for the stages within intents in your bot. The following fields are required:</p> <ul> <li> <p> <code>metrics</code> – A list of <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_AnalyticsIntentStageMetric.html">AnalyticsIntentStageMetric</a> objects. In each object, use the <code>name</code> field to specify the metric to calculate, the <code>statistic</code> field to specify whether to calculate the <code>Sum</code>, <code>Average</code>, or <code>Max</code> number, and the <code>order</code> field to specify whether to sort the results in <code>Ascending</code> or <code>Descending</code> order.</p> </li> <li> <p> <code>startDateTime</code> and <code>endDateTime</code> – Define a time range for which you want to retrieve results.</p> </li> </ul> <p>Of the optional fields, you can organize the results in the following ways:</p> <ul> <li> <p>Use the <code>filters</code> field to filter the results, the <code>groupBy</code> field to specify categories by which to group the results, and the <code>binBy</code> field to specify time intervals by which to group the results.</p> </li> <li> <p>Use the <code>maxResults</code> field to limit the number of results to return in a single response and the <code>nextToken</code> field to return the next batch of results if the response does not return the full set of results.</p> </li> </ul> <p>Note that an <code>order</code> field exists in both <code>binBy</code> and <code>metrics</code>. You can only specify one <code>order</code> in a given request.</p>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve intent stage metrics.</p>
-            start_date_time: <p>The date and time that marks the beginning of the range of time for which you want to see intent stage metrics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see intent stage metrics.</p>
-            metrics: <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the method by which to organize the results.</p>
-            bin_by: <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
-            group_by: <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>IntentStageName</code> – The name of the intent stage.</p> </li> <li> <p> <code>SwitchedToIntent</code> – The intent to which the conversation was switched (if any).</p> </li> </ul>
-            filters: <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
-            max_results: <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListIntentStageMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListIntentStageMetrics request to return the next page of results. For a complete set of results, call the ListIntentStageMetrics operation until the nextToken returned in the response is null.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve intent stage metrics.</p>
+            start_date_time (datetime.datetime): <p>The date and time that marks the beginning of the range of time for which you want to see intent stage metrics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see intent stage metrics.</p>
+            metrics (list[capo_lex_models_v2.types.analytics_intent_stage_metric.AnalyticsIntentStageMetric]): <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the method by which to organize the results.</p>
+            bin_by (list[capo_lex_models_v2.types.analytics_bin_by_specification.AnalyticsBinBySpecification], optional): <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
+            group_by (list[capo_lex_models_v2.types.analytics_intent_stage_group_by_specification.AnalyticsIntentStageGroupBySpecification], optional): <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>IntentStageName</code> – The name of the intent stage.</p> </li> <li> <p> <code>SwitchedToIntent</code> – The intent to which the conversation was switched (if any).</p> </li> </ul>
+            filters (list[capo_lex_models_v2.types.analytics_intent_stage_filter.AnalyticsIntentStageFilter], optional): <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListIntentStageMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListIntentStageMetrics request to return the next page of results. For a complete set of results, call the ListIntentStageMetrics operation until the nextToken returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6273,12 +6273,12 @@ class LexModelsV2Client:
         """<p>Gets a list of recommended intents provided by the bot recommendation that you can use in your bot. Intents in the response are ordered by relevance.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot associated with the recommended intents.</p>
-            bot_version: <p>The version of the bot that contains the recommended intents.</p>
-            locale_id: <p>The identifier of the language and locale of the recommended intents.</p>
-            bot_recommendation_id: <p>The identifier of the bot recommendation that contains the recommended intents.</p>
-            next_token: <p>If the response from the ListRecommendedIntents operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
-            max_results: <p>The maximum number of bot recommendations to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            bot_id (str): <p>The unique identifier of the bot associated with the recommended intents.</p>
+            bot_version (str): <p>The version of the bot that contains the recommended intents.</p>
+            locale_id (str): <p>The identifier of the language and locale of the recommended intents.</p>
+            bot_recommendation_id (str): <p>The identifier of the bot recommendation that contains the recommended intents.</p>
+            next_token (str, optional): <p>If the response from the ListRecommendedIntents operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of bot recommendations to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6372,13 +6372,13 @@ class LexModelsV2Client:
         """<p>Retrieves a list of metadata for individual user sessions with your bot. The <code>startDateTime</code> and <code>endDateTime</code> fields are required. These fields define a time range for which you want to retrieve results. Of the optional fields, you can organize the results in the following ways:</p> <ul> <li> <p>Use the <code>filters</code> field to filter the results and the <code>sortBy</code> field to specify the values by which to sort the results.</p> </li> <li> <p>Use the <code>maxResults</code> field to limit the number of results to return in a single response and the <code>nextToken</code> field to return the next batch of results if the response does not return the full set of results.</p> </li> </ul>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve session analytics.</p>
-            start_date_time: <p>The date and time that marks the beginning of the range of time for which you want to see session analytics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see session analytics.</p>
-            sort_by: <p>An object specifying the measure and method by which to sort the session analytics data.</p>
-            filters: <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
-            max_results: <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListSessionAnalyticsData operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListSessionAnalyticsData request to return the next page of results. For a complete set of results, call the ListSessionAnalyticsData operation until the nextToken returned in the response is null.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve session analytics.</p>
+            start_date_time (datetime.datetime): <p>The date and time that marks the beginning of the range of time for which you want to see session analytics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see session analytics.</p>
+            sort_by (capo_lex_models_v2.types.session_data_sort_by.SessionDataSortBy, optional): <p>An object specifying the measure and method by which to sort the session analytics data.</p>
+            filters (list[capo_lex_models_v2.types.analytics_session_filter.AnalyticsSessionFilter], optional): <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListSessionAnalyticsData operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListSessionAnalyticsData request to return the next page of results. For a complete set of results, call the ListSessionAnalyticsData operation until the nextToken returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6485,15 +6485,15 @@ class LexModelsV2Client:
         """<p>Retrieves summary metrics for the user sessions with your bot. The following fields are required:</p> <ul> <li> <p> <code>metrics</code> – A list of <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_AnalyticsSessionMetric.html">AnalyticsSessionMetric</a> objects. In each object, use the <code>name</code> field to specify the metric to calculate, the <code>statistic</code> field to specify whether to calculate the <code>Sum</code>, <code>Average</code>, or <code>Max</code> number, and the <code>order</code> field to specify whether to sort the results in <code>Ascending</code> or <code>Descending</code> order.</p> </li> <li> <p> <code>startDateTime</code> and <code>endDateTime</code> – Define a time range for which you want to retrieve results.</p> </li> </ul> <p>Of the optional fields, you can organize the results in the following ways:</p> <ul> <li> <p>Use the <code>filters</code> field to filter the results, the <code>groupBy</code> field to specify categories by which to group the results, and the <code>binBy</code> field to specify time intervals by which to group the results.</p> </li> <li> <p>Use the <code>maxResults</code> field to limit the number of results to return in a single response and the <code>nextToken</code> field to return the next batch of results if the response does not return the full set of results.</p> </li> </ul> <p>Note that an <code>order</code> field exists in both <code>binBy</code> and <code>metrics</code>. Currently, you can specify it in either field, but not in both.</p>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve session metrics.</p>
-            start_date_time: <p>The date and time that marks the beginning of the range of time for which you want to see session metrics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see session metrics.</p>
-            metrics: <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the method by which to organize the results.</p>
-            bin_by: <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
-            group_by: <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>ConversationEndState</code> – The final state of the conversation. The possible end states are detailed in <a href="https://docs.aws.amazon.com/analytics-key-definitions-conversations">Key definitions</a> in the user guide.</p> </li> <li> <p> <code>LocaleId</code> – The unique identifier of the bot locale.</p> </li> </ul>
-            filters: <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
-            max_results: <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListSessionMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListSessionMetrics request to return the next page of results. For a complete set of results, call the ListSessionMetrics operation until the nextToken returned in the response is null.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve session metrics.</p>
+            start_date_time (datetime.datetime): <p>The date and time that marks the beginning of the range of time for which you want to see session metrics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see session metrics.</p>
+            metrics (list[capo_lex_models_v2.types.analytics_session_metric.AnalyticsSessionMetric]): <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the method by which to organize the results.</p>
+            bin_by (list[capo_lex_models_v2.types.analytics_bin_by_specification.AnalyticsBinBySpecification], optional): <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
+            group_by (list[capo_lex_models_v2.types.analytics_session_group_by_specification.AnalyticsSessionGroupBySpecification], optional): <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>ConversationEndState</code> – The final state of the conversation. The possible end states are detailed in <a href="https://docs.aws.amazon.com/analytics-key-definitions-conversations">Key definitions</a> in the user guide.</p> </li> <li> <p> <code>LocaleId</code> – The unique identifier of the bot locale.</p> </li> </ul>
+            filters (list[capo_lex_models_v2.types.analytics_session_filter.AnalyticsSessionFilter], optional): <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListSessionMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListSessionMetrics request to return the next page of results. For a complete set of results, call the ListSessionMetrics operation until the nextToken returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6602,14 +6602,14 @@ class LexModelsV2Client:
         """<p>Gets a list of slots that match the specified criteria.</p>
 
         Args:
-            bot_id: <p>The identifier of the bot that contains the slot.</p>
-            bot_version: <p>The version of the bot that contains the slot.</p>
-            locale_id: <p>The identifier of the language and locale of the slots to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            intent_id: <p>The unique identifier of the intent that contains the slot.</p>
-            sort_by: <p>Determines the sort order for the response from the <code>ListSlots</code> operation. You can choose to sort by the slot name or last updated date in either ascending or descending order.</p>
-            filters: <p>Provides the specification of a filter used to limit the slots in the response to only those that match the filter specification. You can only specify one filter and only one string to filter on.</p>
-            max_results: <p>The maximum number of slots to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListSlots</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            bot_id (str): <p>The identifier of the bot that contains the slot.</p>
+            bot_version (str): <p>The version of the bot that contains the slot.</p>
+            locale_id (str): <p>The identifier of the language and locale of the slots to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The unique identifier of the intent that contains the slot.</p>
+            sort_by (capo_lex_models_v2.types.slot_sort_by.SlotSortBy, optional): <p>Determines the sort order for the response from the <code>ListSlots</code> operation. You can choose to sort by the slot name or last updated date in either ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.slot_filter.SlotFilter], optional): <p>Provides the specification of a filter used to limit the slots in the response to only those that match the filter specification. You can only specify one filter and only one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of slots to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListSlots</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6710,13 +6710,13 @@ class LexModelsV2Client:
         """<p>Gets a list of slot types that match the specified criteria.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the slot types.</p>
-            bot_version: <p>The version of the bot that contains the slot type.</p>
-            locale_id: <p>The identifier of the language and locale of the slot types to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            sort_by: <p>Determines the sort order for the response from the <code>ListSlotTypes</code> operation. You can choose to sort by the slot type name or last updated date in either ascending or descending order.</p>
-            filters: <p>Provides the specification of a filter used to limit the slot types in the response to only those that match the filter specification. You can only specify one filter and only one string to filter on.</p>
-            max_results: <p>The maximum number of slot types to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListSlotTypes</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the slot types.</p>
+            bot_version (str): <p>The version of the bot that contains the slot type.</p>
+            locale_id (str): <p>The identifier of the language and locale of the slot types to list. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            sort_by (capo_lex_models_v2.types.slot_type_sort_by.SlotTypeSortBy, optional): <p>Determines the sort order for the response from the <code>ListSlotTypes</code> operation. You can choose to sort by the slot type name or last updated date in either ascending or descending order.</p>
+            filters (list[capo_lex_models_v2.types.slot_type_filter.SlotTypeFilter], optional): <p>Provides the specification of a filter used to limit the slot types in the response to only those that match the filter specification. You can only specify one filter and only one string to filter on.</p>
+            max_results (int, optional): <p>The maximum number of slot types to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListSlotTypes</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6808,7 +6808,7 @@ class LexModelsV2Client:
         """<p>Gets a list of tags associated with a resource. Only bots, bot aliases, and bot channels can have tags associated with them.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to get a list of tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to get a list of tags for.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6859,10 +6859,10 @@ class LexModelsV2Client:
         """<p>Gets a list of test execution result items.</p>
 
         Args:
-            test_execution_id: <p>The unique identifier of the test execution to list the result items.</p>
-            result_filter_by: <p>The filter for the list of results from the test set execution.</p>
-            max_results: <p>The maximum number of test execution result items to return in each page. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the <code>ListTestExecutionResultItems</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
+            test_execution_id (str): <p>The unique identifier of the test execution to list the result items.</p>
+            result_filter_by (capo_lex_models_v2.types.test_execution_result_filter_by.TestExecutionResultFilterBy): <p>The filter for the list of results from the test set execution.</p>
+            max_results (int, optional): <p>The maximum number of test execution result items to return in each page. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the <code>ListTestExecutionResultItems</code> operation contains more results than specified in the <code>maxResults</code> parameter, a token is returned in the response. Use that token in the <code>nextToken</code> parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -6944,9 +6944,9 @@ class LexModelsV2Client:
         """<p>The list of test set executions.</p>
 
         Args:
-            sort_by: <p>The sort order of the test set executions.</p>
-            max_results: <p>The maximum number of test executions to return in each page. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListTestExecutions operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
+            sort_by (capo_lex_models_v2.types.test_execution_sort_by.TestExecutionSortBy, optional): <p>The sort order of the test set executions.</p>
+            max_results (int, optional): <p>The maximum number of test executions to return in each page. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListTestExecutions operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7024,9 +7024,9 @@ class LexModelsV2Client:
         """<p>The list of test set records.</p>
 
         Args:
-            test_set_id: <p>The identifier of the test set to list its test set records.</p>
-            max_results: <p>The maximum number of test set records to return in each page. If there are fewer records than the max page size, only the actual number of records are returned.</p>
-            next_token: <p>If the response from the ListTestSetRecords operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
+            test_set_id (str): <p>The identifier of the test set to list its test set records.</p>
+            max_results (int, optional): <p>The maximum number of test set records to return in each page. If there are fewer records than the max page size, only the actual number of records are returned.</p>
+            next_token (str, optional): <p>If the response from the ListTestSetRecords operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7105,9 +7105,9 @@ class LexModelsV2Client:
         """<p>The list of the test sets</p>
 
         Args:
-            sort_by: <p>The sort order for the list of test sets.</p>
-            max_results: <p>The maximum number of test sets to return in each page. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListTestSets operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
+            sort_by (capo_lex_models_v2.types.test_set_sort_by.TestSetSortBy, optional): <p>The sort order for the list of test sets.</p>
+            max_results (int, optional): <p>The maximum number of test sets to return in each page. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListTestSets operation contains more results than specified in the maxResults parameter, a token is returned in the response. Use that token in the nextToken parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7193,13 +7193,13 @@ class LexModelsV2Client:
         """<note> <p>To use this API operation, your IAM role must have permissions to perform the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_ListAggregatedUtterances.html">ListAggregatedUtterances</a> operation, which provides access to utterance-related analytics. See <a href="https://docs.aws.amazon.com/lexv2/latest/dg/monitoring-utterances.html">Viewing utterance statistics</a> for the IAM policy to apply to the IAM role.</p> </note> <p>Retrieves a list of metadata for individual user utterances to your bot. The following fields are required:</p> <ul> <li> <p> <code>startDateTime</code> and <code>endDateTime</code> – Define a time range for which you want to retrieve results.</p> </li> </ul> <p>Of the optional fields, you can organize the results in the following ways:</p> <ul> <li> <p>Use the <code>filters</code> field to filter the results and the <code>sortBy</code> field to specify the values by which to sort the results.</p> </li> <li> <p>Use the <code>maxResults</code> field to limit the number of results to return in a single response and the <code>nextToken</code> field to return the next batch of results if the response does not return the full set of results.</p> </li> </ul>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve utterance analytics.</p>
-            start_date_time: <p>The date and time that marks the beginning of the range of time for which you want to see utterance analytics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see utterance analytics.</p>
-            sort_by: <p>An object specifying the measure and method by which to sort the utterance analytics data.</p>
-            filters: <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
-            max_results: <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListUtteranceAnalyticsData operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListUtteranceAnalyticsData request to return the next page of results. For a complete set of results, call the ListUtteranceAnalyticsData operation until the nextToken returned in the response is null.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve utterance analytics.</p>
+            start_date_time (datetime.datetime): <p>The date and time that marks the beginning of the range of time for which you want to see utterance analytics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see utterance analytics.</p>
+            sort_by (capo_lex_models_v2.types.utterance_data_sort_by.UtteranceDataSortBy, optional): <p>An object specifying the measure and method by which to sort the utterance analytics data.</p>
+            filters (list[capo_lex_models_v2.types.analytics_utterance_filter.AnalyticsUtteranceFilter], optional): <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListUtteranceAnalyticsData operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListUtteranceAnalyticsData request to return the next page of results. For a complete set of results, call the ListUtteranceAnalyticsData operation until the nextToken returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7309,16 +7309,16 @@ class LexModelsV2Client:
         """<note> <p>To use this API operation, your IAM role must have permissions to perform the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_ListAggregatedUtterances.html">ListAggregatedUtterances</a> operation, which provides access to utterance-related analytics. See <a href="https://docs.aws.amazon.com/lexv2/latest/dg/monitoring-utterances.html">Viewing utterance statistics</a> for the IAM policy to apply to the IAM role.</p> </note> <p>Retrieves summary metrics for the utterances in your bot. The following fields are required:</p> <ul> <li> <p> <code>metrics</code> – A list of <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_AnalyticsUtteranceMetric.html">AnalyticsUtteranceMetric</a> objects. In each object, use the <code>name</code> field to specify the metric to calculate, the <code>statistic</code> field to specify whether to calculate the <code>Sum</code>, <code>Average</code>, or <code>Max</code> number, and the <code>order</code> field to specify whether to sort the results in <code>Ascending</code> or <code>Descending</code> order.</p> </li> <li> <p> <code>startDateTime</code> and <code>endDateTime</code> – Define a time range for which you want to retrieve results.</p> </li> </ul> <p>Of the optional fields, you can organize the results in the following ways:</p> <ul> <li> <p>Use the <code>filters</code> field to filter the results, the <code>groupBy</code> field to specify categories by which to group the results, and the <code>binBy</code> field to specify time intervals by which to group the results.</p> </li> <li> <p>Use the <code>maxResults</code> field to limit the number of results to return in a single response and the <code>nextToken</code> field to return the next batch of results if the response does not return the full set of results.</p> </li> </ul> <p>Note that an <code>order</code> field exists in both <code>binBy</code> and <code>metrics</code>. Currently, you can specify it in either field, but not in both.</p>
 
         Args:
-            bot_id: <p>The identifier for the bot for which you want to retrieve utterance metrics.</p>
-            start_date_time: <p>The date and time that marks the beginning of the range of time for which you want to see utterance metrics.</p>
-            end_date_time: <p>The date and time that marks the end of the range of time for which you want to see utterance metrics.</p>
-            metrics: <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the method by which to organize the results.</p>
-            bin_by: <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
-            group_by: <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>UtteranceText</code> – The transcription of the utterance.</p> </li> <li> <p> <code>UtteranceState</code> – The state of the utterance. The possible states are detailed in <a href="https://docs.aws.amazon.com/analytics-key-definitions-utterances">Key definitions</a> in the user guide.</p> </li> </ul>
-            attributes: <p>A list containing attributes related to the utterance that you want the response to return. The following attributes are possible:</p> <ul> <li> <p> <code>LastUsedIntent</code> – The last used intent at the time of the utterance.</p> </li> </ul>
-            filters: <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
-            max_results: <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
-            next_token: <p>If the response from the ListUtteranceMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListUtteranceMetrics request to return the next page of results. For a complete set of results, call the ListUtteranceMetrics operation until the nextToken returned in the response is null.</p>
+            bot_id (str): <p>The identifier for the bot for which you want to retrieve utterance metrics.</p>
+            start_date_time (datetime.datetime): <p>The date and time that marks the beginning of the range of time for which you want to see utterance metrics.</p>
+            end_date_time (datetime.datetime): <p>The date and time that marks the end of the range of time for which you want to see utterance metrics.</p>
+            metrics (list[capo_lex_models_v2.types.analytics_utterance_metric.AnalyticsUtteranceMetric]): <p>A list of objects, each of which contains a metric you want to list, the statistic for the metric you want to return, and the method by which to organize the results.</p>
+            bin_by (list[capo_lex_models_v2.types.analytics_bin_by_specification.AnalyticsBinBySpecification], optional): <p>A list of objects, each of which contains specifications for organizing the results by time.</p>
+            group_by (list[capo_lex_models_v2.types.analytics_utterance_group_by_specification.AnalyticsUtteranceGroupBySpecification], optional): <p>A list of objects, each of which specifies how to group the results. You can group by the following criteria:</p> <ul> <li> <p> <code>UtteranceText</code> – The transcription of the utterance.</p> </li> <li> <p> <code>UtteranceState</code> – The state of the utterance. The possible states are detailed in <a href="https://docs.aws.amazon.com/analytics-key-definitions-utterances">Key definitions</a> in the user guide.</p> </li> </ul>
+            attributes (list[capo_lex_models_v2.types.analytics_utterance_attribute.AnalyticsUtteranceAttribute], optional): <p>A list containing attributes related to the utterance that you want the response to return. The following attributes are possible:</p> <ul> <li> <p> <code>LastUsedIntent</code> – The last used intent at the time of the utterance.</p> </li> </ul>
+            filters (list[capo_lex_models_v2.types.analytics_utterance_filter.AnalyticsUtteranceFilter], optional): <p>A list of objects, each of which describes a condition by which you want to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page of results. If there are fewer results than the maximum page size, only the actual number of results are returned.</p>
+            next_token (str, optional): <p>If the response from the ListUtteranceMetrics operation contains more results than specified in the maxResults parameter, a token is returned in the response.</p> <p>Use the returned token in the nextToken parameter of a ListUtteranceMetrics request to return the next page of results. For a complete set of results, call the ListUtteranceMetrics operation until the nextToken returned in the response is null.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7435,14 +7435,14 @@ class LexModelsV2Client:
         """<p>Search for associated transcripts that meet the specified criteria.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot associated with the transcripts that you are searching.</p>
-            bot_version: <p>The version of the bot containing the transcripts that you are searching.</p>
-            locale_id: <p>The identifier of the language and locale of the transcripts to search. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
-            bot_recommendation_id: <p>The unique identifier of the bot recommendation associated with the transcripts to search.</p>
-            search_order: <p>How SearchResults are ordered. Valid values are Ascending or Descending. The default is Descending.</p>
-            filters: <p>A list of filter objects.</p>
-            max_results: <p>The maximum number of bot recommendations to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
-            next_index: <p>If the response from the SearchAssociatedTranscriptsRequest operation contains more results than specified in the maxResults parameter, an index is returned in the response. Use that index in the nextIndex parameter to return the next page of results.</p>
+            bot_id (str): <p>The unique identifier of the bot associated with the transcripts that you are searching.</p>
+            bot_version (str): <p>The version of the bot containing the transcripts that you are searching.</p>
+            locale_id (str): <p>The identifier of the language and locale of the transcripts to search. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
+            bot_recommendation_id (str): <p>The unique identifier of the bot recommendation associated with the transcripts to search.</p>
+            search_order (capo_lex_models_v2.types.search_order.SearchOrder, optional): <p>How SearchResults are ordered. Valid values are Ascending or Descending. The default is Descending.</p>
+            filters (list[capo_lex_models_v2.types.associated_transcript_filter.AssociatedTranscriptFilter]): <p>A list of filter objects.</p>
+            max_results (int, optional): <p>The maximum number of bot recommendations to return in each page of results. If there are fewer results than the max page size, only the actual number of results are returned.</p>
+            next_index (int, optional): <p>If the response from the SearchAssociatedTranscriptsRequest operation contains more results than specified in the maxResults parameter, an index is returned in the response. Use that index in the nextIndex parameter to return the next page of results.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7508,10 +7508,10 @@ class LexModelsV2Client:
         """<p>Initiates an asynchronous analysis of your bot configuration using AI-powered analysis to identify potential issues and recommend improvements based on AWS best practices.</p> <p>The analysis examines your bot's configuration, including intents, utterances, slots, and conversation flows, to provide actionable recommendations for optimization.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot to analyze.</p>
-            analysis_scope: <p>The scope of analysis to perform. Currently only <code>BotLocale</code> scope is supported.</p> <p>Valid Values: <code>BotLocale</code> </p>
-            locale_id: <p>The locale identifier for the bot locale to analyze. Required when <code>analysisScope</code> is <code>BotLocale</code>.</p>
-            bot_version: <p>The version of the bot to analyze. Defaults to <code>DRAFT</code> if not specified.</p>
+            bot_id (str): <p>The unique identifier of the bot to analyze.</p>
+            analysis_scope (capo_lex_models_v2.types.analysis_scope.AnalysisScope): <p>The scope of analysis to perform. Currently only <code>BotLocale</code> scope is supported.</p> <p>Valid Values: <code>BotLocale</code> </p>
+            locale_id (str, optional): <p>The locale identifier for the bot locale to analyze. Required when <code>analysisScope</code> is <code>BotLocale</code>.</p>
+            bot_version (str, optional): <p>The version of the bot to analyze. Defaults to <code>DRAFT</code> if not specified.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -7571,11 +7571,11 @@ class LexModelsV2Client:
         """<p>Use this to provide your transcript data, and to start the bot recommendation process.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot containing the bot recommendation.</p>
-            bot_version: <p>The version of the bot containing the bot recommendation.</p>
-            locale_id: <p>The identifier of the language and locale of the bot recommendation to start. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
-            transcript_source_setting: <p>The object representing the Amazon S3 bucket containing the transcript, as well as the associated metadata.</p>
-            encryption_setting: <p>The object representing the passwords that will be used to encrypt the data related to the bot recommendation results, as well as the KMS key ARN used to encrypt the associated metadata.</p>
+            bot_id (str): <p>The unique identifier of the bot containing the bot recommendation.</p>
+            bot_version (str): <p>The version of the bot containing the bot recommendation.</p>
+            locale_id (str): <p>The identifier of the language and locale of the bot recommendation to start. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
+            transcript_source_setting (capo_lex_models_v2.types.transcript_source_setting.TranscriptSourceSetting): <p>The object representing the Amazon S3 bucket containing the transcript, as well as the associated metadata.</p>
+            encryption_setting (capo_lex_models_v2.types.encryption_setting.EncryptionSetting, optional): <p>The object representing the passwords that will be used to encrypt the data related to the bot recommendation results, as well as the KMS key ARN used to encrypt the associated metadata.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -7657,10 +7657,10 @@ class LexModelsV2Client:
         """<p>Starts a request for the descriptive bot builder to generate a bot locale configuration based on the prompt you provide it. After you make this call, use the <code>DescribeBotResourceGeneration</code> operation to check on the status of the generation and for the <code>generatedBotLocaleUrl</code> when the generation is complete. Use that value to retrieve the Amazon S3 object containing the bot locale configuration. You can then modify and import this configuration.</p>
 
         Args:
-            generation_input_prompt: <p>The prompt to generate intents and slot types for the bot locale. Your description should be both <i>detailed</i> and <i>precise</i> to help generate appropriate and sufficient intents for your bot. Include a list of actions to improve the intent creation process.</p>
-            bot_id: <p>The unique identifier of the bot for which to generate intents and slot types.</p>
-            bot_version: <p>The version of the bot for which to generate intents and slot types.</p>
-            locale_id: <p>The locale of the bot for which to generate intents and slot types.</p>
+            generation_input_prompt (str): <p>The prompt to generate intents and slot types for the bot locale. Your description should be both <i>detailed</i> and <i>precise</i> to help generate appropriate and sufficient intents for your bot. Include a list of actions to improve the intent creation process.</p>
+            bot_id (str): <p>The unique identifier of the bot for which to generate intents and slot types.</p>
+            bot_version (str): <p>The version of the bot for which to generate intents and slot types.</p>
+            locale_id (str): <p>The locale of the bot for which to generate intents and slot types.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -7718,10 +7718,10 @@ class LexModelsV2Client:
         """<p>Starts importing a bot, bot locale, or custom vocabulary from a zip archive that you uploaded to an S3 bucket.</p>
 
         Args:
-            import_id: <p>The unique identifier for the import. It is included in the response from the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateUploadUrl.html">CreateUploadUrl</a> operation.</p>
-            resource_specification: <p>Parameters for creating the bot, bot locale or custom vocabulary.</p>
-            merge_strategy: <p>The strategy to use when there is a name conflict between the imported resource and an existing resource. When the merge strategy is <code>FailOnConflict</code> existing resources are not overwritten and the import fails.</p>
-            file_password: <p>The password used to encrypt the zip archive that contains the resource definition. You should always encrypt the zip archive to protect it during transit between your site and Amazon Lex.</p>
+            import_id (str): <p>The unique identifier for the import. It is included in the response from the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateUploadUrl.html">CreateUploadUrl</a> operation.</p>
+            resource_specification (capo_lex_models_v2.types.import_resource_specification.ImportResourceSpecification): <p>Parameters for creating the bot, bot locale or custom vocabulary.</p>
+            merge_strategy (capo_lex_models_v2.types.merge_strategy.MergeStrategy): <p>The strategy to use when there is a name conflict between the imported resource and an existing resource. When the merge strategy is <code>FailOnConflict</code> existing resources are not overwritten and the import fails.</p>
+            file_password (str, optional): <p>The password used to encrypt the zip archive that contains the resource definition. You should always encrypt the zip archive to protect it during transit between your site and Amazon Lex.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -7790,10 +7790,10 @@ class LexModelsV2Client:
         """<p>The action to start test set execution.</p>
 
         Args:
-            test_set_id: <p>The test set Id for the test set execution.</p>
-            target: <p>The target bot for the test set execution.</p>
-            api_mode: <p>Indicates whether we use streaming or non-streaming APIs for the test set execution. For streaming, StartConversation Runtime API is used. Whereas, for non-streaming, RecognizeUtterance and RecognizeText Amazon Lex Runtime API are used.</p>
-            test_execution_modality: <p>Indicates whether audio or text is used.</p>
+            test_set_id (str): <p>The test set Id for the test set execution.</p>
+            target (capo_lex_models_v2.types.test_execution_target.TestExecutionTarget): <p>The target bot for the test set execution.</p>
+            api_mode (capo_lex_models_v2.types.test_execution_api_mode.TestExecutionApiMode): <p>Indicates whether we use streaming or non-streaming APIs for the test set execution. For streaming, StartConversation Runtime API is used. Whereas, for non-streaming, RecognizeUtterance and RecognizeText Amazon Lex Runtime API are used.</p>
+            test_execution_modality (capo_lex_models_v2.types.test_execution_modality.TestExecutionModality, optional): <p>Indicates whether audio or text is used.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -7854,12 +7854,12 @@ class LexModelsV2Client:
         """<p>The action to start the generation of test set.</p>
 
         Args:
-            test_set_name: <p>The test set name for the test set generation request.</p>
-            description: <p>The test set description for the test set generation request.</p>
-            storage_location: <p>The Amazon S3 storage location for the test set generation.</p>
-            generation_data_source: <p>The data source for the test set generation.</p>
-            role_arn: <p>The roleARN used for any operation in the test set to access resources in the Amazon Web Services account.</p>
-            test_set_tags: <p>A list of tags to add to the test set. You can only add tags when you import/generate a new test set. You can't use the <code>UpdateTestSet</code> operation to update tags. To update tags, use the <code>TagResource</code> operation.</p>
+            test_set_name (str): <p>The test set name for the test set generation request.</p>
+            description (str, optional): <p>The test set description for the test set generation request.</p>
+            storage_location (capo_lex_models_v2.types.test_set_storage_location.TestSetStorageLocation): <p>The Amazon S3 storage location for the test set generation.</p>
+            generation_data_source (capo_lex_models_v2.types.test_set_generation_data_source.TestSetGenerationDataSource): <p>The data source for the test set generation.</p>
+            role_arn (str): <p>The roleARN used for any operation in the test set to access resources in the Amazon Web Services account.</p>
+            test_set_tags (dict[str, str], optional): <p>A list of tags to add to the test set. You can only add tags when you import/generate a new test set. You can't use the <code>UpdateTestSet</code> operation to update tags. To update tags, use the <code>TagResource</code> operation.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -7917,8 +7917,8 @@ class LexModelsV2Client:
         """<p>Cancels an ongoing bot analysis execution. Once stopped, the analysis cannot be resumed and no recommendations will be generated.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot.</p>
-            bot_analyzer_request_id: <p>The unique identifier of the analysis request to stop.</p>
+            bot_id (str): <p>The unique identifier of the bot.</p>
+            bot_analyzer_request_id (str): <p>The unique identifier of the analysis request to stop.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -7970,10 +7970,10 @@ class LexModelsV2Client:
         """<p>Stop an already running Bot Recommendation request.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot containing the bot recommendation to be stopped.</p>
-            bot_version: <p>The version of the bot containing the bot recommendation.</p>
-            locale_id: <p>The identifier of the language and locale of the bot recommendation to stop. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
-            bot_recommendation_id: <p>The unique identifier of the bot recommendation to be stopped.</p>
+            bot_id (str): <p>The unique identifier of the bot containing the bot recommendation to be stopped.</p>
+            bot_version (str): <p>The version of the bot containing the bot recommendation.</p>
+            locale_id (str): <p>The identifier of the language and locale of the bot recommendation to stop. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
+            bot_recommendation_id (str): <p>The unique identifier of the bot recommendation to be stopped.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8028,8 +8028,8 @@ class LexModelsV2Client:
         """<p>Adds the specified tags to the specified resource. If a tag key already exists, the existing value is replaced with the new value.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot, bot alias, or bot channel to tag.</p>
-            tags: <p>A list of tag keys to add to the resource. If a tag key already exists, the existing value is replaced with the new value.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot, bot alias, or bot channel to tag.</p>
+            tags (dict[str, str]): <p>A list of tag keys to add to the resource. If a tag key already exists, the existing value is replaced with the new value.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -8079,8 +8079,8 @@ class LexModelsV2Client:
         """<p>Removes tags from a bot, bot alias, or bot channel.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove the tags from.</p>
-            tag_keys: <p>A list of tag keys to remove from the resource. If a tag key does not exist on the resource, it is ignored.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove the tags from.</p>
+            tag_keys (list[str]): <p>A list of tag keys to remove from the resource. If a tag key does not exist on the resource, it is ignored.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -8141,15 +8141,15 @@ class LexModelsV2Client:
         """<p>Updates the configuration of an existing bot. </p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot to update. This identifier is returned by the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateBot.html">CreateBot</a> operation.</p>
-            bot_name: <p>The new name of the bot. The name must be unique in the account that creates the bot.</p>
-            description: <p>A description of the bot.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that has permissions to access the bot.</p>
-            data_privacy: <p>Provides information on additional privacy protections Amazon Lex should use with the bot's data.</p>
-            idle_session_ttl_in_seconds: <p>The time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot.</p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Lex deletes any data provided before the timeout.</p> <p>You can specify between 60 (1 minute) and 86,400 (24 hours) seconds.</p>
-            bot_type: <p>The type of the bot to be updated.</p>
-            bot_members: <p>The list of bot members in the network associated with the update action.</p>
-            error_log_settings: <p>Allows you to modify how Amazon Lex logs errors during bot interactions, including destinations for error logs and the types of errors to be captured.</p>
+            bot_id (str): <p>The unique identifier of the bot to update. This identifier is returned by the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateBot.html">CreateBot</a> operation.</p>
+            bot_name (str): <p>The new name of the bot. The name must be unique in the account that creates the bot.</p>
+            description (str, optional): <p>A description of the bot.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role that has permissions to access the bot.</p>
+            data_privacy (capo_lex_models_v2.types.data_privacy.DataPrivacy): <p>Provides information on additional privacy protections Amazon Lex should use with the bot's data.</p>
+            idle_session_ttl_in_seconds (int): <p>The time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot.</p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Lex deletes any data provided before the timeout.</p> <p>You can specify between 60 (1 minute) and 86,400 (24 hours) seconds.</p>
+            bot_type (capo_lex_models_v2.types.bot_type.BotType, optional): <p>The type of the bot to be updated.</p>
+            bot_members (list[capo_lex_models_v2.types.bot_member.BotMember], optional): <p>The list of bot members in the network associated with the update action.</p>
+            error_log_settings (capo_lex_models_v2.types.error_log_settings.ErrorLogSettings, optional): <p>Allows you to modify how Amazon Lex logs errors during bot interactions, including destinations for error logs and the types of errors to be captured.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8226,13 +8226,13 @@ class LexModelsV2Client:
         """<p>Updates the configuration of an existing bot alias.</p>
 
         Args:
-            bot_alias_id: <p>The unique identifier of the bot alias.</p>
-            bot_alias_name: <p>The new name to assign to the bot alias.</p>
-            description: <p>The new description to assign to the bot alias.</p>
-            bot_version: <p>The new bot version to assign to the bot alias.</p>
-            bot_alias_locale_settings: <p>The new Lambda functions to use in each locale for the bot alias.</p>
-            conversation_log_settings: <p>The new settings for storing conversation logs in Amazon CloudWatch Logs and Amazon S3 buckets.</p>
-            bot_id: <p>The identifier of the bot with the updated alias.</p>
+            bot_alias_id (str): <p>The unique identifier of the bot alias.</p>
+            bot_alias_name (str): <p>The new name to assign to the bot alias.</p>
+            description (str, optional): <p>The new description to assign to the bot alias.</p>
+            bot_version (str, optional): <p>The new bot version to assign to the bot alias.</p>
+            bot_alias_locale_settings (dict[str, capo_lex_models_v2.types.bot_alias_locale_settings.BotAliasLocaleSettings], optional): <p>The new Lambda functions to use in each locale for the bot alias.</p>
+            conversation_log_settings (capo_lex_models_v2.types.conversation_log_settings.ConversationLogSettings, optional): <p>The new settings for storing conversation logs in Amazon CloudWatch Logs and Amazon S3 buckets.</p>
+            bot_id (str): <p>The identifier of the bot with the updated alias.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8321,18 +8321,18 @@ class LexModelsV2Client:
         """<p>Updates the settings that a bot has for a specific locale.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot that contains the locale.</p>
-            bot_version: <p>The version of the bot that contains the locale to be updated. The version can only be the <code>DRAFT</code> version.</p>
-            locale_id: <p>The identifier of the language and locale to update. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            description: <p>The new description of the locale.</p>
-            nlu_intent_confidence_threshold: <p>The new confidence threshold where Amazon Lex inserts the <code>AMAZON.FallbackIntent</code> and <code>AMAZON.KendraSearchIntent</code> intents in the list of possible intents for an utterance.</p>
-            voice_settings: <p>The new Amazon Polly voice Amazon Lex should use for voice interaction with the user.</p>
-            unified_speech_settings: <p>Updated unified speech settings to apply to the bot locale.</p>
-            audio_filler_settings: <p>Updated audio filler settings to apply to the bot locale. When enabled, requires <code>unifiedSpeechSettings</code> (speech-to-speech) to be configured on the bot locale.</p>
-            speech_recognition_settings: <p>Updated speech-to-text settings to apply to the bot locale.</p>
-            generative_ai_settings: <p>Contains settings for generative AI features powered by Amazon Bedrock for your bot locale. Use this object to turn generative AI features on and off. Pricing may differ if you turn a feature on. For more information, see LINK.</p>
-            speech_detection_sensitivity: <p>The new sensitivity level for voice activity detection (VAD) in the bot locale. This setting helps optimize speech recognition accuracy by adjusting how the system responds to background noise during voice interactions.</p>
-            speaker_diarization_settings: <p>The updated speaker diarization settings to apply to the bot locale. If you omit this field, Amazon Lex keeps the setting currently stored on the bot locale. To turn speaker diarization off, set <code>enabled</code> to <code>false</code> explicitly.</p>
+            bot_id (str): <p>The unique identifier of the bot that contains the locale.</p>
+            bot_version (str): <p>The version of the bot that contains the locale to be updated. The version can only be the <code>DRAFT</code> version.</p>
+            locale_id (str): <p>The identifier of the language and locale to update. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            description (str, optional): <p>The new description of the locale.</p>
+            nlu_intent_confidence_threshold (float): <p>The new confidence threshold where Amazon Lex inserts the <code>AMAZON.FallbackIntent</code> and <code>AMAZON.KendraSearchIntent</code> intents in the list of possible intents for an utterance.</p>
+            voice_settings (capo_lex_models_v2.types.voice_settings.VoiceSettings, optional): <p>The new Amazon Polly voice Amazon Lex should use for voice interaction with the user.</p>
+            unified_speech_settings (capo_lex_models_v2.types.unified_speech_settings.UnifiedSpeechSettings, optional): <p>Updated unified speech settings to apply to the bot locale.</p>
+            audio_filler_settings (capo_lex_models_v2.types.audio_filler_settings.AudioFillerSettings, optional): <p>Updated audio filler settings to apply to the bot locale. When enabled, requires <code>unifiedSpeechSettings</code> (speech-to-speech) to be configured on the bot locale.</p>
+            speech_recognition_settings (capo_lex_models_v2.types.speech_recognition_settings.SpeechRecognitionSettings, optional): <p>Updated speech-to-text settings to apply to the bot locale.</p>
+            generative_ai_settings (capo_lex_models_v2.types.generative_ai_settings.GenerativeAISettings, optional): <p>Contains settings for generative AI features powered by Amazon Bedrock for your bot locale. Use this object to turn generative AI features on and off. Pricing may differ if you turn a feature on. For more information, see LINK.</p>
+            speech_detection_sensitivity (capo_lex_models_v2.types.speech_detection_sensitivity.SpeechDetectionSensitivity, optional): <p>The new sensitivity level for voice activity detection (VAD) in the bot locale. This setting helps optimize speech recognition accuracy by adjusting how the system responds to background noise during voice interactions.</p>
+            speaker_diarization_settings (capo_lex_models_v2.types.speaker_diarization_settings.SpeakerDiarizationSettings, optional): <p>The updated speaker diarization settings to apply to the bot locale. If you omit this field, Amazon Lex keeps the setting currently stored on the bot locale. To turn speaker diarization off, set <code>enabled</code> to <code>false</code> explicitly.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8405,11 +8405,11 @@ class LexModelsV2Client:
         """<p>Updates an existing bot recommendation request.</p>
 
         Args:
-            bot_id: <p>The unique identifier of the bot containing the bot recommendation to be updated.</p>
-            bot_version: <p>The version of the bot containing the bot recommendation to be updated.</p>
-            locale_id: <p>The identifier of the language and locale of the bot recommendation to update. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
-            bot_recommendation_id: <p>The unique identifier of the bot recommendation to be updated.</p>
-            encryption_setting: <p>The object representing the passwords that will be used to encrypt the data related to the bot recommendation results, as well as the KMS key ARN used to encrypt the associated metadata.</p>
+            bot_id (str): <p>The unique identifier of the bot containing the bot recommendation to be updated.</p>
+            bot_version (str): <p>The version of the bot containing the bot recommendation to be updated.</p>
+            locale_id (str): <p>The identifier of the language and locale of the bot recommendation to update. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a> </p>
+            bot_recommendation_id (str): <p>The unique identifier of the bot recommendation to be updated.</p>
+            encryption_setting (capo_lex_models_v2.types.encryption_setting.EncryptionSetting): <p>The object representing the passwords that will be used to encrypt the data related to the bot recommendation results, as well as the KMS key ARN used to encrypt the associated metadata.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8490,8 +8490,8 @@ class LexModelsV2Client:
         """<p>Updates the password used to protect an export zip archive.</p> <p>The password is not required. If you don't supply a password, Amazon Lex generates a zip file that is not protected by a password. This is the archive that is available at the pre-signed S3 URL provided by the <a href="https://docs.aws.amazon.com/lexv2/latest/APIReference/API_DescribeExport.html">DescribeExport</a> operation.</p>
 
         Args:
-            export_id: <p>The unique identifier Amazon Lex assigned to the export.</p>
-            file_password: <p>The new password to use to encrypt the export zip archive.</p>
+            export_id (str): <p>The unique identifier Amazon Lex assigned to the export.</p>
+            file_password (str, optional): <p>The new password to use to encrypt the export zip archive.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8602,26 +8602,26 @@ class LexModelsV2Client:
         """<p>Updates the settings for an intent.</p>
 
         Args:
-            intent_id: <p>The unique identifier of the intent to update.</p>
-            intent_name: <p>The new name for the intent.</p>
-            intent_display_name: <p>The new display name for the intent.</p>
-            description: <p>The new description of the intent.</p>
-            parent_intent_signature: <p>The signature of the new built-in intent to use as the parent of this intent.</p>
-            sample_utterances: <p>New utterances used to invoke the intent.</p>
-            dialog_code_hook: <p>The new Lambda function to use between each turn of the conversation with the bot.</p>
-            fulfillment_code_hook: <p>The new Lambda function to call when all of the intents required slots are provided and the intent is ready for fulfillment.</p>
-            slot_priorities: <p>A new list of slots and their priorities that are contained by the intent.</p>
-            intent_confirmation_setting: <p>New prompts that Amazon Lex sends to the user to confirm the completion of an intent.</p>
-            intent_closing_setting: <p>The new response that Amazon Lex sends the user when the intent is closed.</p>
-            input_contexts: <p>A new list of contexts that must be active in order for Amazon Lex to consider the intent.</p>
-            output_contexts: <p>A new list of contexts that Amazon Lex activates when the intent is fulfilled.</p>
-            kendra_configuration: <p>New configuration settings for connecting to an Amazon Kendra index.</p>
-            bot_id: <p>The identifier of the bot that contains the intent.</p>
-            bot_version: <p>The version of the bot that contains the intent. Must be <code>DRAFT</code>.</p>
-            locale_id: <p>The identifier of the language and locale where this intent is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            initial_response_setting: <p>Configuration settings for a response sent to the user before Amazon Lex starts eliciting slots.</p>
-            qn_a_intent_configuration: <p>Specifies the configuration of the built-in <code>Amazon.QnAIntent</code>. The <code>AMAZON.QnAIntent</code> intent is called when Amazon Lex V2 can't determine another intent to invoke. If you specify this field, you can't specify the <code>kendraConfiguration</code> field.</p>
-            q_in_connect_intent_configuration: <p>Qinconnect intent configuration details for the update intent request.</p>
+            intent_id (str): <p>The unique identifier of the intent to update.</p>
+            intent_name (str): <p>The new name for the intent.</p>
+            intent_display_name (str, optional): <p>The new display name for the intent.</p>
+            description (str, optional): <p>The new description of the intent.</p>
+            parent_intent_signature (str, optional): <p>The signature of the new built-in intent to use as the parent of this intent.</p>
+            sample_utterances (list[capo_lex_models_v2.types.sample_utterance.SampleUtterance], optional): <p>New utterances used to invoke the intent.</p>
+            dialog_code_hook (capo_lex_models_v2.types.dialog_code_hook_settings.DialogCodeHookSettings, optional): <p>The new Lambda function to use between each turn of the conversation with the bot.</p>
+            fulfillment_code_hook (capo_lex_models_v2.types.fulfillment_code_hook_settings.FulfillmentCodeHookSettings, optional): <p>The new Lambda function to call when all of the intents required slots are provided and the intent is ready for fulfillment.</p>
+            slot_priorities (list[capo_lex_models_v2.types.slot_priority.SlotPriority], optional): <p>A new list of slots and their priorities that are contained by the intent.</p>
+            intent_confirmation_setting (capo_lex_models_v2.types.intent_confirmation_setting.IntentConfirmationSetting, optional): <p>New prompts that Amazon Lex sends to the user to confirm the completion of an intent.</p>
+            intent_closing_setting (capo_lex_models_v2.types.intent_closing_setting.IntentClosingSetting, optional): <p>The new response that Amazon Lex sends the user when the intent is closed.</p>
+            input_contexts (list[capo_lex_models_v2.types.input_context.InputContext], optional): <p>A new list of contexts that must be active in order for Amazon Lex to consider the intent.</p>
+            output_contexts (list[capo_lex_models_v2.types.output_context.OutputContext], optional): <p>A new list of contexts that Amazon Lex activates when the intent is fulfilled.</p>
+            kendra_configuration (capo_lex_models_v2.types.kendra_configuration.KendraConfiguration, optional): <p>New configuration settings for connecting to an Amazon Kendra index.</p>
+            bot_id (str): <p>The identifier of the bot that contains the intent.</p>
+            bot_version (str): <p>The version of the bot that contains the intent. Must be <code>DRAFT</code>.</p>
+            locale_id (str): <p>The identifier of the language and locale where this intent is used. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            initial_response_setting (capo_lex_models_v2.types.initial_response_setting.InitialResponseSetting, optional): <p>Configuration settings for a response sent to the user before Amazon Lex starts eliciting slots.</p>
+            qn_a_intent_configuration (capo_lex_models_v2.types.qn_a_intent_configuration.QnAIntentConfiguration, optional): <p>Specifies the configuration of the built-in <code>Amazon.QnAIntent</code>. The <code>AMAZON.QnAIntent</code> intent is called when Amazon Lex V2 can't determine another intent to invoke. If you specify this field, you can't specify the <code>kendraConfiguration</code> field.</p>
+            q_in_connect_intent_configuration (capo_lex_models_v2.types.q_in_connect_intent_configuration.QInConnectIntentConfiguration, optional): <p>Qinconnect intent configuration details for the update intent request.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8711,9 +8711,9 @@ class LexModelsV2Client:
         """<p>Replaces the existing resource policy for a bot or bot alias with a new one. If the policy doesn't exist, Amazon Lex returns an exception.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
-            policy: <p>A resource policy to add to the resource. The policy is a JSON structure that contains one or more statements that define the policy. The policy must follow the IAM syntax. For more information about the contents of a JSON policy document, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html"> IAM JSON policy reference </a>. </p> <p>If the policy isn't valid, Amazon Lex returns a validation exception.</p>
-            expected_revision_id: <p>The identifier of the revision of the policy to update. If this revision ID doesn't match the current revision ID, Amazon Lex throws an exception.</p> <p>If you don't specify a revision, Amazon Lex overwrites the contents of the policy with the new values.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the bot or bot alias that the resource policy is attached to.</p>
+            policy (str): <p>A resource policy to add to the resource. The policy is a JSON structure that contains one or more statements that define the policy. The policy must follow the IAM syntax. For more information about the contents of a JSON policy document, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html"> IAM JSON policy reference </a>. </p> <p>If the policy isn't valid, Amazon Lex returns a validation exception.</p>
+            expected_revision_id (str, optional): <p>The identifier of the revision of the policy to update. If this revision ID doesn't match the current revision ID, Amazon Lex throws an exception.</p> <p>If you don't specify a revision, Amazon Lex overwrites the contents of the policy with the new values.</p>
 
         Raises:
             capo_lex_models_v2.errors.internal_server_exception.InternalServerException: <p>The service encountered an unexpected condition. Try your request again.</p>
@@ -8787,18 +8787,18 @@ class LexModelsV2Client:
         """<p>Updates the settings for a slot.</p>
 
         Args:
-            slot_id: <p>The unique identifier for the slot to update.</p>
-            slot_name: <p>The new name for the slot.</p>
-            description: <p>The new description for the slot.</p>
-            slot_type_id: <p>The unique identifier of the new slot type to associate with this slot. </p>
-            value_elicitation_setting: <p>A new set of prompts that Amazon Lex sends to the user to elicit a response the provides a value for the slot.</p>
-            obfuscation_setting: <p>New settings that determine how slot values are formatted in Amazon CloudWatch logs. </p>
-            bot_id: <p>The unique identifier of the bot that contains the slot.</p>
-            bot_version: <p>The version of the bot that contains the slot. Must always be <code>DRAFT</code>.</p>
-            locale_id: <p>The identifier of the language and locale that contains the slot. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            intent_id: <p>The identifier of the intent that contains the slot.</p>
-            multiple_values_setting: <p>Determines whether the slot accepts multiple values in one response. Multiple value slots are only available in the en-US locale. If you set this value to <code>true</code> in any other locale, Amazon Lex throws a <code>ValidationException</code>.</p> <p>If the <code>multipleValuesSetting</code> is not set, the default value is <code>false</code>.</p>
-            sub_slot_setting: <p>Specifications for the constituent sub slots and the expression for the composite slot.</p>
+            slot_id (str): <p>The unique identifier for the slot to update.</p>
+            slot_name (str): <p>The new name for the slot.</p>
+            description (str, optional): <p>The new description for the slot.</p>
+            slot_type_id (str, optional): <p>The unique identifier of the new slot type to associate with this slot. </p>
+            value_elicitation_setting (capo_lex_models_v2.types.slot_value_elicitation_setting.SlotValueElicitationSetting): <p>A new set of prompts that Amazon Lex sends to the user to elicit a response the provides a value for the slot.</p>
+            obfuscation_setting (capo_lex_models_v2.types.obfuscation_setting.ObfuscationSetting, optional): <p>New settings that determine how slot values are formatted in Amazon CloudWatch logs. </p>
+            bot_id (str): <p>The unique identifier of the bot that contains the slot.</p>
+            bot_version (str): <p>The version of the bot that contains the slot. Must always be <code>DRAFT</code>.</p>
+            locale_id (str): <p>The identifier of the language and locale that contains the slot. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            intent_id (str): <p>The identifier of the intent that contains the slot.</p>
+            multiple_values_setting (capo_lex_models_v2.types.multiple_values_setting.MultipleValuesSetting, optional): <p>Determines whether the slot accepts multiple values in one response. Multiple value slots are only available in the en-US locale. If you set this value to <code>true</code> in any other locale, Amazon Lex throws a <code>ValidationException</code>.</p> <p>If the <code>multipleValuesSetting</code> is not set, the default value is <code>false</code>.</p>
+            sub_slot_setting (capo_lex_models_v2.types.sub_slot_setting.SubSlotSetting, optional): <p>Specifications for the constituent sub slots and the expression for the composite slot.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8886,16 +8886,16 @@ class LexModelsV2Client:
         """<p>Updates the configuration of an existing slot type.</p>
 
         Args:
-            slot_type_id: <p>The unique identifier of the slot type to update.</p>
-            slot_type_name: <p>The new name of the slot type.</p>
-            description: <p>The new description of the slot type.</p>
-            slot_type_values: <p>A new list of values and their optional synonyms that define the values that the slot type can take.</p>
-            value_selection_setting: <p>The strategy that Amazon Lex should use when deciding on a value from the list of slot type values.</p>
-            parent_slot_type_signature: <p>The new built-in slot type that should be used as the parent of this slot type.</p>
-            bot_id: <p>The identifier of the bot that contains the slot type.</p>
-            bot_version: <p>The version of the bot that contains the slot type. Must be <code>DRAFT</code>.</p>
-            locale_id: <p>The identifier of the language and locale that contains the slot type. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
-            composite_slot_type_setting: <p>Specifications for a composite slot type.</p>
+            slot_type_id (str): <p>The unique identifier of the slot type to update.</p>
+            slot_type_name (str): <p>The new name of the slot type.</p>
+            description (str, optional): <p>The new description of the slot type.</p>
+            slot_type_values (list[capo_lex_models_v2.types.slot_type_value.SlotTypeValue], optional): <p>A new list of values and their optional synonyms that define the values that the slot type can take.</p>
+            value_selection_setting (capo_lex_models_v2.types.slot_value_selection_setting.SlotValueSelectionSetting, optional): <p>The strategy that Amazon Lex should use when deciding on a value from the list of slot type values.</p>
+            parent_slot_type_signature (str, optional): <p>The new built-in slot type that should be used as the parent of this slot type.</p>
+            bot_id (str): <p>The identifier of the bot that contains the slot type.</p>
+            bot_version (str): <p>The version of the bot that contains the slot type. Must be <code>DRAFT</code>.</p>
+            locale_id (str): <p>The identifier of the language and locale that contains the slot type. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>.</p>
+            composite_slot_type_setting (capo_lex_models_v2.types.composite_slot_type_setting.CompositeSlotTypeSetting, optional): <p>Specifications for a composite slot type.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>
@@ -8965,9 +8965,9 @@ class LexModelsV2Client:
         """<p>The action to update the test set.</p>
 
         Args:
-            test_set_id: <p>The test set Id for which update test operation to be performed.</p>
-            test_set_name: <p>The new test set name.</p>
-            description: <p>The new test set description.</p>
+            test_set_id (str): <p>The test set Id for which update test operation to be performed.</p>
+            test_set_name (str): <p>The new test set name.</p>
+            description (str, optional): <p>The new test set description.</p>
 
         Raises:
             capo_lex_models_v2.errors.conflict_exception.ConflictException: <p>The action that you tried to perform couldn't be completed because the resource is in a conflicting state. For example, deleting a bot that is in the CREATING state. Try your request again. </p>

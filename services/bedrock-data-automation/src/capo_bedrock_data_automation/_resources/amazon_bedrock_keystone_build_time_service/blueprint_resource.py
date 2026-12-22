@@ -165,9 +165,9 @@ class BlueprintResource:
         """Gets an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
-            blueprint_version: Optional field to get a specific Blueprint version
-            blueprint_stage: Optional field to get a specific Blueprint stage
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
+            blueprint_version (str, optional): Optional field to get a specific Blueprint version
+            blueprint_stage (capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage, optional): Optional field to get a specific Blueprint stage
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -237,7 +237,7 @@ class BlueprintResource:
         """Updates an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -318,8 +318,8 @@ class BlueprintResource:
         """Deletes an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
-            blueprint_version: Optional field to delete a specific Blueprint version
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
+            blueprint_version (str, optional): Optional field to delete a specific Blueprint version
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -560,9 +560,9 @@ class AsyncBlueprintResource:
         """Gets an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
-            blueprint_version: Optional field to get a specific Blueprint version
-            blueprint_stage: Optional field to get a specific Blueprint stage
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
+            blueprint_version (str, optional): Optional field to get a specific Blueprint version
+            blueprint_stage (capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage, optional): Optional field to get a specific Blueprint stage
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -633,7 +633,7 @@ class AsyncBlueprintResource:
         """Updates an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -715,8 +715,8 @@ class AsyncBlueprintResource:
         """Deletes an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
-            blueprint_version: Optional field to delete a specific Blueprint version
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
+            blueprint_version (str, optional): Optional field to delete a specific Blueprint version
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions

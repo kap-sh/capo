@@ -55,9 +55,9 @@ class SnapshotResource:
         """<p>Creates a snapshot of the specific graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            snapshot_name: <p>The snapshot name. For example: <code>my-snapshot-1</code>.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            tags: <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            snapshot_name (str): <p>The snapshot name. For example: <code>my-snapshot-1</code>.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
+            tags (dict[str, str], optional): <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -110,7 +110,7 @@ class SnapshotResource:
         """<p>Deletes the specified graph snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>ID of the graph snapshot to be deleted.</p>
+            snapshot_identifier (str): <p>ID of the graph snapshot to be deleted.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -159,7 +159,7 @@ class SnapshotResource:
         """<p>Retrieves a specified graph snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -215,9 +215,9 @@ class SnapshotResource:
         """<p>Lists available snapshots of a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str, optional): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -276,9 +276,9 @@ class AsyncSnapshotResource:
         """<p>Creates a snapshot of the specific graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            snapshot_name: <p>The snapshot name. For example: <code>my-snapshot-1</code>.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            tags: <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            snapshot_name (str): <p>The snapshot name. For example: <code>my-snapshot-1</code>.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
+            tags (dict[str, str], optional): <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -332,7 +332,7 @@ class AsyncSnapshotResource:
         """<p>Deletes the specified graph snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>ID of the graph snapshot to be deleted.</p>
+            snapshot_identifier (str): <p>ID of the graph snapshot to be deleted.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -382,7 +382,7 @@ class AsyncSnapshotResource:
         """<p>Retrieves a specified graph snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -439,9 +439,9 @@ class AsyncSnapshotResource:
         """<p>Lists available snapshots of a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str, optional): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>

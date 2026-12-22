@@ -302,8 +302,8 @@ class EndUserMessagingClient:
         """<p>Retrieves an agreement, including a presigned URL for its document. If the agreement name or version doesn't exist, the operation returns a ValidationException. The operation also returns agreements that aren't active, so that you can preview upcoming features.</p>
 
         Args:
-            agreement_name: <p>The name of the agreement.</p>
-            agreement_version: <p>The version of the agreement. The default is the latest version.</p>
+            agreement_name (str): <p>The name of the agreement.</p>
+            agreement_version (str, optional): <p>The version of the agreement. The default is the latest version.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -363,7 +363,7 @@ class EndUserMessagingClient:
         """<p>Retrieves the current state of an asynchronous job, including its status and any resources that it created or updated.</p>
 
         Args:
-            job_id: <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
+            job_id (str): <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -418,10 +418,10 @@ class EndUserMessagingClient:
         """Wait until an async job reaches the SUCCESS terminal state.
 
         Args:
-            job_id: <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -470,9 +470,9 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of agreements. The response doesn't include the agreementUrl of each agreement. To retrieve the document, use GetAgreement. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and agreementStatus names.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
-            next_token: <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
-            filters: <p>The filters to apply to the list. The supported filter names are agreementName and agreementStatus.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
+            filters (list[capo_endusermessaging.types.filter.Filter], optional): <p>The filters to apply to the list. The supported filter names are agreementName and agreementStatus.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -570,11 +570,11 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of the asynchronous jobs in your account. You can filter the results by status, brand profile, or operation type.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            status: <p>Filters the results to jobs that have the specified status.</p>
-            brand_profile_id: <p>Filters the results to jobs for the specified brand profile.</p>
-            operation_type: <p>Filters the results to jobs of the specified operation type.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            status (capo_endusermessaging.types.job_status.JobStatus, optional): <p>Filters the results to jobs that have the specified status.</p>
+            brand_profile_id (str, optional): <p>Filters the results to jobs for the specified brand profile.</p>
+            operation_type (str, optional): <p>Filters the results to jobs of the specified operation type.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -669,7 +669,7 @@ class EndUserMessagingClient:
         """<p>Retrieves the tags that are associated with a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -741,15 +741,15 @@ class EndUserMessagingClient:
         """<p>Generates a one-time passcode and delivers it to a recipient over the requested channel. The passcode policy is captured from the referenced notify code configuration at the time of the request, so later updates to the configuration do not affect verifications that are already in progress.</p>
 
         Args:
-            channel: <p>The channel used to deliver the one-time passcode to the recipient.</p>
-            destination_identity: <p>The recipient identifier. For the TEXT and VOICE channels, specify an E.164 phone number. For the WhatsApp channel, specify a WhatsApp address.</p>
-            origination_identity: <p>The identity used to send the message, such as a phone number, sender ID, or pool that is owned by your account.</p>
-            notify_code_configuration: <p>The identifier or Amazon Resource Name (ARN) of the notify code configuration that supplies the passcode policy and template defaults. When you do not specify a configuration, you must supply the template in the request.</p>
-            override_channel_parameters: <p>The channel-specific parameters used to render and deliver the one-time passcode for this request. The route that is derived from the channel and the origination identity selects the matching channel. When you do not specify channel parameters, the service uses the parameters from the referenced notify code configuration.</p>
-            override_code_configuration_parameters: <p>The per-send overrides for the passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. These values override the values from the referenced notify code configuration. When you do not specify a value, the value from the configuration is used, and if neither is set, the service default applies.</p>
-            configuration_set_name: <p>The name of the configuration set used to control how delivery events for the message are handled.</p>
-            context: <p>A map of custom key and value pairs that are propagated to the delivery events for this verification.</p>
-            reference_id: <p>A caller-supplied reference identifier that binds a send request to a later validate request. Specify the same value in both requests.</p>
+            channel (capo_endusermessaging.types.notify_channel.NotifyChannel): <p>The channel used to deliver the one-time passcode to the recipient.</p>
+            destination_identity (str): <p>The recipient identifier. For the TEXT and VOICE channels, specify an E.164 phone number. For the WhatsApp channel, specify a WhatsApp address.</p>
+            origination_identity (str): <p>The identity used to send the message, such as a phone number, sender ID, or pool that is owned by your account.</p>
+            notify_code_configuration (str, optional): <p>The identifier or Amazon Resource Name (ARN) of the notify code configuration that supplies the passcode policy and template defaults. When you do not specify a configuration, you must supply the template in the request.</p>
+            override_channel_parameters (capo_endusermessaging.types.channel_parameters.ChannelParameters, optional): <p>The channel-specific parameters used to render and deliver the one-time passcode for this request. The route that is derived from the channel and the origination identity selects the matching channel. When you do not specify channel parameters, the service uses the parameters from the referenced notify code configuration.</p>
+            override_code_configuration_parameters (capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters, optional): <p>The per-send overrides for the passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. These values override the values from the referenced notify code configuration. When you do not specify a value, the value from the configuration is used, and if neither is set, the service default applies.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set used to control how delivery events for the message are handled.</p>
+            context (dict[str, str], optional): <p>A map of custom key and value pairs that are propagated to the delivery events for this verification.</p>
+            reference_id (str, optional): <p>A caller-supplied reference identifier that binds a send request to a later validate request. Specify the same value in both requests.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -832,8 +832,8 @@ class EndUserMessagingClient:
         """<p>Adds or overwrites the tags on a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag]): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -890,8 +890,8 @@ class EndUserMessagingClient:
         """<p>Removes the specified tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -950,9 +950,9 @@ class EndUserMessagingClient:
         """<p>Validates a one-time passcode that a recipient submitted. Validation succeeds when the passcode matches, the validity period has not elapsed, and the maximum number of attempts has not been exceeded.</p>
 
         Args:
-            destination_identity: <p>The recipient identifier. For the TEXT and VOICE channels, specify an E.164 phone number. For the WhatsApp channel, specify a WhatsApp address.</p>
-            reference_id: <p>The caller-supplied reference identifier used to locate the verification. This value must match the value that you supplied to the SendNotifyCodeVerification operation.</p>
-            code: <p>The one-time passcode that the recipient submitted for validation.</p>
+            destination_identity (str): <p>The recipient identifier. For the TEXT and VOICE channels, specify an E.164 phone number. For the WhatsApp channel, specify a WhatsApp address.</p>
+            reference_id (str, optional): <p>The caller-supplied reference identifier used to locate the verification. This value must match the value that you supplied to the SendNotifyCodeVerification operation.</p>
+            code (str): <p>The one-time passcode that the recipient submitted for validation.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1021,8 +1021,8 @@ class EndUserMessagingClient:
         """<p>Accepts an agreement for your account. An account has at most one agreement acceptance for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance to accept again. If AWS revoked your acceptance, you can't create a new one.</p>
 
         Args:
-            agreement_name: <p>The name of the agreement to accept.</p>
-            tags: <p>An array of key and value pair tags that you associate with the agreement acceptance.</p>
+            agreement_name (str): <p>The name of the agreement to accept.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that you associate with the agreement acceptance.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1085,8 +1085,8 @@ class EndUserMessagingClient:
         """<p>Retrieves an agreement acceptance.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
-            include_agreement: <p>Specifies whether to include the agreement, with a presigned URL for its document, in the response. The default is false.</p>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            include_agreement (bool, optional): <p>Specifies whether to include the agreement, with a presigned URL for its document, in the response. The default is false.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1153,9 +1153,9 @@ class EndUserMessagingClient:
         """<p>Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the latest version of the agreement. You can't update an agreement acceptance while its status is REVOKED.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
-            acceptance_status: <p>The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You can't specify REVOKED, because only AWS revokes agreement acceptances. To change the status from WITHDRAWN to ACCEPTED, you must also specify acceptedAgreementVersion.</p>
-            accepted_agreement_version: <p>The version of the agreement to accept. It must be the latest version of the agreement. Don't specify it together with an acceptanceStatus of WITHDRAWN.</p>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            acceptance_status (capo_endusermessaging.types.acceptance_status.AcceptanceStatus, optional): <p>The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You can't specify REVOKED, because only AWS revokes agreement acceptances. To change the status from WITHDRAWN to ACCEPTED, you must also specify acceptedAgreementVersion.</p>
+            accepted_agreement_version (str, optional): <p>The version of the agreement to accept. It must be the latest version of the agreement. Don't specify it together with an acceptanceStatus of WITHDRAWN.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1219,7 +1219,7 @@ class EndUserMessagingClient:
         """<p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1272,9 +1272,9 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of the agreement acceptances in your account. The response doesn't include the agreements. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and acceptanceStatus names.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
-            next_token: <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
-            filters: <p>The filters to apply to the list. The supported filter names are agreementName and acceptanceStatus.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
+            filters (list[capo_endusermessaging.types.filter.Filter], optional): <p>The filters to apply to the list. The supported filter names are agreementName and acceptanceStatus.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1369,10 +1369,10 @@ class EndUserMessagingClient:
         """<p>Creates a brand profile. A brand profile is a lightweight container that holds your brand identity information as flexible attributes. After you create a brand profile, use the CreateBrandProfileAttributes operation to add company information, addresses, compliance documents, and logos.</p>
 
         Args:
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            brand_profile_name (str): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1446,7 +1446,7 @@ class EndUserMessagingClient:
         """<p>Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1503,10 +1503,10 @@ class EndUserMessagingClient:
         """Wait until a brand profile reaches the ACTIVE state.
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1570,9 +1570,9 @@ class EndUserMessagingClient:
         """<p>Updates the name or the deletion protection setting of a brand profile. To change the information that is stored in the profile, use the brand profile attribute operations.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_name (str, optional): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1631,7 +1631,7 @@ class EndUserMessagingClient:
         """<p>Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1691,8 +1691,8 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of the brand profiles in your account. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1775,9 +1775,9 @@ class EndUserMessagingClient:
         """<p>Creates up to 10 attributes for a brand profile in a single request. For attributes of type IMAGE or DOCUMENT, the response includes a presigned Amazon S3 URL that you use to upload the media. This operation is atomic: either all of the attributes are created, or none of them are.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attributes: <p>The brand profile attributes.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attributes (list[capo_endusermessaging.types.brand_profile_attribute_input.BrandProfileAttributeInput]): <p>The brand profile attributes.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1865,10 +1865,10 @@ class EndUserMessagingClient:
         """<p>Creates one or more registrations in the DRAFT state and prefills their fields from the attributes of a brand profile. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_types: <p>The registration types to create, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_types (list[str]): <p>The registration types to create, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1942,8 +1942,8 @@ class EndUserMessagingClient:
         """<p>Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2023,8 +2023,8 @@ class EndUserMessagingClient:
         """<p>Retrieves a single brand profile attribute.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2106,9 +2106,9 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of the attributes for a brand profile.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2208,9 +2208,9 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of the registrations that were created from a brand profile through the synchronization operations.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2305,12 +2305,12 @@ class EndUserMessagingClient:
         """<p>Updates the value, description, or category of an existing brand profile attribute.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
-            attribute_value: <p>The text value of the attribute. This value applies to attributes of type TEXT.</p>
-            attachment_body: <p>The binary content for an attribute of type IMAGE or DOCUMENT. The content is base64-encoded when it is sent over the wire.</p>
-            description: <p>A description of the attribute.</p>
-            category: <p>The category of the attribute.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            attribute_value (str, optional): <p>The text value of the attribute. This value applies to attributes of type TEXT.</p>
+            attachment_body (bytes, optional): <p>The binary content for an attribute of type IMAGE or DOCUMENT. The content is base64-encoded when it is sent over the wire.</p>
+            description (str, optional): <p>A description of the attribute.</p>
+            category (str, optional): <p>The category of the attribute.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2405,11 +2405,11 @@ class EndUserMessagingClient:
         """<p>Imports or refreshes the attributes of an existing brand profile from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_id: <p>The identifier or Amazon Resource Name (ARN) of the registration to import attributes from.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            on_attribute_conflict: <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_id (str): <p>The identifier or Amazon Resource Name (ARN) of the registration to import attributes from.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            on_attribute_conflict (capo_endusermessaging.types.on_attribute_conflict.OnAttributeConflict, optional): <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2492,11 +2492,11 @@ class EndUserMessagingClient:
         """<p>Repushes the attributes of a brand profile into existing DRAFT registrations. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_ids: <p>The identifiers of the registrations.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            on_attribute_conflict: <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_ids (list[str]): <p>The identifiers of the registrations.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            on_attribute_conflict (capo_endusermessaging.types.on_attribute_conflict.OnAttributeConflict, optional): <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2577,11 +2577,11 @@ class EndUserMessagingClient:
         """<p>Creates a brand profile and populates its attributes from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            registration_id: <p>The identifier or Amazon Resource Name (ARN) of the registration to populate the brand profile from.</p>
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            registration_id (str): <p>The identifier or Amazon Resource Name (ARN) of the registration to populate the brand profile from.</p>
+            brand_profile_name (str): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2668,12 +2668,12 @@ class EndUserMessagingClient:
         """<p>Creates a notify code configuration. A notify code configuration is a reusable policy that defines how one-time passcodes are generated and rendered, including the code type, length, validity period, maximum number of attempts, and channel templates.</p>
 
         Args:
-            notify_code_configuration_name: <p>The name of the notify code configuration.</p>
-            code_configuration_parameters: <p>The passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. Each member is optional. When you omit a member, no value is applied at create time and the default is applied when a passcode is sent.</p>
-            channel_parameters: <p>The channel-specific parameters used to render and deliver the one-time passcode. Provide parameters for any subset of channels. Each member configures one delivery route, and the route that is selected at send time uses the matching channel.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            notify_code_configuration_name (str): <p>The name of the notify code configuration.</p>
+            code_configuration_parameters (capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters, optional): <p>The passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. Each member is optional. When you omit a member, no value is applied at create time and the default is applied when a passcode is sent.</p>
+            channel_parameters (capo_endusermessaging.types.channel_parameters.ChannelParameters, optional): <p>The channel-specific parameters used to render and deliver the one-time passcode. Provide parameters for any subset of channels. Each member configures one delivery route, and the route that is selected at send time uses the matching channel.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2762,7 +2762,7 @@ class EndUserMessagingClient:
         """<p>Retrieves a notify code configuration.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2838,11 +2838,11 @@ class EndUserMessagingClient:
         """<p>Updates the mutable fields of a notify code configuration. Only the fields that you supply are changed. For the template and language fields, supplying an empty value clears the currently stored value.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            notify_code_configuration_name: <p>The name of the notify code configuration.</p>
-            code_configuration_parameters: <p>The updated passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. When you omit a member, its current value is preserved.</p>
-            channel_parameters: <p>The updated channel-specific parameters used to render and deliver the one-time passcode. This is a loose, nested update: when you omit a channel, that channel's parameters remain unchanged. Within a supplied channel, an empty string on a string member, or an empty map on the destination-country parameters, clears the currently stored value, and absent members preserve the current value.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_name (str, optional): <p>The name of the notify code configuration.</p>
+            code_configuration_parameters (capo_endusermessaging.types.update_code_configuration_parameters.UpdateCodeConfigurationParameters, optional): <p>The updated passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. When you omit a member, its current value is preserved.</p>
+            channel_parameters (capo_endusermessaging.types.update_channel_parameters.UpdateChannelParameters, optional): <p>The updated channel-specific parameters used to render and deliver the one-time passcode. This is a loose, nested update: when you omit a channel, that channel's parameters remain unchanged. Within a supplied channel, an empty string on a string member, or an empty map on the destination-country parameters, clears the currently stored value, and absent members preserve the current value.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2928,7 +2928,7 @@ class EndUserMessagingClient:
         """<p>Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2986,8 +2986,8 @@ class EndUserMessagingClient:
         """<p>Retrieves a paginated list of the notify code configurations in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -44,8 +44,8 @@ class InvestigationGroupPolicy:
         """<p>Creates an IAM resource policy and assigns it to the specified investigation group.</p> <p>If you create your investigation group with <code>CreateInvestigationGroup</code> and you want to enable CloudWatch alarms to create investigations and add events to investigations, you must use this operation to create a policy similar to this example.</p> <p> <code> { "Version": "2008-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "aiops.alarms.cloudwatch.amazonaws.com" }, "Action": [ "aiops:CreateInvestigation", "aiops:CreateInvestigationEvent" ], "Resource": "*", "Condition": { "StringEquals": { "aws:SourceAccount": "account-id" }, "ArnLike": { "aws:SourceArn": "arn:aws:cloudwatch:region:account-id:alarm:*" } } } ] } </code> </p>
 
         Args:
-            identifier: <p>Specify either the name or the ARN of the investigation group that you want to assign the policy to.</p>
-            policy: <p>The policy, in JSON format.</p>
+            identifier (str): <p>Specify either the name or the ARN of the investigation group that you want to assign the policy to.</p>
+            policy (str): <p>The policy, in JSON format.</p>
 
         Raises:
             capo_aiops.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -97,7 +97,7 @@ class InvestigationGroupPolicy:
         r"""<p>Returns the JSON of the IAM resource policy associated with the specified investigation group in a string. For example, <code>{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"aiops.alarms.cloudwatch.amazonaws.com\"},\"Action\":[\"aiops:CreateInvestigation\",\"aiops:CreateInvestigationEvent\"],\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"111122223333\"},\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:cloudwatch:us-east-1:111122223333:alarm:*\"}}}]}</code>.</p>
 
         Args:
-            identifier: <p>Specify either the name or the ARN of the investigation group that you want to view the policy of.</p>
+            identifier (str): <p>Specify either the name or the ARN of the investigation group that you want to view the policy of.</p>
 
         Raises:
             capo_aiops.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -148,7 +148,7 @@ class InvestigationGroupPolicy:
         """<p>Removes the IAM resource policy from being associated with the investigation group that you specify.</p>
 
         Args:
-            identifier: <p>Specify either the name or the ARN of the investigation group that you want to remove the policy from.</p>
+            identifier (str): <p>Specify either the name or the ARN of the investigation group that you want to remove the policy from.</p>
 
         Raises:
             capo_aiops.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -205,8 +205,8 @@ class AsyncInvestigationGroupPolicy:
         """<p>Creates an IAM resource policy and assigns it to the specified investigation group.</p> <p>If you create your investigation group with <code>CreateInvestigationGroup</code> and you want to enable CloudWatch alarms to create investigations and add events to investigations, you must use this operation to create a policy similar to this example.</p> <p> <code> { "Version": "2008-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "aiops.alarms.cloudwatch.amazonaws.com" }, "Action": [ "aiops:CreateInvestigation", "aiops:CreateInvestigationEvent" ], "Resource": "*", "Condition": { "StringEquals": { "aws:SourceAccount": "account-id" }, "ArnLike": { "aws:SourceArn": "arn:aws:cloudwatch:region:account-id:alarm:*" } } } ] } </code> </p>
 
         Args:
-            identifier: <p>Specify either the name or the ARN of the investigation group that you want to assign the policy to.</p>
-            policy: <p>The policy, in JSON format.</p>
+            identifier (str): <p>Specify either the name or the ARN of the investigation group that you want to assign the policy to.</p>
+            policy (str): <p>The policy, in JSON format.</p>
 
         Raises:
             capo_aiops.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -259,7 +259,7 @@ class AsyncInvestigationGroupPolicy:
         r"""<p>Returns the JSON of the IAM resource policy associated with the specified investigation group in a string. For example, <code>{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"aiops.alarms.cloudwatch.amazonaws.com\"},\"Action\":[\"aiops:CreateInvestigation\",\"aiops:CreateInvestigationEvent\"],\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"111122223333\"},\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:cloudwatch:us-east-1:111122223333:alarm:*\"}}}]}</code>.</p>
 
         Args:
-            identifier: <p>Specify either the name or the ARN of the investigation group that you want to view the policy of.</p>
+            identifier (str): <p>Specify either the name or the ARN of the investigation group that you want to view the policy of.</p>
 
         Raises:
             capo_aiops.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -311,7 +311,7 @@ class AsyncInvestigationGroupPolicy:
         """<p>Removes the IAM resource policy from being associated with the investigation group that you specify.</p>
 
         Args:
-            identifier: <p>Specify either the name or the ARN of the investigation group that you want to remove the policy from.</p>
+            identifier (str): <p>Specify either the name or the ARN of the investigation group that you want to remove the policy from.</p>
 
         Raises:
             capo_aiops.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

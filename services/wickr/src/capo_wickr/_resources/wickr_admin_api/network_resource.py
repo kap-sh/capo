@@ -60,12 +60,12 @@ class NetworkResource:
         """<p>Creates a new Wickr network with specified access level and configuration. This operation provisions a new communication network for your organization.</p>
 
         Args:
-            network_name: <p>The name for the new network. Must be between 1 and 20 characters.</p>
-            access_level: <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
-            enable_premium_free_trial: <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
-            client_token: A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
-            tags: <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
+            network_name (str): <p>The name for the new network. Must be between 1 and 20 characters.</p>
+            access_level (capo_wickr.types.access_level.AccessLevel): <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
+            enable_premium_free_trial (bool, optional): <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
+            client_token (str, optional): A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
+            encryption_key_arn (str, optional): <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            tags (dict[str, str], optional): <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -145,7 +145,7 @@ class NetworkResource:
         """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to retrieve.</p>
+            network_id (str): <p>The ID of the Wickr network to retrieve.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -209,10 +209,10 @@ class NetworkResource:
         """<p>Updates the properties of an existing Wickr network, such as its name or encryption key configuration.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to update.</p>
-            network_name: <p>The new name for the network. Must be between 1 and 20 characters.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            network_id (str): <p>The ID of the Wickr network to update.</p>
+            network_name (str): <p>The new name for the network. Must be between 1 and 20 characters.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
+            encryption_key_arn (str, optional): <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -289,8 +289,8 @@ class NetworkResource:
         """<p>Deletes a Wickr network and all its associated resources, including users, bots, security groups, and settings. This operation is permanent and cannot be undone.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to delete.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
+            network_id (str): <p>The ID of the Wickr network to delete.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -365,10 +365,10 @@ class NetworkResource:
         """<p>Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.</p>
 
         Args:
-            max_results: <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -444,12 +444,12 @@ class AsyncNetworkResource:
         """<p>Creates a new Wickr network with specified access level and configuration. This operation provisions a new communication network for your organization.</p>
 
         Args:
-            network_name: <p>The name for the new network. Must be between 1 and 20 characters.</p>
-            access_level: <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
-            enable_premium_free_trial: <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
-            client_token: A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
-            tags: <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
+            network_name (str): <p>The name for the new network. Must be between 1 and 20 characters.</p>
+            access_level (capo_wickr.types.access_level.AccessLevel): <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
+            enable_premium_free_trial (bool, optional): <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
+            client_token (str, optional): A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
+            encryption_key_arn (str, optional): <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            tags (dict[str, str], optional): <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -530,7 +530,7 @@ class AsyncNetworkResource:
         """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to retrieve.</p>
+            network_id (str): <p>The ID of the Wickr network to retrieve.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -595,10 +595,10 @@ class AsyncNetworkResource:
         """<p>Updates the properties of an existing Wickr network, such as its name or encryption key configuration.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to update.</p>
-            network_name: <p>The new name for the network. Must be between 1 and 20 characters.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            network_id (str): <p>The ID of the Wickr network to update.</p>
+            network_name (str): <p>The new name for the network. Must be between 1 and 20 characters.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
+            encryption_key_arn (str, optional): <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -676,8 +676,8 @@ class AsyncNetworkResource:
         """<p>Deletes a Wickr network and all its associated resources, including users, bots, security groups, and settings. This operation is permanent and cannot be undone.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to delete.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
+            network_id (str): <p>The ID of the Wickr network to delete.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -753,10 +753,10 @@ class AsyncNetworkResource:
         """<p>Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.</p>
 
         Args:
-            max_results: <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>

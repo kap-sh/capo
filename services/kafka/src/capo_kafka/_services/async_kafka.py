@@ -371,8 +371,8 @@ class AsyncKafkaClient:
         """<p>Associates one or more Scram Secrets with an Amazon MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
-            secret_arn_list: <p>List of AWS Secrets Manager secret ARNs.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
+            secret_arn_list (list[str], optional): <p>List of AWS Secrets Manager secret ARNs.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -429,8 +429,8 @@ class AsyncKafkaClient:
         """<p>Disassociates one or more Scram Secrets from an Amazon MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
-            secret_arn_list: <p>List of AWS Secrets Manager secret ARNs.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
+            secret_arn_list (list[str], optional): <p>List of AWS Secrets Manager secret ARNs.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -491,10 +491,10 @@ class AsyncKafkaClient:
         """<p>Creates a new assessment for the specified cluster. Kicks off an asynchronous scan.</p>
 
         Args:
-            assessment_parameters: <p>Optional type-specific parameters for the assessment.</p>
-            assessment_type: <p>The type of assessment to perform.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to assess.</p>
-            tags: <p>The tags to attach to the assessment.</p>
+            assessment_parameters (capo_kafka.types.assessment_parameters.AssessmentParameters, optional): <p>Optional type-specific parameters for the assessment.</p>
+            assessment_type (capo_kafka.types.assessment_type.AssessmentType, optional): <p>The type of assessment to perform.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to assess.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the assessment.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -570,14 +570,14 @@ class AsyncKafkaClient:
         """<p>Creates a Channel that streams records from an Amazon MSK Express cluster topic to Amazon S3 or Apache Iceberg.</p>
 
         Args:
-            channel_name: <p>The name of the channel. Must be unique within the cluster.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            encryption_configuration: <p>The encryption configuration applied to the channel.</p>
-            iceberg_destination_configuration: <p>The Apache Iceberg destination for the channel. Mutually exclusive with s3DestinationConfiguration.</p>
-            s3_destination_configuration: <p>The Amazon S3 destination for the channel. Mutually exclusive with icebergDestinationConfiguration.</p>
-            tags: <p>The tags attached to the channel.</p>
-            topic_configuration_list: <p>The list of topic configurations for the channel. Currently exactly one topic must be specified.</p>
-            logging_info: <p>The destinations to which the channel publishes operational logs.</p>
+            channel_name (str, optional): <p>The name of the channel. Must be unique within the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            encryption_configuration (capo_kafka.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration applied to the channel.</p>
+            iceberg_destination_configuration (capo_kafka.types.iceberg_destination_configuration.IcebergDestinationConfiguration, optional): <p>The Apache Iceberg destination for the channel. Mutually exclusive with s3DestinationConfiguration.</p>
+            s3_destination_configuration (capo_kafka.types.s3_destination_configuration.S3DestinationConfiguration, optional): <p>The Amazon S3 destination for the channel. Mutually exclusive with icebergDestinationConfiguration.</p>
+            tags (dict[str, str], optional): <p>The tags attached to the channel.</p>
+            topic_configuration_list (list[capo_kafka.types.topic_configuration.TopicConfiguration], optional): <p>The list of topic configurations for the channel. Currently exactly one topic must be specified.</p>
+            logging_info (capo_kafka.types.channel_logging_info.ChannelLoggingInfo, optional): <p>The destinations to which the channel publishes operational logs.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -676,18 +676,18 @@ class AsyncKafkaClient:
         """<p>Creates a new MSK cluster.</p>
 
         Args:
-            broker_node_group_info: <p>Information about the broker nodes in the cluster.</p>
-            rebalancing: <p>Specifies if intelligent rebalancing should be turned on for the new MSK Provisioned cluster with Express brokers. By default, intelligent rebalancing status is ACTIVE for all new clusters.</p>
-            client_authentication: <p>Includes all client authentication related information.</p>
-            cluster_name: <p>The name of the cluster.</p>
-            configuration_info: <p>Represents the configuration that you want MSK to use for the brokers in a cluster.</p>
-            encryption_info: <p>Includes all encryption-related information.</p>
-            enhanced_monitoring: <p>Specifies the level of monitoring for the MSK cluster. The possible values are DEFAULT, PER_BROKER, PER_TOPIC_PER_BROKER, and PER_TOPIC_PER_PARTITION.</p>
-            open_monitoring: <p>The settings for open monitoring.</p>
-            kafka_version: <p>The version of Apache Kafka.</p>
-            number_of_broker_nodes: <p>The number of broker nodes in the cluster.</p>
-            tags: <p>Create tags when creating the cluster.</p>
-            storage_mode: <p>This controls storage mode for supported storage tiers.</p>
+            broker_node_group_info (capo_kafka.types.broker_node_group_info.BrokerNodeGroupInfo, optional): <p>Information about the broker nodes in the cluster.</p>
+            rebalancing (capo_kafka.types.rebalancing.Rebalancing, optional): <p>Specifies if intelligent rebalancing should be turned on for the new MSK Provisioned cluster with Express brokers. By default, intelligent rebalancing status is ACTIVE for all new clusters.</p>
+            client_authentication (capo_kafka.types.client_authentication.ClientAuthentication, optional): <p>Includes all client authentication related information.</p>
+            cluster_name (str, optional): <p>The name of the cluster.</p>
+            configuration_info (capo_kafka.types.configuration_info.ConfigurationInfo, optional): <p>Represents the configuration that you want MSK to use for the brokers in a cluster.</p>
+            encryption_info (capo_kafka.types.encryption_info.EncryptionInfo, optional): <p>Includes all encryption-related information.</p>
+            enhanced_monitoring (capo_kafka.types.enhanced_monitoring.EnhancedMonitoring, optional): <p>Specifies the level of monitoring for the MSK cluster. The possible values are DEFAULT, PER_BROKER, PER_TOPIC_PER_BROKER, and PER_TOPIC_PER_PARTITION.</p>
+            open_monitoring (capo_kafka.types.open_monitoring_info.OpenMonitoringInfo, optional): <p>The settings for open monitoring.</p>
+            kafka_version (str, optional): <p>The version of Apache Kafka.</p>
+            number_of_broker_nodes (int, optional): <p>The number of broker nodes in the cluster.</p>
+            tags (dict[str, str], optional): <p>Create tags when creating the cluster.</p>
+            storage_mode (capo_kafka.types.storage_mode.StorageMode, optional): <p>This controls storage mode for supported storage tiers.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -772,10 +772,10 @@ class AsyncKafkaClient:
         """<p>Creates a new MSK cluster.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster.</p>
-            tags: <p>A map of tags that you want the cluster to have.</p>
-            provisioned: <p>Information about the provisioned cluster.</p>
-            serverless: <p>Information about the serverless cluster.</p>
+            cluster_name (str, optional): <p>The name of the cluster.</p>
+            tags (dict[str, str], optional): <p>A map of tags that you want the cluster to have.</p>
+            provisioned (capo_kafka.types.provisioned_request.ProvisionedRequest, optional): <p>Information about the provisioned cluster.</p>
+            serverless (capo_kafka.types.serverless_request.ServerlessRequest, optional): <p>Information about the serverless cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -838,10 +838,10 @@ class AsyncKafkaClient:
         """<p>Creates a new MSK configuration.</p>
 
         Args:
-            description: <p>The description of the configuration.</p>
-            kafka_versions: <p>The versions of Apache Kafka with which you can use this MSK configuration.</p>
-            name: <p>The name of the configuration.</p>
-            server_properties: <p>Contents of the <filename>server.properties</filename> file. When using the API, you must ensure that the contents of the file are base64 encoded. When using the AWS Management Console, the SDK, or the AWS CLI, the contents of <filename>server.properties</filename> can be in plaintext.</p>
+            description (str, optional): <p>The description of the configuration.</p>
+            kafka_versions (list[str], optional): <p>The versions of Apache Kafka with which you can use this MSK configuration.</p>
+            name (str, optional): <p>The name of the configuration.</p>
+            server_properties (bytes, optional): <p>Contents of the <filename>server.properties</filename> file. When using the API, you must ensure that the contents of the file are base64 encoded. When using the AWS Management Console, the SDK, or the AWS CLI, the contents of <filename>server.properties</filename> can be in plaintext.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -915,13 +915,13 @@ class AsyncKafkaClient:
         """<p>Creates the replicator.</p>
 
         Args:
-            description: <p>A summary description of the replicator.</p>
-            kafka_clusters: <p>Kafka Clusters to use in setting up sources / targets for replication.</p>
-            replication_info_list: <p>A list of replication configurations, where each configuration targets a given source cluster to target cluster replication flow.</p>
-            replicator_name: <p>The name of the replicator. Alpha-numeric characters with '-' are allowed.</p>
-            service_execution_role_arn: <p>The ARN of the IAM role used by the replicator to access resources in the customer's account (e.g source and target clusters)</p>
-            tags: <p>List of tags to attach to created Replicator.</p>
-            log_delivery: <p>Configuration for delivering replicator logs to customer destinations.</p>
+            description (str, optional): <p>A summary description of the replicator.</p>
+            kafka_clusters (list[capo_kafka.types.kafka_cluster.KafkaCluster], optional): <p>Kafka Clusters to use in setting up sources / targets for replication.</p>
+            replication_info_list (list[capo_kafka.types.replication_info.ReplicationInfo], optional): <p>A list of replication configurations, where each configuration targets a given source cluster to target cluster replication flow.</p>
+            replicator_name (str, optional): <p>The name of the replicator. Alpha-numeric characters with '-' are allowed.</p>
+            service_execution_role_arn (str, optional): <p>The ARN of the IAM role used by the replicator to access resources in the customer's account (e.g source and target clusters)</p>
+            tags (dict[str, str], optional): <p>List of tags to attach to created Replicator.</p>
+            log_delivery (capo_kafka.types.log_delivery.LogDelivery, optional): <p>Configuration for delivering replicator logs to customer destinations.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -994,11 +994,11 @@ class AsyncKafkaClient:
         """<p>Creates a topic in the specified MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            topic_name: <p>The name of the topic to create.</p>
-            partition_count: <p>The number of partitions for the topic.</p>
-            replication_factor: <p>The replication factor for the topic.</p>
-            configs: <p>Topic configurations encoded as a Base64 string.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            topic_name (str, optional): <p>The name of the topic to create.</p>
+            partition_count (int, optional): <p>The number of partitions for the topic.</p>
+            replication_factor (int, optional): <p>The replication factor for the topic.</p>
+            configs (str, optional): <p>Topic configurations encoded as a Base64 string.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1076,12 +1076,12 @@ class AsyncKafkaClient:
         """<p>Creates a new MSK VPC connection.</p>
 
         Args:
-            target_cluster_arn: <p>The cluster Amazon Resource Name (ARN) for the VPC connection.</p>
-            authentication: <p>The authentication type of VPC connection.</p>
-            vpc_id: <p>The VPC ID of VPC connection.</p>
-            client_subnets: <p>The list of client subnets.</p>
-            security_groups: <p>The list of security groups.</p>
-            tags: <p>A map of tags for the VPC connection.</p>
+            target_cluster_arn (str, optional): <p>The cluster Amazon Resource Name (ARN) for the VPC connection.</p>
+            authentication (str, optional): <p>The authentication type of VPC connection.</p>
+            vpc_id (str, optional): <p>The VPC ID of VPC connection.</p>
+            client_subnets (list[str], optional): <p>The list of client subnets.</p>
+            security_groups (list[str], optional): <p>The list of security groups.</p>
+            tags (dict[str, str], optional): <p>A map of tags for the VPC connection.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1143,8 +1143,8 @@ class AsyncKafkaClient:
         """<p>Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota.</p>
 
         Args:
-            assessment_arn: <p>The Amazon Resource Name (ARN) of the assessment to delete.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            assessment_arn (str): <p>The Amazon Resource Name (ARN) of the assessment to delete.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1199,8 +1199,8 @@ class AsyncKafkaClient:
         """<p>Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes.</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the channel.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the channel.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1254,8 +1254,8 @@ class AsyncKafkaClient:
         """<p>Deletes the MSK cluster specified by the Amazon Resource Name (ARN) in the request.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            current_version: <p>The current version of the MSK cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            current_version (str, optional): <p>The current version of the MSK cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1306,7 +1306,7 @@ class AsyncKafkaClient:
         """<p>Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1355,7 +1355,7 @@ class AsyncKafkaClient:
         """<p>Deletes an MSK Configuration.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1405,8 +1405,8 @@ class AsyncKafkaClient:
         """<p>Deletes a replicator.</p>
 
         Args:
-            current_version: <p>The current version of the replicator.</p>
-            replicator_arn: <p>The Amazon Resource Name (ARN) of the replicator to be deleted.</p>
+            current_version (str, optional): <p>The current version of the replicator.</p>
+            replicator_arn (str): <p>The Amazon Resource Name (ARN) of the replicator to be deleted.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1461,8 +1461,8 @@ class AsyncKafkaClient:
         """<p>Deletes a topic in the specified MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            topic_name: <p>The name of the topic to delete.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            topic_name (str): <p>The name of the topic to delete.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1520,7 +1520,7 @@ class AsyncKafkaClient:
         """<p>Deletes a MSK VPC connection.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK VPC connection.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK VPC connection.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1570,8 +1570,8 @@ class AsyncKafkaClient:
         """<p>Returns the status and summary of an assessment.</p>
 
         Args:
-            assessment_arn: <p>The Amazon Resource Name (ARN) of the assessment.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            assessment_arn (str): <p>The Amazon Resource Name (ARN) of the assessment.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1625,8 +1625,8 @@ class AsyncKafkaClient:
         """<p>Returns the current configuration and state of a channel.</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the channel.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the channel.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1679,7 +1679,7 @@ class AsyncKafkaClient:
         """<p>Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1729,7 +1729,7 @@ class AsyncKafkaClient:
         """<p>Returns a description of the cluster operation specified by the ARN.</p>
 
         Args:
-            cluster_operation_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the MSK cluster operation.</p>
+            cluster_operation_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the MSK cluster operation.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1779,7 +1779,7 @@ class AsyncKafkaClient:
         """<p>Returns a description of the cluster operation specified by the ARN.</p>
 
         Args:
-            cluster_operation_arn: ARN of the cluster operation to describe.
+            cluster_operation_arn (str): ARN of the cluster operation to describe.
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1831,7 +1831,7 @@ class AsyncKafkaClient:
         """<p>Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1883,7 +1883,7 @@ class AsyncKafkaClient:
         """<p>Returns a description of this MSK configuration.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration and all of its revisions.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration and all of its revisions.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1935,8 +1935,8 @@ class AsyncKafkaClient:
         """<p>Returns a description of this revision of the configuration.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration and all of its revisions.</p>
-            revision: <p>A string that uniquely identifies a revision of an MSK configuration.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration and all of its revisions.</p>
+            revision (int): <p>A string that uniquely identifies a revision of an MSK configuration.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1988,7 +1988,7 @@ class AsyncKafkaClient:
         """<p>Describes a replicator.</p>
 
         Args:
-            replicator_arn: <p>The Amazon Resource Name (ARN) of the replicator to be described.</p>
+            replicator_arn (str): <p>The Amazon Resource Name (ARN) of the replicator to be described.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2041,8 +2041,8 @@ class AsyncKafkaClient:
         """<p>Returns topic details of this topic on a MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            topic_name: <p>The Kafka topic name that uniquely identifies the topic.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            topic_name (str): <p>The Kafka topic name that uniquely identifies the topic.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2096,10 +2096,10 @@ class AsyncKafkaClient:
         """<p>Returns partition details of this topic on a MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            topic_name: <p>The Kafka topic name that uniquely identifies the topic.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            topic_name (str): <p>The Kafka topic name that uniquely identifies the topic.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2181,8 +2181,8 @@ class AsyncKafkaClient:
         """<p>Returns the status and progress of a topic reassignment operation.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            topic_reassignment_operation_arn: <p>The Amazon Resource Name (ARN) of the topic reassignment operation.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            topic_reassignment_operation_arn (str): <p>The Amazon Resource Name (ARN) of the topic reassignment operation.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2235,7 +2235,7 @@ class AsyncKafkaClient:
         """<p>Returns a description of this MSK VPC connection.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) that uniquely identifies a MSK VPC connection.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a MSK VPC connection.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2286,7 +2286,7 @@ class AsyncKafkaClient:
         """<p>A list of brokers that a client application can use to bootstrap. This list doesn't necessarily include all of the brokers in the cluster. The following Python 3.6 example shows how you can use the Amazon Resource Name (ARN) of a cluster to get its bootstrap brokers. If you don't know the ARN of your cluster, you can use the <code>ListClusters</code> operation to get the ARNs of all the clusters in this account and Region.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2336,7 +2336,7 @@ class AsyncKafkaClient:
         """<p>Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2385,7 +2385,7 @@ class AsyncKafkaClient:
         """<p>Gets the Apache Kafka versions to which you can update the MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster check.</p>
+            cluster_arn (str, optional): <p>The Amazon Resource Name (ARN) of the cluster check.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2444,12 +2444,12 @@ class AsyncKafkaClient:
         """<p>Returns the findings for a completed assessment. Paginated.</p>
 
         Args:
-            assessment_arn: <p>The Amazon Resource Name (ARN) of the assessment.</p>
-            category: <p>Optional filter. Only return findings matching this category.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            max_results: <p>Maximum number of findings to return. Default 100, maximum 500.</p>
-            next_token: <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
-            severity: <p>Optional filter. Only return findings matching this severity.</p>
+            assessment_arn (str): <p>The Amazon Resource Name (ARN) of the assessment.</p>
+            category (str, optional): <p>Optional filter. Only return findings matching this category.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_results (int, optional): <p>Maximum number of findings to return. Default 100, maximum 500.</p>
+            next_token (str, optional): <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
+            severity (str, optional): <p>Optional filter. Only return findings matching this severity.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2546,10 +2546,10 @@ class AsyncKafkaClient:
         """<p>Returns a list of assessments for the specified cluster. Optionally filterable by assessment type.</p>
 
         Args:
-            assessment_type: <p>Optional filter. The type of assessment to filter by.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to list assessments for.</p>
-            max_results: <p>Maximum number of assessments to return. Default 25, maximum 100.</p>
-            next_token: <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
+            assessment_type (str, optional): <p>Optional filter. The type of assessment to filter by.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to list assessments for.</p>
+            max_results (int, optional): <p>Maximum number of assessments to return. Default 25, maximum 100.</p>
+            next_token (str, optional): <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2636,10 +2636,10 @@ class AsyncKafkaClient:
         """<p>Returns the list of channels in a cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            max_results: <p>Maximum number of channels to return in a single response.</p>
-            next_token: <p>If the response of ListChannels is truncated, it returns a nextToken in the response. This nextToken should be sent in the subsequent request to ListChannels.</p>
-            topic_name_filter: <p>Filters results to channels whose topic name matches the specified value.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            max_results (int, optional): <p>Maximum number of channels to return in a single response.</p>
+            next_token (str, optional): <p>If the response of ListChannels is truncated, it returns a nextToken in the response. This nextToken should be sent in the subsequent request to ListChannels.</p>
+            topic_name_filter (str, optional): <p>Filters results to channels whose topic name matches the specified value.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2699,9 +2699,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the VPC connections in this Region.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2781,9 +2781,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the operations that have been performed on the specified MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2862,9 +2862,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the operations that have been performed on the specified MSK cluster.</p>
 
         Args:
-            cluster_arn: The arn of the cluster whose operations are being requested.
-            max_results: The maxResults of the query.
-            next_token: The nextToken of the query.
+            cluster_arn (str): The arn of the cluster whose operations are being requested.
+            max_results (int, optional): The maxResults of the query.
+            next_token (str, optional): The nextToken of the query.
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -2946,9 +2946,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the MSK clusters in the current Region.</p>
 
         Args:
-            cluster_name_filter: <p>Specify a prefix of the name of the clusters that you want to list. The service lists all the clusters whose names start with this prefix.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            cluster_name_filter (str, optional): <p>Specify a prefix of the name of the clusters that you want to list. The service lists all the clusters whose names start with this prefix.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3028,10 +3028,10 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the MSK clusters in the current Region.</p>
 
         Args:
-            cluster_name_filter: <p>Specify a prefix of the names of the clusters that you want to list. The service lists all the clusters whose names start with this prefix.</p>
-            cluster_type_filter: <p>Specify either PROVISIONED or SERVERLESS.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            cluster_name_filter (str, optional): <p>Specify a prefix of the names of the clusters that you want to list. The service lists all the clusters whose names start with this prefix.</p>
+            cluster_type_filter (str, optional): <p>Specify either PROVISIONED or SERVERLESS.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3114,9 +3114,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the MSK configurations in this Region.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration and all of its revisions.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an MSK configuration and all of its revisions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3196,8 +3196,8 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the MSK configurations in this Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3272,8 +3272,8 @@ class AsyncKafkaClient:
         """<p>Returns a list of Apache Kafka versions.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3348,9 +3348,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of the broker nodes in the cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3429,9 +3429,9 @@ class AsyncKafkaClient:
         """<p>Lists the replicators.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>If the response of ListReplicators is truncated, it returns a NextToken in the response. This NextToken should be sent in the subsequent request to ListReplicators.</p>
-            replicator_name_filter: <p>Returns replicators starting with given name.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>If the response of ListReplicators is truncated, it returns a NextToken in the response. This NextToken should be sent in the subsequent request to ListReplicators.</p>
+            replicator_name_filter (str, optional): <p>Returns replicators starting with given name.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3513,9 +3513,9 @@ class AsyncKafkaClient:
         """<p>Returns a list of the Scram Secrets associated with an Amazon MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The arn of the cluster.</p>
-            max_results: <p>The maxResults of the query.</p>
-            next_token: <p>The nextToken of the query.</p>
+            cluster_arn (str): <p>The arn of the cluster.</p>
+            max_results (int, optional): <p>The maxResults of the query.</p>
+            next_token (str, optional): <p>The nextToken of the query.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3595,7 +3595,7 @@ class AsyncKafkaClient:
         """<p>Returns a list of the tags associated with the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the resource that's associated with the tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the resource that's associated with the tags.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3646,10 +3646,10 @@ class AsyncKafkaClient:
         """<p>Lists topic reassignment operations for a cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            max_results: <p>Maximum number of reassignment operations to return. Default 50, maximum 100.</p>
-            next_token: <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
-            status_filter: <p>Optional filter. Only return reassignments matching these statuses.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_results (int, optional): <p>Maximum number of reassignment operations to return. Default 50, maximum 100.</p>
+            next_token (str, optional): <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
+            status_filter (str, optional): <p>Optional filter. Only return reassignments matching these statuses.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3738,10 +3738,10 @@ class AsyncKafkaClient:
         """<p>List topics in a MSK cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
-            topic_name_filter: <p>Returns topics starting with given name.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            topic_name_filter (str, optional): <p>Returns topics starting with given name.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3824,8 +3824,8 @@ class AsyncKafkaClient:
         """<p>Returns a list of all the VPC connections in this Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
-            next_token: <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If there are more results, the response includes a NextToken parameter.</p>
+            next_token (str, optional): <p>The paginated results marker. When the result of the operation is truncated, the call returns NextToken in the response. To get the next batch, provide this token in your next request.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3901,9 +3901,9 @@ class AsyncKafkaClient:
         """<p>Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            current_version: <p>The policy version.</p>
-            policy: <p>The policy.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            current_version (str, optional): <p>The policy version.</p>
+            policy (str, optional): <p>The policy.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3958,8 +3958,8 @@ class AsyncKafkaClient:
         """Reboots brokers.
 
         Args:
-            broker_ids: <p>The list of broker IDs to be rebooted. The reboot-broker operation supports rebooting one broker at a time.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
+            broker_ids (list[str], optional): <p>The list of broker IDs to be rebooted. The reboot-broker operation supports rebooting one broker at a time.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4014,8 +4014,8 @@ class AsyncKafkaClient:
         """<p>Returns empty response.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            vpc_connection_arn: <p>The VPC connection ARN.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            vpc_connection_arn (str, optional): <p>The VPC connection ARN.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4079,11 +4079,11 @@ class AsyncKafkaClient:
         """<p>Initiates topic partition reassignment between broker types in a mixed-mode cluster.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token within 24 hours, the API returns the original response without creating a duplicate operation.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            target_instance_type: <p>Instance type of the target brokers. Must exist in the cluster. Use Express instance type (e.g., express.m7g.large) for Standard-to-Express migration. Use Standard instance type (e.g., kafka.m7g.large) to move topics back to Standard.</p>
-            topics_to_exclude: <p>Regex patterns for topics to exclude from reassignment. Evaluated after include patterns.</p>
-            topics_to_include: <p>Regex patterns for topics to reassign. Use ['.*'] for all topics. Max 10 patterns.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token within 24 hours, the API returns the original response without creating a duplicate operation.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            target_instance_type (str, optional): <p>Instance type of the target brokers. Must exist in the cluster. Use Express instance type (e.g., express.m7g.large) for Standard-to-Express migration. Use Standard instance type (e.g., kafka.m7g.large) to move topics back to Standard.</p>
+            topics_to_exclude (list[str], optional): <p>Regex patterns for topics to exclude from reassignment. Evaluated after include patterns.</p>
+            topics_to_include (list[str], optional): <p>Regex patterns for topics to reassign. Use ['.*'] for all topics. Max 10 patterns.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4145,8 +4145,8 @@ class AsyncKafkaClient:
         """<p>Stops an active topic reassignment operation.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            topic_reassignment_operation_arn: <p>The Amazon Resource Name (ARN) of the topic reassignment operation to stop.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            topic_reassignment_operation_arn (str): <p>The Amazon Resource Name (ARN) of the topic reassignment operation to stop.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4200,8 +4200,8 @@ class AsyncKafkaClient:
         """<p>Adds tags to the specified MSK resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the resource that's associated with the tags.</p>
-            tags: <p>The key-value pair for the resource tag.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the resource that's associated with the tags.</p>
+            tags (dict[str, str], optional): <p>The key-value pair for the resource tag.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4252,8 +4252,8 @@ class AsyncKafkaClient:
         """<p>Removes the tags associated with the keys that are provided in the query.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the resource that's associated with the tags.</p>
-            tag_keys: <p>Tag keys must be unique for a given cluster. In addition, the following restrictions apply:</p> <ul> <li> <p>Each tag key must be unique. If you add a tag with a key that's already in use, your new tag overwrites the existing key-value pair. </p> </li> <li> <p>You can't start a tag key with aws: because this prefix is reserved for use by AWS. AWS creates tags that begin with this prefix on your behalf, but you can't edit or delete them.</p> </li> <li> <p>Tag keys must be between 1 and 128 Unicode characters in length.</p> </li> <li> <p>Tag keys must consist of the following characters: Unicode letters, digits, white space, and the following special characters: _ . / = + - @.</p> </li> </ul>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the resource that's associated with the tags.</p>
+            tag_keys (list[str], optional): <p>Tag keys must be unique for a given cluster. In addition, the following restrictions apply:</p> <ul> <li> <p>Each tag key must be unique. If you add a tag with a key that's already in use, your new tag overwrites the existing key-value pair. </p> </li> <li> <p>You can't start a tag key with aws: because this prefix is reserved for use by AWS. AWS creates tags that begin with this prefix on your behalf, but you can't edit or delete them.</p> </li> <li> <p>Tag keys must be between 1 and 128 Unicode characters in length.</p> </li> <li> <p>Tag keys must consist of the following characters: Unicode letters, digits, white space, and the following special characters: _ . / = + - @.</p> </li> </ul>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4305,9 +4305,9 @@ class AsyncKafkaClient:
         """<p>Updates the number of broker nodes in the cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            current_version: <p>The version of cluster to update from. A successful operation will then generate a new version.</p>
-            target_number_of_broker_nodes: <p>The number of broker nodes that you want the cluster to have after this operation completes successfully.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            current_version (str, optional): <p>The version of cluster to update from. A successful operation will then generate a new version.</p>
+            target_number_of_broker_nodes (int, optional): <p>The number of broker nodes that you want the cluster to have after this operation completes successfully.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4365,9 +4365,9 @@ class AsyncKafkaClient:
         """<p>Updates the EBS storage associated with MSK brokers.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            current_version: <p>The version of cluster to update from. A successful operation will then generate a new version.</p>
-            target_broker_ebs_volume_info: <p>Describes the target volume size and the ID of the broker to apply the update to.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            current_version (str, optional): <p>The version of cluster to update from. A successful operation will then generate a new version.</p>
+            target_broker_ebs_volume_info (list[capo_kafka.types.broker_ebs_volume_info.BrokerEBSVolumeInfo], optional): <p>Describes the target volume size and the ID of the broker to apply the update to.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4426,10 +4426,10 @@ class AsyncKafkaClient:
         """<p>Updates EC2 instance type.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            current_version: <p>The cluster version that you want to change. After this operation completes successfully, the cluster will have a new version.</p>
-            target_instance_type: <p>The type of Amazon EC2 instances to use for Kafka brokers. For in-place upgrades to Express, use the composite format to initiate mixed mode, the Express instance type to complete the upgrade, or the Standard instance type to rollback.</p>
-            topic_reassignment: <p>Controls automatic topic reassignment when entering mixed broker mode. When set to AUTO, MSK automatically reassigns all topics to the target broker type after adding new brokers. When set to MANUAL (default), customers manage topic reassignment using the StartTopicReassignment API. Only valid when targetInstanceType is a composite mixed-mode value. Must be set to MANUAL before completing the upgrade or rolling back.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            current_version (str, optional): <p>The cluster version that you want to change. After this operation completes successfully, the cluster will have a new version.</p>
+            target_instance_type (str, optional): <p>The type of Amazon EC2 instances to use for Kafka brokers. For in-place upgrades to Express, use the composite format to initiate mixed mode, the Express instance type to complete the upgrade, or the Standard instance type to rollback.</p>
+            topic_reassignment (capo_kafka.types.topic_reassignment.TopicReassignment, optional): <p>Controls automatic topic reassignment when entering mixed broker mode. When set to AUTO, MSK automatically reassigns all topics to the target broker type after adding new brokers. When set to MANUAL (default), customers manage topic reassignment using the StartTopicReassignment API. Only valid when targetInstanceType is a composite mixed-mode value. Must be set to MANUAL before completing the upgrade or rolling back.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4494,10 +4494,10 @@ class AsyncKafkaClient:
         """<p>Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied.</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the channel.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            iceberg_destination_update: <p>Updates fields on an Apache Iceberg destination. Use only when the channel was created with an Iceberg destination.</p>
-            s3_destination_update: <p>Updates fields on an Amazon S3 destination. Use only when the channel was created with an Amazon S3 destination.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the channel.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            iceberg_destination_update (capo_kafka.types.iceberg_destination_update.IcebergDestinationUpdate, optional): <p>Updates fields on an Apache Iceberg destination. Use only when the channel was created with an Iceberg destination.</p>
+            s3_destination_update (capo_kafka.types.s3_destination_update.S3DestinationUpdate, optional): <p>Updates fields on an Amazon S3 destination. Use only when the channel was created with an Amazon S3 destination.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4558,9 +4558,9 @@ class AsyncKafkaClient:
         """<p>Updates the cluster with the configuration that is specified in the request body.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            configuration_info: <p>Represents the configuration that you want MSK to use for the brokers in a cluster.</p>
-            current_version: <p>The version of the cluster that needs to be updated.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            configuration_info (capo_kafka.types.configuration_info.ConfigurationInfo, optional): <p>Represents the configuration that you want MSK to use for the brokers in a cluster.</p>
+            current_version (str, optional): <p>The version of the cluster that needs to be updated.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4620,10 +4620,10 @@ class AsyncKafkaClient:
         """<p>Updates the Apache Kafka version for the cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
-            configuration_info: <p>The custom configuration that should be applied on the new version of cluster.</p>
-            current_version: <p>Current cluster version.</p>
-            target_kafka_version: <p>Target Kafka version.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
+            configuration_info (capo_kafka.types.configuration_info.ConfigurationInfo, optional): <p>The custom configuration that should be applied on the new version of cluster.</p>
+            current_version (str, optional): <p>Current cluster version.</p>
+            target_kafka_version (str, optional): <p>Target Kafka version.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4683,9 +4683,9 @@ class AsyncKafkaClient:
         """<p>Updates an MSK configuration.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the configuration.</p>
-            description: <p>The description of the configuration revision.</p>
-            server_properties: <p>Contents of the <filename>server.properties</filename> file. When using the API, you must ensure that the contents of the file are base64 encoded. When using the AWS Management Console, the SDK, or the AWS CLI, the contents of <filename>server.properties</filename> can be in plaintext.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the configuration.</p>
+            description (str, optional): <p>The description of the configuration revision.</p>
+            server_properties (bytes, optional): <p>Contents of the <filename>server.properties</filename> file. When using the API, you must ensure that the contents of the file are base64 encoded. When using the AWS Management Console, the SDK, or the AWS CLI, the contents of <filename>server.properties</filename> can be in plaintext.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4747,10 +4747,10 @@ class AsyncKafkaClient:
         """<p>Updates the cluster's connectivity configuration.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the configuration.</p>
-            connectivity_info: <p>Information about the broker access configuration.</p>
-            current_version: <p>The version of the MSK cluster to update. Cluster versions aren't simple numbers. You can describe an MSK cluster to find its version. When this update operation is successful, it generates a new cluster version.</p>
-            zookeeper_access: <p>Access control settings for zookeeper</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the configuration.</p>
+            connectivity_info (capo_kafka.types.connectivity_info.ConnectivityInfo, optional): <p>Information about the broker access configuration.</p>
+            current_version (str, optional): <p>The version of the MSK cluster to update. Cluster versions aren't simple numbers. You can describe an MSK cluster to find its version. When this update operation is successful, it generates a new cluster version.</p>
+            zookeeper_access (capo_kafka.types.zookeeper_access.ZookeeperAccess, optional): <p>Access control settings for zookeeper</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4815,10 +4815,10 @@ class AsyncKafkaClient:
         """<p>Updates the monitoring settings for the cluster. You can use this operation to specify which Apache Kafka metrics you want Amazon MSK to send to Amazon CloudWatch. You can also specify settings for open monitoring with Prometheus.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            current_version: <p>The version of the MSK cluster to update. Cluster versions aren't simple numbers. You can describe an MSK cluster to find its version. When this update operation is successful, it generates a new cluster version.</p>
-            enhanced_monitoring: <p>Specifies which Apache Kafka metrics Amazon MSK gathers and sends to Amazon CloudWatch for this cluster.</p>
-            open_monitoring: <p>The settings for open monitoring.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            current_version (str, optional): <p>The version of the MSK cluster to update. Cluster versions aren't simple numbers. You can describe an MSK cluster to find its version. When this update operation is successful, it generates a new cluster version.</p>
+            enhanced_monitoring (capo_kafka.types.enhanced_monitoring.EnhancedMonitoring, optional): <p>Specifies which Apache Kafka metrics Amazon MSK gathers and sends to Amazon CloudWatch for this cluster.</p>
+            open_monitoring (capo_kafka.types.open_monitoring_info.OpenMonitoringInfo, optional): <p>The settings for open monitoring.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4878,9 +4878,9 @@ class AsyncKafkaClient:
         """<p>Use this resource to update the intelligent rebalancing status of an Amazon MSK Provisioned cluster with Express brokers.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            current_version: <p>The current version of the cluster.</p>
-            rebalancing: <p>Specifies if intelligent rebalancing should be turned on for your cluster. The default intelligent rebalancing status is ACTIVE for all new MSK Provisioned clusters that you create with Express brokers.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            current_version (str, optional): <p>The current version of the cluster.</p>
+            rebalancing (capo_kafka.types.rebalancing.Rebalancing, optional): <p>Specifies if intelligent rebalancing should be turned on for your cluster. The default intelligent rebalancing status is ACTIVE for all new MSK Provisioned clusters that you create with Express brokers.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -4948,15 +4948,15 @@ class AsyncKafkaClient:
         """<p>Updates replication info of a replicator.</p>
 
         Args:
-            consumer_group_replication: <p>Updated consumer group replication information.</p>
-            current_version: <p>Current replicator version.</p>
-            replicator_arn: <p>The Amazon Resource Name (ARN) of the replicator to be updated.</p>
-            source_kafka_cluster_arn: <p>The ARN of the source Kafka cluster.</p>
-            source_kafka_cluster_id: <p>The ID of the source Kafka cluster.</p>
-            target_kafka_cluster_arn: <p>The ARN of the target Kafka cluster.</p>
-            target_kafka_cluster_id: <p>The ID of the target Kafka cluster.</p>
-            topic_replication: <p>Updated topic replication information.</p>
-            log_delivery: <p>Configuration for delivering replicator logs to customer destinations.</p>
+            consumer_group_replication (capo_kafka.types.consumer_group_replication_update.ConsumerGroupReplicationUpdate, optional): <p>Updated consumer group replication information.</p>
+            current_version (str, optional): <p>Current replicator version.</p>
+            replicator_arn (str): <p>The Amazon Resource Name (ARN) of the replicator to be updated.</p>
+            source_kafka_cluster_arn (str, optional): <p>The ARN of the source Kafka cluster.</p>
+            source_kafka_cluster_id (str, optional): <p>The ID of the source Kafka cluster.</p>
+            target_kafka_cluster_arn (str, optional): <p>The ARN of the target Kafka cluster.</p>
+            target_kafka_cluster_id (str, optional): <p>The ID of the target Kafka cluster.</p>
+            topic_replication (capo_kafka.types.topic_replication_update.TopicReplicationUpdate, optional): <p>Updated topic replication information.</p>
+            log_delivery (capo_kafka.types.log_delivery.LogDelivery, optional): <p>Configuration for delivering replicator logs to customer destinations.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -5031,10 +5031,10 @@ class AsyncKafkaClient:
         """<p>Updates the security settings for the cluster. You can use this operation to specify encryption and authentication on existing clusters.</p>
 
         Args:
-            client_authentication: <p>Includes all client authentication related information.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            current_version: <p>The version of the MSK cluster to update. Cluster versions aren't simple numbers. You can describe an MSK cluster to find its version. When this update operation is successful, it generates a new cluster version.</p>
-            encryption_info: <p>Includes all encryption-related information.</p>
+            client_authentication (capo_kafka.types.client_authentication.ClientAuthentication, optional): <p>Includes all client authentication related information.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            current_version (str, optional): <p>The version of the MSK cluster to update. Cluster versions aren't simple numbers. You can describe an MSK cluster to find its version. When this update operation is successful, it generates a new cluster version.</p>
+            encryption_info (capo_kafka.types.encryption_info.EncryptionInfo, optional): <p>Includes all encryption-related information.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -5098,11 +5098,11 @@ class AsyncKafkaClient:
         """Updates cluster broker volume size (or) sets cluster storage mode to TIERED.
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
-            current_version: <p>The version of cluster to update from. A successful operation will then generate a new version.</p>
-            provisioned_throughput: <p>EBS volume provisioned throughput information.</p>
-            storage_mode: <p>Controls storage mode for supported storage tiers.</p>
-            volume_size_gb: <p>size of the EBS volume to update.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster to be updated.</p>
+            current_version (str, optional): <p>The version of cluster to update from. A successful operation will then generate a new version.</p>
+            provisioned_throughput (capo_kafka.types.provisioned_throughput.ProvisionedThroughput, optional): <p>EBS volume provisioned throughput information.</p>
+            storage_mode (capo_kafka.types.storage_mode.StorageMode, optional): <p>Controls storage mode for supported storage tiers.</p>
+            volume_size_gb (int, optional): <p>size of the EBS volume to update.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -5165,10 +5165,10 @@ class AsyncKafkaClient:
         """<p>Updates the configuration of the specified topic.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
-            topic_name: <p>The name of the topic to update configuration for.</p>
-            configs: <p>The new topic configurations encoded as a Base64 string.</p>
-            partition_count: <p>The new total number of partitions for the topic.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
+            topic_name (str): <p>The name of the topic to update configuration for.</p>
+            configs (str, optional): <p>The new topic configurations encoded as a Base64 string.</p>
+            partition_count (int, optional): <p>The new total number of partitions for the topic.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>

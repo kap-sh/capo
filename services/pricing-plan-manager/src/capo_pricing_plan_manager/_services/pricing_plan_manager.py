@@ -178,9 +178,9 @@ class PricingPlanManagerClient:
         """<p>Approves a subscription that is in <code>PENDING_APPROVAL</code> status, activating it and starting billing.</p> <note> <p>This operation requires the current <code>ETag</code> value for concurrency control. Retrieve it from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p> </note>
 
         Args:
-            arn: <p>The ARN of the subscription to approve.</p>
-            if_match: <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response. This ensures you are approving the expected version of the subscription.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
+            arn (str): <p>The ARN of the subscription to approve.</p>
+            if_match (str): <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response. This ensures you are approving the expected version of the subscription.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -244,10 +244,10 @@ class PricingPlanManagerClient:
         """<p>Adds one or more resources to an existing subscription. The subscription must be in an active state that is not pending other changes.</p> <note> <p>For subscriptions in the CloudFront plan family, the associated resources must include exactly one Amazon CloudFront distribution and one WAF web ACL. You can also include other supported resources, such as Amazon Route 53 hosted zones, and CloudFront KeyValueStores.</p> </note>
 
         Args:
-            arn: <p>The ARN of the subscription to add resources to.</p>
-            resource_arns: <p>The ARNs of the resources to add to the subscription.</p>
-            if_match: <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
+            arn (str): <p>The ARN of the subscription to add resources to.</p>
+            resource_arns (list[str]): <p>The ARNs of the resources to add to the subscription.</p>
+            if_match (str): <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -311,9 +311,9 @@ class PricingPlanManagerClient:
         """<p>Cancels a flat-rate pricing subscription.</p> <note> <p>For active subscriptions, the cancellation is scheduled to take effect at the end of the current billing period. The subscription remains active until that date. To revert a pending cancellation, use <code>CancelSubscriptionChange</code>.</p> <p>For subscriptions in <code>PENDING_APPROVAL</code> status, the subscription is deleted immediately without scheduling.</p> </note>
 
         Args:
-            arn: <p>The ARN of the subscription to cancel.</p>
-            if_match: <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
+            arn (str): <p>The ARN of the subscription to cancel.</p>
+            if_match (str): <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -376,9 +376,9 @@ class PricingPlanManagerClient:
         """<p>Cancels a pending scheduled change on a subscription, such as a pending downgrade or cancellation. The subscription returns to its state before the change was scheduled.</p> <note> <p>You cannot cancel a scheduled change close to its effective date. If the change is within the processing window, this operation returns an error.</p> </note>
 
         Args:
-            arn: <p>The ARN of the subscription whose pending change you want to cancel.</p>
-            if_match: <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
+            arn (str): <p>The ARN of the subscription whose pending change you want to cancel.</p>
+            if_match (str): <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -446,12 +446,12 @@ class PricingPlanManagerClient:
         """<p>Creates a flat-rate pricing subscription for the specified resources.</p> <note> <p>When <code>approvalMode</code> is set to <code>MANUAL</code>, paid-tier subscriptions are created in <code>PENDING_APPROVAL</code> status and require a separate <code>ApprovePaidSubscription</code> call before billing starts. Free-tier subscriptions are always activated immediately regardless of approval mode.</p> <p>When <code>approvalMode</code> is set to <code>IMMEDIATE</code> or is not specified, the subscription is activated immediately.</p> </note>
 
         Args:
-            plan_family: <p>The pricing plan family to subscribe to, such as <code>CloudFront</code>.</p>
-            plan_tier: <p>The tier level for the subscription, such as <code>FREE</code>, <code>PRO</code>, <code>BUSINESS</code>, or <code>PREMIUM</code>.</p>
-            usage_level: <p>The usage level within the plan tier. Specify <code>DEFAULT</code> for the base configuration, or a higher level if your plan tier supports it.</p>
-            resource_arns: <p>The ARNs of the resources to include in the subscription. Specify one or more supported resources.</p> <note> <p>For subscriptions in the CloudFront plan family, the resources must include exactly one Amazon CloudFront distribution and exactly one WAF web ACL. You can also include other supported resources, such as Amazon Route 53 hosted zones and CloudFront KeyValueStores.</p> </note>
-            approval_mode: <p>Determines whether the subscription requires explicit approval before billing starts. Set to <code>MANUAL</code> to require a separate <code>ApprovePaidSubscription</code> call, or <code>IMMEDIATE</code> to activate the subscription right away. For paid tier plans, this defaults to <code>MANUAL</code> if not specified. For the <code>FREE</code> plan tier, only <code>IMMEDIATE</code> is supported, and it is the default.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is handled only once. If you send the same request with the same client token, the API returns the original response without creating a duplicate subscription.</p>
+            plan_family (str): <p>The pricing plan family to subscribe to, such as <code>CloudFront</code>.</p>
+            plan_tier (str): <p>The tier level for the subscription, such as <code>FREE</code>, <code>PRO</code>, <code>BUSINESS</code>, or <code>PREMIUM</code>.</p>
+            usage_level (str, optional): <p>The usage level within the plan tier. Specify <code>DEFAULT</code> for the base configuration, or a higher level if your plan tier supports it.</p>
+            resource_arns (list[str]): <p>The ARNs of the resources to include in the subscription. Specify one or more supported resources.</p> <note> <p>For subscriptions in the CloudFront plan family, the resources must include exactly one Amazon CloudFront distribution and exactly one WAF web ACL. You can also include other supported resources, such as Amazon Route 53 hosted zones and CloudFront KeyValueStores.</p> </note>
+            approval_mode (capo_pricing_plan_manager.types.approval_mode.ApprovalMode, optional): <p>Determines whether the subscription requires explicit approval before billing starts. Set to <code>MANUAL</code> to require a separate <code>ApprovePaidSubscription</code> call, or <code>IMMEDIATE</code> to activate the subscription right away. For paid tier plans, this defaults to <code>MANUAL</code> if not specified. For the <code>FREE</code> plan tier, only <code>IMMEDIATE</code> is supported, and it is the default.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is handled only once. If you send the same request with the same client token, the API returns the original response without creating a duplicate subscription.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -524,10 +524,10 @@ class PricingPlanManagerClient:
         """<p>Removes one or more resources from an existing subscription.</p> <note> <p>For subscriptions in the CloudFront plan family, the associated resources must always include exactly one Amazon CloudFront distribution and exactly one WAF web ACL. You cannot remove these required resources.</p> </note>
 
         Args:
-            arn: <p>The ARN of the subscription to remove resources from.</p>
-            resource_arns: <p>The ARNs of the resources to remove from the subscription. For subscriptions in the CloudFront plan family, you cannot remove the required CloudFront distribution or WAF web ACL.</p>
-            if_match: <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
+            arn (str): <p>The ARN of the subscription to remove resources from.</p>
+            resource_arns (list[str]): <p>The ARNs of the resources to remove from the subscription. For subscriptions in the CloudFront plan family, you cannot remove the required CloudFront distribution or WAF web ACL.</p>
+            if_match (str): <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -589,7 +589,7 @@ class PricingPlanManagerClient:
         """<p>Returns the details of a flat-rate pricing subscription, including its current status, associated resources, and any pending scheduled changes.</p>
 
         Args:
-            arn: <p>The ARN of the subscription to retrieve.</p>
+            arn (str): <p>The ARN of the subscription to retrieve.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -643,7 +643,7 @@ class PricingPlanManagerClient:
         """<p>Returns a summary of all flat-rate pricing subscriptions in the calling account.</p>
 
         Args:
-            next_token: <p>A token from a previous <code>ListSubscriptions</code> response. If the response included a <code>nextToken</code>, there are more results available. Pass this value to retrieve the next page of results.</p>
+            next_token (str, optional): <p>A token from a previous <code>ListSubscriptions</code> response. If the response included a <code>nextToken</code>, there are more results available. Pass this value to retrieve the next page of results.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>
@@ -723,11 +723,11 @@ class PricingPlanManagerClient:
         """<p>Changes the plan tier of an existing subscription.</p> <note> <p>Upgrades take effect immediately. Downgrades are scheduled and the current tier remains unchanged until the end of the billing cycle (calendar month). You cannot update a subscription while a scheduled change is pending. To make a new change, first cancel the pending change using <code>CancelSubscriptionChange</code>.</p> <p>This operation replaces the plan tier value. If you omit the optional <code>usageLevel</code> field, it is reset to the default.</p> </note>
 
         Args:
-            arn: <p>The ARN of the subscription to update.</p>
-            plan_tier: <p>The new tier level for the subscription.</p>
-            usage_level: <p>The usage level within the plan tier. Specify <code>DEFAULT</code> for the base configuration. If omitted, the usage level is reset to the default.</p>
-            if_match: <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response. This ensures you are updating the expected version of the subscription.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
+            arn (str): <p>The ARN of the subscription to update.</p>
+            plan_tier (str): <p>The new tier level for the subscription.</p>
+            usage_level (str, optional): <p>The usage level within the plan tier. Specify <code>DEFAULT</code> for the base configuration. If omitted, the usage level is reset to the default.</p>
+            if_match (str): <p>The <code>ETag</code> value from a previous <code>GetSubscription</code> or <code>ListSubscriptions</code> response. This ensures you are updating the expected version of the subscription.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the request is handled only once.</p>
 
         Raises:
             capo_pricing_plan_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required permissions to perform this operation. Verify that your IAM policy grants access to this action.</p>

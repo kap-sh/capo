@@ -57,9 +57,9 @@ class IngestionJobResource:
         """<p>Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job you want to get information on.</p>
-            data_source_id: <p>The unique identifier of the data source for the data ingestion job you want to get information on.</p>
-            ingestion_job_id: <p>The unique identifier of the data ingestion job you want to get information on.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job you want to get information on.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the data ingestion job you want to get information on.</p>
+            ingestion_job_id (str): <p>The unique identifier of the data ingestion job you want to get information on.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -119,12 +119,12 @@ class IngestionJobResource:
         """<p>Lists the data ingestion jobs for a data source. The list also includes information about each job.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the list of data ingestion jobs.</p>
-            data_source_id: <p>The unique identifier of the data source for the list of data ingestion jobs.</p>
-            filters: <p>Contains information about the filters for filtering the data.</p>
-            sort_by: <p>Contains details about how to sort the data.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the list of data ingestion jobs.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the list of data ingestion jobs.</p>
+            filters (list[capo_bedrock_agent.types.ingestion_job_filter.IngestionJobFilter], optional): <p>Contains information about the filters for filtering the data.</p>
+            sort_by (capo_bedrock_agent.types.ingestion_job_sort_by.IngestionJobSortBy, optional): <p>Contains details about how to sort the data.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -189,10 +189,10 @@ class IngestionJobResource:
         """<p>Begins a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job.</p>
-            data_source_id: <p>The unique identifier of the data source you want to ingest into your knowledge base.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the data ingestion job.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job.</p>
+            data_source_id (str): <p>The unique identifier of the data source you want to ingest into your knowledge base.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the data ingestion job.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -253,9 +253,9 @@ class IngestionJobResource:
         """<p>Stops a currently running data ingestion job. You can send a <code>StartIngestionJob</code> request again to ingest the rest of your data when you are ready.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job you want to stop.</p>
-            data_source_id: <p>The unique identifier of the data source for the data ingestion job you want to stop.</p>
-            ingestion_job_id: <p>The unique identifier of the data ingestion job you want to stop.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job you want to stop.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the data ingestion job you want to stop.</p>
+            ingestion_job_id (str): <p>The unique identifier of the data ingestion job you want to stop.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -314,9 +314,9 @@ class AsyncIngestionJobResource:
         """<p>Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job you want to get information on.</p>
-            data_source_id: <p>The unique identifier of the data source for the data ingestion job you want to get information on.</p>
-            ingestion_job_id: <p>The unique identifier of the data ingestion job you want to get information on.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job you want to get information on.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the data ingestion job you want to get information on.</p>
+            ingestion_job_id (str): <p>The unique identifier of the data ingestion job you want to get information on.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -377,12 +377,12 @@ class AsyncIngestionJobResource:
         """<p>Lists the data ingestion jobs for a data source. The list also includes information about each job.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the list of data ingestion jobs.</p>
-            data_source_id: <p>The unique identifier of the data source for the list of data ingestion jobs.</p>
-            filters: <p>Contains information about the filters for filtering the data.</p>
-            sort_by: <p>Contains details about how to sort the data.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the list of data ingestion jobs.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the list of data ingestion jobs.</p>
+            filters (list[capo_bedrock_agent.types.ingestion_job_filter.IngestionJobFilter], optional): <p>Contains information about the filters for filtering the data.</p>
+            sort_by (capo_bedrock_agent.types.ingestion_job_sort_by.IngestionJobSortBy, optional): <p>Contains details about how to sort the data.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -448,10 +448,10 @@ class AsyncIngestionJobResource:
         """<p>Begins a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job.</p>
-            data_source_id: <p>The unique identifier of the data source you want to ingest into your knowledge base.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the data ingestion job.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job.</p>
+            data_source_id (str): <p>The unique identifier of the data source you want to ingest into your knowledge base.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the data ingestion job.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -513,9 +513,9 @@ class AsyncIngestionJobResource:
         """<p>Stops a currently running data ingestion job. You can send a <code>StartIngestionJob</code> request again to ingest the rest of your data when you are ready.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job you want to stop.</p>
-            data_source_id: <p>The unique identifier of the data source for the data ingestion job you want to stop.</p>
-            ingestion_job_id: <p>The unique identifier of the data ingestion job you want to stop.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job you want to stop.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the data ingestion job you want to stop.</p>
+            ingestion_job_id (str): <p>The unique identifier of the data ingestion job you want to stop.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

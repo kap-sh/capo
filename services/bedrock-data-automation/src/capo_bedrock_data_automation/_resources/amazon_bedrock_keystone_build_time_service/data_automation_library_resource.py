@@ -135,7 +135,7 @@ class DataAutomationLibraryResource:
         """Gets an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -200,7 +200,7 @@ class DataAutomationLibraryResource:
         """Updates an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -265,7 +265,7 @@ class DataAutomationLibraryResource:
         """Deletes an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -466,7 +466,7 @@ class AsyncDataAutomationLibraryResource:
         """Gets an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -532,7 +532,7 @@ class AsyncDataAutomationLibraryResource:
         """Updates an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -598,7 +598,7 @@ class AsyncDataAutomationLibraryResource:
         """Deletes an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions

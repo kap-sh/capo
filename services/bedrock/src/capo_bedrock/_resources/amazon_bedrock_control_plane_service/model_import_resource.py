@@ -78,15 +78,15 @@ class ModelImportResource:
         """<p>Creates a model import job to import model that you have customized in other environments, such as Amazon SageMaker. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> </p>
 
         Args:
-            job_name: <p>The name of the import job.</p>
-            imported_model_name: <p>The name of the imported model.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the model import job.</p>
-            model_data_source: <p>The data source for the imported model.</p>
-            job_tags: <p>Tags to attach to this import job. </p>
-            imported_model_tags: <p>Tags to attach to the imported model.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            vpc_config: <p>VPC configuration parameters for the private Virtual Private Cloud (VPC) that contains the resources you are using for the import job.</p>
-            imported_model_kms_key_id: <p>The imported model is encrypted at rest using this key.</p>
+            job_name (str): <p>The name of the import job.</p>
+            imported_model_name (str): <p>The name of the imported model.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the model import job.</p>
+            model_data_source (capo_bedrock.types.model_data_source.ModelDataSource): <p>The data source for the imported model.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to this import job. </p>
+            imported_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the imported model.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>VPC configuration parameters for the private Virtual Private Cloud (VPC) that contains the resources you are using for the import job.</p>
+            imported_model_kms_key_id (str, optional): <p>The imported model is encrypted at rest using this key.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -153,7 +153,7 @@ class ModelImportResource:
         """<p>Deletes a custom model that you imported earlier. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>. </p>
 
         Args:
-            model_identifier: <p>Name of the imported model to delete.</p>
+            model_identifier (str): <p>Name of the imported model to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -203,7 +203,7 @@ class ModelImportResource:
         """<p>Gets properties associated with a customized model you imported. </p>
 
         Args:
-            model_identifier: <p>Name or Amazon Resource Name (ARN) of the imported model.</p>
+            model_identifier (str): <p>Name or Amazon Resource Name (ARN) of the imported model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -252,7 +252,7 @@ class ModelImportResource:
         """<p>Retrieves the properties associated with import model job, including the status of the job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>The identifier of the import job.</p>
+            job_identifier (str): <p>The identifier of the import job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -311,13 +311,13 @@ class ModelImportResource:
         """<p>Returns a list of models you've imported. You can filter the results to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_before: <p>Return imported models that created before the specified time.</p>
-            creation_time_after: <p>Return imported models that were created after the specified time.</p>
-            name_contains: <p>Return imported models only if the model name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of imported models.</p>
-            sort_order: <p>Specifies whetehr to sort the results in ascending or descending order.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return imported models that created before the specified time.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return imported models that were created after the specified time.</p>
+            name_contains (str, optional): <p>Return imported models only if the model name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_models_by.SortModelsBy, optional): <p>The field to sort by in the returned list of imported models.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whetehr to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -390,14 +390,14 @@ class ModelImportResource:
         """<p>Returns a list of import jobs you've submitted. You can filter the results to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Return import jobs that were created after the specified time.</p>
-            creation_time_before: <p>Return import jobs that were created before the specified time.</p>
-            status_equals: <p>Return imported jobs with the specified status.</p>
-            name_contains: <p>Return imported jobs only if the job name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of imported jobs.</p>
-            sort_order: <p>Specifies whether to sort the results in ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return import jobs that were created after the specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return import jobs that were created before the specified time.</p>
+            status_equals (capo_bedrock.types.model_import_job_status.ModelImportJobStatus, optional): <p>Return imported jobs with the specified status.</p>
+            name_contains (str, optional): <p>Return imported jobs only if the job name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of imported jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -476,15 +476,15 @@ class AsyncModelImportResource:
         """<p>Creates a model import job to import model that you have customized in other environments, such as Amazon SageMaker. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> </p>
 
         Args:
-            job_name: <p>The name of the import job.</p>
-            imported_model_name: <p>The name of the imported model.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the model import job.</p>
-            model_data_source: <p>The data source for the imported model.</p>
-            job_tags: <p>Tags to attach to this import job. </p>
-            imported_model_tags: <p>Tags to attach to the imported model.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            vpc_config: <p>VPC configuration parameters for the private Virtual Private Cloud (VPC) that contains the resources you are using for the import job.</p>
-            imported_model_kms_key_id: <p>The imported model is encrypted at rest using this key.</p>
+            job_name (str): <p>The name of the import job.</p>
+            imported_model_name (str): <p>The name of the imported model.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the model import job.</p>
+            model_data_source (capo_bedrock.types.model_data_source.ModelDataSource): <p>The data source for the imported model.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to this import job. </p>
+            imported_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the imported model.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>VPC configuration parameters for the private Virtual Private Cloud (VPC) that contains the resources you are using for the import job.</p>
+            imported_model_kms_key_id (str, optional): <p>The imported model is encrypted at rest using this key.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -552,7 +552,7 @@ class AsyncModelImportResource:
         """<p>Deletes a custom model that you imported earlier. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>. </p>
 
         Args:
-            model_identifier: <p>Name of the imported model to delete.</p>
+            model_identifier (str): <p>Name of the imported model to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -603,7 +603,7 @@ class AsyncModelImportResource:
         """<p>Gets properties associated with a customized model you imported. </p>
 
         Args:
-            model_identifier: <p>Name or Amazon Resource Name (ARN) of the imported model.</p>
+            model_identifier (str): <p>Name or Amazon Resource Name (ARN) of the imported model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -653,7 +653,7 @@ class AsyncModelImportResource:
         """<p>Retrieves the properties associated with import model job, including the status of the job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>The identifier of the import job.</p>
+            job_identifier (str): <p>The identifier of the import job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -713,13 +713,13 @@ class AsyncModelImportResource:
         """<p>Returns a list of models you've imported. You can filter the results to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_before: <p>Return imported models that created before the specified time.</p>
-            creation_time_after: <p>Return imported models that were created after the specified time.</p>
-            name_contains: <p>Return imported models only if the model name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of imported models.</p>
-            sort_order: <p>Specifies whetehr to sort the results in ascending or descending order.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return imported models that created before the specified time.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return imported models that were created after the specified time.</p>
+            name_contains (str, optional): <p>Return imported models only if the model name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_models_by.SortModelsBy, optional): <p>The field to sort by in the returned list of imported models.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whetehr to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -793,14 +793,14 @@ class AsyncModelImportResource:
         """<p>Returns a list of import jobs you've submitted. You can filter the results to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Return import jobs that were created after the specified time.</p>
-            creation_time_before: <p>Return import jobs that were created before the specified time.</p>
-            status_equals: <p>Return imported jobs with the specified status.</p>
-            name_contains: <p>Return imported jobs only if the job name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of imported jobs.</p>
-            sort_order: <p>Specifies whether to sort the results in ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return import jobs that were created after the specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return import jobs that were created before the specified time.</p>
+            status_equals (capo_bedrock.types.model_import_job_status.ModelImportJobStatus, optional): <p>Return imported jobs with the specified status.</p>
+            name_contains (str, optional): <p>Return imported jobs only if the job name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of imported jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

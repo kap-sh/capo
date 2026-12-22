@@ -58,8 +58,8 @@ class AgreementAcceptanceResource:
         """<p>Accepts an agreement for your account. An account has at most one agreement acceptance for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance to accept again. If AWS revoked your acceptance, you can't create a new one.</p>
 
         Args:
-            agreement_name: <p>The name of the agreement to accept.</p>
-            tags: <p>An array of key and value pair tags that you associate with the agreement acceptance.</p>
+            agreement_name (str): <p>The name of the agreement to accept.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that you associate with the agreement acceptance.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -122,8 +122,8 @@ class AgreementAcceptanceResource:
         """<p>Retrieves an agreement acceptance.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
-            include_agreement: <p>Specifies whether to include the agreement, with a presigned URL for its document, in the response. The default is false.</p>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            include_agreement (bool, optional): <p>Specifies whether to include the agreement, with a presigned URL for its document, in the response. The default is false.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -190,9 +190,9 @@ class AgreementAcceptanceResource:
         """<p>Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the latest version of the agreement. You can't update an agreement acceptance while its status is REVOKED.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
-            acceptance_status: <p>The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You can't specify REVOKED, because only AWS revokes agreement acceptances. To change the status from WITHDRAWN to ACCEPTED, you must also specify acceptedAgreementVersion.</p>
-            accepted_agreement_version: <p>The version of the agreement to accept. It must be the latest version of the agreement. Don't specify it together with an acceptanceStatus of WITHDRAWN.</p>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            acceptance_status (capo_endusermessaging.types.acceptance_status.AcceptanceStatus, optional): <p>The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You can't specify REVOKED, because only AWS revokes agreement acceptances. To change the status from WITHDRAWN to ACCEPTED, you must also specify acceptedAgreementVersion.</p>
+            accepted_agreement_version (str, optional): <p>The version of the agreement to accept. It must be the latest version of the agreement. Don't specify it together with an acceptanceStatus of WITHDRAWN.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -256,7 +256,7 @@ class AgreementAcceptanceResource:
         """<p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -309,9 +309,9 @@ class AgreementAcceptanceResource:
         """<p>Retrieves a paginated list of the agreement acceptances in your account. The response doesn't include the agreements. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and acceptanceStatus names.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
-            next_token: <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
-            filters: <p>The filters to apply to the list. The supported filter names are agreementName and acceptanceStatus.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
+            filters (list[capo_endusermessaging.types.filter.Filter], optional): <p>The filters to apply to the list. The supported filter names are agreementName and acceptanceStatus.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -379,8 +379,8 @@ class AsyncAgreementAcceptanceResource:
         """<p>Accepts an agreement for your account. An account has at most one agreement acceptance for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance to accept again. If AWS revoked your acceptance, you can't create a new one.</p>
 
         Args:
-            agreement_name: <p>The name of the agreement to accept.</p>
-            tags: <p>An array of key and value pair tags that you associate with the agreement acceptance.</p>
+            agreement_name (str): <p>The name of the agreement to accept.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that you associate with the agreement acceptance.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -444,8 +444,8 @@ class AsyncAgreementAcceptanceResource:
         """<p>Retrieves an agreement acceptance.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
-            include_agreement: <p>Specifies whether to include the agreement, with a presigned URL for its document, in the response. The default is false.</p>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            include_agreement (bool, optional): <p>Specifies whether to include the agreement, with a presigned URL for its document, in the response. The default is false.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -513,9 +513,9 @@ class AsyncAgreementAcceptanceResource:
         """<p>Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the latest version of the agreement. You can't update an agreement acceptance while its status is REVOKED.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
-            acceptance_status: <p>The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You can't specify REVOKED, because only AWS revokes agreement acceptances. To change the status from WITHDRAWN to ACCEPTED, you must also specify acceptedAgreementVersion.</p>
-            accepted_agreement_version: <p>The version of the agreement to accept. It must be the latest version of the agreement. Don't specify it together with an acceptanceStatus of WITHDRAWN.</p>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            acceptance_status (capo_endusermessaging.types.acceptance_status.AcceptanceStatus, optional): <p>The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You can't specify REVOKED, because only AWS revokes agreement acceptances. To change the status from WITHDRAWN to ACCEPTED, you must also specify acceptedAgreementVersion.</p>
+            accepted_agreement_version (str, optional): <p>The version of the agreement to accept. It must be the latest version of the agreement. Don't specify it together with an acceptanceStatus of WITHDRAWN.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -580,7 +580,7 @@ class AsyncAgreementAcceptanceResource:
         """<p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p>
 
         Args:
-            acceptance_id: <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
+            acceptance_id (str): <p>The unique identifier of the agreement acceptance. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -634,9 +634,9 @@ class AsyncAgreementAcceptanceResource:
         """<p>Retrieves a paginated list of the agreement acceptances in your account. The response doesn't include the agreements. Use the nextToken parameter to retrieve additional results. You can filter by the agreementName and acceptanceStatus names.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
-            next_token: <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
-            filters: <p>The filters to apply to the list. The supported filter names are agreementName and acceptanceStatus.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each page. The default and the maximum are 100.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. Specify the nextToken value that a previous response returned.</p>
+            filters (list[capo_endusermessaging.types.filter.Filter], optional): <p>The filters to apply to the list. The supported filter names are agreementName and acceptanceStatus.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -307,11 +307,11 @@ class TextractClient:
         """<p>Analyzes an input document for relationships between detected items. </p> <p>The types of information returned are as follows: </p> <ul> <li> <p>Form data (key-value pairs). The related information is returned in two <a>Block</a> objects, each of type <code>KEY_VALUE_SET</code>: a KEY <code>Block</code> object and a VALUE <code>Block</code> object. For example, <i>Name: Ana Silva Carolina</i> contains a key and value. <i>Name:</i> is the key. <i>Ana Silva Carolina</i> is the value.</p> </li> <li> <p>Table and table cell data. A TABLE <code>Block</code> object contains information about a detected table. A CELL <code>Block</code> object is returned for each cell in a table.</p> </li> <li> <p>Lines and words of text. A LINE <code>Block</code> object contains one or more WORD <code>Block</code> objects. All lines and words that are detected in the document are returned (including text that doesn't have a relationship with the value of <code>FeatureTypes</code>). </p> </li> <li> <p>Signatures. A SIGNATURE <code>Block</code> object contains the location information of a signature in a document. If used in conjunction with forms or tables, a signature can be given a Key-Value pairing or be detected in the cell of a table.</p> </li> <li> <p>Query. A QUERY Block object contains the query text, alias and link to the associated Query results block object.</p> </li> <li> <p>Query Result. A QUERY_RESULT Block object contains the answer to the query and an ID that connects it to the query asked. This Block also contains a confidence score.</p> </li> </ul> <p>Selection elements such as check boxes and option buttons (radio buttons) can be detected in form data and in tables. A SELECTION_ELEMENT <code>Block</code> object contains information about a selection element, including the selection status.</p> <p>You can choose which type of analysis to perform by specifying the <code>FeatureTypes</code> list. </p> <p>The output is returned in a list of <code>Block</code> objects.</p> <p> <code>AnalyzeDocument</code> is a synchronous operation. To analyze documents asynchronously, use <a>StartDocumentAnalysis</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-analyzing.html">Document Text Analysis</a>.</p>
 
         Args:
-            document: <p>The input document as base64-encoded bytes or an Amazon S3 object. If you use the AWS CLI to call Amazon Textract operations, you can't pass image bytes. The document must be an image in JPEG, PNG, PDF, or TIFF format.</p> <p>If you're using an AWS SDK to call Amazon Textract, you might not need to base64-encode image bytes that are passed using the <code>Bytes</code> field. </p>
-            feature_types: <p>A list of the types of analysis to perform. Add TABLES to the list to return information about the tables that are detected in the input document. Add FORMS to return detected form data. Add SIGNATURES to return the locations of detected signatures. Add LAYOUT to the list to return information about the layout of the document. All lines and words detected in the document are included in the response (including text that isn't related to the value of <code>FeatureTypes</code>). </p>
-            human_loop_config: <p>Sets the configuration for the human in the loop workflow for analyzing documents.</p> <note> <p>Amazon Textract uses Amazon Augmented AI (A2I) to run the human review workflows that you specify in <code>HumanLoopConfig</code>. A2I entered maintenance mode in July 2026 and no longer accepts new customers. If your account is not an existing A2I customer, requests fail with an <code>InvalidParameterException</code>. For more information, see <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/">AWS service availability</a>. If you're an existing A2I customer but receive this error, contact AWS Support and request assistance from the A2I team.</p> </note>
-            queries_config: <p>Contains Queries and the alias for those Queries, as determined by the input. </p>
-            adapters_config: <p>Specifies the adapter to be used when analyzing a document.</p>
+            document (capo_textract.types.document.Document): <p>The input document as base64-encoded bytes or an Amazon S3 object. If you use the AWS CLI to call Amazon Textract operations, you can't pass image bytes. The document must be an image in JPEG, PNG, PDF, or TIFF format.</p> <p>If you're using an AWS SDK to call Amazon Textract, you might not need to base64-encode image bytes that are passed using the <code>Bytes</code> field. </p>
+            feature_types (list[capo_textract.types.feature_type.FeatureType]): <p>A list of the types of analysis to perform. Add TABLES to the list to return information about the tables that are detected in the input document. Add FORMS to return detected form data. Add SIGNATURES to return the locations of detected signatures. Add LAYOUT to the list to return information about the layout of the document. All lines and words detected in the document are included in the response (including text that isn't related to the value of <code>FeatureTypes</code>). </p>
+            human_loop_config (capo_textract.types.human_loop_config.HumanLoopConfig, optional): <p>Sets the configuration for the human in the loop workflow for analyzing documents.</p> <note> <p>Amazon Textract uses Amazon Augmented AI (A2I) to run the human review workflows that you specify in <code>HumanLoopConfig</code>. A2I entered maintenance mode in July 2026 and no longer accepts new customers. If your account is not an existing A2I customer, requests fail with an <code>InvalidParameterException</code>. For more information, see <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/">AWS service availability</a>. If you're an existing A2I customer but receive this error, contact AWS Support and request assistance from the A2I team.</p> </note>
+            queries_config (capo_textract.types.queries_config.QueriesConfig, optional): <p>Contains Queries and the alias for those Queries, as determined by the input. </p>
+            adapters_config (capo_textract.types.adapters_config.AdaptersConfig, optional): <p>Specifies the adapter to be used when analyzing a document.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -444,7 +444,7 @@ class TextractClient:
         """<p>Analyzes identity documents for relevant information. This information is extracted and returned as <code>IdentityDocumentFields</code>, which records both the normalized field and value of the extracted text. Unlike other Amazon Textract operations, <code>AnalyzeID</code> doesn't return any Geometry data.</p>
 
         Args:
-            document_pages: <p>The document being passed to AnalyzeID.</p>
+            document_pages (list[capo_textract.types.document.Document]): <p>The document being passed to AnalyzeID.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -517,12 +517,12 @@ class TextractClient:
         """<p>Creates an adapter, which can be fine-tuned for enhanced performance on user provided documents. Takes an AdapterName and FeatureType. Currently the only supported feature type is <code>QUERIES</code>. You can also provide a Description, Tags, and a ClientRequestToken. You can choose whether or not the adapter should be AutoUpdated with the AutoUpdate argument. By default, AutoUpdate is set to DISABLED.</p>
 
         Args:
-            adapter_name: <p>The name to be assigned to the adapter being created.</p>
-            client_request_token: <p>Idempotent token is used to recognize the request. If the same token is used with multiple CreateAdapter requests, the same session is returned. This token is employed to avoid unintentionally creating the same session multiple times.</p>
-            description: <p>The description to be assigned to the adapter being created.</p>
-            feature_types: <p>The type of feature that the adapter is being trained on. Currrenly, supported feature types are: <code>QUERIES</code> </p>
-            auto_update: <p>Controls whether or not the adapter should automatically update.</p>
-            tags: <p>A list of tags to be added to the adapter.</p>
+            adapter_name (str): <p>The name to be assigned to the adapter being created.</p>
+            client_request_token (str, optional): <p>Idempotent token is used to recognize the request. If the same token is used with multiple CreateAdapter requests, the same session is returned. This token is employed to avoid unintentionally creating the same session multiple times.</p>
+            description (str, optional): <p>The description to be assigned to the adapter being created.</p>
+            feature_types (list[capo_textract.types.feature_type.FeatureType]): <p>The type of feature that the adapter is being trained on. Currrenly, supported feature types are: <code>QUERIES</code> </p>
+            auto_update (capo_textract.types.auto_update.AutoUpdate, optional): <p>Controls whether or not the adapter should automatically update.</p>
+            tags (dict[str, str], optional): <p>A list of tags to be added to the adapter.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -604,11 +604,11 @@ class TextractClient:
         """<p>Creates a new version of an adapter. Operates on a provided AdapterId and a specified dataset provided via the DatasetConfig argument. Requires that you specify an Amazon S3 bucket with the OutputConfig argument. You can provide an optional KMSKeyId, an optional ClientRequestToken, and optional tags.</p>
 
         Args:
-            adapter_id: <p>A string containing a unique ID for the adapter that will receive a new version.</p>
-            client_request_token: <p>Idempotent token is used to recognize the request. If the same token is used with multiple CreateAdapterVersion requests, the same session is returned. This token is employed to avoid unintentionally creating the same session multiple times.</p>
-            dataset_config: <p>Specifies a dataset used to train a new adapter version. Takes a ManifestS3Object as the value.</p>
-            kms_key_id: <p>The identifier for your AWS Key Management Service key (AWS KMS key). Used to encrypt your documents.</p>
-            tags: <p>A set of tags (key-value pairs) that you want to attach to the adapter version. </p>
+            adapter_id (str): <p>A string containing a unique ID for the adapter that will receive a new version.</p>
+            client_request_token (str, optional): <p>Idempotent token is used to recognize the request. If the same token is used with multiple CreateAdapterVersion requests, the same session is returned. This token is employed to avoid unintentionally creating the same session multiple times.</p>
+            dataset_config (capo_textract.types.adapter_version_dataset_config.AdapterVersionDatasetConfig): <p>Specifies a dataset used to train a new adapter version. Takes a ManifestS3Object as the value.</p>
+            kms_key_id (str, optional): <p>The identifier for your AWS Key Management Service key (AWS KMS key). Used to encrypt your documents.</p>
+            tags (dict[str, str], optional): <p>A set of tags (key-value pairs) that you want to attach to the adapter version. </p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -693,11 +693,11 @@ class TextractClient:
         """<p>Creates a blueprint that defines the schema Amazon Textract uses to extract structured data from a document during a document insights job. A blueprint describes the fields to extract and how to normalize them.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
-            blueprint_name: <p>A unique name for the blueprint.</p>
-            schema: <p>The schema of the blueprint, which defines the fields to extract and their expected structure.</p>
-            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the blueprint at rest.</p>
-            tags: <p>A set of tags (key-value pairs) to assign to the blueprint.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
+            blueprint_name (str): <p>A unique name for the blueprint.</p>
+            schema (str): <p>The schema of the blueprint, which defines the fields to extract and their expected structure.</p>
+            encryption_configuration (capo_textract.types.encryption_configuration.EncryptionConfiguration, optional): <p>The AWS KMS encryption configuration used to encrypt the blueprint at rest.</p>
+            tags (dict[str, str], optional): <p>A set of tags (key-value pairs) to assign to the blueprint.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -770,8 +770,8 @@ class TextractClient:
         """<p>Creates a new, immutable version of an existing blueprint so that projects can pin to a specific version.</p>
 
         Args:
-            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to create a new version of.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
+            blueprint_arn (str): <p>The Amazon Resource Name (ARN) of the blueprint to create a new version of.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -860,16 +860,16 @@ class TextractClient:
         """<p>Creates a project that groups the configuration used to run document insights jobs.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
-            project_name: <p>A unique name for the project.</p>
-            project_description: <p>A description of the project.</p>
-            extraction_configuration: <p>The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format.</p>
-            generative_configuration: <p>The configuration that controls generative capabilities such as summarization and figure captioning.</p>
-            custom_configuration: <p>The configuration that associates blueprints with the project for custom output extraction.</p>
-            splitter_configuration: <p>The configuration that controls whether multi-document packets are split into individual documents.</p>
-            sensitive_data_configuration: <p>The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII).</p>
-            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the project at rest. If you don't specify a value, Amazon Textract encrypts the project using an AWS owned key.</p>
-            tags: <p>A set of tags (key-value pairs) to assign to the project.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
+            project_name (str): <p>A unique name for the project.</p>
+            project_description (str, optional): <p>A description of the project.</p>
+            extraction_configuration (capo_textract.types.extraction_configuration.ExtractionConfiguration): <p>The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format.</p>
+            generative_configuration (capo_textract.types.generative_configuration.GenerativeConfiguration, optional): <p>The configuration that controls generative capabilities such as summarization and figure captioning.</p>
+            custom_configuration (capo_textract.types.custom_configuration.CustomConfiguration, optional): <p>The configuration that associates blueprints with the project for custom output extraction.</p>
+            splitter_configuration (capo_textract.types.splitter_configuration.SplitterConfiguration, optional): <p>The configuration that controls whether multi-document packets are split into individual documents.</p>
+            sensitive_data_configuration (capo_textract.types.sensitive_data_configuration.SensitiveDataConfiguration, optional): <p>The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII).</p>
+            encryption_configuration (capo_textract.types.encryption_configuration.EncryptionConfiguration, optional): <p>The AWS KMS encryption configuration used to encrypt the project at rest. If you don't specify a value, Amazon Textract encrypts the project using an AWS owned key.</p>
+            tags (dict[str, str], optional): <p>A set of tags (key-value pairs) to assign to the project.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -950,7 +950,7 @@ class TextractClient:
         """<p>Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the ID.</p>
 
         Args:
-            adapter_id: <p>A string containing a unique ID for the adapter to be deleted.</p>
+            adapter_id (str): <p>A string containing a unique ID for the adapter to be deleted.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1014,8 +1014,8 @@ class TextractClient:
         """<p>Deletes an Amazon Textract adapter version. Requires that you specify both an AdapterId and a AdapterVersion. Deletes the adapter version specified by the AdapterId and the AdapterVersion.</p>
 
         Args:
-            adapter_id: <p>A string containing a unique ID for the adapter version that will be deleted.</p>
-            adapter_version: <p>Specifies the adapter version to be deleted.</p>
+            adapter_id (str): <p>A string containing a unique ID for the adapter version that will be deleted.</p>
+            adapter_version (str): <p>Specifies the adapter version to be deleted.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1082,8 +1082,8 @@ class TextractClient:
         """<p>Deletes a blueprint, or a specific version of a blueprint.</p>
 
         Args:
-            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to delete.</p>
-            blueprint_version: <p>The version of the blueprint to delete. If omitted, the entire blueprint and all of its versions are deleted.</p>
+            blueprint_arn (str): <p>The Amazon Resource Name (ARN) of the blueprint to delete.</p>
+            blueprint_version (str, optional): <p>The version of the blueprint to delete. If omitted, the entire blueprint and all of its versions are deleted.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1147,7 +1147,7 @@ class TextractClient:
         """<p>Deletes a project.</p>
 
         Args:
-            project_arn: <p>The Amazon Resource Name (ARN) of the project to delete.</p>
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project to delete.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1208,7 +1208,7 @@ class TextractClient:
         """<p>Detects text in the input document. Amazon Textract can detect lines of text and the words that make up a line of text. The input document must be in one of the following image formats: JPEG, PNG, PDF, or TIFF. <code>DetectDocumentText</code> returns the detected text in an array of <a>Block</a> objects. </p> <p>Each document page has as an associated <code>Block</code> of type PAGE. Each PAGE <code>Block</code> object is the parent of LINE <code>Block</code> objects that represent the lines of detected text on a page. A LINE <code>Block</code> object is a parent for each word that makes up the line. Words are represented by <code>Block</code> objects of type WORD.</p> <p> <code>DetectDocumentText</code> is a synchronous operation. To analyze documents asynchronously, use <a>StartDocumentTextDetection</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-detecting.html">Document Text Detection</a>.</p>
 
         Args:
-            document: <p>The input document as base64-encoded bytes or an Amazon S3 object. If you use the AWS CLI to call Amazon Textract operations, you can't pass image bytes. The document must be an image in JPEG or PNG format.</p> <p>If you're using an AWS SDK to call Amazon Textract, you might not need to base64-encode image bytes that are passed using the <code>Bytes</code> field. </p>
+            document (capo_textract.types.document.Document): <p>The input document as base64-encoded bytes or an Amazon S3 object. If you use the AWS CLI to call Amazon Textract operations, you can't pass image bytes. The document must be an image in JPEG or PNG format.</p> <p>If you're using an AWS SDK to call Amazon Textract, you might not need to base64-encode image bytes that are passed using the <code>Bytes</code> field. </p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1272,7 +1272,7 @@ class TextractClient:
         """<p>Gets configuration information for an adapter specified by an AdapterId, returning information on AdapterName, Description, CreationTime, AutoUpdate status, and FeatureTypes.</p>
 
         Args:
-            adapter_id: <p>A string containing a unique ID for the adapter.</p>
+            adapter_id (str): <p>A string containing a unique ID for the adapter.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1335,8 +1335,8 @@ class TextractClient:
         """<p>Gets configuration information for the specified adapter version, including: AdapterId, AdapterVersion, FeatureTypes, Status, StatusMessage, DatasetConfig, KMSKeyId, OutputConfig, Tags and EvaluationMetrics.</p>
 
         Args:
-            adapter_id: <p>A string specifying a unique ID for the adapter version you want to retrieve information for.</p>
-            adapter_version: <p>A string specifying the adapter version you want to retrieve information for.</p>
+            adapter_id (str): <p>A string specifying a unique ID for the adapter version you want to retrieve information for.</p>
+            adapter_version (str): <p>A string specifying the adapter version you want to retrieve information for.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1402,8 +1402,8 @@ class TextractClient:
         """<p>Gets the details of a blueprint, including its schema, encryption settings, and timestamps.</p>
 
         Args:
-            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to retrieve.</p>
-            blueprint_version: <p>The version of the blueprint to retrieve. If omitted, the latest version is returned.</p>
+            blueprint_arn (str): <p>The Amazon Resource Name (ARN) of the blueprint to retrieve.</p>
+            blueprint_version (str, optional): <p>The version of the blueprint to retrieve. If omitted, the latest version is returned.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1472,9 +1472,9 @@ class TextractClient:
         """<p>Gets the results for an Amazon Textract asynchronous operation that analyzes text in a document.</p> <p>You start asynchronous text analysis by calling <a>StartDocumentAnalysis</a>, which returns a job identifier (<code>JobId</code>). When the text analysis operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to <code>StartDocumentAnalysis</code>. To get the results of the text-detection operation, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <code>GetDocumentAnalysis</code>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartDocumentAnalysis</code>.</p> <p> <code>GetDocumentAnalysis</code> returns an array of <a>Block</a> objects. The following types of information are returned: </p> <ul> <li> <p>Form data (key-value pairs). The related information is returned in two <a>Block</a> objects, each of type <code>KEY_VALUE_SET</code>: a KEY <code>Block</code> object and a VALUE <code>Block</code> object. For example, <i>Name: Ana Silva Carolina</i> contains a key and value. <i>Name:</i> is the key. <i>Ana Silva Carolina</i> is the value.</p> </li> <li> <p>Table and table cell data. A TABLE <code>Block</code> object contains information about a detected table. A CELL <code>Block</code> object is returned for each cell in a table.</p> </li> <li> <p>Lines and words of text. A LINE <code>Block</code> object contains one or more WORD <code>Block</code> objects. All lines and words that are detected in the document are returned (including text that doesn't have a relationship with the value of the <code>StartDocumentAnalysis</code> <code>FeatureTypes</code> input parameter). </p> </li> <li> <p>Query. A QUERY Block object contains the query text, alias and link to the associated Query results block object.</p> </li> <li> <p>Query Results. A QUERY_RESULT Block object contains the answer to the query and an ID that connects it to the query asked. This Block also contains a confidence score.</p> </li> </ul> <note> <p>While processing a document with queries, look out for <code>INVALID_REQUEST_PARAMETERS</code> output. This indicates that either the per page query limit has been exceeded or that the operation is trying to query a page in the document which doesn’t exist. </p> </note> <p>Selection elements such as check boxes and option buttons (radio buttons) can be detected in form data and in tables. A SELECTION_ELEMENT <code>Block</code> object contains information about a selection element, including the selection status.</p> <p>Use the <code>MaxResults</code> parameter to limit the number of blocks that are returned. If there are more results than specified in <code>MaxResults</code>, the value of <code>NextToken</code> in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call <code>GetDocumentAnalysis</code>, and populate the <code>NextToken</code> request parameter with the token value that's returned from the previous call to <code>GetDocumentAnalysis</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-analyzing.html">Document Text Analysis</a>.</p>
 
         Args:
-            job_id: <p>A unique identifier for the text-detection job. The <code>JobId</code> is returned from <code>StartDocumentAnalysis</code>. A <code>JobId</code> value is only valid for 7 days.</p>
-            max_results: <p>The maximum number of results to return per paginated call. The largest value that you can specify is 1,000. If you specify a value greater than 1,000, a maximum of 1,000 results is returned. The default value is 1,000.</p>
-            next_token: <p>If the previous response was incomplete (because there are more blocks to retrieve), Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of blocks.</p>
+            job_id (str): <p>A unique identifier for the text-detection job. The <code>JobId</code> is returned from <code>StartDocumentAnalysis</code>. A <code>JobId</code> value is only valid for 7 days.</p>
+            max_results (int, optional): <p>The maximum number of results to return per paginated call. The largest value that you can specify is 1,000. If you specify a value greater than 1,000, a maximum of 1,000 results is returned. The default value is 1,000.</p>
+            next_token (str, optional): <p>If the previous response was incomplete (because there are more blocks to retrieve), Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of blocks.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1543,7 +1543,7 @@ class TextractClient:
         """<p>Gets the status and results of a document insights job that was started by <a>StartDocumentInsights</a>.</p>
 
         Args:
-            job_arn: <p>The Amazon Resource Name (ARN) of the document insights job to retrieve.</p>
+            job_arn (str): <p>The Amazon Resource Name (ARN) of the document insights job to retrieve.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1608,9 +1608,9 @@ class TextractClient:
         """<p>Gets the results for an Amazon Textract asynchronous operation that detects text in a document. Amazon Textract can detect lines of text and the words that make up a line of text.</p> <p>You start asynchronous text detection by calling <a>StartDocumentTextDetection</a>, which returns a job identifier (<code>JobId</code>). When the text detection operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to <code>StartDocumentTextDetection</code>. To get the results of the text-detection operation, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <code>GetDocumentTextDetection</code>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartDocumentTextDetection</code>.</p> <p> <code>GetDocumentTextDetection</code> returns an array of <a>Block</a> objects. </p> <p>Each document page has as an associated <code>Block</code> of type PAGE. Each PAGE <code>Block</code> object is the parent of LINE <code>Block</code> objects that represent the lines of detected text on a page. A LINE <code>Block</code> object is a parent for each word that makes up the line. Words are represented by <code>Block</code> objects of type WORD.</p> <p>Use the MaxResults parameter to limit the number of blocks that are returned. If there are more results than specified in <code>MaxResults</code>, the value of <code>NextToken</code> in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call <code>GetDocumentTextDetection</code>, and populate the <code>NextToken</code> request parameter with the token value that's returned from the previous call to <code>GetDocumentTextDetection</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-detecting.html">Document Text Detection</a>.</p>
 
         Args:
-            job_id: <p>A unique identifier for the text detection job. The <code>JobId</code> is returned from <code>StartDocumentTextDetection</code>. A <code>JobId</code> value is only valid for 7 days.</p>
-            max_results: <p>The maximum number of results to return per paginated call. The largest value you can specify is 1,000. If you specify a value greater than 1,000, a maximum of 1,000 results is returned. The default value is 1,000.</p>
-            next_token: <p>If the previous response was incomplete (because there are more blocks to retrieve), Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of blocks.</p>
+            job_id (str): <p>A unique identifier for the text detection job. The <code>JobId</code> is returned from <code>StartDocumentTextDetection</code>. A <code>JobId</code> value is only valid for 7 days.</p>
+            max_results (int, optional): <p>The maximum number of results to return per paginated call. The largest value you can specify is 1,000. If you specify a value greater than 1,000, a maximum of 1,000 results is returned. The default value is 1,000.</p>
+            next_token (str, optional): <p>If the previous response was incomplete (because there are more blocks to retrieve), Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of blocks.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1681,9 +1681,9 @@ class TextractClient:
         """<p>Gets the results for an Amazon Textract asynchronous operation that analyzes invoices and receipts. Amazon Textract finds contact information, items purchased, and vendor name, from input invoices and receipts.</p> <p>You start asynchronous invoice/receipt analysis by calling <a>StartExpenseAnalysis</a>, which returns a job identifier (<code>JobId</code>). Upon completion of the invoice/receipt analysis, Amazon Textract publishes the completion status to the Amazon Simple Notification Service (Amazon SNS) topic. This topic must be registered in the initial call to <code>StartExpenseAnalysis</code>. To get the results of the invoice/receipt analysis operation, first ensure that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <code>GetExpenseAnalysis</code>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartExpenseAnalysis</code>.</p> <p>Use the MaxResults parameter to limit the number of blocks that are returned. If there are more results than specified in <code>MaxResults</code>, the value of <code>NextToken</code> in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call <code>GetExpenseAnalysis</code>, and populate the <code>NextToken</code> request parameter with the token value that's returned from the previous call to <code>GetExpenseAnalysis</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html">Analyzing Invoices and Receipts</a>.</p>
 
         Args:
-            job_id: <p>A unique identifier for the text detection job. The <code>JobId</code> is returned from <code>StartExpenseAnalysis</code>. A <code>JobId</code> value is only valid for 7 days.</p>
-            max_results: <p>The maximum number of results to return per paginated call. The largest value you can specify is 20. If you specify a value greater than 20, a maximum of 20 results is returned. The default value is 20.</p>
-            next_token: <p>If the previous response was incomplete (because there are more blocks to retrieve), Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of blocks.</p>
+            job_id (str): <p>A unique identifier for the text detection job. The <code>JobId</code> is returned from <code>StartExpenseAnalysis</code>. A <code>JobId</code> value is only valid for 7 days.</p>
+            max_results (int, optional): <p>The maximum number of results to return per paginated call. The largest value you can specify is 20. If you specify a value greater than 20, a maximum of 20 results is returned. The default value is 20.</p>
+            next_token (str, optional): <p>If the previous response was incomplete (because there are more blocks to retrieve), Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of blocks.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1754,9 +1754,9 @@ class TextractClient:
         """<p>Gets the results for an Amazon Textract asynchronous operation that analyzes text in a lending document. </p> <p>You start asynchronous text analysis by calling <code>StartLendingAnalysis</code>, which returns a job identifier (<code>JobId</code>). When the text analysis operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to <code>StartLendingAnalysis</code>. </p> <p>To get the results of the text analysis operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetLendingAnalysis, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartLendingAnalysis</code>.</p>
 
         Args:
-            job_id: <p>A unique identifier for the lending or text-detection job. The <code>JobId</code> is returned from <code>StartLendingAnalysis</code>. A <code>JobId</code> value is only valid for 7 days.</p>
-            max_results: <p>The maximum number of results to return per paginated call. The largest value that you can specify is 30. If you specify a value greater than 30, a maximum of 30 results is returned. The default value is 30.</p>
-            next_token: <p>If the previous response was incomplete, Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of lending results.</p>
+            job_id (str): <p>A unique identifier for the lending or text-detection job. The <code>JobId</code> is returned from <code>StartLendingAnalysis</code>. A <code>JobId</code> value is only valid for 7 days.</p>
+            max_results (int, optional): <p>The maximum number of results to return per paginated call. The largest value that you can specify is 30. If you specify a value greater than 30, a maximum of 30 results is returned. The default value is 30.</p>
+            next_token (str, optional): <p>If the previous response was incomplete, Amazon Textract returns a pagination token in the response. You can use this pagination token to retrieve the next set of lending results.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1823,7 +1823,7 @@ class TextractClient:
         """<p>Gets summarized results for the <code>StartLendingAnalysis</code> operation, which analyzes text in a lending document. The returned summary consists of information about documents grouped together by a common document type. Information like detected signatures, page numbers, and split documents is returned with respect to the type of grouped document. </p> <p>You start asynchronous text analysis by calling <code>StartLendingAnalysis</code>, which returns a job identifier (<code>JobId</code>). When the text analysis operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to <code>StartLendingAnalysis</code>. </p> <p>To get the results of the text analysis operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call <code>GetLendingAnalysisSummary</code>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartLendingAnalysis</code>.</p>
 
         Args:
-            job_id: <p> A unique identifier for the lending or text-detection job. The <code>JobId</code> is returned from StartLendingAnalysis. A <code>JobId</code> value is only valid for 7 days.</p>
+            job_id (str): <p> A unique identifier for the lending or text-detection job. The <code>JobId</code> is returned from StartLendingAnalysis. A <code>JobId</code> value is only valid for 7 days.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1886,7 +1886,7 @@ class TextractClient:
         """<p>Gets the details of a project, including its configuration, status, and timestamps.</p>
 
         Args:
-            project_arn: <p>The Amazon Resource Name (ARN) of the project to retrieve.</p>
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project to retrieve.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -1952,10 +1952,10 @@ class TextractClient:
         """<p>Lists all adapters that match the specified filtration criteria.</p>
 
         Args:
-            after_creation_time: <p>Specifies the lower bound for the ListAdapters operation. Ensures ListAdapters returns only adapters created after the specified creation time.</p>
-            before_creation_time: <p>Specifies the upper bound for the ListAdapters operation. Ensures ListAdapters returns only adapters created before the specified creation time.</p>
-            max_results: <p>The maximum number of results to return when listing adapters.</p>
-            next_token: <p>Identifies the next page of results to return when listing adapters.</p>
+            after_creation_time (datetime.datetime, optional): <p>Specifies the lower bound for the ListAdapters operation. Ensures ListAdapters returns only adapters created after the specified creation time.</p>
+            before_creation_time (datetime.datetime, optional): <p>Specifies the upper bound for the ListAdapters operation. Ensures ListAdapters returns only adapters created before the specified creation time.</p>
+            max_results (int, optional): <p>The maximum number of results to return when listing adapters.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return when listing adapters.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2058,11 +2058,11 @@ class TextractClient:
         """<p>List all version of an adapter that meet the specified filtration criteria.</p>
 
         Args:
-            adapter_id: <p>A string containing a unique ID for the adapter to match for when listing adapter versions.</p>
-            after_creation_time: <p>Specifies the lower bound for the ListAdapterVersions operation. Ensures ListAdapterVersions returns only adapter versions created after the specified creation time.</p>
-            before_creation_time: <p>Specifies the upper bound for the ListAdapterVersions operation. Ensures ListAdapterVersions returns only adapter versions created after the specified creation time.</p>
-            max_results: <p>The maximum number of results to return when listing adapter versions.</p>
-            next_token: <p>Identifies the next page of results to return when listing adapter versions.</p>
+            adapter_id (str, optional): <p>A string containing a unique ID for the adapter to match for when listing adapter versions.</p>
+            after_creation_time (datetime.datetime, optional): <p>Specifies the lower bound for the ListAdapterVersions operation. Ensures ListAdapterVersions returns only adapter versions created after the specified creation time.</p>
+            before_creation_time (datetime.datetime, optional): <p>Specifies the upper bound for the ListAdapterVersions operation. Ensures ListAdapterVersions returns only adapter versions created after the specified creation time.</p>
+            max_results (int, optional): <p>The maximum number of results to return when listing adapter versions.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return when listing adapter versions.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2176,11 +2176,11 @@ class TextractClient:
         """<p>Lists the blueprints that are available to the caller, with optional filtering by project and resource owner. The results are paginated. If the response includes a <code>NextToken</code> value, pass it in a subsequent call to retrieve the next page of results.</p>
 
         Args:
-            max_results: <p>The maximum number of blueprints to return in each page of results. If you don't specify a value, the service selects a default page size. Use the <code>NextToken</code> value in the response to retrieve any remaining results.</p>
-            next_token: <p>A pagination token returned from a previous call to <code>ListBlueprints</code>. Use it to retrieve the next page of results.</p>
-            blueprint_arn: <p>The Amazon Resource Name (ARN) of a blueprint to filter the results by.</p>
-            project_filter: <p>A filter that limits the results to blueprints associated with the specified project.</p>
-            resource_owner: <p>A filter that limits the results to blueprints owned by your account or to blueprints provided by Amazon Textract.</p>
+            max_results (int, optional): <p>The maximum number of blueprints to return in each page of results. If you don't specify a value, the service selects a default page size. Use the <code>NextToken</code> value in the response to retrieve any remaining results.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous call to <code>ListBlueprints</code>. Use it to retrieve the next page of results.</p>
+            blueprint_arn (str, optional): <p>The Amazon Resource Name (ARN) of a blueprint to filter the results by.</p>
+            project_filter (capo_textract.types.project_filter.ProjectFilter, optional): <p>A filter that limits the results to blueprints associated with the specified project.</p>
+            resource_owner (capo_textract.types.resource_owner.ResourceOwner, optional): <p>A filter that limits the results to blueprints owned by your account or to blueprints provided by Amazon Textract.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2291,9 +2291,9 @@ class TextractClient:
         """<p>Lists the projects that are available to the caller, with optional filtering by blueprint. The results are paginated. If the response includes a <code>NextToken</code> value, pass it in a subsequent call to retrieve the next page of results.</p>
 
         Args:
-            max_results: <p>The maximum number of projects to return in each page of results. If you don't specify a value, the service selects a default page size. Use the <code>NextToken</code> value in the response to retrieve any remaining results.</p>
-            next_token: <p>A pagination token returned from a previous call to <code>ListProjects</code>. Use it to retrieve the next page of results.</p>
-            blueprint_filter: <p>A filter that limits the results to projects associated with the specified blueprint.</p>
+            max_results (int, optional): <p>The maximum number of projects to return in each page of results. If you don't specify a value, the service selects a default page size. Use the <code>NextToken</code> value in the response to retrieve any remaining results.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous call to <code>ListProjects</code>. Use it to retrieve the next page of results.</p>
+            blueprint_filter (capo_textract.types.blueprint_filter.BlueprintFilter, optional): <p>A filter that limits the results to projects associated with the specified blueprint.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2386,7 +2386,7 @@ class TextractClient:
         """<p>Lists all tags for an Amazon Textract resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that specifies the resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that specifies the resource to list tags for.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2466,14 +2466,14 @@ class TextractClient:
         """<p>Starts the asynchronous analysis of an input document for relationships between detected items such as key-value pairs, tables, and selection elements.</p> <p> <code>StartDocumentAnalysis</code> can analyze text in documents that are in JPEG, PNG, TIFF, and PDF format. The documents are stored in an Amazon S3 bucket. Use <a>DocumentLocation</a> to specify the bucket name and file name of the document. </p> <p> <code>StartDocumentAnalysis</code> returns a job identifier (<code>JobId</code>) that you use to get the results of the operation. When text analysis is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you specify in <code>NotificationChannel</code>. To get the results of the text analysis operation, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <a>GetDocumentAnalysis</a>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartDocumentAnalysis</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-analyzing.html">Document Text Analysis</a>.</p>
 
         Args:
-            document_location: <p>The location of the document to be processed.</p>
-            feature_types: <p>A list of the types of analysis to perform. Add TABLES to the list to return information about the tables that are detected in the input document. Add FORMS to return detected form data. To perform both types of analysis, add TABLES and FORMS to <code>FeatureTypes</code>. All lines and words detected in the document are included in the response (including text that isn't related to the value of <code>FeatureTypes</code>). </p>
-            client_request_token: <p>The idempotent token that you use to identify the start request. If you use the same token with multiple <code>StartDocumentAnalysis</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-async.html">Calling Amazon Textract Asynchronous Operations</a>.</p>
-            job_tag: <p>An identifier that you specify that's included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
-            notification_channel: <p>The Amazon SNS topic ARN that you want Amazon Textract to publish the completion status of the operation to. </p>
-            output_config: <p>Sets if the output will go to a customer defined bucket. By default, Amazon Textract will save the results internally to be accessed by the GetDocumentAnalysis operation.</p>
-            kms_key_id: <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side,using SSE-S3.</p>
-            adapters_config: <p>Specifies the adapter to be used when analyzing a document.</p>
+            document_location (capo_textract.types.document_location.DocumentLocation): <p>The location of the document to be processed.</p>
+            feature_types (list[capo_textract.types.feature_type.FeatureType]): <p>A list of the types of analysis to perform. Add TABLES to the list to return information about the tables that are detected in the input document. Add FORMS to return detected form data. To perform both types of analysis, add TABLES and FORMS to <code>FeatureTypes</code>. All lines and words detected in the document are included in the response (including text that isn't related to the value of <code>FeatureTypes</code>). </p>
+            client_request_token (str, optional): <p>The idempotent token that you use to identify the start request. If you use the same token with multiple <code>StartDocumentAnalysis</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-async.html">Calling Amazon Textract Asynchronous Operations</a>.</p>
+            job_tag (str, optional): <p>An identifier that you specify that's included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
+            notification_channel (capo_textract.types.notification_channel.NotificationChannel, optional): <p>The Amazon SNS topic ARN that you want Amazon Textract to publish the completion status of the operation to. </p>
+            output_config (capo_textract.types.output_config.OutputConfig, optional): <p>Sets if the output will go to a customer defined bucket. By default, Amazon Textract will save the results internally to be accessed by the GetDocumentAnalysis operation.</p>
+            kms_key_id (str, optional): <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side,using SSE-S3.</p>
+            adapters_config (capo_textract.types.adapters_config.AdaptersConfig, optional): <p>Specifies the adapter to be used when analyzing a document.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2567,13 +2567,13 @@ class TextractClient:
         """<p>Starts an asynchronous job that analyzes a document using the configuration defined by a project or a set of blueprints. Use <a>GetDocumentInsights</a> to retrieve the results of the job.</p>
 
         Args:
-            input_configuration: <p>The Amazon S3 location of the input document to analyze.</p>
-            output_configuration: <p>The Amazon S3 location where the analysis results are written.</p>
-            project_arn: <p>The Amazon Resource Name (ARN) of the project whose configuration is used to analyze the document.</p>
-            blueprints: <p>The blueprints used to extract custom structured output from the document.</p>
-            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the analysis output. If you don't specify a value, Amazon Textract encrypts the output using an AWS owned key.</p>
-            notification_configuration: <p>Notification settings for the job.</p>
-            tags: <p>A set of tags (key-value pairs) to assign to the document insights job.</p>
+            input_configuration (capo_textract.types.input_configuration.InputConfiguration): <p>The Amazon S3 location of the input document to analyze.</p>
+            output_configuration (capo_textract.types.output_configuration.OutputConfiguration): <p>The Amazon S3 location where the analysis results are written.</p>
+            project_arn (str, optional): <p>The Amazon Resource Name (ARN) of the project whose configuration is used to analyze the document.</p>
+            blueprints (list[capo_textract.types.blueprint_item.BlueprintItem], optional): <p>The blueprints used to extract custom structured output from the document.</p>
+            encryption_configuration (capo_textract.types.encryption_configuration.EncryptionConfiguration, optional): <p>The AWS KMS encryption configuration used to encrypt the analysis output. If you don't specify a value, Amazon Textract encrypts the output using an AWS owned key.</p>
+            notification_configuration (capo_textract.types.notification_configuration.NotificationConfiguration, optional): <p>Notification settings for the job.</p>
+            tags (dict[str, str], optional): <p>A set of tags (key-value pairs) to assign to the document insights job.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2657,12 +2657,12 @@ class TextractClient:
         """<p>Starts the asynchronous detection of text in a document. Amazon Textract can detect lines of text and the words that make up a line of text.</p> <p> <code>StartDocumentTextDetection</code> can analyze text in documents that are in JPEG, PNG, TIFF, and PDF format. The documents are stored in an Amazon S3 bucket. Use <a>DocumentLocation</a> to specify the bucket name and file name of the document. </p> <p> <code>StartDocumentTextDetection</code> returns a job identifier (<code>JobId</code>) that you use to get the results of the operation. When text detection is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you specify in <code>NotificationChannel</code>. To get the results of the text detection operation, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <a>GetDocumentTextDetection</a>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartDocumentTextDetection</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-detecting.html">Document Text Detection</a>.</p>
 
         Args:
-            document_location: <p>The location of the document to be processed.</p>
-            client_request_token: <p>The idempotent token that's used to identify the start request. If you use the same token with multiple <code>StartDocumentTextDetection</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-async.html">Calling Amazon Textract Asynchronous Operations</a>.</p>
-            job_tag: <p>An identifier that you specify that's included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
-            notification_channel: <p>The Amazon SNS topic ARN that you want Amazon Textract to publish the completion status of the operation to. </p>
-            output_config: <p>Sets if the output will go to a customer defined bucket. By default Amazon Textract will save the results internally to be accessed with the GetDocumentTextDetection operation.</p>
-            kms_key_id: <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side,using SSE-S3.</p>
+            document_location (capo_textract.types.document_location.DocumentLocation): <p>The location of the document to be processed.</p>
+            client_request_token (str, optional): <p>The idempotent token that's used to identify the start request. If you use the same token with multiple <code>StartDocumentTextDetection</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-async.html">Calling Amazon Textract Asynchronous Operations</a>.</p>
+            job_tag (str, optional): <p>An identifier that you specify that's included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
+            notification_channel (capo_textract.types.notification_channel.NotificationChannel, optional): <p>The Amazon SNS topic ARN that you want Amazon Textract to publish the completion status of the operation to. </p>
+            output_config (capo_textract.types.output_config.OutputConfig, optional): <p>Sets if the output will go to a customer defined bucket. By default Amazon Textract will save the results internally to be accessed with the GetDocumentTextDetection operation.</p>
+            kms_key_id (str, optional): <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side,using SSE-S3.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2750,12 +2750,12 @@ class TextractClient:
         """<p>Starts the asynchronous analysis of invoices or receipts for data like contact information, items purchased, and vendor names.</p> <p> <code>StartExpenseAnalysis</code> can analyze text in documents that are in JPEG, PNG, and PDF format. The documents must be stored in an Amazon S3 bucket. Use the <a>DocumentLocation</a> parameter to specify the name of your S3 bucket and the name of the document in that bucket. </p> <p> <code>StartExpenseAnalysis</code> returns a job identifier (<code>JobId</code>) that you will provide to <code>GetExpenseAnalysis</code> to retrieve the results of the operation. When the analysis of the input invoices/receipts is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you provide to the <code>NotificationChannel</code>. To obtain the results of the invoice and receipt analysis operation, ensure that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <a>GetExpenseAnalysis</a>, and pass the job identifier (<code>JobId</code>) that was returned by your call to <code>StartExpenseAnalysis</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/invoice-receipts.html">Analyzing Invoices and Receipts</a>.</p>
 
         Args:
-            document_location: <p>The location of the document to be processed.</p>
-            client_request_token: <p>The idempotent token that's used to identify the start request. If you use the same token with multiple <code>StartDocumentTextDetection</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-async.html">Calling Amazon Textract Asynchronous Operations</a> </p>
-            job_tag: <p>An identifier you specify that's included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
-            notification_channel: <p>The Amazon SNS topic ARN that you want Amazon Textract to publish the completion status of the operation to. </p>
-            output_config: <p>Sets if the output will go to a customer defined bucket. By default, Amazon Textract will save the results internally to be accessed by the <code>GetExpenseAnalysis</code> operation.</p>
-            kms_key_id: <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side,using SSE-S3.</p>
+            document_location (capo_textract.types.document_location.DocumentLocation): <p>The location of the document to be processed.</p>
+            client_request_token (str, optional): <p>The idempotent token that's used to identify the start request. If you use the same token with multiple <code>StartDocumentTextDetection</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-async.html">Calling Amazon Textract Asynchronous Operations</a> </p>
+            job_tag (str, optional): <p>An identifier you specify that's included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
+            notification_channel (capo_textract.types.notification_channel.NotificationChannel, optional): <p>The Amazon SNS topic ARN that you want Amazon Textract to publish the completion status of the operation to. </p>
+            output_config (capo_textract.types.output_config.OutputConfig, optional): <p>Sets if the output will go to a customer defined bucket. By default, Amazon Textract will save the results internally to be accessed by the <code>GetExpenseAnalysis</code> operation.</p>
+            kms_key_id (str, optional): <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side,using SSE-S3.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2843,9 +2843,9 @@ class TextractClient:
         """<p>Starts the classification and analysis of an input document. <code>StartLendingAnalysis</code> initiates the classification and analysis of a packet of lending documents. <code>StartLendingAnalysis</code> operates on a document file located in an Amazon S3 bucket.</p> <p> <code>StartLendingAnalysis</code> can analyze text in documents that are in one of the following formats: JPEG, PNG, TIFF, PDF. Use <code>DocumentLocation</code> to specify the bucket name and the file name of the document. </p> <p> <code>StartLendingAnalysis</code> returns a job identifier (<code>JobId</code>) that you use to get the results of the operation. When the text analysis is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you specify in <code>NotificationChannel</code>. To get the results of the text analysis operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If the status is SUCCEEDED you can call either <code>GetLendingAnalysis</code> or <code>GetLendingAnalysisSummary</code> and provide the <code>JobId</code> to obtain the results of the analysis.</p> <p>If using <code>OutputConfig</code> to specify an Amazon S3 bucket, the output will be contained within the specified prefix in a directory labeled with the job-id. In the directory there are 3 sub-directories: </p> <ul> <li> <p>detailedResponse (contains the GetLendingAnalysis response)</p> </li> <li> <p>summaryResponse (for the GetLendingAnalysisSummary response)</p> </li> <li> <p>splitDocuments (documents split across logical boundaries)</p> </li> </ul>
 
         Args:
-            client_request_token: <p>The idempotent token that you use to identify the start request. If you use the same token with multiple <code>StartLendingAnalysis</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-sync.html">Calling Amazon Textract Asynchronous Operations</a>.</p>
-            job_tag: <p>An identifier that you specify to be included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
-            kms_key_id: <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side, using SSE-S3. </p>
+            client_request_token (str, optional): <p>The idempotent token that you use to identify the start request. If you use the same token with multiple <code>StartLendingAnalysis</code> requests, the same <code>JobId</code> is returned. Use <code>ClientRequestToken</code> to prevent the same job from being accidentally started more than once. For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/api-sync.html">Calling Amazon Textract Asynchronous Operations</a>.</p>
+            job_tag (str, optional): <p>An identifier that you specify to be included in the completion notification published to the Amazon SNS topic. For example, you can use <code>JobTag</code> to identify the type of document that the completion notification corresponds to (such as a tax form or a receipt).</p>
+            kms_key_id (str, optional): <p>The KMS key used to encrypt the inference results. This can be in either Key ID or Key Alias format. When a KMS key is provided, the KMS key will be used for server-side encryption of the objects in the customer bucket. When this parameter is not enabled, the result will be encrypted server side, using SSE-S3. </p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2923,8 +2923,8 @@ class TextractClient:
         """<p>Adds one or more tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that specifies the resource to be tagged.</p>
-            tags: <p>A set of tags (key-value pairs) that you want to assign to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that specifies the resource to be tagged.</p>
+            tags (dict[str, str]): <p>A set of tags (key-value pairs) that you want to assign to the resource.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -2989,8 +2989,8 @@ class TextractClient:
         """<p>Removes any tags with the specified keys from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that specifies the resource to be untagged.</p>
-            tag_keys: <p>Specifies the tags to be removed from the resource specified by the ResourceARN.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that specifies the resource to be untagged.</p>
+            tag_keys (list[str]): <p>Specifies the tags to be removed from the resource specified by the ResourceARN.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -3058,10 +3058,10 @@ class TextractClient:
         """<p>Update the configuration for an adapter. FeatureTypes configurations cannot be updated. At least one new parameter must be specified as an argument.</p>
 
         Args:
-            adapter_id: <p>A string containing a unique ID for the adapter that will be updated.</p>
-            description: <p>The new description to be applied to the adapter.</p>
-            adapter_name: <p>The new name to be applied to the adapter.</p>
-            auto_update: <p>The new auto-update status to be applied to the adapter.</p>
+            adapter_id (str): <p>A string containing a unique ID for the adapter that will be updated.</p>
+            description (str, optional): <p>The new description to be applied to the adapter.</p>
+            adapter_name (str, optional): <p>The new name to be applied to the adapter.</p>
+            auto_update (capo_textract.types.auto_update.AutoUpdate, optional): <p>The new auto-update status to be applied to the adapter.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -3134,9 +3134,9 @@ class TextractClient:
         """<p>Updates an existing blueprint, replacing its schema and, optionally, its encryption configuration.</p>
 
         Args:
-            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to update.</p>
-            schema: <p>The updated schema of the blueprint, which defines the fields to extract and their expected structure.</p>
-            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the blueprint at rest.</p>
+            blueprint_arn (str): <p>The Amazon Resource Name (ARN) of the blueprint to update.</p>
+            schema (str, optional): <p>The updated schema of the blueprint, which defines the fields to extract and their expected structure.</p>
+            encryption_configuration (capo_textract.types.encryption_configuration.EncryptionConfiguration, optional): <p>The AWS KMS encryption configuration used to encrypt the blueprint at rest.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
@@ -3223,14 +3223,14 @@ class TextractClient:
         """<p>Updates the configuration of an existing project. If you omit a configuration, UpdateProject leaves it unchanged. A configuration that you supply replaces the stored one, so include every setting that you want to keep.</p>
 
         Args:
-            project_arn: <p>The Amazon Resource Name (ARN) of the project to update.</p>
-            project_description: <p>The updated description of the project.</p>
-            extraction_configuration: <p>The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format. Replaces the stored extraction configuration.</p>
-            generative_configuration: <p>The configuration that controls generative capabilities such as summarization and figure captioning. Replaces the stored generative configuration, so a capability that you omit is turned off.</p>
-            custom_configuration: <p>The configuration that associates blueprints with the project for custom output extraction. Replaces the stored custom configuration. To disable custom configuration, specify an empty <code>Blueprints</code> list.</p>
-            splitter_configuration: <p>The configuration that controls whether multi-document packets are split into individual documents. Replaces the stored splitter configuration.</p>
-            sensitive_data_configuration: <p>The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII). Replaces the stored sensitive data configuration. To turn off detection, set <code>DetectionMode</code> to <code>DISABLED</code>.</p>
-            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the project at rest.</p>
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project to update.</p>
+            project_description (str, optional): <p>The updated description of the project.</p>
+            extraction_configuration (capo_textract.types.extraction_configuration.ExtractionConfiguration, optional): <p>The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format. Replaces the stored extraction configuration.</p>
+            generative_configuration (capo_textract.types.generative_configuration.GenerativeConfiguration, optional): <p>The configuration that controls generative capabilities such as summarization and figure captioning. Replaces the stored generative configuration, so a capability that you omit is turned off.</p>
+            custom_configuration (capo_textract.types.custom_configuration.CustomConfiguration, optional): <p>The configuration that associates blueprints with the project for custom output extraction. Replaces the stored custom configuration. To disable custom configuration, specify an empty <code>Blueprints</code> list.</p>
+            splitter_configuration (capo_textract.types.splitter_configuration.SplitterConfiguration, optional): <p>The configuration that controls whether multi-document packets are split into individual documents. Replaces the stored splitter configuration.</p>
+            sensitive_data_configuration (capo_textract.types.sensitive_data_configuration.SensitiveDataConfiguration, optional): <p>The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII). Replaces the stored sensitive data configuration. To turn off detection, set <code>DetectionMode</code> to <code>DISABLED</code>.</p>
+            encryption_configuration (capo_textract.types.encryption_configuration.EncryptionConfiguration, optional): <p>The AWS KMS encryption configuration used to encrypt the project at rest.</p>
 
         Raises:
             capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>

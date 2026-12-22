@@ -77,15 +77,15 @@ class AccessSource:
         """<p>Creates an access source for a DNS view. Access sources define IP addresses or CIDR ranges that are allowed to send DNS queries to the Route 53 Global Resolver, along with the permitted DNS protocols.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            cidr: <p>The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.</p>
-            client_token: <p>A unique string that identifies the request and ensures idempotency.</p>
-            ip_address_type: <p>The IP address type for this access source. Valid values are IPV4, IPV6, and NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults to NONE.</p>
-            name: <p>A descriptive name for the access source.</p>
-            core_network_endpoint_id: <p>The ID of the core network endpoint to associate with this access source.</p>
-            segment: <p>The name of the segment to associate with this access source.</p>
-            dns_view_id: <p>The ID of the DNS view to associate with this access source.</p>
-            protocol: <p>The DNS protocol that is permitted for this access source. Valid values are Do53 (DNS over port 53), DoT (DNS over TLS), and DoH (DNS over HTTPS).</p>
-            tags: <p>Tags to associate with the access source.</p>
+            cidr (str, optional): <p>The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.</p>
+            client_token (str, optional): <p>A unique string that identifies the request and ensures idempotency.</p>
+            ip_address_type (capo_route53globalresolver.types.ip_address_type.IpAddressType, optional): <p>The IP address type for this access source. Valid values are IPV4, IPV6, and NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults to NONE.</p>
+            name (str, optional): <p>A descriptive name for the access source.</p>
+            core_network_endpoint_id (str, optional): <p>The ID of the core network endpoint to associate with this access source.</p>
+            segment (str, optional): <p>The name of the segment to associate with this access source.</p>
+            dns_view_id (str): <p>The ID of the DNS view to associate with this access source.</p>
+            protocol (capo_route53globalresolver.types.dns_protocol.DnsProtocol): <p>The DNS protocol that is permitted for this access source. Valid values are Do53 (DNS over port 53), DoT (DNS over TLS), and DoH (DNS over HTTPS).</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the access source.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -157,7 +157,7 @@ class AccessSource:
         """<p>Retrieves information about an access source.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_source_id: <p>The unique identifier of the access source to retrieve.</p>
+            access_source_id (str): <p>The unique identifier of the access source to retrieve.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -219,12 +219,12 @@ class AccessSource:
         """<p>Updates the configuration of an access source.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_source_id: <p>The unique identifier of the access source to update.</p>
-            cidr: <p>The CIDR block for the access source.</p>
-            dns_view_id: <p>The ID of the DNS view to associate with this access source.</p>
-            ip_address_type: <p>The IP address type for the access source.</p>
-            name: <p>The name of the access source.</p>
-            protocol: <p>The protocol for the access source.</p>
+            access_source_id (str): <p>The unique identifier of the access source to update.</p>
+            cidr (str, optional): <p>The CIDR block for the access source.</p>
+            dns_view_id (str, optional): <p>The ID of the DNS view to associate with this access source.</p>
+            ip_address_type (capo_route53globalresolver.types.ip_address_type.IpAddressType, optional): <p>The IP address type for the access source.</p>
+            name (str, optional): <p>The name of the access source.</p>
+            protocol (capo_route53globalresolver.types.dns_protocol.DnsProtocol, optional): <p>The protocol for the access source.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -285,7 +285,7 @@ class AccessSource:
         """<p>Deletes an access source. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_source_id: <p>The unique identifier of the access source to delete.</p>
+            access_source_id (str): <p>The unique identifier of the access source to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -337,9 +337,9 @@ class AccessSource:
         """<p>Lists all access sources with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            filters: <p>Values to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            filters (dict[str, list[str]], optional): <p>Values to filter the results.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -414,15 +414,15 @@ class AsyncAccessSource:
         """<p>Creates an access source for a DNS view. Access sources define IP addresses or CIDR ranges that are allowed to send DNS queries to the Route 53 Global Resolver, along with the permitted DNS protocols.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            cidr: <p>The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.</p>
-            client_token: <p>A unique string that identifies the request and ensures idempotency.</p>
-            ip_address_type: <p>The IP address type for this access source. Valid values are IPV4, IPV6, and NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults to NONE.</p>
-            name: <p>A descriptive name for the access source.</p>
-            core_network_endpoint_id: <p>The ID of the core network endpoint to associate with this access source.</p>
-            segment: <p>The name of the segment to associate with this access source.</p>
-            dns_view_id: <p>The ID of the DNS view to associate with this access source.</p>
-            protocol: <p>The DNS protocol that is permitted for this access source. Valid values are Do53 (DNS over port 53), DoT (DNS over TLS), and DoH (DNS over HTTPS).</p>
-            tags: <p>Tags to associate with the access source.</p>
+            cidr (str, optional): <p>The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.</p>
+            client_token (str, optional): <p>A unique string that identifies the request and ensures idempotency.</p>
+            ip_address_type (capo_route53globalresolver.types.ip_address_type.IpAddressType, optional): <p>The IP address type for this access source. Valid values are IPV4, IPV6, and NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults to NONE.</p>
+            name (str, optional): <p>A descriptive name for the access source.</p>
+            core_network_endpoint_id (str, optional): <p>The ID of the core network endpoint to associate with this access source.</p>
+            segment (str, optional): <p>The name of the segment to associate with this access source.</p>
+            dns_view_id (str): <p>The ID of the DNS view to associate with this access source.</p>
+            protocol (capo_route53globalresolver.types.dns_protocol.DnsProtocol): <p>The DNS protocol that is permitted for this access source. Valid values are Do53 (DNS over port 53), DoT (DNS over TLS), and DoH (DNS over HTTPS).</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the access source.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -495,7 +495,7 @@ class AsyncAccessSource:
         """<p>Retrieves information about an access source.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_source_id: <p>The unique identifier of the access source to retrieve.</p>
+            access_source_id (str): <p>The unique identifier of the access source to retrieve.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -558,12 +558,12 @@ class AsyncAccessSource:
         """<p>Updates the configuration of an access source.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_source_id: <p>The unique identifier of the access source to update.</p>
-            cidr: <p>The CIDR block for the access source.</p>
-            dns_view_id: <p>The ID of the DNS view to associate with this access source.</p>
-            ip_address_type: <p>The IP address type for the access source.</p>
-            name: <p>The name of the access source.</p>
-            protocol: <p>The protocol for the access source.</p>
+            access_source_id (str): <p>The unique identifier of the access source to update.</p>
+            cidr (str, optional): <p>The CIDR block for the access source.</p>
+            dns_view_id (str, optional): <p>The ID of the DNS view to associate with this access source.</p>
+            ip_address_type (capo_route53globalresolver.types.ip_address_type.IpAddressType, optional): <p>The IP address type for the access source.</p>
+            name (str, optional): <p>The name of the access source.</p>
+            protocol (capo_route53globalresolver.types.dns_protocol.DnsProtocol, optional): <p>The protocol for the access source.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -625,7 +625,7 @@ class AsyncAccessSource:
         """<p>Deletes an access source. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_source_id: <p>The unique identifier of the access source to delete.</p>
+            access_source_id (str): <p>The unique identifier of the access source to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -678,9 +678,9 @@ class AsyncAccessSource:
         """<p>Lists all access sources with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            filters: <p>Values to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            filters (dict[str, list[str]], optional): <p>Values to filter the results.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>

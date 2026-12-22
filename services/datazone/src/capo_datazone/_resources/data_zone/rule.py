@@ -69,14 +69,14 @@ class Rule:
         """<p>Creates a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the rule is created.</p>
-            name: <p>The name of the rule.</p>
-            target: <p>The target of the rule.</p>
-            action: <p>The action of the rule.</p>
-            scope: <p>The scope of the rule.</p>
-            detail: <p>The detail of the rule.</p>
-            description: <p>The description of the rule.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where the rule is created.</p>
+            name (str): <p>The name of the rule.</p>
+            target (capo_datazone.types.rule_target.RuleTarget): <p>The target of the rule.</p>
+            action (capo_datazone.types.rule_action.RuleAction): <p>The action of the rule.</p>
+            scope (capo_datazone.types.rule_scope.RuleScope): <p>The scope of the rule.</p>
+            detail (capo_datazone.types.rule_detail.RuleDetail): <p>The detail of the rule.</p>
+            description (str, optional): <p>The description of the rule.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -157,9 +157,9 @@ class Rule:
         """<p>Gets the details of a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the <code>GetRule</code> action is to be invoked.</p>
-            identifier: <p>The ID of the rule.</p>
-            revision: <p>The revision of the rule.</p>
+            domain_identifier (str): <p>The ID of the domain where the <code>GetRule</code> action is to be invoked.</p>
+            identifier (str): <p>The ID of the rule.</p>
+            revision (str, optional): <p>The revision of the rule.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -223,13 +223,13 @@ class Rule:
         """<p>Updates a rule. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which a rule is to be updated.</p>
-            identifier: <p>The ID of the rule that is to be updated</p>
-            name: <p>The name of the rule.</p>
-            description: <p>The description of the rule.</p>
-            scope: <p>The scrope of the rule.</p>
-            detail: <p>The detail of the rule.</p>
-            include_child_domain_units: <p>Specifies whether to update this rule in the child domain units.</p>
+            domain_identifier (str): <p>The ID of the domain in which a rule is to be updated.</p>
+            identifier (str): <p>The ID of the rule that is to be updated</p>
+            name (str, optional): <p>The name of the rule.</p>
+            description (str, optional): <p>The description of the rule.</p>
+            scope (capo_datazone.types.rule_scope.RuleScope, optional): <p>The scrope of the rule.</p>
+            detail (capo_datazone.types.rule_detail.RuleDetail, optional): <p>The detail of the rule.</p>
+            include_child_domain_units (bool, optional): <p>Specifies whether to update this rule in the child domain units.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -310,8 +310,8 @@ class Rule:
         """<p>Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain that where the rule is to be deleted.</p>
-            identifier: <p>The ID of the rule that is to be deleted.</p>
+            domain_identifier (str): <p>The ID of the domain that where the rule is to be deleted.</p>
+            identifier (str): <p>The ID of the rule that is to be deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -377,17 +377,17 @@ class Rule:
         """<p>Lists existing rules. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which the rules are to be listed.</p>
-            target_type: <p>The target type of the rule.</p>
-            target_identifier: <p>The target ID of the rule.</p>
-            rule_type: <p>The type of the rule.</p>
-            action: <p>The action of the rule.</p>
-            project_ids: <p>The IDs of projects in which rules are to be listed.</p>
-            asset_types: <p>The asset types of the rule.</p>
-            data_product: <p>The data product of the rule.</p>
-            include_cascaded: <p>Specifies whether to include cascading rules in the results.</p>
-            max_results: <p>The maximum number of rules to return in a single call to <code>ListRules</code>. When the number of rules to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
-            next_token: <p>When the number of rules is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of rules, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
+            domain_identifier (str): <p>The ID of the domain in which the rules are to be listed.</p>
+            target_type (capo_datazone.types.rule_target_type.RuleTargetType): <p>The target type of the rule.</p>
+            target_identifier (str): <p>The target ID of the rule.</p>
+            rule_type (capo_datazone.types.rule_type.RuleType, optional): <p>The type of the rule.</p>
+            action (capo_datazone.types.rule_action.RuleAction, optional): <p>The action of the rule.</p>
+            project_ids (list[str], optional): <p>The IDs of projects in which rules are to be listed.</p>
+            asset_types (list[str], optional): <p>The asset types of the rule.</p>
+            data_product (bool, optional): <p>The data product of the rule.</p>
+            include_cascaded (bool, optional): <p>Specifies whether to include cascading rules in the results.</p>
+            max_results (int, optional): <p>The maximum number of rules to return in a single call to <code>ListRules</code>. When the number of rules to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
+            next_token (str, optional): <p>When the number of rules is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of rules, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -473,14 +473,14 @@ class AsyncRule:
         """<p>Creates a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the rule is created.</p>
-            name: <p>The name of the rule.</p>
-            target: <p>The target of the rule.</p>
-            action: <p>The action of the rule.</p>
-            scope: <p>The scope of the rule.</p>
-            detail: <p>The detail of the rule.</p>
-            description: <p>The description of the rule.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where the rule is created.</p>
+            name (str): <p>The name of the rule.</p>
+            target (capo_datazone.types.rule_target.RuleTarget): <p>The target of the rule.</p>
+            action (capo_datazone.types.rule_action.RuleAction): <p>The action of the rule.</p>
+            scope (capo_datazone.types.rule_scope.RuleScope): <p>The scope of the rule.</p>
+            detail (capo_datazone.types.rule_detail.RuleDetail): <p>The detail of the rule.</p>
+            description (str, optional): <p>The description of the rule.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -562,9 +562,9 @@ class AsyncRule:
         """<p>Gets the details of a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the <code>GetRule</code> action is to be invoked.</p>
-            identifier: <p>The ID of the rule.</p>
-            revision: <p>The revision of the rule.</p>
+            domain_identifier (str): <p>The ID of the domain where the <code>GetRule</code> action is to be invoked.</p>
+            identifier (str): <p>The ID of the rule.</p>
+            revision (str, optional): <p>The revision of the rule.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -631,13 +631,13 @@ class AsyncRule:
         """<p>Updates a rule. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which a rule is to be updated.</p>
-            identifier: <p>The ID of the rule that is to be updated</p>
-            name: <p>The name of the rule.</p>
-            description: <p>The description of the rule.</p>
-            scope: <p>The scrope of the rule.</p>
-            detail: <p>The detail of the rule.</p>
-            include_child_domain_units: <p>Specifies whether to update this rule in the child domain units.</p>
+            domain_identifier (str): <p>The ID of the domain in which a rule is to be updated.</p>
+            identifier (str): <p>The ID of the rule that is to be updated</p>
+            name (str, optional): <p>The name of the rule.</p>
+            description (str, optional): <p>The description of the rule.</p>
+            scope (capo_datazone.types.rule_scope.RuleScope, optional): <p>The scrope of the rule.</p>
+            detail (capo_datazone.types.rule_detail.RuleDetail, optional): <p>The detail of the rule.</p>
+            include_child_domain_units (bool, optional): <p>Specifies whether to update this rule in the child domain units.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -719,8 +719,8 @@ class AsyncRule:
         """<p>Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain that where the rule is to be deleted.</p>
-            identifier: <p>The ID of the rule that is to be deleted.</p>
+            domain_identifier (str): <p>The ID of the domain that where the rule is to be deleted.</p>
+            identifier (str): <p>The ID of the rule that is to be deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -787,17 +787,17 @@ class AsyncRule:
         """<p>Lists existing rules. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which the rules are to be listed.</p>
-            target_type: <p>The target type of the rule.</p>
-            target_identifier: <p>The target ID of the rule.</p>
-            rule_type: <p>The type of the rule.</p>
-            action: <p>The action of the rule.</p>
-            project_ids: <p>The IDs of projects in which rules are to be listed.</p>
-            asset_types: <p>The asset types of the rule.</p>
-            data_product: <p>The data product of the rule.</p>
-            include_cascaded: <p>Specifies whether to include cascading rules in the results.</p>
-            max_results: <p>The maximum number of rules to return in a single call to <code>ListRules</code>. When the number of rules to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
-            next_token: <p>When the number of rules is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of rules, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
+            domain_identifier (str): <p>The ID of the domain in which the rules are to be listed.</p>
+            target_type (capo_datazone.types.rule_target_type.RuleTargetType): <p>The target type of the rule.</p>
+            target_identifier (str): <p>The target ID of the rule.</p>
+            rule_type (capo_datazone.types.rule_type.RuleType, optional): <p>The type of the rule.</p>
+            action (capo_datazone.types.rule_action.RuleAction, optional): <p>The action of the rule.</p>
+            project_ids (list[str], optional): <p>The IDs of projects in which rules are to be listed.</p>
+            asset_types (list[str], optional): <p>The asset types of the rule.</p>
+            data_product (bool, optional): <p>The data product of the rule.</p>
+            include_cascaded (bool, optional): <p>Specifies whether to include cascading rules in the results.</p>
+            max_results (int, optional): <p>The maximum number of rules to return in a single call to <code>ListRules</code>. When the number of rules to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
+            next_token (str, optional): <p>When the number of rules is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of rules, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListRules</code> to list the next set of rules.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

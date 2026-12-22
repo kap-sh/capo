@@ -72,11 +72,11 @@ class Field:
         """<p>Creates a field in the Cases domain. This field is used to define the case object model (that is, defines what data can be captured on cases) in a Cases domain. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            name: <p>The name of the field.</p>
-            type: <p>Defines the data type, some system constraints, and default display of the field.</p>
-            description: <p>The description of the field.</p>
-            attributes: <p>Union of field attributes.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            name (str): <p>The name of the field.</p>
+            type (str): <p>Defines the data type, some system constraints, and default display of the field.</p>
+            description (str, optional): <p>The description of the field.</p>
+            attributes (capo_connectcases.types.field_attributes.FieldAttributes, optional): <p>Union of field attributes.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -144,12 +144,12 @@ class Field:
         """<p>Updates the properties of an existing field. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            field_id: <p>The unique identifier of a field.</p>
-            name: <p>The name of the field.</p>
-            description: <p>The description of a field.</p>
-            attributes: <p>Union of field attributes.</p>
-            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            field_id (str): <p>The unique identifier of a field.</p>
+            name (str, optional): <p>The name of the field.</p>
+            description (str, optional): <p>The description of a field.</p>
+            attributes (capo_connectcases.types.field_attributes.FieldAttributes, optional): <p>Union of field attributes.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -212,9 +212,9 @@ class Field:
         """<p>Deletes a field from a Cases template.</p> <p>After a field is deleted:</p> <ul> <li> <p>You can still retrieve the field by calling <code>BatchGetField</code>.</p> </li> <li> <p>You cannot update a deleted field by calling <code>UpdateField</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted fields are not included in the <code>ListFields</code> response.</p> </li> <li> <p>Calling <code>CreateCase</code> with a deleted field throws a <code>ValidationException</code> denoting which field identifiers in the request have been deleted.</p> </li> <li> <p>Calling <code>GetCase</code> with a deleted field identifier returns the deleted field's value if one exists.</p> </li> <li> <p>Calling <code>UpdateCase</code> with a deleted field ID throws a <code>ValidationException</code> if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using <code>emptyValue: {}</code>) the field's value from the case.</p> </li> <li> <p> <code>GetTemplate</code> does not return field IDs for deleted fields.</p> </li> <li> <p> <code>GetLayout</code> does not return field IDs for deleted fields.</p> </li> <li> <p>Calling <code>SearchCases</code> with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.</p> </li> <li> <p>Calling <code>SearchCases</code> with a <code>searchTerm</code> value that matches a deleted field's value on a case returns the case in the response.</p> </li> <li> <p>Calling <code>BatchPutFieldOptions</code> with a deleted field ID throw a <code>ValidationException</code>.</p> </li> <li> <p>Calling <code>GetCaseEventConfiguration</code> does not return field IDs for deleted fields.</p> </li> </ul>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain.</p>
-            field_id: <p>Unique identifier of the field.</p>
-            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain.</p>
+            field_id (str): <p>Unique identifier of the field.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -270,9 +270,9 @@ class Field:
         """<p>Lists all fields in a Cases domain.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -327,9 +327,9 @@ class Field:
         """<p>Creates and updates a set of field options for a single select field in a Cases domain.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            field_id: <p>The unique identifier of a field.</p>
-            options: <p>A list of <code>FieldOption</code> objects.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            field_id (str): <p>The unique identifier of a field.</p>
+            options (list[capo_connectcases.types.field_option.FieldOption]): <p>A list of <code>FieldOption</code> objects.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -385,11 +385,11 @@ class Field:
         """<p>Lists all of the field options for a field identifier in the domain. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            field_id: <p>The unique identifier of a field.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            values: <p>A list of <code>FieldOption</code> values to filter on for <code>ListFieldOptions</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            field_id (str): <p>The unique identifier of a field.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            values (list[str], optional): <p>A list of <code>FieldOption</code> values to filter on for <code>ListFieldOptions</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -446,8 +446,8 @@ class Field:
         """<p>Returns the description for the list of fields in the request parameters. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            fields: <p>A list of unique field identifiers. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            fields (list[capo_connectcases.types.field_identifier.FieldIdentifier]): <p>A list of unique field identifiers. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -510,11 +510,11 @@ class AsyncField:
         """<p>Creates a field in the Cases domain. This field is used to define the case object model (that is, defines what data can be captured on cases) in a Cases domain. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            name: <p>The name of the field.</p>
-            type: <p>Defines the data type, some system constraints, and default display of the field.</p>
-            description: <p>The description of the field.</p>
-            attributes: <p>Union of field attributes.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            name (str): <p>The name of the field.</p>
+            type (str): <p>Defines the data type, some system constraints, and default display of the field.</p>
+            description (str, optional): <p>The description of the field.</p>
+            attributes (capo_connectcases.types.field_attributes.FieldAttributes, optional): <p>Union of field attributes.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -583,12 +583,12 @@ class AsyncField:
         """<p>Updates the properties of an existing field. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            field_id: <p>The unique identifier of a field.</p>
-            name: <p>The name of the field.</p>
-            description: <p>The description of a field.</p>
-            attributes: <p>Union of field attributes.</p>
-            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            field_id (str): <p>The unique identifier of a field.</p>
+            name (str, optional): <p>The name of the field.</p>
+            description (str, optional): <p>The description of a field.</p>
+            attributes (capo_connectcases.types.field_attributes.FieldAttributes, optional): <p>Union of field attributes.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -652,9 +652,9 @@ class AsyncField:
         """<p>Deletes a field from a Cases template.</p> <p>After a field is deleted:</p> <ul> <li> <p>You can still retrieve the field by calling <code>BatchGetField</code>.</p> </li> <li> <p>You cannot update a deleted field by calling <code>UpdateField</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted fields are not included in the <code>ListFields</code> response.</p> </li> <li> <p>Calling <code>CreateCase</code> with a deleted field throws a <code>ValidationException</code> denoting which field identifiers in the request have been deleted.</p> </li> <li> <p>Calling <code>GetCase</code> with a deleted field identifier returns the deleted field's value if one exists.</p> </li> <li> <p>Calling <code>UpdateCase</code> with a deleted field ID throws a <code>ValidationException</code> if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using <code>emptyValue: {}</code>) the field's value from the case.</p> </li> <li> <p> <code>GetTemplate</code> does not return field IDs for deleted fields.</p> </li> <li> <p> <code>GetLayout</code> does not return field IDs for deleted fields.</p> </li> <li> <p>Calling <code>SearchCases</code> with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.</p> </li> <li> <p>Calling <code>SearchCases</code> with a <code>searchTerm</code> value that matches a deleted field's value on a case returns the case in the response.</p> </li> <li> <p>Calling <code>BatchPutFieldOptions</code> with a deleted field ID throw a <code>ValidationException</code>.</p> </li> <li> <p>Calling <code>GetCaseEventConfiguration</code> does not return field IDs for deleted fields.</p> </li> </ul>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain.</p>
-            field_id: <p>Unique identifier of the field.</p>
-            identifier_type: <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain.</p>
+            field_id (str): <p>Unique identifier of the field.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>fieldId</code>. To identify the field by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -711,9 +711,9 @@ class AsyncField:
         """<p>Lists all fields in a Cases domain.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -769,9 +769,9 @@ class AsyncField:
         """<p>Creates and updates a set of field options for a single select field in a Cases domain.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            field_id: <p>The unique identifier of a field.</p>
-            options: <p>A list of <code>FieldOption</code> objects.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            field_id (str): <p>The unique identifier of a field.</p>
+            options (list[capo_connectcases.types.field_option.FieldOption]): <p>A list of <code>FieldOption</code> objects.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -828,11 +828,11 @@ class AsyncField:
         """<p>Lists all of the field options for a field identifier in the domain. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            field_id: <p>The unique identifier of a field.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            values: <p>A list of <code>FieldOption</code> values to filter on for <code>ListFieldOptions</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            field_id (str): <p>The unique identifier of a field.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            values (list[str], optional): <p>A list of <code>FieldOption</code> values to filter on for <code>ListFieldOptions</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -890,8 +890,8 @@ class AsyncField:
         """<p>Returns the description for the list of fields in the request parameters. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            fields: <p>A list of unique field identifiers. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            fields (list[capo_connectcases.types.field_identifier.FieldIdentifier]): <p>A list of unique field identifiers. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

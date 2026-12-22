@@ -55,9 +55,9 @@ class ReservationResource:
         """<p>Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
 
         Args:
-            capacity: <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
-            offering_id: <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
+            capacity (int): <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+            offering_id (str): <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -114,7 +114,7 @@ class ReservationResource:
         """<p>Gets an Amazon Redshift Serverless reservation. A reservation gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
 
         Args:
-            reservation_id: <p>The ID of the reservation to retrieve.</p>
+            reservation_id (str): <p>The ID of the reservation to retrieve.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -162,7 +162,7 @@ class ReservationResource:
         """<p>Returns the reservation offering. The offering determines the payment schedule for the reservation.</p>
 
         Args:
-            offering_id: <p>The identifier for the offering..</p>
+            offering_id (str): <p>The identifier for the offering..</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -213,8 +213,8 @@ class ReservationResource:
         """<p>Returns the current reservation offerings in your account.</p>
 
         Args:
-            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -266,8 +266,8 @@ class ReservationResource:
         """<p>Returns a list of Reservation objects.</p>
 
         Args:
-            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -323,9 +323,9 @@ class AsyncReservationResource:
         """<p>Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
 
         Args:
-            capacity: <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
-            offering_id: <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
+            capacity (int): <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+            offering_id (str): <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -383,7 +383,7 @@ class AsyncReservationResource:
         """<p>Gets an Amazon Redshift Serverless reservation. A reservation gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
 
         Args:
-            reservation_id: <p>The ID of the reservation to retrieve.</p>
+            reservation_id (str): <p>The ID of the reservation to retrieve.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -432,7 +432,7 @@ class AsyncReservationResource:
         """<p>Returns the reservation offering. The offering determines the payment schedule for the reservation.</p>
 
         Args:
-            offering_id: <p>The identifier for the offering..</p>
+            offering_id (str): <p>The identifier for the offering..</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -484,8 +484,8 @@ class AsyncReservationResource:
         """<p>Returns the current reservation offerings in your account.</p>
 
         Args:
-            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -538,8 +538,8 @@ class AsyncReservationResource:
         """<p>Returns a list of Reservation objects.</p>
 
         Args:
-            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>

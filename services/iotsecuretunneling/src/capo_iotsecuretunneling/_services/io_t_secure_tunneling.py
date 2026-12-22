@@ -191,8 +191,8 @@ class IoTSecureTunnelingClient:
         """<p>Closes a tunnel identified by the unique tunnel id. When a <code>CloseTunnel</code> request is received, we close the WebSocket connections between the client and proxy server so no data can be transmitted.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CloseTunnel</a> action.</p>
 
         Args:
-            tunnel_id: <p>The ID of the tunnel to close.</p>
-            delete: <p>When set to true, IoT Secure Tunneling deletes the tunnel data immediately.</p>
+            tunnel_id (str): <p>The ID of the tunnel to close.</p>
+            delete (bool, optional): <p>When set to true, IoT Secure Tunneling deletes the tunnel data immediately.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.resource_not_found_exception.ResourceNotFoundException: <p>Thrown when an operation is attempted on a resource that does not exist.</p>
@@ -241,7 +241,7 @@ class IoTSecureTunnelingClient:
         """<p>Gets information about a tunnel identified by the unique tunnel id.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeTunnel</a> action.</p>
 
         Args:
-            tunnel_id: <p>The tunnel to describe.</p>
+            tunnel_id (str): <p>The tunnel to describe.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.resource_not_found_exception.ResourceNotFoundException: <p>Thrown when an operation is attempted on a resource that does not exist.</p>
@@ -286,7 +286,7 @@ class IoTSecureTunnelingClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
+            resource_arn (str): <p>The resource ARN.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.resource_not_found_exception.ResourceNotFoundException: <p>Thrown when an operation is attempted on a resource that does not exist.</p>
@@ -339,9 +339,9 @@ class IoTSecureTunnelingClient:
         """<p>List all tunnels for an Amazon Web Services account. Tunnels are listed by creation time in descending order, newer tunnels will be listed before older tunnels.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTunnels</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the IoT thing associated with the destination device.</p>
-            max_results: <p>The maximum number of results to return at once.</p>
-            next_token: <p>To retrieve the next set of results, the nextToken value from a previous response; otherwise null to receive the first set of results.</p>
+            thing_name (str, optional): <p>The name of the IoT thing associated with the destination device.</p>
+            max_results (int, optional): <p>The maximum number of results to return at once.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the nextToken value from a previous response; otherwise null to receive the first set of results.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -426,10 +426,10 @@ class IoTSecureTunnelingClient:
         """<p>Creates a new tunnel, and returns two client access tokens for clients to use to connect to the IoT Secure Tunneling proxy server.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">OpenTunnel</a> action.</p>
 
         Args:
-            description: <p>A short text description of the tunnel. </p>
-            tags: <p>A collection of tag metadata.</p>
-            destination_config: <p>The destination configuration for the OpenTunnel request.</p>
-            timeout_config: <p>Timeout configuration for a tunnel.</p>
+            description (str, optional): <p>A short text description of the tunnel. </p>
+            tags (list[capo_iotsecuretunneling.types.tag.Tag], optional): <p>A collection of tag metadata.</p>
+            destination_config (capo_iotsecuretunneling.types.destination_config.DestinationConfig, optional): <p>The destination configuration for the OpenTunnel request.</p>
+            timeout_config (capo_iotsecuretunneling.types.timeout_config.TimeoutConfig, optional): <p>Timeout configuration for a tunnel.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.limit_exceeded_exception.LimitExceededException: <p>Thrown when a tunnel limit is exceeded.</p>
@@ -494,8 +494,8 @@ class IoTSecureTunnelingClient:
         """<p>Revokes the current client access token (CAT) and returns new CAT for clients to use when reconnecting to secure tunneling to access the same tunnel.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RotateTunnelAccessToken</a> action.</p> <note> <p>Rotating the CAT doesn't extend the tunnel duration. For example, say the tunnel duration is 12 hours and the tunnel has already been open for 4 hours. When you rotate the access tokens, the new tokens that are generated can only be used for the remaining 8 hours.</p> </note>
 
         Args:
-            tunnel_id: <p>The tunnel for which you want to rotate the access tokens.</p>
-            client_mode: <p>The mode of the client that will use the client token, which can be either the source or destination, or both source and destination.</p>
+            tunnel_id (str): <p>The tunnel for which you want to rotate the access tokens.</p>
+            client_mode (capo_iotsecuretunneling.types.client_mode.ClientMode): <p>The mode of the client that will use the client token, which can be either the source or destination, or both source and destination.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.resource_not_found_exception.ResourceNotFoundException: <p>Thrown when an operation is attempted on a resource that does not exist.</p>
@@ -554,8 +554,8 @@ class IoTSecureTunnelingClient:
         """<p>A resource tag.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tags: <p>The tags for the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tags (list[capo_iotsecuretunneling.types.tag.Tag]): <p>The tags for the resource.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.resource_not_found_exception.ResourceNotFoundException: <p>Thrown when an operation is attempted on a resource that does not exist.</p>
@@ -602,8 +602,8 @@ class IoTSecureTunnelingClient:
         """<p>Removes a tag from a resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
-            tag_keys: <p>The keys of the tags to remove.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove.</p>
 
         Raises:
             capo_iotsecuretunneling.errors.resource_not_found_exception.ResourceNotFoundException: <p>Thrown when an operation is attempted on a resource that does not exist.</p>

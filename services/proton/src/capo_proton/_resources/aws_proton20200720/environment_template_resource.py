@@ -57,12 +57,12 @@ class EnvironmentTemplateResource:
         """<p>Create an environment template for Proton. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Environment Templates</a> in the <i>Proton User Guide</i>.</p> <p>You can create an environment template in one of the two following ways:</p> <ul> <li> <p>Register and publish a <i>standard</i> environment template that instructs Proton to deploy and manage environment infrastructure.</p> </li> <li> <p>Register and publish a <i>customer managed</i> environment template that connects Proton to your existing provisioned infrastructure that you manage. Proton <i>doesn't</i> manage your existing provisioned infrastructure. To create an environment template for customer provisioned and managed infrastructure, include the <code>provisioning</code> parameter and set the value to <code>CUSTOMER_MANAGED</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/template-create.html">Register and publish an environment template</a> in the <i>Proton User Guide</i>.</p> </li> </ul>
 
         Args:
-            name: <p>The name of the environment template.</p>
-            display_name: <p>The environment template name as displayed in the developer interface.</p>
-            description: <p>A description of the environment template.</p>
-            encryption_key: <p>A customer provided encryption key that Proton uses to encrypt data.</p>
-            provisioning: <p>When included, indicates that the environment template is for customer provisioned and managed infrastructure.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the environment template.</p>
+            display_name (str, optional): <p>The environment template name as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the environment template.</p>
+            encryption_key (str, optional): <p>A customer provided encryption key that Proton uses to encrypt data.</p>
+            provisioning (str, optional): <p>When included, indicates that the environment template is for customer provisioned and managed infrastructure.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -149,7 +149,7 @@ class EnvironmentTemplateResource:
         """<p>Get detailed data for an environment template.</p>
 
         Args:
-            name: <p>The name of the environment template that you want to get the detailed data for.</p>
+            name (str): <p>The name of the environment template that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -210,9 +210,9 @@ class EnvironmentTemplateResource:
         """<p>Update an environment template.</p>
 
         Args:
-            name: <p>The name of the environment template to update.</p>
-            display_name: <p>The name of the environment template to update as displayed in the developer interface.</p>
-            description: <p>A description of the environment template update.</p>
+            name (str): <p>The name of the environment template to update.</p>
+            display_name (str, optional): <p>The name of the environment template to update as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the environment template update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -291,7 +291,7 @@ class EnvironmentTemplateResource:
         """<p>If no other major or minor versions of an environment template exist, delete the environment template.</p>
 
         Args:
-            name: <p>The name of the environment template to delete.</p>
+            name (str): <p>The name of the environment template to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -356,8 +356,8 @@ class EnvironmentTemplateResource:
         """<p>List environment templates.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next environment template in the array of environment templates, after the list of environment templates that was previously requested.</p>
-            max_results: <p>The maximum number of environment templates to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment template in the array of environment templates, after the list of environment templates that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of environment templates to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -427,12 +427,12 @@ class AsyncEnvironmentTemplateResource:
         """<p>Create an environment template for Proton. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Environment Templates</a> in the <i>Proton User Guide</i>.</p> <p>You can create an environment template in one of the two following ways:</p> <ul> <li> <p>Register and publish a <i>standard</i> environment template that instructs Proton to deploy and manage environment infrastructure.</p> </li> <li> <p>Register and publish a <i>customer managed</i> environment template that connects Proton to your existing provisioned infrastructure that you manage. Proton <i>doesn't</i> manage your existing provisioned infrastructure. To create an environment template for customer provisioned and managed infrastructure, include the <code>provisioning</code> parameter and set the value to <code>CUSTOMER_MANAGED</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/template-create.html">Register and publish an environment template</a> in the <i>Proton User Guide</i>.</p> </li> </ul>
 
         Args:
-            name: <p>The name of the environment template.</p>
-            display_name: <p>The environment template name as displayed in the developer interface.</p>
-            description: <p>A description of the environment template.</p>
-            encryption_key: <p>A customer provided encryption key that Proton uses to encrypt data.</p>
-            provisioning: <p>When included, indicates that the environment template is for customer provisioned and managed infrastructure.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the environment template.</p>
+            display_name (str, optional): <p>The environment template name as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the environment template.</p>
+            encryption_key (str, optional): <p>A customer provided encryption key that Proton uses to encrypt data.</p>
+            provisioning (str, optional): <p>When included, indicates that the environment template is for customer provisioned and managed infrastructure.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -520,7 +520,7 @@ class AsyncEnvironmentTemplateResource:
         """<p>Get detailed data for an environment template.</p>
 
         Args:
-            name: <p>The name of the environment template that you want to get the detailed data for.</p>
+            name (str): <p>The name of the environment template that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -582,9 +582,9 @@ class AsyncEnvironmentTemplateResource:
         """<p>Update an environment template.</p>
 
         Args:
-            name: <p>The name of the environment template to update.</p>
-            display_name: <p>The name of the environment template to update as displayed in the developer interface.</p>
-            description: <p>A description of the environment template update.</p>
+            name (str): <p>The name of the environment template to update.</p>
+            display_name (str, optional): <p>The name of the environment template to update as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the environment template update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -664,7 +664,7 @@ class AsyncEnvironmentTemplateResource:
         """<p>If no other major or minor versions of an environment template exist, delete the environment template.</p>
 
         Args:
-            name: <p>The name of the environment template to delete.</p>
+            name (str): <p>The name of the environment template to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -730,8 +730,8 @@ class AsyncEnvironmentTemplateResource:
         """<p>List environment templates.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next environment template in the array of environment templates, after the list of environment templates that was previously requested.</p>
-            max_results: <p>The maximum number of environment templates to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment template in the array of environment templates, after the list of environment templates that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of environment templates to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

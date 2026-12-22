@@ -895,7 +895,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes the resource-based policy for a specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime and Gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to delete the resource policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to delete the resource policy.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -945,7 +945,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves the resource-based policy for a specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime and Gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to retrieve the resource policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to retrieve the resource policy.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -997,7 +997,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a token vault.</p>
 
         Args:
-            token_vault_id: <p>The unique identifier of the token vault to retrieve.</p>
+            token_vault_id (str, optional): <p>The unique identifier of the token vault to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1048,7 +1048,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists the tags associated with the specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to list tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to list tags.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1099,8 +1099,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates or updates a resource-based policy for a resource with the specified resourceArn.</p> <note> <p>This feature is currently available only for AgentCore Runtime and Gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to create or update the resource policy.</p>
-            policy: <p>The resource policy to create or update.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to create or update the resource policy.</p>
+            policy (str): <p>The resource policy to create or update.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1151,7 +1151,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Resets the key material for a token vault whose customer managed KMS key has been deleted, and re-encrypts the token vault with an Amazon Web Services managed key so that you can use the token vault again.</p> <important> <p>This operation can't be undone. The reset permanently deletes the OAuth2 access tokens and refresh tokens stored in the token vault, including tokens obtained through all supported flows. After the reset, your agents must complete these flows again to get new tokens, and for user-delegated flows your users must authorize access again. The reset doesn't delete your credential providers or their configuration.</p> </important> <p>You can reset a token vault only if its customer managed key has been deleted. If the key still exists, including when it's disabled or scheduled for deletion, this operation returns a <code>ValidationException</code>. To use the token vault again, enable the key or cancel its scheduled deletion in KMS. To switch to a different key, use <code>SetTokenVaultCMK</code>.</p>
 
         Args:
-            token_vault_id: <p>The unique identifier of the token vault to reset. To reset your account's default token vault, specify <code>default</code>.</p>
+            token_vault_id (str): <p>The unique identifier of the token vault to reset. To reset your account's default token vault, specify <code>default</code>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1206,8 +1206,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Sets the customer master key (CMK) for a token vault.</p>
 
         Args:
-            token_vault_id: <p>The unique identifier of the token vault to update.</p>
-            kms_configuration: <p>The KMS configuration for the token vault, including the key type and KMS key ARN.</p>
+            token_vault_id (str, optional): <p>The unique identifier of the token vault to update.</p>
+            kms_configuration (capo_bedrock_agentcore_control.types.kms_configuration.KmsConfiguration): <p>The KMS configuration for the token vault, including the key type and KMS key ARN.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1265,8 +1265,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.</p> <note> <p>This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
-            tags: <p>The tags to add to the resource. A tag is a key-value pair.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
+            tags (dict[str, str]): <p>The tags to add to the resource. A tag is a key-value pair.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1319,8 +1319,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Removes the specified tags from the specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
-            tag_keys: <p>The tag keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
+            tag_keys (list[str]): <p>The tag keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1382,12 +1382,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates an AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to create an endpoint for.</p>
-            name: <p>The name of the AgentCore Runtime endpoint.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to use for the endpoint.</p>
-            description: <p>The description of the AgentCore Runtime endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to create an endpoint for.</p>
+            name (str): <p>The name of the AgentCore Runtime endpoint.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to use for the endpoint.</p>
+            description (str, optional): <p>The description of the AgentCore Runtime endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1473,8 +1473,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets information about an Amazon Secure AgentEndpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to retrieve.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1558,11 +1558,11 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing Amazon Bedrock AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to update.</p>
-            agent_runtime_version: <p>The updated version of the AgentCore Runtime for the endpoint.</p>
-            description: <p>The updated description of the AgentCore Runtime endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to update.</p>
+            agent_runtime_version (str, optional): <p>The updated version of the AgentCore Runtime for the endpoint.</p>
+            description (str, optional): <p>The updated description of the AgentCore Runtime endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1636,9 +1636,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1721,9 +1721,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all endpoints for a specific Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to list endpoints for.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to list endpoints for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1814,7 +1814,7 @@ class AsyncBedrockAgentCoreControlClient:
         """Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access.
 
         Args:
-            agent_insight_store_id: <p>Specifies the unique identifier of the Agent Insight Store to retrieve.</p>
+            agent_insight_store_id (str): <p>Specifies the unique identifier of the Agent Insight Store to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1883,10 +1883,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates the enablement status or encryption configuration of an Agent Insight Store.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            agent_insight_store_id: <p>Specifies the unique identifier of the Agent Insight Store to update.</p>
-            enablement_status: <p>Specifies whether the Agent Insight Store accepts new Agent Insights. If you don't specify this parameter, the store's current enablement setting remains unchanged.</p>
-            encryption_configuration: <p>Specifies the encryption mode and key configuration to use for new Agent Insights. If you don't specify this parameter, the store's current encryption configuration remains unchanged.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            agent_insight_store_id (str): <p>Specifies the unique identifier of the Agent Insight Store to update.</p>
+            enablement_status (capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status.AgentInsightStoreEnablementStatus, optional): <p>Specifies whether the Agent Insight Store accepts new Agent Insights. If you don't specify this parameter, the store's current enablement setting remains unchanged.</p>
+            encryption_configuration (capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration.AgentInsightStoreEncryptionConfiguration, optional): <p>Specifies the encryption mode and key configuration to use for new Agent Insights. If you don't specify this parameter, the store's current encryption configuration remains unchanged.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1956,8 +1956,8 @@ class AsyncBedrockAgentCoreControlClient:
         """Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access.
 
         Args:
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2081,26 +2081,26 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates an Amazon Bedrock AgentCore Runtime.</p>
 
         Args:
-            agent_runtime_name: <p>The name of the AgentCore Runtime.</p>
-            agent_runtime_artifact: <p>The artifact of the AgentCore Runtime.</p>
-            role_arn: <p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>
-            network_configuration: <p>The network configuration for the AgentCore Runtime.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            description: <p>The description of the AgentCore Runtime.</p>
-            authorizer_configuration: <p>The authorizer configuration for the AgentCore Runtime.</p>
-            request_header_configuration: <p>Configuration for HTTP request headers that will be passed through to the runtime.</p>
-            protocol_configuration: <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
-            lifecycle_configuration: <p>The life cycle configuration for the AgentCore Runtime.</p>
-            hooks_configuration: <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
-            environment_variables: <p>Environment variables to set in the AgentCore Runtime environment.</p>
-            filesystem_configurations: <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
-            capacity_provider_configuration: <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
-            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
-            tags: <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
-            platform_version: <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
-            allowed_ports: <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
-            resource_configurations: <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+            agent_runtime_name (str): <p>The name of the AgentCore Runtime.</p>
+            agent_runtime_artifact (capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact): <p>The artifact of the AgentCore Runtime.</p>
+            role_arn (str): <p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration, optional): <p>The network configuration for the AgentCore Runtime.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            description (str, optional): <p>The description of the AgentCore Runtime.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the AgentCore Runtime.</p>
+            request_header_configuration (capo_bedrock_agentcore_control.types.request_header_configuration.RequestHeaderConfiguration, optional): <p>Configuration for HTTP request headers that will be passed through to the runtime.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.protocol_configuration.ProtocolConfiguration, optional): <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
+            lifecycle_configuration (capo_bedrock_agentcore_control.types.lifecycle_configuration.LifecycleConfiguration, optional): <p>The life cycle configuration for the AgentCore Runtime.</p>
+            hooks_configuration (capo_bedrock_agentcore_control.types.runtime_hooks_configuration.RuntimeHooksConfiguration, optional): <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the AgentCore Runtime environment.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.filesystem_configuration.FilesystemConfiguration], optional): <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
+            capacity_provider_configuration (capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration, optional): <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
+            cpu_configurations (list[capo_bedrock_agentcore_control.types.cpu_configuration.CpuConfiguration], optional): <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            platform_version (str, optional): <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
+            allowed_ports (list[capo_bedrock_agentcore_control.types.allowed_port.AllowedPort], optional): <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+            resource_configurations (list[capo_bedrock_agentcore_control.types.resource_configuration.ResourceConfiguration], optional): <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2201,8 +2201,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets an Amazon Bedrock AgentCore Runtime.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to retrieve.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to retrieve.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to retrieve.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2317,26 +2317,26 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to update.</p>
-            agent_runtime_artifact: <p>The updated artifact of the AgentCore Runtime.</p>
-            role_arn: <p>The updated IAM role ARN that provides permissions for the AgentCore Runtime.</p>
-            network_configuration: <p>The updated network configuration for the AgentCore Runtime.</p>
-            description: <p>The updated description of the AgentCore Runtime.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the AgentCore Runtime.</p>
-            request_header_configuration: <p>The updated configuration for HTTP request headers that will be passed through to the runtime.</p>
-            protocol_configuration: <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
-            lifecycle_configuration: <p>The updated life cycle configuration for the AgentCore Runtime.</p>
-            hooks_configuration: <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
-            metadata_configuration: <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
-            environment_variables: <p>Updated environment variables to set in the AgentCore Runtime environment.</p>
-            filesystem_configurations: <p>The updated filesystem configurations to mount into the AgentCore Runtime.</p>
-            capacity_provider_configuration: <p>The updated capacity provider configuration for the AgentCore Runtime.</p>
-            platform_version: <p>The updated version of the runtime platform to use for the AgentCore Runtime.</p>
-            allowed_ports: <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
-            resource_configurations: <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to update.</p>
+            agent_runtime_artifact (capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact): <p>The updated artifact of the AgentCore Runtime.</p>
+            role_arn (str): <p>The updated IAM role ARN that provides permissions for the AgentCore Runtime.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration, optional): <p>The updated network configuration for the AgentCore Runtime.</p>
+            description (str, optional): <p>The updated description of the AgentCore Runtime.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the AgentCore Runtime.</p>
+            request_header_configuration (capo_bedrock_agentcore_control.types.request_header_configuration.RequestHeaderConfiguration, optional): <p>The updated configuration for HTTP request headers that will be passed through to the runtime.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.protocol_configuration.ProtocolConfiguration, optional): <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
+            lifecycle_configuration (capo_bedrock_agentcore_control.types.lifecycle_configuration.LifecycleConfiguration, optional): <p>The updated life cycle configuration for the AgentCore Runtime.</p>
+            hooks_configuration (capo_bedrock_agentcore_control.types.runtime_hooks_configuration.RuntimeHooksConfiguration, optional): <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.runtime_metadata_configuration.RuntimeMetadataConfiguration, optional): <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
+            environment_variables (dict[str, str], optional): <p>Updated environment variables to set in the AgentCore Runtime environment.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.filesystem_configuration.FilesystemConfiguration], optional): <p>The updated filesystem configurations to mount into the AgentCore Runtime.</p>
+            capacity_provider_configuration (capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration, optional): <p>The updated capacity provider configuration for the AgentCore Runtime.</p>
+            platform_version (str, optional): <p>The updated version of the runtime platform to use for the AgentCore Runtime.</p>
+            allowed_ports (list[capo_bedrock_agentcore_control.types.allowed_port.AllowedPort], optional): <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+            resource_configurations (list[capo_bedrock_agentcore_control.types.resource_configuration.ResourceConfiguration], optional): <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            cpu_configurations (list[capo_bedrock_agentcore_control.types.cpu_configuration.CpuConfiguration], optional): <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2441,9 +2441,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an Amazon Bedrock AgentCore Runtime, or a single version of an AgentCore Runtime when you provide the version qualifier.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to delete.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to delete. When you provide this value, only that version is deleted. When you omit it, the entire AgentCore Runtime and all of its versions are deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to delete.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to delete. When you provide this value, only that version is deleted. When you omit it, the entire AgentCore Runtime and all of its versions are deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2503,8 +2503,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all Amazon Secure Agents in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2599,9 +2599,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all versions of a specific Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to list versions for.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to list versions for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2705,11 +2705,11 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider. The name must be unique within your account.</p>
-            api_key: <p>The API key to use for authentication. This value is encrypted and stored securely.</p>
-            api_key_secret_config: <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-            api_key_secret_source: <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-            tags: <p>A map of tag keys and values to assign to the API key credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the API key credential provider. The name must be unique within your account.</p>
+            api_key (str, optional): <p>The API key to use for authentication. This value is encrypted and stored securely.</p>
+            api_key_secret_config (capo_bedrock_agentcore_control.types.secret_reference.SecretReference, optional): <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+            api_key_secret_source (capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType, optional): <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the API key credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2785,7 +2785,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about an API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to retrieve.</p>
+            name (str): <p>The name of the API key credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2846,10 +2846,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to update.</p>
-            api_key: <p>The new API key to use for authentication. This value replaces the existing API key and is encrypted and stored securely.</p>
-            api_key_secret_config: <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-            api_key_secret_source: <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+            name (str): <p>The name of the API key credential provider to update.</p>
+            api_key (str, optional): <p>The new API key to use for authentication. This value replaces the existing API key and is encrypted and stored securely.</p>
+            api_key_secret_config (capo_bedrock_agentcore_control.types.secret_reference.SecretReference, optional): <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+            api_key_secret_source (capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType, optional): <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2922,7 +2922,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to delete.</p>
+            name (str): <p>The name of the API key credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2976,8 +2976,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all API key credential providers in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3061,10 +3061,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a browser profile in Amazon Bedrock AgentCore. A browser profile stores persistent browser data such as cookies, local storage, session storage, and browsing history that can be saved from browser sessions and reused in subsequent sessions.</p>
 
         Args:
-            name: <p>The name of the browser profile. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
-            description: <p>A description of the browser profile. Use this field to describe the purpose or contents of the profile.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the browser profile. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the browser profile. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
+            description (str, optional): <p>A description of the browser profile. Use this field to describe the purpose or contents of the profile.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the browser profile. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3132,7 +3132,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets information about a browser profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the browser profile to retrieve.</p>
+            profile_id (str): <p>The unique identifier of the browser profile to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3195,8 +3195,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a browser profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the browser profile to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            profile_id (str): <p>The unique identifier of the browser profile to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3258,9 +3258,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all browser profiles in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
-            name: <p>The name of the browser profile to filter results by.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
+            name (str, optional): <p>The name of the browser profile to filter results by.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3379,17 +3379,17 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a custom browser.</p>
 
         Args:
-            name: <p>The name of the browser. The name must be unique within your account.</p>
-            description: <p>The description of the browser.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>
-            network_configuration: <p>The network configuration for the browser. This configuration specifies the network mode for the browser.</p>
-            recording: <p>The recording configuration for the browser. When enabled, browser sessions are recorded and stored in the specified Amazon S3 location.</p>
-            browser_signing: <p>The browser signing configuration that enables cryptographic agent identification using HTTP message signatures for web bot authentication.</p>
-            enterprise_policies: <p>A list of enterprise policy files for the browser.</p>
-            certificates: <p>A list of certificates to install in the browser.</p>
-            filesystem_configurations: <p>The file system configurations to mount into the browser. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the browser. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the browser. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the browser.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration): <p>The network configuration for the browser. This configuration specifies the network mode for the browser.</p>
+            recording (capo_bedrock_agentcore_control.types.recording_config.RecordingConfig, optional): <p>The recording configuration for the browser. When enabled, browser sessions are recorded and stored in the specified Amazon S3 location.</p>
+            browser_signing (capo_bedrock_agentcore_control.types.browser_signing_config_input.BrowserSigningConfigInput, optional): <p>The browser signing configuration that enables cryptographic agent identification using HTTP message signatures for web bot authentication.</p>
+            enterprise_policies (list[capo_bedrock_agentcore_control.types.browser_enterprise_policy.BrowserEnterprisePolicy], optional): <p>A list of enterprise policy files for the browser.</p>
+            certificates (list[capo_bedrock_agentcore_control.types.certificate.Certificate], optional): <p>A list of certificates to install in the browser.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.tools_file_system_configuration.ToolsFileSystemConfiguration], optional): <p>The file system configurations to mount into the browser. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the browser. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3470,7 +3470,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets information about a custom browser.</p>
 
         Args:
-            browser_id: <p>The unique identifier of the browser to retrieve.</p>
+            browser_id (str): <p>The unique identifier of the browser to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3533,8 +3533,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a custom browser.</p>
 
         Args:
-            browser_id: <p>The unique identifier of the browser to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            browser_id (str): <p>The unique identifier of the browser to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3597,9 +3597,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all custom browsers in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            type: <p>The type of browsers to list. If not specified, all browser types are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            type (capo_bedrock_agentcore_control.types.resource_type.ResourceType, optional): <p>The type of browsers to list. If not specified, all browser types are returned.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3701,12 +3701,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a capacity provider. A capacity provider defines the Amazon EC2 infrastructure for AgentCore Runtime, including the operating system, allowed instance types, networking, and storage. It also specifies the IAM permissions that AgentCore uses to manage those instances.</p> <p>The capacity provider name must be unique within your account. After you create the capacity provider, it enters a <code>CREATING</code> state and transitions to <code>READY</code> when it is available for use.</p>
 
         Args:
-            name: <p>The name of the capacity provider. The name must be unique within your account.</p>
-            description: <p>An optional description of the capacity provider. If you don't specify a description, the service creates the capacity provider without one.</p>
-            permissions_configuration: <p>The permissions configuration for the capacity provider. This specifies the IAM role that AgentCore uses to manage the Amazon EC2 instances on your behalf.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>A map of tag keys and values to associate with the capacity provider. If you don't specify tags, the capacity provider is created with no tags.</p>
-            compute_configuration: <p>The compute configuration for the capacity provider. This defines the Amazon EC2 compute resources used to launch instances: the operating system, allowed instance types, networking, and storage.</p>
+            name (str): <p>The name of the capacity provider. The name must be unique within your account.</p>
+            description (str, optional): <p>An optional description of the capacity provider. If you don't specify a description, the service creates the capacity provider without one.</p>
+            permissions_configuration (capo_bedrock_agentcore_control.types.permissions_configuration.PermissionsConfiguration): <p>The permissions configuration for the capacity provider. This specifies the IAM role that AgentCore uses to manage the Amazon EC2 instances on your behalf.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the capacity provider. If you don't specify tags, the capacity provider is created with no tags.</p>
+            compute_configuration (capo_bedrock_agentcore_control.types.compute_configuration.ComputeConfiguration): <p>The compute configuration for the capacity provider. This defines the Amazon EC2 compute resources used to launch instances: the operating system, allowed instance types, networking, and storage.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3778,7 +3778,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a capacity provider, including its status, permissions configuration, and compute configuration.</p>
 
         Args:
-            capacity_provider_id: <p>The unique identifier of the capacity provider.</p>
+            capacity_provider_id (str): <p>The unique identifier of the capacity provider.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3844,9 +3844,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates a capacity provider. Only the description can be changed. To change other configuration, such as instance types, networking, or storage, create a new capacity provider.</p>
 
         Args:
-            capacity_provider_id: <p>The unique identifier of the capacity provider to update.</p>
-            description: <p>The updated description of the capacity provider.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            capacity_provider_id (str): <p>The unique identifier of the capacity provider to update.</p>
+            description (capo_bedrock_agentcore_control.types.updated_description.UpdatedDescription, optional): <p>The updated description of the capacity provider.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3916,8 +3916,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a capacity provider. Before you delete a capacity provider, disassociate all agent runtimes and runtime versions that reference it. If any references remain, the operation fails.</p>
 
         Args:
-            capacity_provider_id: <p>The unique identifier of the capacity provider to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            capacity_provider_id (str): <p>The unique identifier of the capacity provider to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -3977,8 +3977,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists the capacity providers in your account and returns summary information for each one. To retrieve the full configuration for a specific capacity provider, use <code>GetCapacityProvider</code>. Results are paginated; use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4061,9 +4061,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists the agent runtime versions that are associated with a capacity provider. Use this operation to identify the runtimes you must disassociate before you can delete the capacity provider. Results are paginated; use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            capacity_provider_id: <p>The unique identifier of the capacity provider.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            capacity_provider_id (str): <p>The unique identifier of the capacity provider.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4162,14 +4162,14 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a custom code interpreter.</p>
 
         Args:
-            name: <p>The name of the code interpreter. The name must be unique within your account.</p>
-            description: <p>The description of the code interpreter.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>
-            network_configuration: <p>The network configuration for the code interpreter. This configuration specifies the network mode for the code interpreter.</p>
-            certificates: <p>A list of certificates to install in the code interpreter.</p>
-            filesystem_configurations: <p>The file system configurations to mount into the code interpreter. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the code interpreter. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the code interpreter. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the code interpreter.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration): <p>The network configuration for the code interpreter. This configuration specifies the network mode for the code interpreter.</p>
+            certificates (list[capo_bedrock_agentcore_control.types.certificate.Certificate], optional): <p>A list of certificates to install in the code interpreter.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.tools_file_system_configuration.ToolsFileSystemConfiguration], optional): <p>The file system configurations to mount into the code interpreter. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the code interpreter. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4244,7 +4244,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets information about a custom code interpreter.</p>
 
         Args:
-            code_interpreter_id: <p>The unique identifier of the code interpreter to retrieve.</p>
+            code_interpreter_id (str): <p>The unique identifier of the code interpreter to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4307,8 +4307,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a custom code interpreter.</p>
 
         Args:
-            code_interpreter_id: <p>The unique identifier of the code interpreter to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            code_interpreter_id (str): <p>The unique identifier of the code interpreter to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4371,9 +4371,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all custom code interpreters in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
-            type: <p>The type of code interpreters to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
+            type (capo_bedrock_agentcore_control.types.resource_type.ResourceType, optional): <p>The type of code interpreters to list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4484,15 +4484,15 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new configuration bundle resource. A configuration bundle stores versioned component configurations for agent evaluation workflows.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            bundle_name: <p>The name for the configuration bundle. Names must be unique within your account.</p>
-            description: <p>The description for the configuration bundle.</p>
-            components: <p>A map of component identifiers to their configurations. Each component represents a configurable element within the bundle.</p>
-            branch_name: <p>The branch name for version tracking. Defaults to <code>mainline</code> if not specified.</p>
-            commit_message: <p>A commit message describing the initial version of the configuration bundle.</p>
-            created_by: <p>The source that created this version, including the source name and optional ARN.</p>
-            kms_key_arn: <p>Optional KMS key ARN for encrypting component configurations.</p>
-            tags: <p>A map of tag keys and values to assign to the configuration bundle. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            bundle_name (str): <p>The name for the configuration bundle. Names must be unique within your account.</p>
+            description (str, optional): <p>The description for the configuration bundle.</p>
+            components (dict[str, capo_bedrock_agentcore_control.types.component_configuration.ComponentConfiguration]): <p>A map of component identifiers to their configurations. Each component represents a configurable element within the bundle.</p>
+            branch_name (str, optional): <p>The branch name for version tracking. Defaults to <code>mainline</code> if not specified.</p>
+            commit_message (str, optional): <p>A commit message describing the initial version of the configuration bundle.</p>
+            created_by (capo_bedrock_agentcore_control.types.version_created_by_source.VersionCreatedBySource, optional): <p>The source that created this version, including the source name and optional ARN.</p>
+            kms_key_arn (str, optional): <p>Optional KMS key ARN for encrypting component configurations.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the configuration bundle. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4572,8 +4572,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets the latest version of a configuration bundle. By default, returns the latest version on the mainline branch. Use <code>GetConfigurationBundleVersion</code> to retrieve a specific historical version.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to retrieve.</p>
-            branch_name: <p>The branch name to get the latest version from. If not specified, returns the latest version on the mainline branch.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to retrieve.</p>
+            branch_name (str, optional): <p>The branch name to get the latest version from. If not specified, returns the latest version on the mainline branch.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4658,16 +4658,16 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            bundle_id: <p>The unique identifier of the configuration bundle to update.</p>
-            bundle_name: <p>The updated name for the configuration bundle.</p>
-            description: <p>The updated description for the configuration bundle.</p>
-            components: <p>The updated component configurations. Creates a new version of the bundle.</p>
-            parent_version_ids: <p>A list of parent version identifiers for lineage tracking. Regular commits have a single parent. Merge commits have two parents: the target branch parent and the source branch parent. If the branch already exists, the first parent must be the latest version on that branch.</p>
-            branch_name: <p>The branch name for this version. If not specified, inherits the parent's branch or defaults to <code>mainline</code>.</p>
-            commit_message: <p>A commit message describing the changes in this version.</p>
-            created_by: <p>The source that created this version, including the source name and optional ARN.</p>
-            kms_key_arn: <p>Optional KMS key ARN for encrypting component configurations. If provided, components will be encrypted with this key. If the bundle already has a KMS key, this rotates to the new key.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to update.</p>
+            bundle_name (str, optional): <p>The updated name for the configuration bundle.</p>
+            description (str, optional): <p>The updated description for the configuration bundle.</p>
+            components (dict[str, capo_bedrock_agentcore_control.types.component_configuration.ComponentConfiguration], optional): <p>The updated component configurations. Creates a new version of the bundle.</p>
+            parent_version_ids (list[str]): <p>A list of parent version identifiers for lineage tracking. Regular commits have a single parent. Merge commits have two parents: the target branch parent and the source branch parent. If the branch already exists, the first parent must be the latest version on that branch.</p>
+            branch_name (str, optional): <p>The branch name for this version. If not specified, inherits the parent's branch or defaults to <code>mainline</code>.</p>
+            commit_message (str): <p>A commit message describing the changes in this version.</p>
+            created_by (capo_bedrock_agentcore_control.types.version_created_by_source.VersionCreatedBySource, optional): <p>The source that created this version, including the source name and optional ARN.</p>
+            kms_key_arn (str, optional): <p>Optional KMS key ARN for encrypting component configurations. If provided, components will be encrypted with this key. If the bundle already has a KMS key, this rotates to the new key.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4745,7 +4745,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a configuration bundle and all of its versions.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to delete.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4797,8 +4797,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all configuration bundles in the account.</p>
 
         Args:
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4882,8 +4882,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Gets a specific version of a configuration bundle by its version identifier.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle.</p>
-            version_id: <p>The version identifier of the configuration bundle version to retrieve.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle.</p>
+            version_id (str): <p>The version identifier of the configuration bundle version to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -4951,10 +4951,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all versions of a configuration bundle, with optional filtering by branch name or creation source.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to list versions for.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            filter: <p>An optional filter for listing versions, including branch name, creation source, and whether to return only the latest version per branch.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to list versions for.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            filter (capo_bedrock_agentcore_control.types.version_filter.VersionFilter, optional): <p>An optional filter for listing versions, including branch name, creation source, and whether to return only the latest version per branch.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5045,12 +5045,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new consent portal.</p>
 
         Args:
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
-            idp_config: <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
-            name: <p>The name of the consent portal. The name must be unique within your account.</p>
-            sources: <p>The resources served by the consent portal. Currently, we only support type <code>agentcore-gateway</code>.</p>
-            description: <p>The description of the consent portal.</p>
-            tags: <p>A map of tag keys and values to assign to the consent portal. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
+            idp_config (capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig): <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
+            name (str): <p>The name of the consent portal. The name must be unique within your account.</p>
+            sources (list[capo_bedrock_agentcore_control.types.consent_portal_source.ConsentPortalSource]): <p>The resources served by the consent portal. Currently, we only support type <code>agentcore-gateway</code>.</p>
+            description (str, optional): <p>The description of the consent portal.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the consent portal. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5110,7 +5110,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5170,10 +5170,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
-            idp_config: <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
-            description: <p>The description of the consent portal.</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
+            idp_config (capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig, optional): <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
+            description (str, optional): <p>The description of the consent portal.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5231,7 +5231,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5284,8 +5284,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all of the consent portals in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of consent portals to return in a single call.</p>
-            next_token: <p>A token to retrieve the next page of results. Use the value returned in a previous response to request the next page.</p>
+            max_results (int, optional): <p>The maximum number of consent portals to return in a single call.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results. Use the value returned in a previous response to request the next page.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5373,13 +5373,13 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Creates a new dataset resource asynchronously. Returns immediately with status CREATING. Poll <code>GetDataset</code> until status transitions to ACTIVE or CREATE_FAILED. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            dataset_name: <p> Human-readable name for the dataset. Must be unique within the account. Immutable after creation. </p>
-            description: <p> A description of the dataset. </p>
-            source: <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
-            schema_type: <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
-            kms_key_arn: <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
-            tags: <p> A map of tag keys and values to assign to the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            dataset_name (str): <p> Human-readable name for the dataset. Must be unique within the account. Immutable after creation. </p>
+            description (str, optional): <p> A description of the dataset. </p>
+            source (capo_bedrock_agentcore_control.types.data_source_type.DataSourceType, optional): <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
+            schema_type (capo_bedrock_agentcore_control.types.dataset_schema_type.DatasetSchemaType, optional): <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
+            kms_key_arn (str, optional): <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
+            tags (dict[str, str], optional): <p> A map of tag keys and values to assign to the dataset. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5456,8 +5456,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Retrieves dataset metadata. Use the <code>datasetVersion</code> query parameter to retrieve a specific version's metadata. If absent, defaults to DRAFT. For paginated example content, use <code>ListDatasetExamples</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to retrieve. </p>
-            dataset_version: <p> Version to retrieve: "DRAFT" or a version number. Defaults to DRAFT if absent. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to retrieve. </p>
+            dataset_version (str, optional): <p> Version to retrieve: "DRAFT" or a version number. Defaults to DRAFT if absent. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5524,9 +5524,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use <code>AddDatasetExamples</code>, <code>UpdateDatasetExamples</code>, or <code>DeleteDatasetExamples</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to update. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p> The updated description for the dataset. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to update. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p> The updated description for the dataset. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5585,8 +5585,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Deletes a dataset version or an entire dataset asynchronously. If <code>datasetVersion</code> is absent, deletes all versions and the dataset record itself. If provided, deletes only that specific version. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to delete. </p>
-            dataset_version: <p> Optional version to delete. If absent, deletes the entire dataset. If provided, deletes only that specific version. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to delete. </p>
+            dataset_version (str, optional): <p> Optional version to delete. If absent, deletes the entire dataset. If provided, deletes only that specific version. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5643,9 +5643,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Lists all datasets in the caller's account, paginated. </p>
 
         Args:
-            filter: <p> A filter to apply to the datasets. </p>
-            next_token: <p> The token for the next page of results. </p>
-            max_results: <p> The maximum number of datasets to return per page. </p>
+            filter (capo_bedrock_agentcore_control.types.list_datasets_filter.ListDatasetsFilter, optional): <p> A filter to apply to the datasets. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of datasets to return per page. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5728,9 +5728,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Adds examples to the dataset's DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to add examples to. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            source: <p> Source of examples to add. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to add examples to. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            source (capo_bedrock_agentcore_control.types.data_source_type.DataSourceType): <p> Source of examples to add. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5799,8 +5799,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Publishes the current DRAFT as a new numbered version. The DRAFT is preserved and remains editable after publishing. Returns immediately with status UPDATING. Poll <code>GetDataset</code> until status transitions to ACTIVE or UPDATE_FAILED. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to publish a version for. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            dataset_id (str): <p> The unique identifier of the dataset to publish a version for. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5859,9 +5859,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Deletes specific examples by ID from DRAFT. All example IDs are validated before any deletes occur. If any ID does not exist in DRAFT, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            example_ids: <p> The IDs of the examples to delete. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            example_ids (list[str]): <p> The IDs of the examples to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -5924,11 +5924,11 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. A request with a pagination token can omit <code>datasetVersion</code>. If it sets a version that differs from the token's version, the request fails with a <code>ValidationException</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            dataset_version: <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
-            filter: <p> A filter to apply to the examples. </p>
-            max_results: <p> Maximum number of examples to return per page. </p>
-            next_token: <p> The token for the next page of results. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            dataset_version (str, optional): <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
+            filter (capo_bedrock_agentcore_control.types.list_dataset_examples_filter.ListDatasetExamplesFilter, optional): <p> A filter to apply to the examples. </p>
+            max_results (int, optional): <p> Maximum number of examples to return per page. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6034,10 +6034,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Lists all published versions of a dataset, sorted by version number descending (newest first). Does not include the DRAFT working copy. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            filter: <p> A filter to apply to the dataset versions. </p>
-            next_token: <p> The token for the next page of results. </p>
-            max_results: <p> The maximum number of versions to return per page. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            filter (capo_bedrock_agentcore_control.types.list_dataset_versions_filter.ListDatasetVersionsFilter, optional): <p> A filter to apply to the dataset versions. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of versions to return per page. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6125,9 +6125,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Updates multiple existing examples in-place on DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            examples: <p> Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            examples (list[object]): <p> Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6205,13 +6205,13 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Creates a custom evaluator for agent quality assessment. Custom evaluators can use either LLM-as-a-Judge configurations with user-defined prompts, rating scales, and model settings, or code-based configurations with customer-managed Lambda functions to evaluate agent performance at tool call, trace, or session levels. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            evaluator_name: <p> The name of the evaluator. Must be unique within your account. </p>
-            description: <p> The description of the evaluator that explains its purpose and evaluation criteria. </p>
-            evaluator_config: <p> The configuration for the evaluator. Specify either LLM-as-a-Judge settings with instructions, rating scale, and model configuration, or code-based settings with a customer-managed Lambda function. </p>
-            level: <p> The evaluation level that determines the scope of evaluation. Valid values are <code>TOOL_CALL</code> for individual tool invocations, <code>TRACE</code> for single request-response interactions, or <code>SESSION</code> for entire conversation sessions. </p>
-            kms_key_arn: <p> The Amazon Resource Name (ARN) of a customer managed KMS key to use for encrypting sensitive evaluator data, including instructions and rating scale. If you don't specify a KMS key, the evaluator data is encrypted with an Amazon Web Services owned key. Only symmetric encryption KMS keys are supported. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Evaluator. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            evaluator_name (str): <p> The name of the evaluator. Must be unique within your account. </p>
+            description (str, optional): <p> The description of the evaluator that explains its purpose and evaluation criteria. </p>
+            evaluator_config (capo_bedrock_agentcore_control.types.evaluator_config.EvaluatorConfig): <p> The configuration for the evaluator. Specify either LLM-as-a-Judge settings with instructions, rating scale, and model configuration, or code-based settings with a customer-managed Lambda function. </p>
+            level (capo_bedrock_agentcore_control.types.evaluator_level.EvaluatorLevel): <p> The evaluation level that determines the scope of evaluation. Valid values are <code>TOOL_CALL</code> for individual tool invocations, <code>TRACE</code> for single request-response interactions, or <code>SESSION</code> for entire conversation sessions. </p>
+            kms_key_arn (str, optional): <p> The Amazon Resource Name (ARN) of a customer managed KMS key to use for encrypting sensitive evaluator data, including instructions and rating scale. If you don't specify a KMS key, the evaluator data is encrypted with an Amazon Web Services owned key. Only symmetric encryption KMS keys are supported. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Evaluator. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6286,8 +6286,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Retrieves detailed information about an evaluator, including its configuration, status, and metadata. Works with both built-in and custom evaluators. </p>
 
         Args:
-            evaluator_id: <p> The unique identifier of the evaluator to retrieve. Can be a built-in evaluator ID (e.g., Builtin.Helpfulness) or a custom evaluator ID. </p>
-            included_data: <p> Controls which data is returned in the response. <code>ALL_DATA</code> (default) returns the full evaluator including decrypted instructions and rating scale. For evaluators encrypted with a customer managed KMS key, this requires <code>kms:Decrypt</code> permission on the key. <code>METADATA_ONLY</code> returns evaluator metadata and model configuration without instructions or rating scale, and does not require any KMS permissions. </p>
+            evaluator_id (str): <p> The unique identifier of the evaluator to retrieve. Can be a built-in evaluator ID (e.g., Builtin.Helpfulness) or a custom evaluator ID. </p>
+            included_data (capo_bedrock_agentcore_control.types.included_data.IncludedData, optional): <p> Controls which data is returned in the response. <code>ALL_DATA</code> (default) returns the full evaluator including decrypted instructions and rating scale. For evaluators encrypted with a customer managed KMS key, this requires <code>kms:Decrypt</code> permission on the key. <code>METADATA_ONLY</code> returns evaluator metadata and model configuration without instructions or rating scale, and does not require any KMS permissions. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6364,12 +6364,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Updates a custom evaluator's configuration, description, or evaluation level. Built-in evaluators cannot be updated. The evaluator must not be locked for modification. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            evaluator_id: <p> The unique identifier of the evaluator to update. </p>
-            description: <p> The updated description of the evaluator. </p>
-            evaluator_config: <p> The updated configuration for the evaluator. Specify either LLM-as-a-Judge settings with instructions, rating scale, and model configuration, or code-based settings with a customer-managed Lambda function. </p>
-            level: <p> The updated evaluation level (<code>TOOL_CALL</code>, <code>TRACE</code>, or <code>SESSION</code>) that determines the scope of evaluation. </p>
-            kms_key_arn: <p> The Amazon Resource Name (ARN) of a customer managed KMS key to use for encrypting sensitive evaluator data. Specify a new key ARN to rotate the encryption key, or specify a key ARN to add encryption to an evaluator that was previously created without one. When you rotate to a new key, the service decrypts the existing data with the old key and re-encrypts it with the new key. Only symmetric encryption KMS keys are supported. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            evaluator_id (str): <p> The unique identifier of the evaluator to update. </p>
+            description (str, optional): <p> The updated description of the evaluator. </p>
+            evaluator_config (capo_bedrock_agentcore_control.types.evaluator_config.EvaluatorConfig, optional): <p> The updated configuration for the evaluator. Specify either LLM-as-a-Judge settings with instructions, rating scale, and model configuration, or code-based settings with a customer-managed Lambda function. </p>
+            level (capo_bedrock_agentcore_control.types.evaluator_level.EvaluatorLevel, optional): <p> The updated evaluation level (<code>TOOL_CALL</code>, <code>TRACE</code>, or <code>SESSION</code>) that determines the scope of evaluation. </p>
+            kms_key_arn (str, optional): <p> The Amazon Resource Name (ARN) of a customer managed KMS key to use for encrypting sensitive evaluator data. Specify a new key ARN to rotate the encryption key, or specify a key ARN to add encryption to an evaluator that was previously created without one. When you rotate to a new key, the service decrypts the existing data with the old key and re-encrypts it with the new key. Only symmetric encryption KMS keys are supported. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6442,7 +6442,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Deletes a custom evaluator. Builtin evaluators cannot be deleted. The evaluator must not be referenced by any active online evaluation configurations. </p>
 
         Args:
-            evaluator_id: <p> The unique identifier of the evaluator to delete. </p>
+            evaluator_id (str): <p> The unique identifier of the evaluator to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6494,8 +6494,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Lists all available evaluators, including both builtin evaluators provided by the service and custom evaluators created by the user. </p>
 
         Args:
-            next_token: <p> The pagination token from a previous request to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of evaluators to return in a single response. </p>
+            next_token (str, optional): <p> The pagination token from a previous request to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of evaluators to return in a single response. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6582,9 +6582,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Atomically creates or updates multiple rate limits for a gateway. The operation updates existing limits with matching keys and creates new limits for new keys. If the operation fails, the service applies no changes. Retry the request after resolving the issue.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            rate_limits: <p>The complete set of rate limits for this gateway. This operation replaces all existing rate limits in a single request. If the operation fails, no rate limits are changed.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            rate_limits (list[capo_bedrock_agentcore_control.types.batch_put_limit_entry.BatchPutLimitEntry]): <p>The complete set of rate limits for this gateway. This operation replaces all existing rate limits in a single request. If the operation fails, no rate limits are changed.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6651,12 +6651,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a rate limit for a gateway. Rate limits define throttling rules for each dimension that control request rates, token consumption rates, and concurrent connections through the gateway.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway to create the rate limit for.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            rate_limit_id: <p>An optional customer-defined identifier for the rate limit. If not provided, the system generates one.</p>
-            description: <p>An optional human-readable description for this rate limit. If not provided, the rate limit is created without a description.</p>
-            dimension_keys: <p>The ordered list of dimension key names that define the scope of this rate limit. Must be unique per gateway—no two rate limits can share the same dimension keys.</p>
-            entries: <p>The rule entries that map dimension values to rate configurations.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway to create the rate limit for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            rate_limit_id (str, optional): <p>An optional customer-defined identifier for the rate limit. If not provided, the system generates one.</p>
+            description (str, optional): <p>An optional human-readable description for this rate limit. If not provided, the rate limit is created without a description.</p>
+            dimension_keys (list[str]): <p>The ordered list of dimension key names that define the scope of this rate limit. Must be unique per gateway—no two rate limits can share the same dimension keys.</p>
+            entries (list[capo_bedrock_agentcore_control.types.limit_entry.LimitEntry]): <p>The rule entries that map dimension values to rate configurations.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6718,8 +6718,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a gateway rate limit.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to delete.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6772,8 +6772,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a gateway rate limit.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to retrieve.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6830,9 +6830,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all rate limits for a gateway. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>The token to use to retrieve the next page of results. Use the value returned in a previous <code>ListGatewayRateLimits</code> response.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. Use the value returned in a previous <code>ListGatewayRateLimits</code> response.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6919,10 +6919,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates the entries of a gateway rate limit. The dimension keys are immutable after creation.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to update.</p>
-            description: <p>The updated human-readable description for this rate limit.</p>
-            entries: <p>The updated rule entries. The dimension keys are immutable after creation and cannot be changed.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to update.</p>
+            description (str, optional): <p>The updated human-readable description for this rate limit.</p>
+            entries (list[capo_bedrock_agentcore_control.types.limit_entry.LimitEntry]): <p>The updated rule entries. The dimension keys are immutable after creation and cannot be changed.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7013,21 +7013,21 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a gateway for Amazon Bedrock Agent. A gateway serves as an integration point between your agent and external services.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the gateway. The name must be unique within your account.</p>
-            description: <p>The description of the gateway.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
-            protocol_type: <p>The protocol type for the gateway.</p>
-            protocol_configuration: <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
-            authorizer_type: <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
-            interceptor_configurations: <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
-            policy_engine_configuration: <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-            exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-            tags: <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
-            domain_override: <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+            name (str): <p>The name of the gateway. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
+            protocol_type (capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType, optional): <p>The protocol type for the gateway.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.gateway_protocol_configuration.GatewayProtocolConfiguration, optional): <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType): <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
+            interceptor_configurations (list[capo_bedrock_agentcore_control.types.gateway_interceptor_configuration.GatewayInterceptorConfiguration], optional): <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
+            policy_engine_configuration (capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.GatewayPolicyEngineConfiguration, optional): <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+            exception_level (capo_bedrock_agentcore_control.types.exception_level.ExceptionLevel, optional): <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
+            domain_override (capo_bedrock_agentcore_control.types.domain_override.DomainOverride, optional): <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7128,7 +7128,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to delete.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7179,7 +7179,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific Gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7244,8 +7244,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all gateways in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7371,21 +7371,21 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing gateway.</p> <p>Replaces the entire gateway configuration. Any optional field that you omit, including fields in <code>protocolConfiguration</code>, is reset. For information about retrieving the current configuration, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetGateway.html">GetGateway</a>.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to update.</p>
-            name: <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
-            description: <p>The updated description for the gateway.</p>
-            role_arn: <p>The updated IAM role ARN that provides permissions for the gateway.</p>
-            protocol_type: <p>The updated protocol type for the gateway.</p>
-            authorizer_type: <p>The updated authorizer type for the gateway.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the gateway.</p>
-            kms_key_arn: <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
-            custom_transform_configuration: <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-            interceptor_configurations: <p>The updated interceptor configurations for the gateway.</p>
-            policy_engine_configuration: <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-            exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-            waf_configuration: <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
-            domain_override: <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
-            workload_identity_template_arn: <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to update.</p>
+            name (str): <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
+            description (str, optional): <p>The updated description for the gateway.</p>
+            role_arn (str): <p>The updated IAM role ARN that provides permissions for the gateway.</p>
+            protocol_type (capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType, optional): <p>The updated protocol type for the gateway.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType): <p>The updated authorizer type for the gateway.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the gateway.</p>
+            kms_key_arn (str, optional): <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
+            custom_transform_configuration (capo_bedrock_agentcore_control.types.custom_transform_configuration.CustomTransformConfiguration, optional): <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+            interceptor_configurations (list[capo_bedrock_agentcore_control.types.gateway_interceptor_configuration.GatewayInterceptorConfiguration], optional): <p>The updated interceptor configurations for the gateway.</p>
+            policy_engine_configuration (capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.GatewayPolicyEngineConfiguration, optional): <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+            exception_level (capo_bedrock_agentcore_control.types.exception_level.ExceptionLevel, optional): <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+            waf_configuration (capo_bedrock_agentcore_control.types.waf_configuration.WafConfiguration, optional): <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
+            domain_override (capo_bedrock_agentcore_control.types.domain_override.DomainOverride, optional): <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7498,12 +7498,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a rule for a gateway. Rules define conditions and actions that control how requests are routed and processed through the gateway, including principal-based access control and path-based routing.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to create a rule for.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            priority: <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
-            conditions: <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
-            actions: <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
-            description: <p>The description of the gateway rule.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to create a rule for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            priority (int): <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
+            conditions (list[capo_bedrock_agentcore_control.types.condition.Condition], optional): <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
+            actions (list[capo_bedrock_agentcore_control.types.action.Action]): <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
+            description (str, optional): <p>The description of the gateway rule.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7588,8 +7588,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a gateway rule.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to delete.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7642,8 +7642,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves detailed information about a specific gateway rule.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7710,9 +7710,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all rules for a gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to list rules for.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>The pagination token from a previous request.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to list rules for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>The pagination token from a previous request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7817,12 +7817,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates a gateway rule's priority, conditions, actions, or description.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to update.</p>
-            priority: <p>The updated priority of the rule.</p>
-            conditions: <p>The updated conditions for the rule.</p>
-            actions: <p>The updated actions for the rule.</p>
-            description: <p>The updated description of the rule.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to update.</p>
+            priority (int, optional): <p>The updated priority of the rule.</p>
+            conditions (list[capo_bedrock_agentcore_control.types.condition.Condition], optional): <p>The updated conditions for the rule.</p>
+            actions (list[capo_bedrock_agentcore_control.types.action.Action], optional): <p>The updated actions for the rule.</p>
+            description (str, optional): <p>The updated description of the rule.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7927,15 +7927,15 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a target for a gateway. A target defines an endpoint that the gateway can connect to.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to create a target for.</p>
-            name: <p>The name of the gateway target. The name must be unique within the gateway.</p>
-            description: <p>The description of the gateway target.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            target_configuration: <p>The configuration settings for the target, including endpoint information and schema definitions.</p>
-            credential_provider_configurations: <p>The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.</p>
-            metadata_configuration: <p>Optional configuration for HTTP header and query parameter propagation to and from the gateway target.</p>
-            private_endpoint: <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
-            certificate_configurations: <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to create a target for.</p>
+            name (str, optional): <p>The name of the gateway target. The name must be unique within the gateway.</p>
+            description (str, optional): <p>The description of the gateway target.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            target_configuration (capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration): <p>The configuration settings for the target, including endpoint information and schema definitions.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credential_provider_configuration.CredentialProviderConfiguration], optional): <p>The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.metadata_configuration.MetadataConfiguration, optional): <p>Optional configuration for HTTP header and query parameter propagation to and from the gateway target.</p>
+            private_endpoint (capo_bedrock_agentcore_control.types.private_endpoint.PrivateEndpoint, optional): <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
+            certificate_configurations (list[capo_bedrock_agentcore_control.types.certificate_configuration.CertificateConfiguration], optional): <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8029,8 +8029,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a gateway target.</p> <p>You cannot delete a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before deleting the target.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway associated with the target.</p>
-            target_id: <p>The unique identifier of the gateway target to delete.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway associated with the target.</p>
+            target_id (str): <p>The unique identifier of the gateway target to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8083,8 +8083,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific gateway target.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway that contains the target.</p>
-            target_id: <p>The unique identifier of the target to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway that contains the target.</p>
+            target_id (str): <p>The unique identifier of the target to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8151,9 +8151,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all targets for a specific gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to list targets for.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to list targets for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8246,8 +8246,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints.</p> <p>You cannot synchronize a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before synchronizing.</p> <p>You cannot synchronize a target that has a static tool schema (<code>mcpToolSchema</code>) configured. Remove the static schema through an <code>UpdateGatewayTarget</code> call to enable dynamic tool synchronization.</p>
 
         Args:
-            gateway_identifier: <p>The gateway Identifier.</p>
-            target_id_list: <p>The target ID list.</p>
+            gateway_identifier (str): <p>The gateway Identifier.</p>
+            target_id_list (list[str]): <p>The target ID list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8330,14 +8330,14 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing gateway target.</p> <p>You cannot update a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before updating the target.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway associated with the target.</p>
-            target_id: <p>The unique identifier of the gateway target to update.</p>
-            name: <p>The updated name for the gateway target.</p>
-            description: <p>The updated description for the gateway target.</p>
-            credential_provider_configurations: <p>The updated credential provider configurations for the gateway target.</p>
-            metadata_configuration: <p>Configuration for HTTP header and query parameter propagation to the gateway target.</p>
-            private_endpoint: <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
-            certificate_configurations: <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway associated with the target.</p>
+            target_id (str): <p>The unique identifier of the gateway target to update.</p>
+            name (str, optional): <p>The updated name for the gateway target.</p>
+            description (str, optional): <p>The updated description for the gateway target.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credential_provider_configuration.CredentialProviderConfiguration], optional): <p>The updated credential provider configurations for the gateway target.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.metadata_configuration.MetadataConfiguration, optional): <p>Configuration for HTTP header and query parameter propagation to the gateway target.</p>
+            private_endpoint (capo_bedrock_agentcore_control.types.private_endpoint.PrivateEndpoint, optional): <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
+            certificate_configurations (list[capo_bedrock_agentcore_control.types.certificate_configuration.CertificateConfiguration], optional): <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8439,12 +8439,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to create a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to create an endpoint for.</p>
-            endpoint_name: <p>The name of the endpoint. Must start with a letter and contain only alphanumeric characters and underscores.</p>
-            target_version: <p>The harness version that the endpoint points to and serves invocations from.</p>
-            description: <p>A description of the endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Tags to apply to the endpoint resource.</p>
+            harness_id (str): <p>The ID of the harness to create an endpoint for.</p>
+            endpoint_name (str): <p>The name of the endpoint. Must start with a letter and contain only alphanumeric characters and underscores.</p>
+            target_version (str, optional): <p>The harness version that the endpoint points to and serves invocations from.</p>
+            description (str, optional): <p>A description of the endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>Tags to apply to the endpoint resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8510,9 +8510,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to delete a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8568,8 +8568,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to get a single harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to retrieve.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8626,9 +8626,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to list the endpoints of a harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness whose endpoints are listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            harness_id (str): <p>The ID of the harness whose endpoints are listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8720,11 +8720,11 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to update a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to update.</p>
-            target_version: <p>The harness version that the endpoint points to. If not specified, the existing value is retained.</p>
-            description: <p>A description of the endpoint. If not specified, the existing value is retained.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to update.</p>
+            target_version (str, optional): <p>The harness version that the endpoint points to. If not specified, the existing value is retained.</p>
+            description (str, optional): <p>A description of the endpoint. If not specified, the existing value is retained.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8828,24 +8828,24 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to create a harness.</p>
 
         Args:
-            harness_name: <p>The name of the harness. Must start with a letter and contain only alphanumeric characters and underscores.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            execution_role_arn: <p>The ARN of the IAM role that the harness assumes when running. This role must have permissions for the services the agent needs to access, such as Amazon Bedrock for model invocation.</p>
-            environment: <p>The compute environment configuration for the harness, including network and lifecycle settings.</p>
-            environment_artifact: <p>The environment artifact for the harness, such as a custom container image containing additional dependencies.</p>
-            environment_variables: <p>Environment variables to set in the harness runtime environment.</p>
-            model: <p>The model configuration for the harness. Supports Amazon Bedrock, OpenAI, and Google Gemini model providers.</p>
-            system_prompt: <p>The system prompt that defines the agent's behavior and instructions.</p>
-            tools: <p>The tools available to the agent, such as remote MCP servers, AgentCore Gateway, AgentCore Browser, Code Interpreter, or inline functions.</p>
-            skills: <p>The skills available to the agent. Skills are bundles of files that the agent can pull into its context on demand.</p>
-            allowed_tools: <p>The tools that the agent is allowed to use. Supports glob patterns such as * for all tools, @builtin for all built-in tools, or @serverName/toolName for specific MCP server tools.</p>
-            memory: <p>The AgentCore Memory configuration for persisting conversation context across sessions.</p>
-            truncation: <p>The truncation configuration for managing conversation context when it exceeds model limits.</p>
-            hooks: <p>The lifecycle hooks to run at defined points in the agent loop.</p>
-            max_iterations: <p>The maximum number of iterations the agent loop can execute per invocation.</p>
-            max_tokens: <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation.</p>
-            timeout_seconds: <p>The maximum duration in seconds for the agent loop execution per invocation.</p>
-            tags: <p>Tags to apply to the harness resource.</p>
+            harness_name (str): <p>The name of the harness. Must start with a letter and contain only alphanumeric characters and underscores.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            execution_role_arn (str): <p>The ARN of the IAM role that the harness assumes when running. This role must have permissions for the services the agent needs to access, such as Amazon Bedrock for model invocation.</p>
+            environment (capo_bedrock_agentcore_control.types.harness_environment_provider_request.HarnessEnvironmentProviderRequest, optional): <p>The compute environment configuration for the harness, including network and lifecycle settings.</p>
+            environment_artifact (capo_bedrock_agentcore_control.types.harness_environment_artifact.HarnessEnvironmentArtifact, optional): <p>The environment artifact for the harness, such as a custom container image containing additional dependencies.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the harness runtime environment.</p>
+            model (capo_bedrock_agentcore_control.types.harness_model_configuration.HarnessModelConfiguration, optional): <p>The model configuration for the harness. Supports Amazon Bedrock, OpenAI, and Google Gemini model providers.</p>
+            system_prompt (list[capo_bedrock_agentcore_control.types.harness_system_content_block.HarnessSystemContentBlock], optional): <p>The system prompt that defines the agent's behavior and instructions.</p>
+            tools (list[capo_bedrock_agentcore_control.types.harness_tool.HarnessTool], optional): <p>The tools available to the agent, such as remote MCP servers, AgentCore Gateway, AgentCore Browser, Code Interpreter, or inline functions.</p>
+            skills (list[capo_bedrock_agentcore_control.types.harness_skill.HarnessSkill], optional): <p>The skills available to the agent. Skills are bundles of files that the agent can pull into its context on demand.</p>
+            allowed_tools (list[str], optional): <p>The tools that the agent is allowed to use. Supports glob patterns such as * for all tools, @builtin for all built-in tools, or @serverName/toolName for specific MCP server tools.</p>
+            memory (capo_bedrock_agentcore_control.types.harness_memory_configuration.HarnessMemoryConfiguration, optional): <p>The AgentCore Memory configuration for persisting conversation context across sessions.</p>
+            truncation (capo_bedrock_agentcore_control.types.harness_truncation_configuration.HarnessTruncationConfiguration, optional): <p>The truncation configuration for managing conversation context when it exceeds model limits.</p>
+            hooks (list[capo_bedrock_agentcore_control.types.harness_hook.HarnessHook], optional): <p>The lifecycle hooks to run at defined points in the agent loop.</p>
+            max_iterations (int, optional): <p>The maximum number of iterations the agent loop can execute per invocation.</p>
+            max_tokens (int, optional): <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation.</p>
+            timeout_seconds (int, optional): <p>The maximum duration in seconds for the agent loop execution per invocation.</p>
+            tags (dict[str, str], optional): <p>Tags to apply to the harness resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -8959,9 +8959,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to delete a Harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            delete_managed_memory: <p>Whether to delete the managed memory on harness deletion. Default: true. If false, the memory is disassociated and becomes a regular customer-owned resource.</p>
+            harness_id (str): <p>The ID of the harness to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            delete_managed_memory (bool, optional): <p>Whether to delete the managed memory on harness deletion. Default: true. If false, the memory is disassociated and becomes a regular customer-owned resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9030,8 +9030,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to get a single harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to retrieve.</p>
-            harness_version: <p>Specific version of the harness to retrieve. If omitted, returns the current Harness configuration, including its status.</p>
+            harness_id (str): <p>The ID of the harness to retrieve.</p>
+            harness_version (str, optional): <p>Specific version of the harness to retrieve. If omitted, returns the current Harness configuration, including its status.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9098,8 +9098,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to list harnesses.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9182,9 +9182,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to list the versions of a Harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness whose versions are listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            harness_id (str): <p>The ID of the harness whose versions are listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9311,23 +9311,23 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Operation to update a harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            execution_role_arn: <p>The ARN of the IAM role that the harness assumes when running. If not specified, the existing value is retained.</p>
-            environment: <p>The compute environment configuration for the harness. If not specified, the existing value is retained.</p>
-            environment_artifact: <p>The environment artifact for the harness. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
-            environment_variables: <p>Environment variables to set in the harness runtime environment. If specified, this replaces all existing environment variables. If not specified, the existing value is retained.</p>
-            model: <p>The model configuration for the harness. If not specified, the existing value is retained.</p>
-            system_prompt: <p>The system prompt that defines the agent's behavior. If not specified, the existing value is retained.</p>
-            tools: <p>The tools available to the agent. If specified, this replaces all existing tools. If not specified, the existing value is retained.</p>
-            skills: <p>The skills available to the agent. If specified, this replaces all existing skills. If not specified, the existing value is retained.</p>
-            allowed_tools: <p>The tools that the agent is allowed to use. If specified, this replaces all existing allowed tools. If not specified, the existing value is retained.</p>
-            memory: <p>The AgentCore Memory configuration. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
-            truncation: <p>The truncation configuration for managing conversation context. If not specified, the existing value is retained.</p>
-            hooks: <p>The lifecycle hooks to run at defined points in the agent loop. If specified, this replaces all existing hooks. If not specified, the existing hooks are retained.</p>
-            max_iterations: <p>The maximum number of iterations the agent loop can execute per invocation. If not specified, the existing value is retained.</p>
-            max_tokens: <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation. If not specified, the existing value is retained.</p>
-            timeout_seconds: <p>The maximum duration in seconds for the agent loop execution per invocation. If not specified, the existing value is retained.</p>
+            harness_id (str): <p>The ID of the harness to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            execution_role_arn (str, optional): <p>The ARN of the IAM role that the harness assumes when running. If not specified, the existing value is retained.</p>
+            environment (capo_bedrock_agentcore_control.types.harness_environment_provider_request.HarnessEnvironmentProviderRequest, optional): <p>The compute environment configuration for the harness. If not specified, the existing value is retained.</p>
+            environment_artifact (capo_bedrock_agentcore_control.types.updated_harness_environment_artifact.UpdatedHarnessEnvironmentArtifact, optional): <p>The environment artifact for the harness. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the harness runtime environment. If specified, this replaces all existing environment variables. If not specified, the existing value is retained.</p>
+            model (capo_bedrock_agentcore_control.types.harness_model_configuration.HarnessModelConfiguration, optional): <p>The model configuration for the harness. If not specified, the existing value is retained.</p>
+            system_prompt (list[capo_bedrock_agentcore_control.types.harness_system_content_block.HarnessSystemContentBlock], optional): <p>The system prompt that defines the agent's behavior. If not specified, the existing value is retained.</p>
+            tools (list[capo_bedrock_agentcore_control.types.harness_tool.HarnessTool], optional): <p>The tools available to the agent. If specified, this replaces all existing tools. If not specified, the existing value is retained.</p>
+            skills (list[capo_bedrock_agentcore_control.types.harness_skill.HarnessSkill], optional): <p>The skills available to the agent. If specified, this replaces all existing skills. If not specified, the existing value is retained.</p>
+            allowed_tools (list[str], optional): <p>The tools that the agent is allowed to use. If specified, this replaces all existing allowed tools. If not specified, the existing value is retained.</p>
+            memory (capo_bedrock_agentcore_control.types.updated_harness_memory_configuration.UpdatedHarnessMemoryConfiguration, optional): <p>The AgentCore Memory configuration. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
+            truncation (capo_bedrock_agentcore_control.types.harness_truncation_configuration.HarnessTruncationConfiguration, optional): <p>The truncation configuration for managing conversation context. If not specified, the existing value is retained.</p>
+            hooks (list[capo_bedrock_agentcore_control.types.harness_hook.HarnessHook], optional): <p>The lifecycle hooks to run at defined points in the agent loop. If specified, this replaces all existing hooks. If not specified, the existing hooks are retained.</p>
+            max_iterations (int, optional): <p>The maximum number of iterations the agent loop can execute per invocation. If not specified, the existing value is retained.</p>
+            max_tokens (int, optional): <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation. If not specified, the existing value is retained.</p>
+            timeout_seconds (int, optional): <p>The maximum duration in seconds for the agent loop execution per invocation. If not specified, the existing value is retained.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9463,17 +9463,17 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new Amazon Bedrock AgentCore Memory resource.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
-            name: <p>The name of the memory. The name must be unique within your account.</p>
-            description: <p>The description of the memory.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.</p>
-            memory_execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the memory to access Amazon Web Services services.</p>
-            event_expiry_duration: <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
-            memory_strategies: <p>The memory strategies to use for this memory. Strategies define how information is extracted, processed, and consolidated.</p>
-            indexed_keys: <p>Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.</p>
-            namespace_keys: <p>The namespace variable key definitions with optional validation rules. Use these <code>namespaceKeys</code> in <code>namespaceTemplates</code> to control namespace hierarchy.</p>
-            stream_delivery_resources: <p>Configuration for streaming memory record data to external resources.</p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Memory. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
+            name (str): <p>The name of the memory. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the memory.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.</p>
+            memory_execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the memory to access Amazon Web Services services.</p>
+            event_expiry_duration (int): <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
+            memory_strategies (list[capo_bedrock_agentcore_control.types.memory_strategy_input.MemoryStrategyInput], optional): <p>The memory strategies to use for this memory. Strategies define how information is extracted, processed, and consolidated.</p>
+            indexed_keys (list[capo_bedrock_agentcore_control.types.indexed_key.IndexedKey], optional): <p>Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.</p>
+            namespace_keys (list[capo_bedrock_agentcore_control.types.namespace_key_entry.NamespaceKeyEntry], optional): <p>The namespace variable key definitions with optional validation rules. Use these <code>namespaceKeys</code> in <code>namespaceTemplates</code> to control namespace hierarchy.</p>
+            stream_delivery_resources (capo_bedrock_agentcore_control.types.stream_delivery_resources.StreamDeliveryResources, optional): <p>Configuration for streaming memory record data to external resources.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Memory. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9569,8 +9569,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieve an existing Amazon Bedrock AgentCore Memory resource.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory to retrieve.</p>
-            view: <p>The level of detail to return for the memory.</p>
+            memory_id (str): <p>The unique identifier of the memory to retrieve.</p>
+            view (capo_bedrock_agentcore_control.types.memory_view.MemoryView, optional): <p>The level of detail to return for the memory.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9640,11 +9640,11 @@ class AsyncBedrockAgentCoreControlClient:
         """Wait for memory_created.
 
         Args:
-            memory_id: <p>The unique identifier of the memory to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            view: <p>The level of detail to return for the memory.</p>
+            memory_id (str): <p>The unique identifier of the memory to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            view (capo_bedrock_agentcore_control.types.memory_view.MemoryView, optional): <p>The level of detail to return for the memory.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -9716,15 +9716,15 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Update an Amazon Bedrock AgentCore Memory resource memory.</p>
 
         Args:
-            client_token: <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
-            memory_id: <p>The unique identifier of the memory to update.</p>
-            description: <p>The updated description of the AgentCore Memory resource.</p>
-            event_expiry_duration: <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
-            memory_execution_role_arn: <p>The ARN of the IAM role that provides permissions for the AgentCore Memory resource.</p>
-            memory_strategies: <p>The memory strategies to add, modify, or delete.</p>
-            add_indexed_keys: <p>Additional metadata keys to index. Previously indexed keys cannot be removed.</p>
-            namespace_keys: <p>The namespace variable key definitions with validation rules for this memory. This value fully replaces the existing set — any key you omit is removed. Any referenced <code>namespaceKey</code> omission will throw ValidationException.</p>
-            stream_delivery_resources: <p>Configuration for streaming memory record data to external resources.</p>
+            client_token (str, optional): <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
+            memory_id (str): <p>The unique identifier of the memory to update.</p>
+            description (str, optional): <p>The updated description of the AgentCore Memory resource.</p>
+            event_expiry_duration (int, optional): <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
+            memory_execution_role_arn (str, optional): <p>The ARN of the IAM role that provides permissions for the AgentCore Memory resource.</p>
+            memory_strategies (capo_bedrock_agentcore_control.types.modify_memory_strategies.ModifyMemoryStrategies, optional): <p>The memory strategies to add, modify, or delete.</p>
+            add_indexed_keys (list[capo_bedrock_agentcore_control.types.indexed_key.IndexedKey], optional): <p>Additional metadata keys to index. Previously indexed keys cannot be removed.</p>
+            namespace_keys (list[capo_bedrock_agentcore_control.types.namespace_key_entry.NamespaceKeyEntry], optional): <p>The namespace variable key definitions with validation rules for this memory. This value fully replaces the existing set — any key you omit is removed. Any referenced <code>namespaceKey</code> omission will throw ValidationException.</p>
+            stream_delivery_resources (capo_bedrock_agentcore_control.types.stream_delivery_resources.StreamDeliveryResources, optional): <p>Configuration for streaming memory record data to external resources.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9817,8 +9817,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an Amazon Bedrock AgentCore Memory resource. When you delete a memory resource, it is permanently removed.</p>
 
         Args:
-            client_token: <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
-            memory_id: <p>The unique identifier of the memory to delete.</p>
+            client_token (str, optional): <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
+            memory_id (str): <p>The unique identifier of the memory to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9873,8 +9873,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists the available Amazon Bedrock AgentCore Memory resources in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -9951,10 +9951,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider. The name must be unique within your account.</p>
-            credential_provider_vendor: <p>The vendor of the OAuth2 credential provider. This specifies which OAuth2 implementation to use.</p>
-            oauth2_provider_config_input: <p>The configuration settings for the OAuth2 provider, including client ID, client secret, and other vendor-specific settings.</p>
-            tags: <p>A map of tag keys and values to assign to the OAuth2 credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the OAuth2 credential provider. The name must be unique within your account.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType): <p>The vendor of the OAuth2 credential provider. This specifies which OAuth2 implementation to use.</p>
+            oauth2_provider_config_input (capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput): <p>The configuration settings for the OAuth2 provider, including client ID, client secret, and other vendor-specific settings.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the OAuth2 credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10037,7 +10037,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about an OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to retrieve.</p>
+            name (str): <p>The name of the OAuth2 credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10103,9 +10103,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to update.</p>
-            credential_provider_vendor: <p>The vendor of the OAuth2 credential provider.</p>
-            oauth2_provider_config_input: <p>The configuration input for the OAuth2 provider.</p>
+            name (str): <p>The name of the OAuth2 credential provider to update.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType): <p>The vendor of the OAuth2 credential provider.</p>
+            oauth2_provider_config_input (capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput): <p>The configuration input for the OAuth2 provider.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10185,7 +10185,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to delete.</p>
+            name (str): <p>The name of the OAuth2 credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10238,8 +10238,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all OAuth2 credential providers in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10337,17 +10337,17 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Creates an online evaluation configuration for continuous monitoring of agent performance. Online evaluation automatically samples live traffic from CloudWatch logs at specified rates and applies evaluators to assess agent quality in production. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            online_evaluation_config_name: <p> The name of the online evaluation configuration. Must be unique within your account. </p>
-            description: <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
-            rule: <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
-            data_source_config: <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
-            evaluators: <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
-            insights: <p>The list of insight types to run against agent sessions.</p>
-            clustering_config: <p>Configuration for periodic batch evaluation clustering of insight results.</p>
-            evaluation_execution_role_arn: <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
-            enable_on_create: <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            online_evaluation_config_name (str): <p> The name of the online evaluation configuration. Must be unique within your account. </p>
+            description (str, optional): <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
+            rule (capo_bedrock_agentcore_control.types.rule.Rule): <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
+            data_source_config (capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig): <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
+            evaluators (list[capo_bedrock_agentcore_control.types.evaluator_reference.EvaluatorReference], optional): <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
+            insights (list[capo_bedrock_agentcore_control.types.insight.Insight], optional): <p>The list of insight types to run against agent sessions.</p>
+            clustering_config (capo_bedrock_agentcore_control.types.clustering_config.ClusteringConfig, optional): <p>Configuration for periodic batch evaluation clustering of insight results.</p>
+            evaluation_execution_role_arn (str): <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
+            enable_on_create (bool): <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10429,7 +10429,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Retrieves detailed information about an online evaluation configuration, including its rules, data sources, evaluators, and execution status. </p>
 
         Args:
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to retrieve. </p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to retrieve. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10517,16 +10517,16 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to update. </p>
-            description: <p> The updated description of the online evaluation configuration. </p>
-            rule: <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
-            data_source_config: <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
-            evaluators: <p> The updated list of evaluators to apply during online evaluation. </p>
-            insights: <p>The updated list of insight types to run against agent sessions.</p>
-            clustering_config: <p>The updated clustering configuration for periodic batch evaluation.</p>
-            evaluation_execution_role_arn: <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
-            execution_status: <p> The updated execution status to enable or disable the online evaluation. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to update. </p>
+            description (str, optional): <p> The updated description of the online evaluation configuration. </p>
+            rule (capo_bedrock_agentcore_control.types.rule.Rule, optional): <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
+            data_source_config (capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig, optional): <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
+            evaluators (list[capo_bedrock_agentcore_control.types.evaluator_reference.EvaluatorReference], optional): <p> The updated list of evaluators to apply during online evaluation. </p>
+            insights (list[capo_bedrock_agentcore_control.types.insight.Insight], optional): <p>The updated list of insight types to run against agent sessions.</p>
+            clustering_config (capo_bedrock_agentcore_control.types.clustering_config.ClusteringConfig, optional): <p>The updated clustering configuration for periodic batch evaluation.</p>
+            evaluation_execution_role_arn (str, optional): <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
+            execution_status (capo_bedrock_agentcore_control.types.online_evaluation_execution_status.OnlineEvaluationExecutionStatus, optional): <p> The updated execution status to enable or disable the online evaluation. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10611,7 +10611,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Deletes an online evaluation configuration and stops any ongoing evaluation processes associated with it. </p>
 
         Args:
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to delete. </p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10663,8 +10663,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p> Lists all online evaluation configurations in the account, providing summary information about each configuration's status and settings. </p>
 
         Args:
-            next_token: <p> The pagination token from a previous request to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of online evaluation configurations to return in a single response. </p>
+            next_token (str, optional): <p> The pagination token from a previous request to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of online evaluation configurations to return in a single response. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10752,10 +10752,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new payment credential provider for storing authentication credentials used by payment connectors to communicate with external payment providers.</p>
 
         Args:
-            name: <p>Unique name for the payment credential provider.</p>
-            credential_provider_vendor: <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-            provider_configuration_input: <p>Configuration specific to the vendor, including API credentials.</p>
-            tags: <p>Optional tags for resource organization.</p>
+            name (str): <p>Unique name for the payment credential provider.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType): <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+            provider_configuration_input (capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput): <p>Configuration specific to the vendor, including API credentials.</p>
+            tags (dict[str, str], optional): <p>Optional tags for resource organization.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10827,7 +10827,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific payment credential provider.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to retrieve.</p>
+            name (str): <p>The name of the payment credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10881,9 +10881,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing payment credential provider with new authentication credentials.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to update.</p>
-            credential_provider_vendor: <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-            provider_configuration_input: <p>Configuration specific to the vendor, including API credentials.</p>
+            name (str): <p>The name of the payment credential provider to update.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType): <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+            provider_configuration_input (capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput): <p>Configuration specific to the vendor, including API credentials.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -10952,7 +10952,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a payment credential provider and its associated stored credentials.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to delete.</p>
+            name (str): <p>The name of the payment credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11004,8 +11004,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all payment credential providers in the account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11095,14 +11095,14 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new payment manager in your Amazon Web Services account. A payment manager serves as the top-level resource for managing payment processing capabilities, including payment connectors that integrate with supported payment providers.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the payment manager.</p>
-            description: <p>A description of the payment manager.</p>
-            authorizer_type: <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the payment manager.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>A map of tag keys and values to assign to the payment manager.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
+            name (str): <p>The name of the payment manager.</p>
+            description (str, optional): <p>A description of the payment manager.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType): <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the payment manager.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the payment manager.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11166,7 +11166,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific payment manager.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to retrieve.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11234,13 +11234,13 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing payment manager. This operation uses PATCH semantics, so you only need to specify the fields you want to change.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to update.</p>
-            description: <p>The updated description of the payment manager.</p>
-            authorizer_type: <p>The updated authorizer type for the payment manager.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the payment manager.</p>
-            role_arn: <p>The updated Amazon Resource Name (ARN) of the IAM role for the payment manager.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            kms_key_arn: <p>The updated Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt sensitive payment manager data at rest.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to update.</p>
+            description (str, optional): <p>The updated description of the payment manager.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType, optional): <p>The updated authorizer type for the payment manager.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the payment manager.</p>
+            role_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM role for the payment manager.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            kms_key_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt sensitive payment manager data at rest.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11308,8 +11308,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a payment manager. All payment connectors associated with the payment manager must be deleted before the payment manager can be deleted. This operation initiates the deletion process asynchronously.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11367,8 +11367,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all payment managers in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11459,13 +11459,13 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new payment connector for a payment manager. A payment connector integrates with a supported payment provider to enable payment processing capabilities.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to create the connector for.</p>
-            name: <p>The name of the payment connector.</p>
-            description: <p>A description of the payment connector.</p>
-            type: <p>The type of payment connector, which determines the payment provider integration.</p>
-            credential_provider_configurations: <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
-            provision_mode: <p>The provision mode for creating the payment connector. If you don't specify a value, the default is <code>MANUAL</code>.</p> <ul> <li> <p> <code>MANUAL</code> - You provide the credential provider configurations directly.</p> </li> <li> <p> <code>QUICK_CREATE</code> - The service orchestrates OAuth consent and provisions the credential provider for you.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to create the connector for.</p>
+            name (str): <p>The name of the payment connector.</p>
+            description (str, optional): <p>A description of the payment connector.</p>
+            type (capo_bedrock_agentcore_control.types.payment_connector_type.PaymentConnectorType): <p>The type of payment connector, which determines the payment provider integration.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credentials_provider_configuration.CredentialsProviderConfiguration], optional): <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
+            provision_mode (capo_bedrock_agentcore_control.types.payment_connector_provision_mode.PaymentConnectorProvisionMode, optional): <p>The provision mode for creating the payment connector. If you don't specify a value, the default is <code>MANUAL</code>.</p> <ul> <li> <p> <code>MANUAL</code> - You provide the credential provider configurations directly.</p> </li> <li> <p> <code>QUICK_CREATE</code> - The service orchestrates OAuth consent and provisions the credential provider for you.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11532,8 +11532,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific payment connector.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the parent payment manager.</p>
-            payment_connector_id: <p>The unique identifier of the payment connector to retrieve.</p>
+            payment_manager_id (str): <p>The unique identifier of the parent payment manager.</p>
+            payment_connector_id (str): <p>The unique identifier of the payment connector to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11597,12 +11597,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing payment connector. This operation uses PATCH semantics, so you only need to specify the fields you want to change.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the parent payment manager.</p>
-            payment_connector_id: <p>The unique identifier of the payment connector to update.</p>
-            description: <p>The updated description of the payment connector.</p>
-            type: <p>The updated type of the payment connector.</p>
-            credential_provider_configurations: <p>The updated credential provider configurations for the payment connector.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the parent payment manager.</p>
+            payment_connector_id (str): <p>The unique identifier of the payment connector to update.</p>
+            description (str, optional): <p>The updated description of the payment connector.</p>
+            type (capo_bedrock_agentcore_control.types.payment_connector_type.PaymentConnectorType, optional): <p>The updated type of the payment connector.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credentials_provider_configuration.CredentialsProviderConfiguration], optional): <p>The updated credential provider configurations for the payment connector.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11671,9 +11671,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a payment connector.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the parent payment manager.</p>
-            payment_connector_id: <p>The unique identifier of the payment connector to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the parent payment manager.</p>
+            payment_connector_id (str): <p>The unique identifier of the payment connector to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11733,9 +11733,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all payment connectors for a specified payment manager.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager whose connectors to list.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager whose connectors to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11821,10 +11821,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Replaces the service-managed credentials of a payment connector with newly issued credentials.</p> <p>Use this operation only for payment connectors with a <code>provisionMode</code> of <code>QUICK_CREATE</code>. For payment connectors with a <code>provisionMode</code> of <code>MANUAL</code>, call <code>UpdatePaymentCredentialProvider</code> instead after rotating credentials with the payment provider directly.</p> <p>The rotation finishes before the response is returned, and only one rotation runs at a time for a given payment connector. When it succeeds, the new credential is in effect and the payment connector stays in the <code>READY</code> state. When it fails, an error is returned, the payment connector and its existing credential are left unchanged, and you can retry the request.</p> <p>Rotation replaces the credential on the connector's credential provider, so every payment connector that uses that provider is affected. Replace any copy of the previous credential that you use outside AgentCore.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the parent payment manager.</p>
-            payment_connector_id: <p>The unique identifier of the payment connector whose credentials you want to rotate.</p>
-            credentials_to_rotate: <p>The credentials to rotate. Specify the member that matches the payment connector's <code>type</code>. Each credential that you select is rotated independently.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the parent payment manager.</p>
+            payment_connector_id (str): <p>The unique identifier of the payment connector whose credentials you want to rotate.</p>
+            credentials_to_rotate (capo_bedrock_agentcore_control.types.credential_rotation_config.CredentialRotationConfig): <p>The credentials to rotate. Specify the member that matches the payment connector's <code>type</code>. Each credential that you select is rotated independently.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11893,12 +11893,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new policy engine within the AgentCore Policy system. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with Gateways (each Gateway can be associated with at most one policy engine, but multiple Gateways can be associated with the same engine), the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies. This is an asynchronous operation. Use the <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPolicyEngine.html">GetPolicyEngine</a> operation to poll the <code>status</code> field to track completion.</p>
 
         Args:
-            name: <p>The customer-assigned immutable name for the policy engine. This name identifies the policy engine and cannot be changed after creation.</p>
-            description: <p>A human-readable description of the policy engine's purpose and scope (1-4,096 characters). This helps administrators understand the policy engine's role in the overall governance strategy. Document which Gateway this engine will be associated with, what types of tools or workflows it governs, and the team or service responsible for maintaining it. Clear descriptions are essential when managing multiple policy engines across different services or environments.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy engine.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
-            policy_information_provider_configuration: <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
+            name (str): <p>The customer-assigned immutable name for the policy engine. This name identifies the policy engine and cannot be changed after creation.</p>
+            description (str, optional): <p>A human-readable description of the policy engine's purpose and scope (1-4,096 characters). This helps administrators understand the policy engine's role in the overall governance strategy. Document which Gateway this engine will be associated with, what types of tools or workflows it governs, and the team or service responsible for maintaining it. Clear descriptions are essential when managing multiple policy engines across different services or environments.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy engine.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            policy_information_provider_configuration (dict[str, capo_bedrock_agentcore_control.types.create_policy_information_provider_configuration.CreatePolicyInformationProviderConfiguration], optional): <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -11986,7 +11986,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves detailed information about a specific policy engine within the AgentCore Policy system. This operation returns the complete policy engine configuration, metadata, and current status, allowing administrators to review and manage policy engine settings.</p>
 
         Args:
-            policy_engine_id: <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
+            policy_engine_id (str): <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12049,10 +12049,10 @@ class AsyncBedrockAgentCoreControlClient:
         """Wait until a PolicyEngine is active
 
         Args:
-            policy_engine_id: <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            policy_engine_id (str): <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -12115,10 +12115,10 @@ class AsyncBedrockAgentCoreControlClient:
         """Wait until a PolicyEngine is deleted
 
         Args:
-            policy_engine_id: <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            policy_engine_id (str): <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -12172,9 +12172,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing policy engine within the AgentCore Policy system. This operation allows modification of the policy engine description while maintaining its identity. This is an asynchronous operation. Use the <code>GetPolicyEngine</code> operation to poll the <code>status</code> field to track completion.</p>
 
         Args:
-            policy_engine_id: <p>The unique identifier of the policy engine to be updated.</p>
-            description: <p>The new description for the policy engine.</p>
-            policy_information_provider_configuration: <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
+            policy_engine_id (str): <p>The unique identifier of the policy engine to be updated.</p>
+            description (capo_bedrock_agentcore_control.types.updated_description.UpdatedDescription, optional): <p>The new description for the policy engine.</p>
+            policy_information_provider_configuration (dict[str, capo_bedrock_agentcore_control.types.updated_policy_information_provider_configuration.UpdatedPolicyInformationProviderConfiguration], optional): <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12255,7 +12255,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an existing policy engine from the AgentCore Policy system. The policy engine must not have any associated policies before deletion. Once deleted, the policy engine and all its configurations become unavailable for policy management and evaluation. This is an asynchronous operation. Use the <code>GetPolicyEngine</code> operation to poll the <code>status</code> field to track completion.</p>
 
         Args:
-            policy_engine_id: <p>The unique identifier of the policy engine to be deleted. This must be a valid policy engine ID that exists within the account.</p>
+            policy_engine_id (str): <p>The unique identifier of the policy engine to be deleted. This must be a valid policy engine ID that exists within the account.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12321,8 +12321,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a list of policy engines within the AgentCore Policy system. This operation supports pagination to help administrators discover and manage policy engines across their account. Each policy engine serves as a container for related policies.</p>
 
         Args:
-            next_token: <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyEngines.html">ListPolicyEngines</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
-            max_results: <p>The maximum number of policy engines to return in a single response. If not specified, the default is 10 policy engines per page, with a maximum of 100 per page.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyEngines.html">ListPolicyEngines</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
+            max_results (int, optional): <p>The maximum number of policy engines to return in a single response. If not specified, the default is 10 policy engines per page, with a maximum of 100 per page.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12411,7 +12411,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a metadata-only summary of a specific policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and the encryption key ARN, but does not include the description or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
 
         Args:
-            policy_engine_id: <p>The unique identifier of the policy engine to retrieve the summary for. This must be a valid policy engine ID that exists within the account.</p>
+            policy_engine_id (str): <p>The unique identifier of the policy engine to retrieve the summary for. This must be a valid policy engine ID that exists within the account.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12466,8 +12466,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a paginated list of metadata-only policy engine summaries without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps for each policy engine, but does not include descriptions or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
 
         Args:
-            next_token: <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyEngineSummaries.html">ListPolicyEngineSummaries</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
-            max_results: <p>The maximum number of policy engine summaries to return in a single response.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyEngineSummaries.html">ListPolicyEngineSummaries</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
+            max_results (int, optional): <p>The maximum number of policy engine summaries to return in a single response.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12550,11 +12550,11 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Initiates the AI-powered generation of Dogwood policies from natural language descriptions within the AgentCore Policy system. This feature enables both technical and non-technical users to create policies by describing their authorization requirements in plain English, which is then automatically translated into formal Dogwood policy statements. The generation process analyzes the natural language input along with the Gateway's tool context to produce validated policy options. Generated policy assets are automatically deleted after 7 days, so you should review and create policies from the generated assets within this timeframe. Once created, policies are permanent and not subject to this expiration. Generated policies should be reviewed and tested in log-only mode before deploying to production. Use this when you want to describe policy intent naturally rather than learning Dogwood syntax, though generated policies may require refinement for complex scenarios.</p>
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that provides the context for policy generation. This engine's schema and tool context are used to ensure generated policies are valid and applicable.</p>
-            resource: <p>The resource information that provides context for policy generation. This helps the AI understand the target resources and generate appropriate access control rules.</p>
-            content: <p>The natural language description of the desired policy behavior. This content is processed by AI to generate corresponding Dogwood policy statements that match the described intent.</p>
-            name: <p>A customer-assigned name for the policy generation request. This helps track and identify generation operations, especially when running multiple generations simultaneously.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure the idempotency of the request. The Amazon Web Services SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without starting a duplicate generation.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine that provides the context for policy generation. This engine's schema and tool context are used to ensure generated policies are valid and applicable.</p>
+            resource (capo_bedrock_agentcore_control.types.resource.Resource): <p>The resource information that provides context for policy generation. This helps the AI understand the target resources and generate appropriate access control rules.</p>
+            content (capo_bedrock_agentcore_control.types.content.Content): <p>The natural language description of the desired policy behavior. This content is processed by AI to generate corresponding Dogwood policy statements that match the described intent.</p>
+            name (str): <p>A customer-assigned name for the policy generation request. This helps track and identify generation operations, especially when running multiple generations simultaneously.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure the idempotency of the request. The Amazon Web Services SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without starting a duplicate generation.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12613,8 +12613,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a policy generation request within the AgentCore Policy system. Policy generation converts natural language descriptions into Dogwood policy statements using AI-powered translation, enabling non-technical users to create policies.</p>
 
         Args:
-            policy_generation_id: <p>The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call.</p>
-            policy_engine_id: <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
+            policy_generation_id (str): <p>The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12669,11 +12669,11 @@ class AsyncBedrockAgentCoreControlClient:
         """Wait until policy generation is completed
 
         Args:
-            policy_generation_id: <p>The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call.</p>
-            policy_engine_id: <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            policy_generation_id (str): <p>The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -12738,9 +12738,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a list of policy generation requests within the AgentCore Policy system. This operation supports pagination and filtering to help track and manage AI-powered policy generation operations.</p>
 
         Args:
-            next_token: <p>A pagination token for retrieving additional policy generations when results are paginated.</p>
-            max_results: <p>The maximum number of policy generations to return in a single response.</p>
-            policy_engine_id: <p>The identifier of the policy engine whose policy generations to retrieve.</p>
+            next_token (str, optional): <p>A pagination token for retrieving additional policy generations when results are paginated.</p>
+            max_results (int, optional): <p>The maximum number of policy generations to return in a single response.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine whose policy generations to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12823,8 +12823,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
 
         Args:
-            policy_generation_id: <p>The unique identifier of the policy generation request to retrieve the summary for.</p>
-            policy_engine_id: <p>The identifier of the policy engine associated with the policy generation request.</p>
+            policy_generation_id (str): <p>The unique identifier of the policy generation request to retrieve the summary for.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine associated with the policy generation request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12882,10 +12882,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a list of generated policy assets from a policy generation request within the AgentCore Policy system. This operation returns the actual Dogwood policies and related artifacts produced by the AI-powered policy generation process, allowing users to review and select from multiple generated policy options.</p>
 
         Args:
-            policy_generation_id: <p>The unique identifier of the policy generation request whose assets are to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call that has completed processing.</p>
-            policy_engine_id: <p>The unique identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and ensures assets are retrieved from the correct policy engine.</p>
-            next_token: <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyGenerationAssets.html">ListPolicyGenerationAssets</a> call. Use this token to retrieve the next page of assets when the response is paginated due to large numbers of generated policy options.</p>
-            max_results: <p>The maximum number of policy generation assets to return in a single response. If not specified, the default is 10 assets per page, with a maximum of 100 per page. This helps control response size when dealing with policy generations that produce many alternative policy options.</p>
+            policy_generation_id (str): <p>The unique identifier of the policy generation request whose assets are to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call that has completed processing.</p>
+            policy_engine_id (str): <p>The unique identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and ensures assets are retrieved from the correct policy engine.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyGenerationAssets.html">ListPolicyGenerationAssets</a> call. Use this token to retrieve the next page of assets when the response is paginated due to large numbers of generated policy options.</p>
+            max_results (int, optional): <p>The maximum number of policy generation assets to return in a single response. If not specified, the default is 10 assets per page, with a maximum of 100 per page. This helps control response size when dealing with policy generations that produce many alternative policy options.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -12976,9 +12976,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a paginated list of metadata-only policy generation summaries within a policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings for each policy generation, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
 
         Args:
-            next_token: <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyGenerationSummaries.html">ListPolicyGenerationSummaries</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
-            max_results: <p>The maximum number of policy generation summaries to return in a single response.</p>
-            policy_engine_id: <p>The identifier of the policy engine whose policy generation summaries to retrieve.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyGenerationSummaries.html">ListPolicyGenerationSummaries</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
+            max_results (int, optional): <p>The maximum number of policy generation summaries to return in a single response.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine whose policy generation summaries to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13074,13 +13074,13 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a policy within the AgentCore Policy system. Policies provide real-time, deterministic control over agentic interactions with AgentCore Gateway. Using Cedar or Dogwood, you can define fine-grained policies that specify which interactions with Gateway tools are permitted based on input parameters and OAuth claims, ensuring agents operate within defined boundaries and business rules. The policy is validated during creation against the Cedar schema generated from the Gateway's tools' input schemas, which defines the available tools, their parameters, and expected data types. This is an asynchronous operation. Use the <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPolicy.html">GetPolicy</a> operation to poll the <code>status</code> field to track completion.</p> <p>If the new policy is a temporal policy, creating it invalidates the policy engine's active temporal sessions. For more information about temporal policy sessions, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-session-based-temporal.html">session-based temporal policies</a>. The policy engine returns an HTTP 409 <code>ConflictException</code> to in-flight sessions. To resume, you must start a new session with a new session ID.</p>
 
         Args:
-            name: <p>The customer-assigned immutable name for the policy. Must be unique within the account. This name is used for policy identification and cannot be changed after creation.</p>
-            definition: <p>The Cedar or Dogwood policy statement that defines the access control rules. This contains the actual policy logic written in Cedar or Dogwood, specifying effect (permit or forbid), principals, actions, resources, and conditions for agent behavior control.</p>
-            description: <p>A human-readable description of the policy's purpose and functionality (1-4,096 characters). This helps policy administrators understand the policy's intent, business rules, and operational scope. Use this field to document why the policy exists, what business requirement it addresses, and any special considerations for maintenance. Clear descriptions are essential for policy governance, auditing, and troubleshooting.</p>
-            validation_mode: <p>The validation mode for the policy creation. Determines how Cedar analyzer validation results are handled during policy creation. FAIL_ON_ANY_FINDINGS (default) runs the Cedar analyzer to validate the policy against the Cedar schema and tool context, failing creation if the analyzer detects any validation issues to ensure strict conformance. IGNORE_ALL_FINDINGS runs the Cedar analyzer but allows policy creation even if validation issues are detected, useful for testing or when the policy schema is evolving. Use FAIL_ON_ANY_FINDINGS for production policies to ensure correctness, and IGNORE_ALL_FINDINGS only when you understand and accept the analyzer findings.</p>
-            enforcement_mode: <p>The enforcement mode for the policy. Run this policy in <code>LOG_ONLY</code> mode to collect data on how it affects your application. Once you are satisfied with the data gathered, switch the policy to <code>ACTIVE</code>. Defaults to <code>ACTIVE</code>.</p>
-            policy_engine_id: <p>The identifier of the policy engine which contains this policy. Policy engines group related policies and provide the execution context for policy evaluation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure the idempotency of the request. The Amazon Web Services SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy.</p>
+            name (str): <p>The customer-assigned immutable name for the policy. Must be unique within the account. This name is used for policy identification and cannot be changed after creation.</p>
+            definition (capo_bedrock_agentcore_control.types.policy_definition.PolicyDefinition): <p>The Cedar or Dogwood policy statement that defines the access control rules. This contains the actual policy logic written in Cedar or Dogwood, specifying effect (permit or forbid), principals, actions, resources, and conditions for agent behavior control.</p>
+            description (str, optional): <p>A human-readable description of the policy's purpose and functionality (1-4,096 characters). This helps policy administrators understand the policy's intent, business rules, and operational scope. Use this field to document why the policy exists, what business requirement it addresses, and any special considerations for maintenance. Clear descriptions are essential for policy governance, auditing, and troubleshooting.</p>
+            validation_mode (capo_bedrock_agentcore_control.types.policy_validation_mode.PolicyValidationMode, optional): <p>The validation mode for the policy creation. Determines how Cedar analyzer validation results are handled during policy creation. FAIL_ON_ANY_FINDINGS (default) runs the Cedar analyzer to validate the policy against the Cedar schema and tool context, failing creation if the analyzer detects any validation issues to ensure strict conformance. IGNORE_ALL_FINDINGS runs the Cedar analyzer but allows policy creation even if validation issues are detected, useful for testing or when the policy schema is evolving. Use FAIL_ON_ANY_FINDINGS for production policies to ensure correctness, and IGNORE_ALL_FINDINGS only when you understand and accept the analyzer findings.</p>
+            enforcement_mode (capo_bedrock_agentcore_control.types.enforcement_mode.EnforcementMode, optional): <p>The enforcement mode for the policy. Run this policy in <code>LOG_ONLY</code> mode to collect data on how it affects your application. Once you are satisfied with the data gathered, switch the policy to <code>ACTIVE</code>. Defaults to <code>ACTIVE</code>.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine which contains this policy. Policy engines group related policies and provide the execution context for policy evaluation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure the idempotency of the request. The Amazon Web Services SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13165,8 +13165,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves detailed information about a specific policy within the AgentCore Policy system. This operation returns the complete policy definition, metadata, and current status, allowing administrators to review and manage policy configurations.</p>
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
-            policy_id: <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
+            policy_id (str): <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13231,11 +13231,11 @@ class AsyncBedrockAgentCoreControlClient:
         """Wait until a Policy is active
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
-            policy_id: <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            policy_engine_id (str): <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
+            policy_id (str): <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -13301,11 +13301,11 @@ class AsyncBedrockAgentCoreControlClient:
         """Wait until a Policy is deleted
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
-            policy_id: <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            policy_engine_id (str): <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
+            policy_id (str): <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -13368,12 +13368,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing policy within the AgentCore Policy system. This operation allows modification of the policy description and definition while maintaining the policy's identity. The updated policy is validated against the Cedar schema before being applied. This is an asynchronous operation. Use the <code>GetPolicy</code> operation to poll the <code>status</code> field to track completion.</p> <p>If the updated policy is a temporal policy, the policy engine invalidates all active temporal sessions. If the update adds or removes temporal operators, the policy engine also invalidates active temporal sessions. For more information about temporal policy sessions, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-session-based-temporal.html">session-based temporal policies</a>. The policy engine returns an HTTP 409 <code>ConflictException</code> to in-flight sessions. To resume, you must start a new session with a new session ID.</p>
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be updated. This ensures the policy is updated within the correct policy engine context.</p>
-            policy_id: <p>The unique identifier of the policy to be updated. This must be a valid policy ID that exists within the specified policy engine.</p>
-            description: <p>The new human-readable description for the policy. This optional field allows updating the policy's documentation while keeping the same policy logic.</p>
-            definition: <p>The new Cedar or Dogwood policy statement that defines the access control rules. This replaces the existing policy definition with new logic while maintaining the policy's identity.</p>
-            validation_mode: <p>The validation mode for the policy update. Determines how Cedar analyzer validation results are handled during policy updates. FAIL_ON_ANY_FINDINGS runs the Cedar analyzer and fails the update if validation issues are detected, ensuring the policy conforms to the Cedar schema and tool context. IGNORE_ALL_FINDINGS runs the Cedar analyzer but allows updates despite validation warnings. Use FAIL_ON_ANY_FINDINGS to ensure policy correctness during updates, especially when modifying policy logic or conditions.</p>
-            enforcement_mode: <p>The enforcement mode for the policy. Run this policy in <code>LOG_ONLY</code> mode to collect data on how it affects your application. Once you are satisfied with the data gathered, switch the policy to <code>ACTIVE</code>. If you omit this field, the policy's existing enforcement mode is unchanged.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine that manages the policy to be updated. This ensures the policy is updated within the correct policy engine context.</p>
+            policy_id (str): <p>The unique identifier of the policy to be updated. This must be a valid policy ID that exists within the specified policy engine.</p>
+            description (capo_bedrock_agentcore_control.types.updated_description.UpdatedDescription, optional): <p>The new human-readable description for the policy. This optional field allows updating the policy's documentation while keeping the same policy logic.</p>
+            definition (capo_bedrock_agentcore_control.types.policy_definition.PolicyDefinition, optional): <p>The new Cedar or Dogwood policy statement that defines the access control rules. This replaces the existing policy definition with new logic while maintaining the policy's identity.</p>
+            validation_mode (capo_bedrock_agentcore_control.types.policy_validation_mode.PolicyValidationMode, optional): <p>The validation mode for the policy update. Determines how Cedar analyzer validation results are handled during policy updates. FAIL_ON_ANY_FINDINGS runs the Cedar analyzer and fails the update if validation issues are detected, ensuring the policy conforms to the Cedar schema and tool context. IGNORE_ALL_FINDINGS runs the Cedar analyzer but allows updates despite validation warnings. Use FAIL_ON_ANY_FINDINGS to ensure policy correctness during updates, especially when modifying policy logic or conditions.</p>
+            enforcement_mode (capo_bedrock_agentcore_control.types.enforcement_mode.EnforcementMode, optional): <p>The enforcement mode for the policy. Run this policy in <code>LOG_ONLY</code> mode to collect data on how it affects your application. Once you are satisfied with the data gathered, switch the policy to <code>ACTIVE</code>. If you omit this field, the policy's existing enforcement mode is unchanged.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13456,8 +13456,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes an existing policy from the AgentCore Policy system. Once deleted, the policy can no longer be used for agent behavior control and all references to it become invalid. This is an asynchronous operation. Use the <code>GetPolicy</code> operation to poll the <code>status</code> field to track completion.</p>
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be deleted. This ensures the policy is deleted from the correct policy engine context.</p>
-            policy_id: <p>The unique identifier of the policy to be deleted. This must be a valid policy ID that exists within the specified policy engine.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine that manages the policy to be deleted. This ensures the policy is deleted from the correct policy engine context.</p>
+            policy_id (str): <p>The unique identifier of the policy to be deleted. This must be a valid policy ID that exists within the specified policy engine.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13528,10 +13528,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a list of policies within the AgentCore Policy engine. This operation supports pagination and filtering to help administrators manage and discover policies across policy engines. Results can be filtered by policy engine or resource associations.</p>
 
         Args:
-            next_token: <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicies.html">ListPolicies</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
-            max_results: <p>The maximum number of policies to return in a single response. If not specified, the default is 10 policies per page, with a maximum of 100 per page.</p>
-            policy_engine_id: <p>The identifier of the policy engine whose policies to retrieve.</p>
-            target_resource_scope: <p>Optional filter to list policies that apply to a specific resource scope or resource type. This helps narrow down policy results to those relevant for particular Amazon Web Services resources, agent tools, or operational contexts within the policy engine ecosystem.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicies.html">ListPolicies</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
+            max_results (int, optional): <p>The maximum number of policies to return in a single response. If not specified, the default is 10 policies per page, with a maximum of 100 per page.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine whose policies to retrieve.</p>
+            target_resource_scope (str, optional): <p>Optional filter to list policies that apply to a specific resource scope or resource type. This helps narrow down policy results to those relevant for particular Amazon Web Services resources, agent tools, or operational contexts within the policy engine ecosystem.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13630,8 +13630,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a metadata-only summary of a specific policy without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps, but does not include the policy definition, description, or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
 
         Args:
-            policy_engine_id: <p>The identifier of the policy engine that manages the policy to retrieve the summary for.</p>
-            policy_id: <p>The unique identifier of the policy to retrieve the summary for. This must be a valid policy ID that exists within the specified policy engine.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine that manages the policy to retrieve the summary for.</p>
+            policy_id (str): <p>The unique identifier of the policy to retrieve the summary for. This must be a valid policy ID that exists within the specified policy engine.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13691,10 +13691,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves a paginated list of metadata-only policy summaries within a policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps for each policy, but does not include policy definitions, descriptions, or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
 
         Args:
-            next_token: <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicySummaries.html">ListPolicySummaries</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
-            max_results: <p>The maximum number of policy summaries to return in a single response.</p>
-            policy_engine_id: <p>The identifier of the policy engine whose policy summaries to retrieve.</p>
-            target_resource_scope: <p>Optional filter to list policy summaries that apply to a specific resource scope or resource type. This helps narrow down results to those relevant for particular Amazon Web Services resources, agent tools, or operational contexts within the policy engine ecosystem.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicySummaries.html">ListPolicySummaries</a> call. Use this token to retrieve the next page of results when the response is paginated.</p>
+            max_results (int, optional): <p>The maximum number of policy summaries to return in a single response.</p>
+            policy_engine_id (str): <p>The identifier of the policy engine whose policy summaries to retrieve.</p>
+            target_resource_scope (str, optional): <p>Optional filter to list policy summaries that apply to a specific resource scope or resource type. This helps narrow down results to those relevant for particular Amazon Web Services resources, agent tools, or operational contexts within the policy engine ecosystem.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13802,15 +13802,15 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new registry record within the specified registry. A registry record represents an individual AI resource's metadata in the registry. This could be an MCP server (and associated tools), A2A agent, agent skill, or a custom resource with a custom schema.</p> <p>The record is processed asynchronously and returns HTTP 202 Accepted.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry where the record will be created. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            name: <p>The name of the registry record.</p>
-            description: <p>A description of the registry record.</p>
-            descriptor_type: <p>The descriptor type of the registry record.</p> <ul> <li> <p> <code>MCP</code> - Model Context Protocol descriptor for MCP-compatible servers and tools.</p> </li> <li> <p> <code>A2A</code> - Agent-to-Agent protocol descriptor.</p> </li> <li> <p> <code>CUSTOM</code> - Custom descriptor type for resources such as APIs, Lambda functions, or servers not conforming to a standard protocol.</p> </li> <li> <p> <code>AGENT_SKILLS</code> - Agent skills descriptor for defining agent skill definitions.</p> </li> </ul>
-            descriptors: <p>The descriptor-type-specific configuration containing the resource schema and metadata. The structure of this field depends on the <code>descriptorType</code> you specify.</p>
-            record_version: <p>The version of the registry record. Use this to track different versions of the record's content.</p>
-            synchronization_type: <p>The type of synchronization to use for keeping the record metadata up to date from an external source. Possible values include <code>FROM_URL</code> and <code>NONE</code>.</p>
-            synchronization_configuration: <p>The configuration for synchronizing registry record metadata from an external source, such as a URL-based MCP server.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            registry_id (str): <p>The identifier of the registry where the record will be created. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            name (str): <p>The name of the registry record.</p>
+            description (str, optional): <p>A description of the registry record.</p>
+            descriptor_type (capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType): <p>The descriptor type of the registry record.</p> <ul> <li> <p> <code>MCP</code> - Model Context Protocol descriptor for MCP-compatible servers and tools.</p> </li> <li> <p> <code>A2A</code> - Agent-to-Agent protocol descriptor.</p> </li> <li> <p> <code>CUSTOM</code> - Custom descriptor type for resources such as APIs, Lambda functions, or servers not conforming to a standard protocol.</p> </li> <li> <p> <code>AGENT_SKILLS</code> - Agent skills descriptor for defining agent skill definitions.</p> </li> </ul>
+            descriptors (capo_bedrock_agentcore_control.types.descriptors.Descriptors, optional): <p>The descriptor-type-specific configuration containing the resource schema and metadata. The structure of this field depends on the <code>descriptorType</code> you specify.</p>
+            record_version (str, optional): <p>The version of the registry record. Use this to track different versions of the record's content.</p>
+            synchronization_type (capo_bedrock_agentcore_control.types.synchronization_type.SynchronizationType, optional): <p>The type of synchronization to use for keeping the record metadata up to date from an external source. Possible values include <code>FROM_URL</code> and <code>NONE</code>.</p>
+            synchronization_configuration (capo_bedrock_agentcore_control.types.synchronization_configuration.SynchronizationConfiguration, optional): <p>The configuration for synchronizing registry record metadata from an external source, such as a URL-based MCP server.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13888,8 +13888,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific registry record.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            record_id: <p>The identifier of the registry record to retrieve. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
+            registry_id (str): <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            record_id (str): <p>The identifier of the registry record to retrieve. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -13974,16 +13974,16 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing registry record. This operation uses PATCH semantics, so you only need to specify the fields you want to change. The update is processed asynchronously and returns HTTP 202 Accepted.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            record_id: <p>The identifier of the registry record to update. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
-            name: <p>The updated name for the registry record.</p>
-            description: <p>The updated description for the registry record. To clear the description, include the <code>UpdatedDescription</code> wrapper with <code>optionalValue</code> not specified.</p>
-            descriptor_type: <p>The updated descriptor type for the registry record. Changing the descriptor type may require updating the <code>descriptors</code> field to match the new type's schema requirements.</p>
-            descriptors: <p>The updated descriptor-type-specific configuration containing the resource schema and metadata. Uses PATCH semantics where individual descriptor fields can be updated independently.</p>
-            record_version: <p>The version of the registry record for optimistic locking. If provided, it must match the current version of the record. The service automatically increments the version after a successful update.</p>
-            synchronization_type: <p>The updated synchronization type for the registry record.</p>
-            synchronization_configuration: <p>The updated synchronization configuration for the registry record.</p>
-            trigger_synchronization: <p>Whether to trigger synchronization using the stored or provided configuration. When set to <code>true</code>, the service will synchronize the record metadata from the configured external source.</p>
+            registry_id (str): <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            record_id (str): <p>The identifier of the registry record to update. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
+            name (str, optional): <p>The updated name for the registry record.</p>
+            description (capo_bedrock_agentcore_control.types.updated_description.UpdatedDescription, optional): <p>The updated description for the registry record. To clear the description, include the <code>UpdatedDescription</code> wrapper with <code>optionalValue</code> not specified.</p>
+            descriptor_type (capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType, optional): <p>The updated descriptor type for the registry record. Changing the descriptor type may require updating the <code>descriptors</code> field to match the new type's schema requirements.</p>
+            descriptors (capo_bedrock_agentcore_control.types.updated_descriptors.UpdatedDescriptors, optional): <p>The updated descriptor-type-specific configuration containing the resource schema and metadata. Uses PATCH semantics where individual descriptor fields can be updated independently.</p>
+            record_version (str, optional): <p>The version of the registry record for optimistic locking. If provided, it must match the current version of the record. The service automatically increments the version after a successful update.</p>
+            synchronization_type (capo_bedrock_agentcore_control.types.updated_synchronization_type.UpdatedSynchronizationType, optional): <p>The updated synchronization type for the registry record.</p>
+            synchronization_configuration (capo_bedrock_agentcore_control.types.updated_synchronization_configuration.UpdatedSynchronizationConfiguration, optional): <p>The updated synchronization configuration for the registry record.</p>
+            trigger_synchronization (bool, optional): <p>Whether to trigger synchronization using the stored or provided configuration. When set to <code>true</code>, the service will synchronize the record metadata from the configured external source.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14075,8 +14075,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a registry record. The record's status transitions to <code>DELETING</code> and the record is removed asynchronously.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            record_id: <p>The identifier of the registry record to delete. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
+            registry_id (str): <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            record_id (str): <p>The identifier of the registry record to delete. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14143,12 +14143,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists registry records within a registry. You can optionally filter results using the <code>name</code>, <code>status</code>, and <code>descriptorType</code> parameters. When multiple filters are specified, they are combined using AND logic.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry to list records from. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            name: <p>Filter registry records by name.</p>
-            status: <p>Filter registry records by their current status. Possible values include <code>CREATING</code>, <code>DRAFT</code>, <code>APPROVED</code>, <code>PENDING_APPROVAL</code>, <code>REJECTED</code>, <code>DEPRECATED</code>, <code>UPDATING</code>, <code>CREATE_FAILED</code>, and <code>UPDATE_FAILED</code>.</p>
-            descriptor_type: <p>Filter registry records by their descriptor type. Possible values are <code>MCP</code>, <code>A2A</code>, <code>CUSTOM</code>, and <code>AGENT_SKILLS</code>.</p>
+            registry_id (str): <p>The identifier of the registry to list records from. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            name (str, optional): <p>Filter registry records by name.</p>
+            status (capo_bedrock_agentcore_control.types.registry_record_status.RegistryRecordStatus, optional): <p>Filter registry records by their current status. Possible values include <code>CREATING</code>, <code>DRAFT</code>, <code>APPROVED</code>, <code>PENDING_APPROVAL</code>, <code>REJECTED</code>, <code>DEPRECATED</code>, <code>UPDATING</code>, <code>CREATE_FAILED</code>, and <code>UPDATE_FAILED</code>.</p>
+            descriptor_type (capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType, optional): <p>Filter registry records by their descriptor type. Possible values are <code>MCP</code>, <code>A2A</code>, <code>CUSTOM</code>, and <code>AGENT_SKILLS</code>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14260,8 +14260,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Submits a registry record for approval. This transitions the record from <code>DRAFT</code> status to <code>PENDING_APPROVAL</code> status. If the registry has auto-approval enabled, the record is automatically approved.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            record_id: <p>The identifier of the registry record to submit for approval. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
+            registry_id (str): <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            record_id (str): <p>The identifier of the registry record to submit for approval. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14316,10 +14316,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            record_id: <p>The identifier of the registry record to update the status for. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
-            status: <p>The target status for the registry record.</p>
-            status_reason: <p>The reason for the status change, such as why the record was approved or rejected.</p>
+            registry_id (str): <p>The identifier of the registry containing the record. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            record_id (str): <p>The identifier of the registry record to update the status for. You can specify either the Amazon Resource Name (ARN) or the ID of the record.</p>
+            status (capo_bedrock_agentcore_control.types.registry_record_status.RegistryRecordStatus): <p>The target status for the registry record.</p>
+            status_reason (str): <p>The reason for the status change, such as why the record was approved or rejected.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14388,12 +14388,12 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new registry in your Amazon Web Services account. A registry serves as a centralized catalog for organizing and managing registry records, including MCP servers, A2A agents, agent skills, and custom resource types.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the registry. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
-            description: <p>A description of the registry.</p>
-            authorizer_type: <p>The type of authorizer to use for the registry. This controls the authorization method for the Search and Invoke APIs used by consumers, and does not affect the standard CRUDL APIs for registry and registry record management used by administrators.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the registry. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>. For details, see the <code>AuthorizerConfiguration</code> data type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            approval_configuration: <p>The approval configuration for registry records. Controls whether records require explicit approval before becoming active. See the <code>ApprovalConfiguration</code> data type for supported configuration options.</p>
+            name (str): <p>The name of the registry. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
+            description (str, optional): <p>A description of the registry.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.registry_authorizer_type.RegistryAuthorizerType, optional): <p>The type of authorizer to use for the registry. This controls the authorization method for the Search and Invoke APIs used by consumers, and does not affect the standard CRUDL APIs for registry and registry record management used by administrators.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the registry. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>. For details, see the <code>AuthorizerConfiguration</code> data type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            approval_configuration (capo_bedrock_agentcore_control.types.approval_configuration.ApprovalConfiguration, optional): <p>The approval configuration for registry records. Controls whether records require explicit approval before becoming active. See the <code>ApprovalConfiguration</code> data type for supported configuration options.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14467,7 +14467,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a specific registry.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry to retrieve. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            registry_id (str): <p>The identifier of the registry to retrieve. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14539,11 +14539,11 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing registry. This operation uses PATCH semantics, so you only need to specify the fields you want to change.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry to update. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
-            name: <p>The updated name of the registry.</p>
-            description: <p>The updated description of the registry. To clear the description, include the <code>UpdatedDescription</code> wrapper with <code>optionalValue</code> not specified.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the registry. Changing the authorizer configuration can break existing consumers of the registry who are using the authorization type prior to the update.</p>
-            approval_configuration: <p>The updated approval configuration for registry records. The updated configuration only affects new records that move to <code>PENDING_APPROVAL</code> status after the change. Existing records already in <code>PENDING_APPROVAL</code> status are not affected.</p>
+            registry_id (str): <p>The identifier of the registry to update. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            name (str, optional): <p>The updated name of the registry.</p>
+            description (capo_bedrock_agentcore_control.types.updated_description.UpdatedDescription, optional): <p>The updated description of the registry. To clear the description, include the <code>UpdatedDescription</code> wrapper with <code>optionalValue</code> not specified.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.updated_authorizer_configuration.UpdatedAuthorizerConfiguration, optional): <p>The updated authorizer configuration for the registry. Changing the authorizer configuration can break existing consumers of the registry who are using the authorization type prior to the update.</p>
+            approval_configuration (capo_bedrock_agentcore_control.types.updated_approval_configuration.UpdatedApprovalConfiguration, optional): <p>The updated approval configuration for registry records. The updated configuration only affects new records that move to <code>PENDING_APPROVAL</code> status after the change. Existing records already in <code>PENDING_APPROVAL</code> status are not affected.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14626,7 +14626,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process asynchronously.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry to delete. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
+            registry_id (str): <p>The identifier of the registry to delete. You can specify either the Amazon Resource Name (ARN) or the ID of the registry.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14688,10 +14688,10 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all registries in the account. You can optionally filter results by status using the <code>status</code> parameter, or by authorizer type using the <code>authorizerType</code> parameter.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            status: <p>Filter registries by their current status. Possible values include <code>CREATING</code>, <code>READY</code>, <code>UPDATING</code>, <code>CREATE_FAILED</code>, <code>UPDATE_FAILED</code>, <code>DELETING</code>, and <code>DELETE_FAILED</code>.</p>
-            authorizer_type: <p>Filter registries by their authorizer type. Possible values are <code>CUSTOM_JWT</code> and <code>AWS_IAM</code>. For more information about authorizer types, see the <code>RegistryAuthorizerType</code> enum.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            status (capo_bedrock_agentcore_control.types.registry_status.RegistryStatus, optional): <p>Filter registries by their current status. Possible values include <code>CREATING</code>, <code>READY</code>, <code>UPDATING</code>, <code>CREATE_FAILED</code>, <code>UPDATE_FAILED</code>, <code>DELETING</code>, and <code>DELETE_FAILED</code>.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.registry_authorizer_type.RegistryAuthorizerType, optional): <p>Filter registries by their authorizer type. Possible values are <code>CUSTOM_JWT</code> and <code>AWS_IAM</code>. For more information about authorizer types, see the <code>RegistryAuthorizerType</code> enum.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14794,9 +14794,9 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Creates a new workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity. The name must be unique within your account.</p>
-            allowed_resource_oauth2_return_urls: <p>The list of allowed OAuth2 return URLs for resources associated with this workload identity.</p>
-            tags: <p>A map of tag keys and values to assign to the workload identity. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the workload identity. The name must be unique within your account.</p>
+            allowed_resource_oauth2_return_urls (list[str], optional): <p>The list of allowed OAuth2 return URLs for resources associated with this workload identity.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the workload identity. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14854,7 +14854,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Retrieves information about a workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to retrieve.</p>
+            name (str): <p>The name of the workload identity to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14908,8 +14908,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Updates an existing workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to update.</p>
-            allowed_resource_oauth2_return_urls: <p>The new list of allowed OAuth2 return URLs for resources associated with this workload identity. This list replaces the existing list.</p>
+            name (str): <p>The name of the workload identity to update.</p>
+            allowed_resource_oauth2_return_urls (list[str], optional): <p>The new list of allowed OAuth2 return URLs for resources associated with this workload identity. This list replaces the existing list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -14965,7 +14965,7 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Deletes a workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to delete.</p>
+            name (str): <p>The name of the workload identity to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -15017,8 +15017,8 @@ class AsyncBedrockAgentCoreControlClient:
         """<p>Lists all workload identities in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

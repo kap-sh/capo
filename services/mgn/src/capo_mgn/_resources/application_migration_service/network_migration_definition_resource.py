@@ -153,18 +153,18 @@ class NetworkMigrationDefinitionResource:
         """<p>Creates a new network migration definition that specifies the source and target network configuration for a migration.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the network migration definition.</p>
-            description: <p>A description of the network migration definition.</p>
-            source_configurations: <p>A list of source configurations for the network migration.</p>
-            definition_type: <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an existing network. <code>NEW_NETWORK</code> designs a new network. If you omit this value, the definition type is <code>MIGRATION</code>.</p>
-            target_s3_configuration: <p>The S3 configuration for storing the target network artifacts.</p>
-            target_network: <p>The target network configuration including topology and CIDR ranges.</p>
-            target_deployment: <p>The target deployment configuration for the migrated network.</p>
-            vpc_provisioning_strategy: <p>Specifies whether to create new target VPCs or use existing ones. Set to <code>CREATE_NEW</code> to provision new target VPCs as part of the migration, or <code>USE_EXISTING</code> to migrate into existing VPCs in the target account.</p>
-            cidr_mappings: <p>A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
-            tags: <p>Tags to assign to the network migration definition.</p>
-            scope_tags: <p>Scope tags for the network migration definition to control access and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the network migration definition.</p>
+            description (str, optional): <p>A description of the network migration definition.</p>
+            source_configurations (list[capo_mgn.types.source_configuration.SourceConfiguration], optional): <p>A list of source configurations for the network migration.</p>
+            definition_type (str, optional): <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an existing network. <code>NEW_NETWORK</code> designs a new network. If you omit this value, the definition type is <code>MIGRATION</code>.</p>
+            target_s3_configuration (capo_mgn.types.target_s3_configuration.TargetS3Configuration): <p>The S3 configuration for storing the target network artifacts.</p>
+            target_network (capo_mgn.types.target_network.TargetNetwork): <p>The target network configuration including topology and CIDR ranges.</p>
+            target_deployment (str, optional): <p>The target deployment configuration for the migrated network.</p>
+            vpc_provisioning_strategy (str, optional): <p>Specifies whether to create new target VPCs or use existing ones. Set to <code>CREATE_NEW</code> to provision new target VPCs as part of the migration, or <code>USE_EXISTING</code> to migrate into existing VPCs in the target account.</p>
+            cidr_mappings (list[capo_mgn.types.cidr_mapping.CidrMapping], optional): <p>A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the network migration definition.</p>
+            scope_tags (dict[str, str], optional): <p>Scope tags for the network migration definition to control access and organization.</p>
 
         Raises:
             capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because it exceeded the service quota.</p>
@@ -285,17 +285,17 @@ class NetworkMigrationDefinitionResource:
         """<p>Updates an existing network migration definition with new source or target configurations.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to update.</p>
-            name: <p>The updated name of the network migration definition.</p>
-            description: <p>The updated description of the network migration definition.</p>
-            source_configurations: <p>The updated list of source configurations.</p>
-            target_s3_configuration: <p>The updated S3 configuration for storing the target network artifacts.</p>
-            target_network: <p>The updated target network configuration.</p>
-            target_deployment: <p>The updated target deployment configuration.</p>
-            vpc_provisioning_strategy: <p>Updates whether the migration creates new target VPCs or uses existing ones. Set to <code>USE_EXISTING</code> to migrate into existing VPCs in the target account, or to <code>CREATE_NEW</code> to provision new target VPCs.</p>
-            cidr_mappings: <p>The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
-            scope_tags: <p>The updated scope tags for the network migration definition.</p>
-            definition_type: <p>The updated type of the network migration definition.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to update.</p>
+            name (str, optional): <p>The updated name of the network migration definition.</p>
+            description (str, optional): <p>The updated description of the network migration definition.</p>
+            source_configurations (list[capo_mgn.types.source_configuration.SourceConfiguration], optional): <p>The updated list of source configurations.</p>
+            target_s3_configuration (capo_mgn.types.target_s3_configuration_update.TargetS3ConfigurationUpdate, optional): <p>The updated S3 configuration for storing the target network artifacts.</p>
+            target_network (capo_mgn.types.target_network_update.TargetNetworkUpdate, optional): <p>The updated target network configuration.</p>
+            target_deployment (str, optional): <p>The updated target deployment configuration.</p>
+            vpc_provisioning_strategy (str, optional): <p>Updates whether the migration creates new target VPCs or uses existing ones. Set to <code>USE_EXISTING</code> to migrate into existing VPCs in the target account, or to <code>CREATE_NEW</code> to provision new target VPCs.</p>
+            cidr_mappings (list[capo_mgn.types.cidr_mapping.CidrMapping], optional): <p>The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
+            scope_tags (dict[str, str], optional): <p>The updated scope tags for the network migration definition.</p>
+            definition_type (str, optional): <p>The updated type of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -388,7 +388,7 @@ class NetworkMigrationDefinitionResource:
         """<p>Deletes a network migration definition. This operation removes the migration definition and all associated metadata.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to delete.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to delete.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -444,9 +444,9 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists all network migration definitions in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing network migration definitions.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            filters (capo_mgn.types.list_network_migration_definitions_request_filters.ListNetworkMigrationDefinitionsRequestFilters, optional): <p>Filters to apply when listing network migration definitions.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -512,7 +512,7 @@ class NetworkMigrationDefinitionResource:
         """<p>Retrieves the details of a network migration definition including source and target configurations.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to retrieve.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to retrieve.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -576,10 +576,10 @@ class NetworkMigrationDefinitionResource:
         """<p>Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            segment_id: <p>The unique identifier of the mapper segment.</p>
-            construct_id: <p>The unique identifier of the construct within the segment.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            segment_id (str): <p>The unique identifier of the mapper segment.</p>
+            construct_id (str): <p>The unique identifier of the construct within the segment.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -641,11 +641,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists network migration analysis jobs for a specified execution. Returns information about analysis job status and results.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to list analyses for.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing analysis jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution to list analyses for.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters, optional): <p>Filters to apply when listing analysis jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -711,11 +711,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists the results of network migration analyses, showing connectivity and compatibility findings for migrated resources.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing analysis results, such as VPC IDs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters, optional): <p>Filters to apply when listing analysis results, such as VPC IDs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -781,11 +781,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists network migration code generation jobs, which convert network mappings into infrastructure-as-code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing code generation jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters, optional): <p>Filters to apply when listing code generation jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -851,11 +851,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists code generation segments, which represent individual infrastructure components generated as code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing code generation segments.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters, optional): <p>Filters to apply when listing code generation segments.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -919,10 +919,10 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists CloudFormation stacks that have been deployed as part of the network migration.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -986,11 +986,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists network migration deployment jobs and their current status.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing deployment jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters, optional): <p>Filters to apply when listing deployment jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1055,10 +1055,10 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists network migration execution instances for a given definition, showing the status and progress of each execution.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to list executions for.</p>
-            filters: <p>Filters to apply when listing executions, such as status or execution ID.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to list executions for.</p>
+            filters (capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters, optional): <p>Filters to apply when listing executions, such as status or execution ID.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1140,14 +1140,14 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists network migration insights for a network migration definition.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to narrow the results to.</p>
-            producer_id: <p>The identifier of the job or API request to narrow the results to.</p>
-            segment_id: <p>The unique identifier of the segment to narrow the results to.</p>
-            construct_id: <p>The unique identifier of the construct to narrow the results to.</p>
-            filters: <p>Filters to apply when listing insights.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str, optional): <p>The unique identifier of the network migration execution to narrow the results to.</p>
+            producer_id (str, optional): <p>The identifier of the job or API request to narrow the results to.</p>
+            segment_id (str, optional): <p>The unique identifier of the segment to narrow the results to.</p>
+            construct_id (str, optional): <p>The unique identifier of the construct to narrow the results to.</p>
+            filters (capo_mgn.types.list_network_migration_insights_filters.ListNetworkMigrationInsightsFilters, optional): <p>Filters to apply when listing insights.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1223,14 +1223,14 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            segment_id: <p>The unique identifier of the segment to list constructs for.</p>
-            filters: <p>Filters to apply when listing constructs, such as construct type or ID.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            include_enriched_properties: <p>Whether to return construct properties using their native value types.</p>
-            include_configuration: <p>Whether to return construct-type-specific behavioral configuration.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            segment_id (str): <p>The unique identifier of the segment to list constructs for.</p>
+            filters (capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters, optional): <p>Filters to apply when listing constructs, such as construct type or ID.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            include_enriched_properties (bool, optional): <p>Whether to return construct properties using their native value types.</p>
+            include_configuration (bool, optional): <p>Whether to return construct-type-specific behavioral configuration.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1305,11 +1305,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists mapper segments, which represent logical groupings of network resources to be migrated together.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing segments.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters, optional): <p>Filters to apply when listing segments.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1387,11 +1387,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists network migration mapping jobs, which analyze and create relationships between source and target network resources.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing mapping jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters, optional): <p>Filters to apply when listing mapping jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1457,11 +1457,11 @@ class NetworkMigrationDefinitionResource:
         """<p>Lists mapping update jobs, which apply customer modifications to the generated network mappings.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing mapping update jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters, optional): <p>Filters to apply when listing mapping update jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1522,8 +1522,8 @@ class NetworkMigrationDefinitionResource:
         """<p>Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to analyze.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution to analyze.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1583,9 +1583,9 @@ class NetworkMigrationDefinitionResource:
         """<p>Starts a code generation job to convert network migration mappings into infrastructure-as-code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            code_generation_output_format_types: <p>The output format types for code generation, such as CloudFormation or Terraform.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            code_generation_output_format_types (list[str], optional): <p>The output format types for code generation, such as CloudFormation or Terraform.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1646,8 +1646,8 @@ class NetworkMigrationDefinitionResource:
         """<p>Starts a deployment job to create the target network infrastructure based on the generated code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1707,9 +1707,9 @@ class NetworkMigrationDefinitionResource:
         """<p>Starts the network migration mapping process for a given network migration execution.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            security_group_mapping_strategy: <p>The security group mapping strategy to use.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            security_group_mapping_strategy (str, optional): <p>The security group mapping strategy to use.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1774,10 +1774,10 @@ class NetworkMigrationDefinitionResource:
         """<p>Starts a job to apply customer modifications to network migration mappings, such as changing properties.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            constructs: <p>A list of construct updates to apply.</p>
-            segments: <p>A list of segment updates to apply.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            constructs (list[capo_mgn.types.start_network_migration_mapping_update_construct.StartNetworkMigrationMappingUpdateConstruct], optional): <p>A list of construct updates to apply.</p>
+            segments (list[capo_mgn.types.start_network_migration_mapping_update_segment.StartNetworkMigrationMappingUpdateSegment], optional): <p>A list of segment updates to apply.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1854,10 +1854,10 @@ class NetworkMigrationDefinitionResource:
         """<p>Updates a mapper segment's configuration, such as changing its scope tags.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            segment_id: <p>The unique identifier of the segment to update.</p>
-            scope_tags: <p>The updated scope tags for the segment.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            segment_id (str): <p>The unique identifier of the segment to update.</p>
+            scope_tags (dict[str, str], optional): <p>The updated scope tags for the segment.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1966,18 +1966,18 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Creates a new network migration definition that specifies the source and target network configuration for a migration.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the network migration definition.</p>
-            description: <p>A description of the network migration definition.</p>
-            source_configurations: <p>A list of source configurations for the network migration.</p>
-            definition_type: <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an existing network. <code>NEW_NETWORK</code> designs a new network. If you omit this value, the definition type is <code>MIGRATION</code>.</p>
-            target_s3_configuration: <p>The S3 configuration for storing the target network artifacts.</p>
-            target_network: <p>The target network configuration including topology and CIDR ranges.</p>
-            target_deployment: <p>The target deployment configuration for the migrated network.</p>
-            vpc_provisioning_strategy: <p>Specifies whether to create new target VPCs or use existing ones. Set to <code>CREATE_NEW</code> to provision new target VPCs as part of the migration, or <code>USE_EXISTING</code> to migrate into existing VPCs in the target account.</p>
-            cidr_mappings: <p>A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
-            tags: <p>Tags to assign to the network migration definition.</p>
-            scope_tags: <p>Scope tags for the network migration definition to control access and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the network migration definition.</p>
+            description (str, optional): <p>A description of the network migration definition.</p>
+            source_configurations (list[capo_mgn.types.source_configuration.SourceConfiguration], optional): <p>A list of source configurations for the network migration.</p>
+            definition_type (str, optional): <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an existing network. <code>NEW_NETWORK</code> designs a new network. If you omit this value, the definition type is <code>MIGRATION</code>.</p>
+            target_s3_configuration (capo_mgn.types.target_s3_configuration.TargetS3Configuration): <p>The S3 configuration for storing the target network artifacts.</p>
+            target_network (capo_mgn.types.target_network.TargetNetwork): <p>The target network configuration including topology and CIDR ranges.</p>
+            target_deployment (str, optional): <p>The target deployment configuration for the migrated network.</p>
+            vpc_provisioning_strategy (str, optional): <p>Specifies whether to create new target VPCs or use existing ones. Set to <code>CREATE_NEW</code> to provision new target VPCs as part of the migration, or <code>USE_EXISTING</code> to migrate into existing VPCs in the target account.</p>
+            cidr_mappings (list[capo_mgn.types.cidr_mapping.CidrMapping], optional): <p>A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the network migration definition.</p>
+            scope_tags (dict[str, str], optional): <p>Scope tags for the network migration definition to control access and organization.</p>
 
         Raises:
             capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because it exceeded the service quota.</p>
@@ -2099,17 +2099,17 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Updates an existing network migration definition with new source or target configurations.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to update.</p>
-            name: <p>The updated name of the network migration definition.</p>
-            description: <p>The updated description of the network migration definition.</p>
-            source_configurations: <p>The updated list of source configurations.</p>
-            target_s3_configuration: <p>The updated S3 configuration for storing the target network artifacts.</p>
-            target_network: <p>The updated target network configuration.</p>
-            target_deployment: <p>The updated target deployment configuration.</p>
-            vpc_provisioning_strategy: <p>Updates whether the migration creates new target VPCs or uses existing ones. Set to <code>USE_EXISTING</code> to migrate into existing VPCs in the target account, or to <code>CREATE_NEW</code> to provision new target VPCs.</p>
-            cidr_mappings: <p>The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
-            scope_tags: <p>The updated scope tags for the network migration definition.</p>
-            definition_type: <p>The updated type of the network migration definition.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to update.</p>
+            name (str, optional): <p>The updated name of the network migration definition.</p>
+            description (str, optional): <p>The updated description of the network migration definition.</p>
+            source_configurations (list[capo_mgn.types.source_configuration.SourceConfiguration], optional): <p>The updated list of source configurations.</p>
+            target_s3_configuration (capo_mgn.types.target_s3_configuration_update.TargetS3ConfigurationUpdate, optional): <p>The updated S3 configuration for storing the target network artifacts.</p>
+            target_network (capo_mgn.types.target_network_update.TargetNetworkUpdate, optional): <p>The updated target network configuration.</p>
+            target_deployment (str, optional): <p>The updated target deployment configuration.</p>
+            vpc_provisioning_strategy (str, optional): <p>Updates whether the migration creates new target VPCs or uses existing ones. Set to <code>USE_EXISTING</code> to migrate into existing VPCs in the target account, or to <code>CREATE_NEW</code> to provision new target VPCs.</p>
+            cidr_mappings (list[capo_mgn.types.cidr_mapping.CidrMapping], optional): <p>The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
+            scope_tags (dict[str, str], optional): <p>The updated scope tags for the network migration definition.</p>
+            definition_type (str, optional): <p>The updated type of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2203,7 +2203,7 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Deletes a network migration definition. This operation removes the migration definition and all associated metadata.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to delete.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to delete.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2260,9 +2260,9 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists all network migration definitions in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing network migration definitions.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            filters (capo_mgn.types.list_network_migration_definitions_request_filters.ListNetworkMigrationDefinitionsRequestFilters, optional): <p>Filters to apply when listing network migration definitions.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2329,7 +2329,7 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Retrieves the details of a network migration definition including source and target configurations.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to retrieve.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to retrieve.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2394,10 +2394,10 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            segment_id: <p>The unique identifier of the mapper segment.</p>
-            construct_id: <p>The unique identifier of the construct within the segment.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            segment_id (str): <p>The unique identifier of the mapper segment.</p>
+            construct_id (str): <p>The unique identifier of the construct within the segment.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2460,11 +2460,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists network migration analysis jobs for a specified execution. Returns information about analysis job status and results.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to list analyses for.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing analysis jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution to list analyses for.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters, optional): <p>Filters to apply when listing analysis jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2531,11 +2531,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists the results of network migration analyses, showing connectivity and compatibility findings for migrated resources.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing analysis results, such as VPC IDs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters, optional): <p>Filters to apply when listing analysis results, such as VPC IDs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2602,11 +2602,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists network migration code generation jobs, which convert network mappings into infrastructure-as-code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing code generation jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters, optional): <p>Filters to apply when listing code generation jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2673,11 +2673,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists code generation segments, which represent individual infrastructure components generated as code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing code generation segments.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters, optional): <p>Filters to apply when listing code generation segments.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2742,10 +2742,10 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists CloudFormation stacks that have been deployed as part of the network migration.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2810,11 +2810,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists network migration deployment jobs and their current status.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing deployment jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters, optional): <p>Filters to apply when listing deployment jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2880,10 +2880,10 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists network migration execution instances for a given definition, showing the status and progress of each execution.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to list executions for.</p>
-            filters: <p>Filters to apply when listing executions, such as status or execution ID.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to list executions for.</p>
+            filters (capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters, optional): <p>Filters to apply when listing executions, such as status or execution ID.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2966,14 +2966,14 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists network migration insights for a network migration definition.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to narrow the results to.</p>
-            producer_id: <p>The identifier of the job or API request to narrow the results to.</p>
-            segment_id: <p>The unique identifier of the segment to narrow the results to.</p>
-            construct_id: <p>The unique identifier of the construct to narrow the results to.</p>
-            filters: <p>Filters to apply when listing insights.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str, optional): <p>The unique identifier of the network migration execution to narrow the results to.</p>
+            producer_id (str, optional): <p>The identifier of the job or API request to narrow the results to.</p>
+            segment_id (str, optional): <p>The unique identifier of the segment to narrow the results to.</p>
+            construct_id (str, optional): <p>The unique identifier of the construct to narrow the results to.</p>
+            filters (capo_mgn.types.list_network_migration_insights_filters.ListNetworkMigrationInsightsFilters, optional): <p>Filters to apply when listing insights.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3050,14 +3050,14 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            segment_id: <p>The unique identifier of the segment to list constructs for.</p>
-            filters: <p>Filters to apply when listing constructs, such as construct type or ID.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            include_enriched_properties: <p>Whether to return construct properties using their native value types.</p>
-            include_configuration: <p>Whether to return construct-type-specific behavioral configuration.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            segment_id (str): <p>The unique identifier of the segment to list constructs for.</p>
+            filters (capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters, optional): <p>Filters to apply when listing constructs, such as construct type or ID.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            include_enriched_properties (bool, optional): <p>Whether to return construct properties using their native value types.</p>
+            include_configuration (bool, optional): <p>Whether to return construct-type-specific behavioral configuration.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3133,11 +3133,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists mapper segments, which represent logical groupings of network resources to be migrated together.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing segments.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters, optional): <p>Filters to apply when listing segments.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3216,11 +3216,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists network migration mapping jobs, which analyze and create relationships between source and target network resources.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing mapping jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters, optional): <p>Filters to apply when listing mapping jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3287,11 +3287,11 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Lists mapping update jobs, which apply customer modifications to the generated network mappings.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing mapping update jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters, optional): <p>Filters to apply when listing mapping update jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3353,8 +3353,8 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to analyze.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution to analyze.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3415,9 +3415,9 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Starts a code generation job to convert network migration mappings into infrastructure-as-code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            code_generation_output_format_types: <p>The output format types for code generation, such as CloudFormation or Terraform.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            code_generation_output_format_types (list[str], optional): <p>The output format types for code generation, such as CloudFormation or Terraform.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3479,8 +3479,8 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Starts a deployment job to create the target network infrastructure based on the generated code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3541,9 +3541,9 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Starts the network migration mapping process for a given network migration execution.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            security_group_mapping_strategy: <p>The security group mapping strategy to use.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            security_group_mapping_strategy (str, optional): <p>The security group mapping strategy to use.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3609,10 +3609,10 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Starts a job to apply customer modifications to network migration mappings, such as changing properties.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            constructs: <p>A list of construct updates to apply.</p>
-            segments: <p>A list of segment updates to apply.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            constructs (list[capo_mgn.types.start_network_migration_mapping_update_construct.StartNetworkMigrationMappingUpdateConstruct], optional): <p>A list of construct updates to apply.</p>
+            segments (list[capo_mgn.types.start_network_migration_mapping_update_segment.StartNetworkMigrationMappingUpdateSegment], optional): <p>A list of segment updates to apply.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3690,10 +3690,10 @@ class AsyncNetworkMigrationDefinitionResource:
         """<p>Updates a mapper segment's configuration, such as changing its scope tags.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            segment_id: <p>The unique identifier of the segment to update.</p>
-            scope_tags: <p>The updated scope tags for the segment.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            segment_id (str): <p>The unique identifier of the segment to update.</p>
+            scope_tags (dict[str, str], optional): <p>The updated scope tags for the segment.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>

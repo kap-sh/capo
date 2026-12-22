@@ -62,18 +62,18 @@ class ExascaleDbStorageVaultResource:
         """<p>Creates an Exascale storage vault.</p> <p>To create the Exascale storage vault on dedicated Exadata infrastructure, specify <code>cloudExadataInfrastructureId</code>.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the Exascale storage vault.</p>
-            high_capacity_database_storage_total_size_in_g_bs: <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
-            additional_flash_cache_in_percent: <p>The additional flash cache percentage for the Exascale storage vault.</p>
-            autoscale_limit_in_g_bs: <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure on which to create the Exascale storage vault. Specify this value to create the Exascale storage vault on dedicated Exadata infrastructure that has Exascale storage configured. If you specify <code>availabilityZone</code> or <code>availabilityZoneId</code>, the value must match the Availability Zone of the Exadata infrastructure. If you specify neither, the service uses the Availability Zone of the Exadata infrastructure.</p>
-            availability_zone_id: <p>The Availability Zone ID for the Exascale storage vault.</p>
-            availability_zone: <p>The Availability Zone for the Exascale storage vault.</p>
-            description: <p>A description of the Exascale storage vault.</p>
-            is_autoscale_enabled: <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
-            tags: <p>The list of resource tags to apply to the Exascale storage vault.</p>
-            time_zone: <p>The time zone for the Exascale storage vault.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
+            display_name (str): <p>A user-friendly name for the Exascale storage vault.</p>
+            high_capacity_database_storage_total_size_in_g_bs (int): <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
+            additional_flash_cache_in_percent (int, optional): <p>The additional flash cache percentage for the Exascale storage vault.</p>
+            autoscale_limit_in_g_bs (int, optional): <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure on which to create the Exascale storage vault. Specify this value to create the Exascale storage vault on dedicated Exadata infrastructure that has Exascale storage configured. If you specify <code>availabilityZone</code> or <code>availabilityZoneId</code>, the value must match the Availability Zone of the Exadata infrastructure. If you specify neither, the service uses the Availability Zone of the Exadata infrastructure.</p>
+            availability_zone_id (str, optional): <p>The Availability Zone ID for the Exascale storage vault.</p>
+            availability_zone (str, optional): <p>The Availability Zone for the Exascale storage vault.</p>
+            description (str, optional): <p>A description of the Exascale storage vault.</p>
+            is_autoscale_enabled (bool, optional): <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Exascale storage vault.</p>
+            time_zone (str, optional): <p>The time zone for the Exascale storage vault.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -148,7 +148,7 @@ class ExascaleDbStorageVaultResource:
         """<p>Returns information about the specified Exascale storage vault.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -205,13 +205,13 @@ class ExascaleDbStorageVaultResource:
         """<p>Updates the specified Exascale storage vault.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault to update.</p>
-            additional_flash_cache_in_percent: <p>The additional flash cache percentage for the Exascale storage vault.</p>
-            autoscale_limit_in_g_bs: <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
-            description: <p>A new description for the Exascale storage vault.</p>
-            display_name: <p>A new user-friendly name for the Exascale storage vault.</p>
-            high_capacity_database_storage_total_size_in_g_bs: <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
-            is_autoscale_enabled: <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault to update.</p>
+            additional_flash_cache_in_percent (int, optional): <p>The additional flash cache percentage for the Exascale storage vault.</p>
+            autoscale_limit_in_g_bs (int, optional): <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
+            description (str, optional): <p>A new description for the Exascale storage vault.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Exascale storage vault.</p>
+            high_capacity_database_storage_total_size_in_g_bs (int, optional): <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
+            is_autoscale_enabled (bool, optional): <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -277,7 +277,7 @@ class ExascaleDbStorageVaultResource:
         """<p>Deletes the specified Exascale storage vault.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault to delete.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -334,10 +334,10 @@ class ExascaleDbStorageVaultResource:
         """<p>Returns information about the Exascale storage vaults owned by your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of an Exadata infrastructure. If you specify this value, the operation returns only the Exascale storage vaults on that infrastructure that you own or that are shared with you. The infrastructure can be one that's shared with you through Amazon Web Services Resource Access Manager (Amazon Web Services RAM). You can't combine this filter with a <code>vaultType</code> of <code>EXASCALE_INFRASTRUCTURE</code>.</p>
-            vault_type: <p>The type of Exascale storage vaults to return. Specify <code>DEDICATED_INFRASTRUCTURE</code> to return Exascale storage vaults on dedicated Exadata infrastructure, or <code>EXASCALE_INFRASTRUCTURE</code> to return Exascale storage vaults for Exascale VM clusters. If you don't specify a value, the operation returns both types. You can't combine <code>EXASCALE_INFRASTRUCTURE</code> with the <code>cloudExadataInfrastructureId</code> filter.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier or Amazon Resource Name (ARN) of an Exadata infrastructure. If you specify this value, the operation returns only the Exascale storage vaults on that infrastructure that you own or that are shared with you. The infrastructure can be one that's shared with you through Amazon Web Services Resource Access Manager (Amazon Web Services RAM). You can't combine this filter with a <code>vaultType</code> of <code>EXASCALE_INFRASTRUCTURE</code>.</p>
+            vault_type (capo_odb.types.exascale_db_storage_vault_type.ExascaleDbStorageVaultType, optional): <p>The type of Exascale storage vaults to return. Specify <code>DEDICATED_INFRASTRUCTURE</code> to return Exascale storage vaults on dedicated Exadata infrastructure, or <code>EXASCALE_INFRASTRUCTURE</code> to return Exascale storage vaults for Exascale VM clusters. If you don't specify a value, the operation returns both types. You can't combine <code>EXASCALE_INFRASTRUCTURE</code> with the <code>cloudExadataInfrastructureId</code> filter.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -412,18 +412,18 @@ class AsyncExascaleDbStorageVaultResource:
         """<p>Creates an Exascale storage vault.</p> <p>To create the Exascale storage vault on dedicated Exadata infrastructure, specify <code>cloudExadataInfrastructureId</code>.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the Exascale storage vault.</p>
-            high_capacity_database_storage_total_size_in_g_bs: <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
-            additional_flash_cache_in_percent: <p>The additional flash cache percentage for the Exascale storage vault.</p>
-            autoscale_limit_in_g_bs: <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure on which to create the Exascale storage vault. Specify this value to create the Exascale storage vault on dedicated Exadata infrastructure that has Exascale storage configured. If you specify <code>availabilityZone</code> or <code>availabilityZoneId</code>, the value must match the Availability Zone of the Exadata infrastructure. If you specify neither, the service uses the Availability Zone of the Exadata infrastructure.</p>
-            availability_zone_id: <p>The Availability Zone ID for the Exascale storage vault.</p>
-            availability_zone: <p>The Availability Zone for the Exascale storage vault.</p>
-            description: <p>A description of the Exascale storage vault.</p>
-            is_autoscale_enabled: <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
-            tags: <p>The list of resource tags to apply to the Exascale storage vault.</p>
-            time_zone: <p>The time zone for the Exascale storage vault.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
+            display_name (str): <p>A user-friendly name for the Exascale storage vault.</p>
+            high_capacity_database_storage_total_size_in_g_bs (int): <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
+            additional_flash_cache_in_percent (int, optional): <p>The additional flash cache percentage for the Exascale storage vault.</p>
+            autoscale_limit_in_g_bs (int, optional): <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure on which to create the Exascale storage vault. Specify this value to create the Exascale storage vault on dedicated Exadata infrastructure that has Exascale storage configured. If you specify <code>availabilityZone</code> or <code>availabilityZoneId</code>, the value must match the Availability Zone of the Exadata infrastructure. If you specify neither, the service uses the Availability Zone of the Exadata infrastructure.</p>
+            availability_zone_id (str, optional): <p>The Availability Zone ID for the Exascale storage vault.</p>
+            availability_zone (str, optional): <p>The Availability Zone for the Exascale storage vault.</p>
+            description (str, optional): <p>A description of the Exascale storage vault.</p>
+            is_autoscale_enabled (bool, optional): <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Exascale storage vault.</p>
+            time_zone (str, optional): <p>The time zone for the Exascale storage vault.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -499,7 +499,7 @@ class AsyncExascaleDbStorageVaultResource:
         """<p>Returns information about the specified Exascale storage vault.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -557,13 +557,13 @@ class AsyncExascaleDbStorageVaultResource:
         """<p>Updates the specified Exascale storage vault.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault to update.</p>
-            additional_flash_cache_in_percent: <p>The additional flash cache percentage for the Exascale storage vault.</p>
-            autoscale_limit_in_g_bs: <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
-            description: <p>A new description for the Exascale storage vault.</p>
-            display_name: <p>A new user-friendly name for the Exascale storage vault.</p>
-            high_capacity_database_storage_total_size_in_g_bs: <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
-            is_autoscale_enabled: <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault to update.</p>
+            additional_flash_cache_in_percent (int, optional): <p>The additional flash cache percentage for the Exascale storage vault.</p>
+            autoscale_limit_in_g_bs (int, optional): <p>The autoscale limit in gigabytes (GB) for the Exascale storage vault.</p>
+            description (str, optional): <p>A new description for the Exascale storage vault.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Exascale storage vault.</p>
+            high_capacity_database_storage_total_size_in_g_bs (int, optional): <p>The total size of the high-capacity database storage, in gigabytes (GB), for the Exascale storage vault.</p>
+            is_autoscale_enabled (bool, optional): <p>Specifies whether autoscaling is enabled for the Exascale storage vault.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -630,7 +630,7 @@ class AsyncExascaleDbStorageVaultResource:
         """<p>Deletes the specified Exascale storage vault.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault to delete.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -688,10 +688,10 @@ class AsyncExascaleDbStorageVaultResource:
         """<p>Returns information about the Exascale storage vaults owned by your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of an Exadata infrastructure. If you specify this value, the operation returns only the Exascale storage vaults on that infrastructure that you own or that are shared with you. The infrastructure can be one that's shared with you through Amazon Web Services Resource Access Manager (Amazon Web Services RAM). You can't combine this filter with a <code>vaultType</code> of <code>EXASCALE_INFRASTRUCTURE</code>.</p>
-            vault_type: <p>The type of Exascale storage vaults to return. Specify <code>DEDICATED_INFRASTRUCTURE</code> to return Exascale storage vaults on dedicated Exadata infrastructure, or <code>EXASCALE_INFRASTRUCTURE</code> to return Exascale storage vaults for Exascale VM clusters. If you don't specify a value, the operation returns both types. You can't combine <code>EXASCALE_INFRASTRUCTURE</code> with the <code>cloudExadataInfrastructureId</code> filter.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier or Amazon Resource Name (ARN) of an Exadata infrastructure. If you specify this value, the operation returns only the Exascale storage vaults on that infrastructure that you own or that are shared with you. The infrastructure can be one that's shared with you through Amazon Web Services Resource Access Manager (Amazon Web Services RAM). You can't combine this filter with a <code>vaultType</code> of <code>EXASCALE_INFRASTRUCTURE</code>.</p>
+            vault_type (capo_odb.types.exascale_db_storage_vault_type.ExascaleDbStorageVaultType, optional): <p>The type of Exascale storage vaults to return. Specify <code>DEDICATED_INFRASTRUCTURE</code> to return Exascale storage vaults on dedicated Exadata infrastructure, or <code>EXASCALE_INFRASTRUCTURE</code> to return Exascale storage vaults for Exascale VM clusters. If you don't specify a value, the operation returns both types. You can't combine <code>EXASCALE_INFRASTRUCTURE</code> with the <code>cloudExadataInfrastructureId</code> filter.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

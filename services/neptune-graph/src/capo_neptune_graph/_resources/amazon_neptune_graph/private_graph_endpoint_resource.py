@@ -58,10 +58,10 @@ class PrivateGraphEndpointResource:
         """<p>Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint.</p> <note> <p>VPC endpoint charges apply.</p> </note>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p> The VPC in which the private graph endpoint needs to be created.</p>
-            subnet_ids: <p>Subnets in which private graph endpoint ENIs are created.</p>
-            vpc_security_group_ids: <p>Security groups to be attached to the private graph endpoint.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str, optional): <p> The VPC in which the private graph endpoint needs to be created.</p>
+            subnet_ids (list[str], optional): <p>Subnets in which private graph endpoint ENIs are created.</p>
+            vpc_security_group_ids (list[str], optional): <p>Security groups to be attached to the private graph endpoint.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -118,8 +118,8 @@ class PrivateGraphEndpointResource:
         """<p>Deletes a private graph endpoint.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -170,8 +170,8 @@ class PrivateGraphEndpointResource:
         """<p>Retrieves information about a specified private endpoint.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -224,9 +224,9 @@ class PrivateGraphEndpointResource:
         """<p>Lists private endpoints for a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -288,10 +288,10 @@ class AsyncPrivateGraphEndpointResource:
         """<p>Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint.</p> <note> <p>VPC endpoint charges apply.</p> </note>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p> The VPC in which the private graph endpoint needs to be created.</p>
-            subnet_ids: <p>Subnets in which private graph endpoint ENIs are created.</p>
-            vpc_security_group_ids: <p>Security groups to be attached to the private graph endpoint.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str, optional): <p> The VPC in which the private graph endpoint needs to be created.</p>
+            subnet_ids (list[str], optional): <p>Subnets in which private graph endpoint ENIs are created.</p>
+            vpc_security_group_ids (list[str], optional): <p>Security groups to be attached to the private graph endpoint.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -349,8 +349,8 @@ class AsyncPrivateGraphEndpointResource:
         """<p>Deletes a private graph endpoint.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -402,8 +402,8 @@ class AsyncPrivateGraphEndpointResource:
         """<p>Retrieves information about a specified private endpoint.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -457,9 +457,9 @@ class AsyncPrivateGraphEndpointResource:
         """<p>Lists private endpoints for a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>

@@ -70,11 +70,11 @@ class ComplianceInquiryResource:
         """<p>Create a new compliance inquiry.</p>
 
         Args:
-            name: <p>Title of the inquiry.</p>
-            inquiry_content: <p>Content for creating a compliance inquiry - either a single query or file content.</p>
-            client_token: <p>Idempotency token for the request.</p>
-            support_mode: <p>Support mode for inquiry processing. Only supported for file upload mode. Defaults to AI_ONLY if not specified.</p>
-            tags: <p>Tags to associate with the compliance inquiry resource.</p>
+            name (str): <p>Title of the inquiry.</p>
+            inquiry_content (capo_artifact.types.inquiry_content.InquiryContent): <p>Content for creating a compliance inquiry - either a single query or file content.</p>
+            client_token (str, optional): <p>Idempotency token for the request.</p>
+            support_mode (capo_artifact.types.inquiry_support_mode.InquirySupportMode, optional): <p>Support mode for inquiry processing. Only supported for file upload mode. Defaults to AI_ONLY if not specified.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the compliance inquiry resource.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -153,9 +153,9 @@ class ComplianceInquiryResource:
         """<p>Export a compliance inquiry report.</p>
 
         Args:
-            compliance_inquiry_id: <p>Unique resource ID for the compliance inquiry.</p>
-            query_identifiers: <p>List of query identifiers to include in the export.</p>
-            include_citations: <p>When true, include citations in the exported document.</p>
+            compliance_inquiry_id (str): <p>Unique resource ID for the compliance inquiry.</p>
+            query_identifiers (list[int], optional): <p>List of query identifiers to include in the export.</p>
+            include_citations (bool, optional): <p>When true, include citations in the exported document.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -226,7 +226,7 @@ class ComplianceInquiryResource:
         """<p>Get the metadata for a single compliance inquiry.</p>
 
         Args:
-            compliance_inquiry_id: <p>Unique resource ID for the compliance inquiry.</p>
+            compliance_inquiry_id (str): <p>Unique resource ID for the compliance inquiry.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -286,8 +286,8 @@ class ComplianceInquiryResource:
         """<p>List available compliance inquiries.</p>
 
         Args:
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -350,9 +350,9 @@ class ComplianceInquiryResource:
         """<p>List queries within a compliance inquiry.</p>
 
         Args:
-            compliance_inquiry_id: <p>Unique resource ID for the compliance inquiry.</p>
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            compliance_inquiry_id (str): <p>Unique resource ID for the compliance inquiry.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -423,13 +423,13 @@ class ComplianceInquiryResource:
         """<p>Submits feedback on a compliance inquiry response.</p>
 
         Args:
-            compliance_inquiry_id: <p>The unique identifier for the compliance inquiry.</p>
-            query_identifier: <p>The sequential identifier of the query to provide feedback on.</p>
-            rating: <p>The rating for the feedback. Valid values are THUMBS_UP and THUMBS_DOWN.</p>
-            response_revision_id: <p>The response revision ID. Use this value to prevent submitting feedback on a stale response.</p>
-            reason_codes: <p>The reason codes that describe why you rated the response. Valid values are OTHER, PARTIAL_RESPONSE, and IRRELEVANT_RESPONSE.</p>
-            comment: <p>An optional comment for the feedback.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            compliance_inquiry_id (str): <p>The unique identifier for the compliance inquiry.</p>
+            query_identifier (int, optional): <p>The sequential identifier of the query to provide feedback on.</p>
+            rating (capo_artifact.types.feedback_rating.FeedbackRating): <p>The rating for the feedback. Valid values are THUMBS_UP and THUMBS_DOWN.</p>
+            response_revision_id (int, optional): <p>The response revision ID. Use this value to prevent submitting feedback on a stale response.</p>
+            reason_codes (list[capo_artifact.types.feedback_reason_code.FeedbackReasonCode], optional): <p>The reason codes that describe why you rated the response. Valid values are OTHER, PARTIAL_RESPONSE, and IRRELEVANT_RESPONSE.</p>
+            comment (str, optional): <p>An optional comment for the feedback.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -516,11 +516,11 @@ class AsyncComplianceInquiryResource:
         """<p>Create a new compliance inquiry.</p>
 
         Args:
-            name: <p>Title of the inquiry.</p>
-            inquiry_content: <p>Content for creating a compliance inquiry - either a single query or file content.</p>
-            client_token: <p>Idempotency token for the request.</p>
-            support_mode: <p>Support mode for inquiry processing. Only supported for file upload mode. Defaults to AI_ONLY if not specified.</p>
-            tags: <p>Tags to associate with the compliance inquiry resource.</p>
+            name (str): <p>Title of the inquiry.</p>
+            inquiry_content (capo_artifact.types.inquiry_content.InquiryContent): <p>Content for creating a compliance inquiry - either a single query or file content.</p>
+            client_token (str, optional): <p>Idempotency token for the request.</p>
+            support_mode (capo_artifact.types.inquiry_support_mode.InquirySupportMode, optional): <p>Support mode for inquiry processing. Only supported for file upload mode. Defaults to AI_ONLY if not specified.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the compliance inquiry resource.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -600,9 +600,9 @@ class AsyncComplianceInquiryResource:
         """<p>Export a compliance inquiry report.</p>
 
         Args:
-            compliance_inquiry_id: <p>Unique resource ID for the compliance inquiry.</p>
-            query_identifiers: <p>List of query identifiers to include in the export.</p>
-            include_citations: <p>When true, include citations in the exported document.</p>
+            compliance_inquiry_id (str): <p>Unique resource ID for the compliance inquiry.</p>
+            query_identifiers (list[int], optional): <p>List of query identifiers to include in the export.</p>
+            include_citations (bool, optional): <p>When true, include citations in the exported document.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -674,7 +674,7 @@ class AsyncComplianceInquiryResource:
         """<p>Get the metadata for a single compliance inquiry.</p>
 
         Args:
-            compliance_inquiry_id: <p>Unique resource ID for the compliance inquiry.</p>
+            compliance_inquiry_id (str): <p>Unique resource ID for the compliance inquiry.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -735,8 +735,8 @@ class AsyncComplianceInquiryResource:
         """<p>List available compliance inquiries.</p>
 
         Args:
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -800,9 +800,9 @@ class AsyncComplianceInquiryResource:
         """<p>List queries within a compliance inquiry.</p>
 
         Args:
-            compliance_inquiry_id: <p>Unique resource ID for the compliance inquiry.</p>
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            compliance_inquiry_id (str): <p>Unique resource ID for the compliance inquiry.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -874,13 +874,13 @@ class AsyncComplianceInquiryResource:
         """<p>Submits feedback on a compliance inquiry response.</p>
 
         Args:
-            compliance_inquiry_id: <p>The unique identifier for the compliance inquiry.</p>
-            query_identifier: <p>The sequential identifier of the query to provide feedback on.</p>
-            rating: <p>The rating for the feedback. Valid values are THUMBS_UP and THUMBS_DOWN.</p>
-            response_revision_id: <p>The response revision ID. Use this value to prevent submitting feedback on a stale response.</p>
-            reason_codes: <p>The reason codes that describe why you rated the response. Valid values are OTHER, PARTIAL_RESPONSE, and IRRELEVANT_RESPONSE.</p>
-            comment: <p>An optional comment for the feedback.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            compliance_inquiry_id (str): <p>The unique identifier for the compliance inquiry.</p>
+            query_identifier (int, optional): <p>The sequential identifier of the query to provide feedback on.</p>
+            rating (capo_artifact.types.feedback_rating.FeedbackRating): <p>The rating for the feedback. Valid values are THUMBS_UP and THUMBS_DOWN.</p>
+            response_revision_id (int, optional): <p>The response revision ID. Use this value to prevent submitting feedback on a stale response.</p>
+            reason_codes (list[capo_artifact.types.feedback_reason_code.FeedbackReasonCode], optional): <p>The reason codes that describe why you rated the response. Valid values are OTHER, PARTIAL_RESPONSE, and IRRELEVANT_RESPONSE.</p>
+            comment (str, optional): <p>An optional comment for the feedback.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

@@ -293,8 +293,8 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain Data Integration Event. Developers can view the eventType, eventGroupId, eventTimestamp, datasetTarget, datasetLoadExecution.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            event_id: <p>The unique event identifier.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            event_id (str): <p>The unique event identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -354,9 +354,9 @@ class AsyncSupplyChainClient:
         """<p>Get the flow execution.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            flow_name: <p>The flow name.</p>
-            execution_id: <p>The flow execution identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            flow_name (str): <p>The flow name.</p>
+            execution_id (str): <p>The flow execution identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -427,10 +427,10 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically list all data integration events for the provided Amazon Web Services Supply Chain instance.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            event_type: <p>List data integration events for the specified eventType.</p>
-            next_token: <p>The pagination token to fetch the next page of the data integration events.</p>
-            max_results: <p>Specify the maximum number of data integration events to fetch in one paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            event_type (capo_supplychain.types.data_integration_event_type.DataIntegrationEventType, optional): <p>List data integration events for the specified eventType.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of the data integration events.</p>
+            max_results (int, optional): <p>Specify the maximum number of data integration events to fetch in one paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -532,10 +532,10 @@ class AsyncSupplyChainClient:
         """<p>List flow executions.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            flow_name: <p>The flow name.</p>
-            next_token: <p>The pagination token to fetch next page of flow executions.</p>
-            max_results: <p>The number to specify the max number of flow executions to fetch in this paginated request.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            flow_name (str): <p>The flow name.</p>
+            next_token (str, optional): <p>The pagination token to fetch next page of flow executions.</p>
+            max_results (int, optional): <p>The number to specify the max number of flow executions to fetch in this paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -627,7 +627,7 @@ class AsyncSupplyChainClient:
         """<p>List all the tags for an Amazon Web ServicesSupply Chain resource. You can list all the tags added to a resource. By listing the tags, developers can view the tag level information on a resource and perform actions such as, deleting a resource associated with a particular tag.</p>
 
         Args:
-            resource_arn: <p>The Amazon Web Services Supply chain resource ARN that needs tags to be listed.</p>
+            resource_arn (str): <p>The Amazon Web Services Supply chain resource ARN that needs tags to be listed.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -694,13 +694,13 @@ class AsyncSupplyChainClient:
         """<p>Send the data payload for the event with real-time data for analysis or monitoring. The real-time data events are stored in an Amazon Web Services service before being processed and stored in data lake.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            event_type: <p>The data event type.</p> <ul> <li> <p> <b>scn.data.dataset</b> - Send data directly to any specified dataset.</p> </li> <li> <p> <b>scn.data.supplyplan</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/supply-plan-entity.html">supply_plan</a> dataset.</p> </li> <li> <p> <b>scn.data.shipmentstoporder</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-shipment-stop-order-entity.html">shipment_stop_order</a> dataset.</p> </li> <li> <p> <b>scn.data.shipmentstop</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-shipment-stop-entity.html">shipment_stop</a> dataset.</p> </li> <li> <p> <b>scn.data.shipment</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-shipment-entity.html">shipment</a> dataset.</p> </li> <li> <p> <b>scn.data.reservation</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/planning-reservation-entity.html">reservation</a> dataset.</p> </li> <li> <p> <b>scn.data.processproduct</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/operation-process-product-entity.html">process_product</a> dataset.</p> </li> <li> <p> <b>scn.data.processoperation</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/operation-process-operation-entity.html">process_operation</a> dataset.</p> </li> <li> <p> <b>scn.data.processheader</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/operation-process-header-entity.html">process_header</a> dataset.</p> </li> <li> <p> <b>scn.data.forecast</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/forecast-forecast-entity.html">forecast</a> dataset.</p> </li> <li> <p> <b>scn.data.inventorylevel</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/inventory_mgmnt-inv-level-entity.html">inv_level</a> dataset.</p> </li> <li> <p> <b>scn.data.inboundorder</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-inbound-order-entity.html">inbound_order</a> dataset.</p> </li> <li> <p> <b>scn.data.inboundorderline</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-inbound-order-line-entity.html">inbound_order_line</a> dataset.</p> </li> <li> <p> <b>scn.data.inboundorderlineschedule</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-inbound-order-line-schedule-entity.html">inbound_order_line_schedule</a> dataset.</p> </li> <li> <p> <b>scn.data.outboundorderline</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/outbound-fulfillment-order-line-entity.html">outbound_order_line</a> dataset.</p> </li> <li> <p> <b>scn.data.outboundshipment</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/outbound-fulfillment-shipment-entity.html">outbound_shipment</a> dataset.</p> </li> </ul>
-            data: <p>The data payload of the event, should follow the data schema of the target dataset, or see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">Data entities supported in AWS Supply Chain</a>. To send single data record, use JsonObject format; to send multiple data records, use JsonArray format.</p> <p>Note that for AWS Supply Chain dataset under <b>asc</b> namespace, it has a connection_id internal field that is not allowed to be provided by client directly, they will be auto populated.</p>
-            event_group_id: <p>Event identifier (for example, orderId for InboundOrder) used for data sharding or partitioning. Noted under one eventGroupId of same eventType and instanceId, events are processed sequentially in the order they are received by the server.</p>
-            event_timestamp: <p>The timestamp (in epoch seconds) associated with the event. If not provided, it will be assigned with current timestamp.</p>
-            client_token: <p>The idempotent client token. The token is active for 8 hours, and within its lifetime, it ensures the request completes only once upon retry with same client token. If omitted, the AWS SDK generates a unique value so that AWS SDK can safely retry the request upon network errors.</p>
-            dataset_target: <p>The target dataset configuration for <b>scn.data.dataset</b> event type.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            event_type (capo_supplychain.types.data_integration_event_type.DataIntegrationEventType): <p>The data event type.</p> <ul> <li> <p> <b>scn.data.dataset</b> - Send data directly to any specified dataset.</p> </li> <li> <p> <b>scn.data.supplyplan</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/supply-plan-entity.html">supply_plan</a> dataset.</p> </li> <li> <p> <b>scn.data.shipmentstoporder</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-shipment-stop-order-entity.html">shipment_stop_order</a> dataset.</p> </li> <li> <p> <b>scn.data.shipmentstop</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-shipment-stop-entity.html">shipment_stop</a> dataset.</p> </li> <li> <p> <b>scn.data.shipment</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-shipment-entity.html">shipment</a> dataset.</p> </li> <li> <p> <b>scn.data.reservation</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/planning-reservation-entity.html">reservation</a> dataset.</p> </li> <li> <p> <b>scn.data.processproduct</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/operation-process-product-entity.html">process_product</a> dataset.</p> </li> <li> <p> <b>scn.data.processoperation</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/operation-process-operation-entity.html">process_operation</a> dataset.</p> </li> <li> <p> <b>scn.data.processheader</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/operation-process-header-entity.html">process_header</a> dataset.</p> </li> <li> <p> <b>scn.data.forecast</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/forecast-forecast-entity.html">forecast</a> dataset.</p> </li> <li> <p> <b>scn.data.inventorylevel</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/inventory_mgmnt-inv-level-entity.html">inv_level</a> dataset.</p> </li> <li> <p> <b>scn.data.inboundorder</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-inbound-order-entity.html">inbound_order</a> dataset.</p> </li> <li> <p> <b>scn.data.inboundorderline</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-inbound-order-line-entity.html">inbound_order_line</a> dataset.</p> </li> <li> <p> <b>scn.data.inboundorderlineschedule</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/replenishment-inbound-order-line-schedule-entity.html">inbound_order_line_schedule</a> dataset.</p> </li> <li> <p> <b>scn.data.outboundorderline</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/outbound-fulfillment-order-line-entity.html">outbound_order_line</a> dataset.</p> </li> <li> <p> <b>scn.data.outboundshipment</b> - Send data to <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/outbound-fulfillment-shipment-entity.html">outbound_shipment</a> dataset.</p> </li> </ul>
+            data (str): <p>The data payload of the event, should follow the data schema of the target dataset, or see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">Data entities supported in AWS Supply Chain</a>. To send single data record, use JsonObject format; to send multiple data records, use JsonArray format.</p> <p>Note that for AWS Supply Chain dataset under <b>asc</b> namespace, it has a connection_id internal field that is not allowed to be provided by client directly, they will be auto populated.</p>
+            event_group_id (str): <p>Event identifier (for example, orderId for InboundOrder) used for data sharding or partitioning. Noted under one eventGroupId of same eventType and instanceId, events are processed sequentially in the order they are received by the server.</p>
+            event_timestamp (datetime.datetime, optional): <p>The timestamp (in epoch seconds) associated with the event. If not provided, it will be assigned with current timestamp.</p>
+            client_token (str, optional): <p>The idempotent client token. The token is active for 8 hours, and within its lifetime, it ensures the request completes only once upon retry with same client token. If omitted, the AWS SDK generates a unique value so that AWS SDK can safely retry the request upon network errors.</p>
+            dataset_target (capo_supplychain.types.data_integration_event_dataset_target_configuration.DataIntegrationEventDatasetTargetConfiguration, optional): <p>The target dataset configuration for <b>scn.data.dataset</b> event type.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -823,8 +823,8 @@ class AsyncSupplyChainClient:
         """<p>You can create tags during or after creating a resource such as instance, data flow, or dataset in AWS Supply chain. During the data ingestion process, you can add tags such as dev, test, or prod to data flows created during the data ingestion process in the AWS Supply Chain datasets. You can use these tags to identify a group of resources or a single resource used by the developer.</p>
 
         Args:
-            resource_arn: <p>The Amazon Web Services Supply chain resource ARN that needs to be tagged.</p>
-            tags: <p>The tags of the Amazon Web Services Supply chain resource to be created.</p>
+            resource_arn (str): <p>The Amazon Web Services Supply chain resource ARN that needs to be tagged.</p>
+            tags (dict[str, str]): <p>The tags of the Amazon Web Services Supply chain resource to be created.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -883,8 +883,8 @@ class AsyncSupplyChainClient:
         """<p>You can delete tags for an Amazon Web Services Supply chain resource such as instance, data flow, or dataset in AWS Supply Chain. During the data ingestion process, you can delete tags such as dev, test, or prod to data flows created during the data ingestion process in the AWS Supply Chain datasets. </p>
 
         Args:
-            resource_arn: <p>The Amazon Web Services Supply chain resource ARN that needs to be untagged.</p>
-            tag_keys: <p>The list of tag keys to be deleted for an Amazon Web Services Supply Chain resource.</p>
+            resource_arn (str): <p>The Amazon Web Services Supply chain resource ARN that needs to be untagged.</p>
+            tag_keys (list[str]): <p>The list of tag keys to be deleted for an Amazon Web Services Supply Chain resource.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -946,9 +946,9 @@ class AsyncSupplyChainClient:
         """<p>CreateBillOfMaterialsImportJob creates an import job for the Product Bill Of Materials (BOM) entity. For information on the product_bom entity, see the AWS Supply Chain User Guide.</p> <p>The CSV file must be located in an Amazon S3 location accessible to AWS Supply Chain. It is recommended to use the same Amazon S3 bucket created during your AWS Supply Chain instance creation.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            s3uri: <p>The S3 URI of the CSV file to be imported. The bucket must grant permissions for AWS Supply Chain to read the file.</p>
-            client_token: <p>An idempotency token ensures the API request is only completed no more than once. This way, retrying the request will not trigger the operation multiple times. A client token is a unique, case-sensitive string of 33 to 128 ASCII characters. To make an idempotent API request, specify a client token in the request. You should not reuse the same client token for other requests. If you retry a successful request with the same client token, the request will succeed with no further actions being taken, and you will receive the same API response as the original successful request.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            s3uri (str): <p>The S3 URI of the CSV file to be imported. The bucket must grant permissions for AWS Supply Chain to read the file.</p>
+            client_token (str, optional): <p>An idempotency token ensures the API request is only completed no more than once. This way, retrying the request will not trigger the operation multiple times. A client token is a unique, case-sensitive string of 33 to 128 ASCII characters. To make an idempotent API request, specify a client token in the request. You should not reuse the same client token for other requests. If you retry a successful request with the same client token, the request will succeed with no further actions being taken, and you will receive the same API response as the original successful request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1010,8 +1010,8 @@ class AsyncSupplyChainClient:
         """<p>Get status and details of a BillOfMaterialsImportJob.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            job_id: <p>The BillOfMaterialsImportJob identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            job_id (str): <p>The BillOfMaterialsImportJob identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1077,12 +1077,12 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically create a data pipeline to ingest data from source systems such as Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>Name of the DataIntegrationFlow.</p>
-            sources: <p>The source configurations for DataIntegrationFlow.</p>
-            transformation: <p>The transformation configurations for DataIntegrationFlow.</p>
-            target: <p>The target configurations for DataIntegrationFlow.</p>
-            tags: <p>The tags of the DataIntegrationFlow to be created</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>Name of the DataIntegrationFlow.</p>
+            sources (list[capo_supplychain.types.data_integration_flow_source.DataIntegrationFlowSource]): <p>The source configurations for DataIntegrationFlow.</p>
+            transformation (capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation): <p>The transformation configurations for DataIntegrationFlow.</p>
+            target (capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget): <p>The target configurations for DataIntegrationFlow.</p>
+            tags (dict[str, str], optional): <p>The tags of the DataIntegrationFlow to be created</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1159,8 +1159,8 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow created.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow created.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1238,11 +1238,11 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically update an existing data pipeline to ingest data from the source systems such as, Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow to be updated.</p>
-            sources: <p>The new source configurations for the DataIntegrationFlow.</p>
-            transformation: <p>The new transformation configurations for the DataIntegrationFlow.</p>
-            target: <p>The new target configurations for the DataIntegrationFlow.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow to be updated.</p>
+            sources (list[capo_supplychain.types.data_integration_flow_source.DataIntegrationFlowSource], optional): <p>The new source configurations for the DataIntegrationFlow.</p>
+            transformation (capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation, optional): <p>The new transformation configurations for the DataIntegrationFlow.</p>
+            target (capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget, optional): <p>The new target configurations for the DataIntegrationFlow.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1333,8 +1333,8 @@ class AsyncSupplyChainClient:
         """<p>Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow to be deleted.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow to be deleted.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1398,9 +1398,9 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically list all data pipelines for the provided Amazon Web Services Supply Chain instance.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            next_token: <p>The pagination token to fetch the next page of the DataIntegrationFlows.</p>
-            max_results: <p>Specify the maximum number of DataIntegrationFlows to fetch in one paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of the DataIntegrationFlows.</p>
+            max_results (int, optional): <p>Specify the maximum number of DataIntegrationFlows to fetch in one paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1511,13 +1511,13 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain data lake dataset. Developers can create the datasets using their pre-defined or custom schema for a given instance ID, namespace, and dataset name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            namespace: <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
-            name: <p>The name of the dataset. For <b>asc</b> name space, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
-            schema: <p>The custom schema of the data lake dataset and required for dataset in <b>default</b> and custom namespaces.</p>
-            description: <p>The description of the dataset.</p>
-            partition_spec: <p>The partition specification of the dataset. Partitioning can effectively improve the dataset query performance by reducing the amount of data scanned during query execution. But partitioning or not will affect how data get ingested by data ingestion methods, such as SendDataIntegrationEvent's dataset UPSERT will upsert records within partition (instead of within whole dataset). For more details, refer to those data ingestion documentations.</p>
-            tags: <p>The tags of the dataset.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            namespace (str): <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
+            name (str): <p>The name of the dataset. For <b>asc</b> name space, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
+            schema (capo_supplychain.types.data_lake_dataset_schema.DataLakeDatasetSchema, optional): <p>The custom schema of the data lake dataset and required for dataset in <b>default</b> and custom namespaces.</p>
+            description (str, optional): <p>The description of the dataset.</p>
+            partition_spec (capo_supplychain.types.data_lake_dataset_partition_spec.DataLakeDatasetPartitionSpec, optional): <p>The partition specification of the dataset. Partitioning can effectively improve the dataset query performance by reducing the amount of data scanned during query execution. But partitioning or not will affect how data get ingested by data ingestion methods, such as SendDataIntegrationEvent's dataset UPSERT will upsert records within partition (instead of within whole dataset). For more details, refer to those data ingestion documentations.</p>
+            tags (dict[str, str], optional): <p>The tags of the dataset.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1589,9 +1589,9 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake dataset. Developers can view the data lake dataset information such as namespace, schema, and so on for a given instance ID, namespace, and dataset name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            namespace: <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
-            name: <p>The name of the dataset. For <b>asc</b> namespace, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            namespace (str): <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
+            name (str): <p>The name of the dataset. For <b>asc</b> namespace, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1658,10 +1658,10 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain data lake dataset. Developers can update the description of a data lake dataset for a given instance ID, namespace, and dataset name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Chain instance identifier.</p>
-            namespace: <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
-            name: <p>The name of the dataset. For <b>asc</b> namespace, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
-            description: <p>The updated description of the data lake dataset.</p>
+            instance_id (str): <p>The Amazon Web Services Chain instance identifier.</p>
+            namespace (str): <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
+            name (str): <p>The name of the dataset. For <b>asc</b> namespace, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
+            description (str, optional): <p>The updated description of the data lake dataset.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1727,9 +1727,9 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake dataset. Developers can delete the existing datasets for a given instance ID, namespace, and instance name.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            namespace: <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
-            name: <p>The name of the dataset. For <b>asc</b> namespace, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            namespace (str): <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
+            name (str): <p>The name of the dataset. For <b>asc</b> namespace, the name must be one of the supported data entities under <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1798,10 +1798,10 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically view the list of Amazon Web Services Supply Chain data lake datasets. Developers can view the datasets and the corresponding information such as namespace, schema, and so on for a given instance ID and namespace.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            namespace: <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
-            next_token: <p>The pagination token to fetch next page of datasets.</p>
-            max_results: <p>The max number of datasets to fetch in this paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            namespace (str): <p>The namespace of the dataset, besides the custom defined namespace, every instance comes with below pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - For information on the Amazon Web Services Supply Chain supported datasets see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - For datasets with custom user-defined schemas.</p> </li> </ul>
+            next_token (str, optional): <p>The pagination token to fetch next page of datasets.</p>
+            max_results (int, optional): <p>The max number of datasets to fetch in this paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1901,10 +1901,10 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain data lake namespace. Developers can create the namespaces for a given instance ID.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot create namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
-            description: <p>The description of the namespace.</p>
-            tags: <p>The tags of the namespace.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot create namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
+            description (str, optional): <p>The description of the namespace.</p>
+            tags (dict[str, str], optional): <p>The tags of the namespace.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -1967,8 +1967,8 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake namespace. Developers can view the data lake namespace information such as description for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Besides the namespaces user created, you can also specify the pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - Pre-defined namespace containing Amazon Web Services Supply Chain supported datasets, see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - Pre-defined namespace containing datasets with custom user-defined schemas.</p> </li> </ul>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Besides the namespaces user created, you can also specify the pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - Pre-defined namespace containing Amazon Web Services Supply Chain supported datasets, see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - Pre-defined namespace containing datasets with custom user-defined schemas.</p> </li> </ul>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2033,9 +2033,9 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain data lake namespace. Developers can update the description of a data lake namespace for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot update namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
-            description: <p>The updated description of the data lake namespace.</p>
+            instance_id (str): <p>The Amazon Web Services Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot update namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
+            description (str, optional): <p>The updated description of the data lake namespace.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2096,8 +2096,8 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake namespace and its underling datasets. Developers can delete the existing namespaces for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot delete pre-defined namespace like <b>asc</b>, <b>default</b> which are only deleted through instance deletion.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot delete pre-defined namespace like <b>asc</b>, <b>default</b> which are only deleted through instance deletion.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2161,9 +2161,9 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically view the list of Amazon Web Services Supply Chain data lake namespaces. Developers can view the namespaces and the corresponding information such as description for a given instance ID. Note that this API only return custom namespaces, instance pre-defined namespaces are not included.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            next_token: <p>The pagination token to fetch next page of namespaces.</p>
-            max_results: <p>The max number of namespaces to fetch in this paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            next_token (str, optional): <p>The pagination token to fetch next page of namespaces.</p>
+            max_results (int, optional): <p>The max number of namespaces to fetch in this paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2268,12 +2268,12 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain instance by applying KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a CreateInstance request, Amazon Web Services Supply Chain immediately returns the instance resource, instance ID, and the initializing state while simultaneously creating all required Amazon Web Services resources for an instance creation. You can use GetInstance to check the status of the instance. If the instance results in an unhealthy state, you need to check the error message, delete the current instance, and recreate a new one based on the mitigation from the error message.</p>
 
         Args:
-            instance_name: <p>The AWS Supply Chain instance name.</p>
-            instance_description: <p>The AWS Supply Chain instance description.</p>
-            kms_key_arn: <p>The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon Web Services owned KMS key. If you don't provide anything here, AWS Supply Chain uses the Amazon Web Services owned KMS key.</p>
-            web_app_dns_domain: <p>The DNS subdomain of the web app. This would be "example" in the URL "example.scn.global.on.aws". You can set this to a custom value, as long as the domain isn't already being used by someone else. The name may only include alphanumeric characters and hyphens.</p>
-            tags: <p>The Amazon Web Services tags of an instance to be created.</p>
-            client_token: <p>The client token for idempotency.</p>
+            instance_name (str, optional): <p>The AWS Supply Chain instance name.</p>
+            instance_description (str, optional): <p>The AWS Supply Chain instance description.</p>
+            kms_key_arn (str, optional): <p>The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon Web Services owned KMS key. If you don't provide anything here, AWS Supply Chain uses the Amazon Web Services owned KMS key.</p>
+            web_app_dns_domain (str, optional): <p>The DNS subdomain of the web app. This would be "example" in the URL "example.scn.global.on.aws". You can set this to a custom value, as long as the domain isn't already being used by someone else. The name may only include alphanumeric characters and hyphens.</p>
+            tags (dict[str, str], optional): <p>The Amazon Web Services tags of an instance to be created.</p>
+            client_token (str, optional): <p>The client token for idempotency.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2344,7 +2344,7 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2410,9 +2410,9 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain instance description by providing all the relevant information such as account ID, instance ID and so on without using the AWS console.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            instance_name: <p>The AWS Supply Chain instance name.</p>
-            instance_description: <p>The AWS Supply Chain instance description.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            instance_name (str, optional): <p>The AWS Supply Chain instance name.</p>
+            instance_description (str, optional): <p>The AWS Supply Chain instance description.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2473,7 +2473,7 @@ class AsyncSupplyChainClient:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -2541,10 +2541,10 @@ class AsyncSupplyChainClient:
         """<p>List all Amazon Web Services Supply Chain instances for a specific account. Enables you to programmatically list all Amazon Web Services Supply Chain instances based on their account ID, instance name, and state of the instance (active or delete).</p>
 
         Args:
-            next_token: <p>The pagination token to fetch the next page of instances.</p>
-            max_results: <p>Specify the maximum number of instances to fetch in this paginated request.</p>
-            instance_name_filter: <p>The filter to ListInstances based on their names.</p>
-            instance_state_filter: <p>The filter to ListInstances based on their state.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of instances.</p>
+            max_results (int, optional): <p>Specify the maximum number of instances to fetch in this paginated request.</p>
+            instance_name_filter (list[str], optional): <p>The filter to ListInstances based on their names.</p>
+            instance_state_filter (list[capo_supplychain.types.instance_state.InstanceState], optional): <p>The filter to ListInstances based on their state.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>

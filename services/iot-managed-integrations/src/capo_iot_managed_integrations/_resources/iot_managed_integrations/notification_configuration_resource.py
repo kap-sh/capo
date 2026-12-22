@@ -59,10 +59,10 @@ class NotificationConfigurationResource:
         """<p>Creates a notification configuration. A configuration is a connection between an event type and a destination that you have already created. </p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
-            destination_name: <p>The name of the destination for the notification configuration.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the notification configuration.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            destination_name (str): <p>The name of the destination for the notification configuration.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the notification configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -129,7 +129,7 @@ class NotificationConfigurationResource:
         """<p>Deletes a notification configuration. </p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -176,7 +176,7 @@ class NotificationConfigurationResource:
         """<p> Get a notification configuration for a specified event type.</p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -242,8 +242,8 @@ class NotificationConfigurationResource:
         """<p> List all notification configurations.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -294,8 +294,8 @@ class NotificationConfigurationResource:
         """<p> Update a notification configuration.</p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
-            destination_name: <p>The name of the destination for the notification configuration.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            destination_name (str): <p>The name of the destination for the notification configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -353,10 +353,10 @@ class AsyncNotificationConfigurationResource:
         """<p>Creates a notification configuration. A configuration is a connection between an event type and a destination that you have already created. </p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
-            destination_name: <p>The name of the destination for the notification configuration.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the notification configuration.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            destination_name (str): <p>The name of the destination for the notification configuration.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the notification configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -424,7 +424,7 @@ class AsyncNotificationConfigurationResource:
         """<p>Deletes a notification configuration. </p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -472,7 +472,7 @@ class AsyncNotificationConfigurationResource:
         """<p> Get a notification configuration for a specified event type.</p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -539,8 +539,8 @@ class AsyncNotificationConfigurationResource:
         """<p> List all notification configurations.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -592,8 +592,8 @@ class AsyncNotificationConfigurationResource:
         """<p> Update a notification configuration.</p>
 
         Args:
-            event_type: <p>The type of event triggering a device notification to the customer-managed destination.</p>
-            destination_name: <p>The name of the destination for the notification configuration.</p>
+            event_type (capo_iot_managed_integrations.types.event_type.EventType): <p>The type of event triggering a device notification to the customer-managed destination.</p>
+            destination_name (str): <p>The name of the destination for the notification configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

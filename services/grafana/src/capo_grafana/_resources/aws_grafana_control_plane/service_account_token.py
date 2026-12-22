@@ -48,10 +48,10 @@ class ServiceAccountToken:
         """<p>Creates a token that can be used to authenticate and authorize Grafana HTTP API operations for the given <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">workspace service account</a>. The service account acts as a user for the API operations, and defines the permissions that are used by the API.</p> <important> <p>When you create the service account token, you will receive a key that is used when calling Grafana APIs. Do not lose this key, as it will not be retrievable again.</p> <p>If you do lose the key, you can delete the token and recreate it to receive a new key. This will disable the initial key.</p> </important> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            name: <p>A name for the token to create.</p>
-            seconds_to_live: <p>Sets how long the token will be valid, in seconds. You can set the time up to 30 days in the future.</p>
-            service_account_id: <p>The ID of the service account for which to create a token.</p>
-            workspace_id: <p>The ID of the workspace the service account resides within.</p>
+            name (str): <p>A name for the token to create.</p>
+            seconds_to_live (int): <p>Sets how long the token will be valid, in seconds. You can set the time up to 30 days in the future.</p>
+            service_account_id (str): <p>The ID of the service account for which to create a token.</p>
+            workspace_id (str): <p>The ID of the workspace the service account resides within.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -119,9 +119,9 @@ class ServiceAccountToken:
         """<p>Deletes a token for the workspace service account.</p> <p>This will disable the key associated with the token. If any automation is currently using the key, it will no longer be authenticated or authorized to perform actions with the Grafana HTTP APIs.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            token_id: <p>The ID of the token to delete.</p>
-            service_account_id: <p>The ID of the service account from which to delete the token.</p>
-            workspace_id: <p>The ID of the workspace from which to delete the token.</p>
+            token_id (str): <p>The ID of the token to delete.</p>
+            service_account_id (str): <p>The ID of the service account from which to delete the token.</p>
+            workspace_id (str): <p>The ID of the workspace from which to delete the token.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -178,10 +178,10 @@ class ServiceAccountToken:
         """<p>Returns a list of tokens for a workspace service account.</p> <note> <p>This does not return the key for each token. You cannot access keys after they are created. To create a new key, delete the token and recreate it.</p> </note> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            max_results: <p>The maximum number of tokens to include in the results.</p>
-            next_token: <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccountTokens</code> operation.)</p>
-            service_account_id: <p>The ID of the service account for which to return tokens.</p>
-            workspace_id: <p>The ID of the workspace for which to return tokens.</p>
+            max_results (int, optional): <p>The maximum number of tokens to include in the results.</p>
+            next_token (str, optional): <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccountTokens</code> operation.)</p>
+            service_account_id (str): <p>The ID of the service account for which to return tokens.</p>
+            workspace_id (str): <p>The ID of the workspace for which to return tokens.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -244,10 +244,10 @@ class AsyncServiceAccountToken:
         """<p>Creates a token that can be used to authenticate and authorize Grafana HTTP API operations for the given <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">workspace service account</a>. The service account acts as a user for the API operations, and defines the permissions that are used by the API.</p> <important> <p>When you create the service account token, you will receive a key that is used when calling Grafana APIs. Do not lose this key, as it will not be retrievable again.</p> <p>If you do lose the key, you can delete the token and recreate it to receive a new key. This will disable the initial key.</p> </important> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            name: <p>A name for the token to create.</p>
-            seconds_to_live: <p>Sets how long the token will be valid, in seconds. You can set the time up to 30 days in the future.</p>
-            service_account_id: <p>The ID of the service account for which to create a token.</p>
-            workspace_id: <p>The ID of the workspace the service account resides within.</p>
+            name (str): <p>A name for the token to create.</p>
+            seconds_to_live (int): <p>Sets how long the token will be valid, in seconds. You can set the time up to 30 days in the future.</p>
+            service_account_id (str): <p>The ID of the service account for which to create a token.</p>
+            workspace_id (str): <p>The ID of the workspace the service account resides within.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -316,9 +316,9 @@ class AsyncServiceAccountToken:
         """<p>Deletes a token for the workspace service account.</p> <p>This will disable the key associated with the token. If any automation is currently using the key, it will no longer be authenticated or authorized to perform actions with the Grafana HTTP APIs.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            token_id: <p>The ID of the token to delete.</p>
-            service_account_id: <p>The ID of the service account from which to delete the token.</p>
-            workspace_id: <p>The ID of the workspace from which to delete the token.</p>
+            token_id (str): <p>The ID of the token to delete.</p>
+            service_account_id (str): <p>The ID of the service account from which to delete the token.</p>
+            workspace_id (str): <p>The ID of the workspace from which to delete the token.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -376,10 +376,10 @@ class AsyncServiceAccountToken:
         """<p>Returns a list of tokens for a workspace service account.</p> <note> <p>This does not return the key for each token. You cannot access keys after they are created. To create a new key, delete the token and recreate it.</p> </note> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            max_results: <p>The maximum number of tokens to include in the results.</p>
-            next_token: <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccountTokens</code> operation.)</p>
-            service_account_id: <p>The ID of the service account for which to return tokens.</p>
-            workspace_id: <p>The ID of the workspace for which to return tokens.</p>
+            max_results (int, optional): <p>The maximum number of tokens to include in the results.</p>
+            next_token (str, optional): <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccountTokens</code> operation.)</p>
+            service_account_id (str): <p>The ID of the service account for which to return tokens.</p>
+            workspace_id (str): <p>The ID of the workspace for which to return tokens.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>

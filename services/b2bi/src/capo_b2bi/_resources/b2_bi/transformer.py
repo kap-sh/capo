@@ -73,17 +73,17 @@ class Transformer:
         """<p>Creates a transformer. Amazon Web Services B2B Data Interchange currently supports two scenarios:</p> <ul> <li> <p> <i>Inbound EDI</i>: the Amazon Web Services customer receives an EDI file from their trading partner. Amazon Web Services B2B Data Interchange converts this EDI file into a JSON or XML file with a service-defined structure. A mapping template provided by the customer, in JSONata or XSLT format, is optionally applied to this file to produce a JSON or XML file with the structure the customer requires.</p> </li> <li> <p> <i>Outbound EDI</i>: the Amazon Web Services customer has a JSON or XML file containing data that they wish to use in an EDI file. A mapping template, provided by the customer (in either JSONata or XSLT format) is applied to this file to generate a JSON or XML file in the service-defined structure. This file is then converted to an EDI file.</p> </li> </ul> <note> <p>The following fields are provided for backwards compatibility only: <code>fileFormat</code>, <code>mappingTemplate</code>, <code>ediType</code>, and <code>sampleDocument</code>.</p> <ul> <li> <p>Use the <code>mapping</code> data type in place of <code>mappingTemplate</code> and <code>fileFormat</code> </p> </li> <li> <p>Use the <code>sampleDocuments</code> data type in place of <code>sampleDocument</code> </p> </li> <li> <p>Use either the <code>inputConversion</code> or <code>outputConversion</code> in place of <code>ediType</code> </p> </li> </ul> </note>
 
         Args:
-            name: <p>Specifies the name of the transformer, used to identify it.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            sample_document: <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
-            input_conversion: <p>Specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
-            mapping: <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
-            output_conversion: <p>A structure that contains the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
-            sample_documents: <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
+            name (str): <p>Specifies the name of the transformer, used to identify it.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat, optional): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            mapping_template (str, optional): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            edi_type (capo_b2bi.types.edi_type.EdiType, optional): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            sample_document (str, optional): <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
+            input_conversion (capo_b2bi.types.input_conversion.InputConversion, optional): <p>Specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
+            mapping (capo_b2bi.types.mapping.Mapping, optional): <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
+            output_conversion (capo_b2bi.types.output_conversion.OutputConversion, optional): <p>A structure that contains the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
+            sample_documents (capo_b2bi.types.sample_documents.SampleDocuments, optional): <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -160,7 +160,7 @@ class Transformer:
         """<p>Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -232,17 +232,17 @@ class Transformer:
         """<p>Updates the specified parameters for a transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
-            name: <p>Specify a new name for the transformer, if you want to update it.</p>
-            status: <p>Specifies the transformer's status. You can update the state of the transformer from <code>inactive</code> to <code>active</code>.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            sample_document: <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
-            input_conversion: <p>To update, specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
-            mapping: <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
-            output_conversion: <p>To update, specify the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
-            sample_documents: <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            name (str, optional): <p>Specify a new name for the transformer, if you want to update it.</p>
+            status (capo_b2bi.types.transformer_status.TransformerStatus, optional): <p>Specifies the transformer's status. You can update the state of the transformer from <code>inactive</code> to <code>active</code>.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat, optional): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            mapping_template (str, optional): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            edi_type (capo_b2bi.types.edi_type.EdiType, optional): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            sample_document (str, optional): <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
+            input_conversion (capo_b2bi.types.input_conversion.InputConversion, optional): <p>To update, specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
+            mapping (capo_b2bi.types.mapping.Mapping, optional): <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
+            output_conversion (capo_b2bi.types.output_conversion.OutputConversion, optional): <p>To update, specify the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
+            sample_documents (capo_b2bi.types.sample_documents.SampleDocuments, optional): <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -318,7 +318,7 @@ class Transformer:
         """<p>Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -372,8 +372,8 @@ class Transformer:
         """<p>Lists the available transformers. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the number of items to return for the API response.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the number of items to return for the API response.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -451,17 +451,17 @@ class AsyncTransformer:
         """<p>Creates a transformer. Amazon Web Services B2B Data Interchange currently supports two scenarios:</p> <ul> <li> <p> <i>Inbound EDI</i>: the Amazon Web Services customer receives an EDI file from their trading partner. Amazon Web Services B2B Data Interchange converts this EDI file into a JSON or XML file with a service-defined structure. A mapping template provided by the customer, in JSONata or XSLT format, is optionally applied to this file to produce a JSON or XML file with the structure the customer requires.</p> </li> <li> <p> <i>Outbound EDI</i>: the Amazon Web Services customer has a JSON or XML file containing data that they wish to use in an EDI file. A mapping template, provided by the customer (in either JSONata or XSLT format) is applied to this file to generate a JSON or XML file in the service-defined structure. This file is then converted to an EDI file.</p> </li> </ul> <note> <p>The following fields are provided for backwards compatibility only: <code>fileFormat</code>, <code>mappingTemplate</code>, <code>ediType</code>, and <code>sampleDocument</code>.</p> <ul> <li> <p>Use the <code>mapping</code> data type in place of <code>mappingTemplate</code> and <code>fileFormat</code> </p> </li> <li> <p>Use the <code>sampleDocuments</code> data type in place of <code>sampleDocument</code> </p> </li> <li> <p>Use either the <code>inputConversion</code> or <code>outputConversion</code> in place of <code>ediType</code> </p> </li> </ul> </note>
 
         Args:
-            name: <p>Specifies the name of the transformer, used to identify it.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            sample_document: <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
-            input_conversion: <p>Specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
-            mapping: <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
-            output_conversion: <p>A structure that contains the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
-            sample_documents: <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
+            name (str): <p>Specifies the name of the transformer, used to identify it.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat, optional): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            mapping_template (str, optional): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            edi_type (capo_b2bi.types.edi_type.EdiType, optional): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            sample_document (str, optional): <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
+            input_conversion (capo_b2bi.types.input_conversion.InputConversion, optional): <p>Specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
+            mapping (capo_b2bi.types.mapping.Mapping, optional): <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
+            output_conversion (capo_b2bi.types.output_conversion.OutputConversion, optional): <p>A structure that contains the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
+            sample_documents (capo_b2bi.types.sample_documents.SampleDocuments, optional): <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -539,7 +539,7 @@ class AsyncTransformer:
         """<p>Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -612,17 +612,17 @@ class AsyncTransformer:
         """<p>Updates the specified parameters for a transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
-            name: <p>Specify a new name for the transformer, if you want to update it.</p>
-            status: <p>Specifies the transformer's status. You can update the state of the transformer from <code>inactive</code> to <code>active</code>.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            sample_document: <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
-            input_conversion: <p>To update, specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
-            mapping: <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
-            output_conversion: <p>To update, specify the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
-            sample_documents: <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            name (str, optional): <p>Specify a new name for the transformer, if you want to update it.</p>
+            status (capo_b2bi.types.transformer_status.TransformerStatus, optional): <p>Specifies the transformer's status. You can update the state of the transformer from <code>inactive</code> to <code>active</code>.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat, optional): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            mapping_template (str, optional): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            edi_type (capo_b2bi.types.edi_type.EdiType, optional): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            sample_document (str, optional): <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
+            input_conversion (capo_b2bi.types.input_conversion.InputConversion, optional): <p>To update, specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
+            mapping (capo_b2bi.types.mapping.Mapping, optional): <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
+            output_conversion (capo_b2bi.types.output_conversion.OutputConversion, optional): <p>To update, specify the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
+            sample_documents (capo_b2bi.types.sample_documents.SampleDocuments, optional): <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -699,7 +699,7 @@ class AsyncTransformer:
         """<p>Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -754,8 +754,8 @@ class AsyncTransformer:
         """<p>Lists the available transformers. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the number of items to return for the API response.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the number of items to return for the API response.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

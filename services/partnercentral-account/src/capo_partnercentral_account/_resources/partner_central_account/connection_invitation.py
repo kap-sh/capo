@@ -71,13 +71,13 @@ class ConnectionInvitation:
         """<p>Creates a new connection invitation to establish a partnership with another organization.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation will be created.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            connection_type: <p>The type of connection being requested (e.g., reseller, distributor, technology partner).</p>
-            email: <p>The email address of the person to send the connection invitation to.</p>
-            message: <p>A custom message to include with the connection invitation.</p>
-            name: <p>The name of the person sending the connection invitation.</p>
-            receiver_identifier: <p>The identifier of the organization or partner to invite for connection.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation will be created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            connection_type (capo_partnercentral_account.types.connection_type.ConnectionType): <p>The type of connection being requested (e.g., reseller, distributor, technology partner).</p>
+            email (str): <p>The email address of the person to send the connection invitation to.</p>
+            message (str): <p>A custom message to include with the connection invitation.</p>
+            name (str): <p>The name of the person sending the connection invitation.</p>
+            receiver_identifier (str): <p>The identifier of the organization or partner to invite for connection.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -160,8 +160,8 @@ class ConnectionInvitation:
         """<p>Retrieves detailed information about a specific connection invitation.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to retrieve.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to retrieve.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -239,13 +239,13 @@ class ConnectionInvitation:
         """<p>Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            next_token: <p>The token for retrieving the next page of results in paginated responses.</p>
-            connection_type: <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
-            max_results: <p>The maximum number of connection invitations to return in a single response.</p>
-            other_participant_identifiers: <p>Filter results by specific participant identifiers.</p>
-            participant_type: <p>Filter results by participant type (inviter or invitee).</p>
-            status: <p>Filter results by invitation status (pending, accepted, rejected, canceled, expired).</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results in paginated responses.</p>
+            connection_type (capo_partnercentral_account.types.connection_type.ConnectionType, optional): <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
+            max_results (int, optional): <p>The maximum number of connection invitations to return in a single response.</p>
+            other_participant_identifiers (list[str], optional): <p>Filter results by specific participant identifiers.</p>
+            participant_type (capo_partnercentral_account.types.participant_type.ParticipantType, optional): <p>Filter results by participant type (inviter or invitee).</p>
+            status (capo_partnercentral_account.types.invitation_status.InvitationStatus, optional): <p>Filter results by invitation status (pending, accepted, rejected, canceled, expired).</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -309,9 +309,9 @@ class ConnectionInvitation:
         """<p>Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to accept.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to accept.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -382,9 +382,9 @@ class ConnectionInvitation:
         """<p>Cancels a pending connection invitation before it has been accepted or rejected.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to cancel.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to cancel.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -455,10 +455,10 @@ class ConnectionInvitation:
         """<p>Rejects a connection invitation from another partner, declining the partnership request.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to reject.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            reason: <p>The reason for rejecting the connection invitation.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to reject.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            reason (str, optional): <p>The reason for rejecting the connection invitation.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -539,13 +539,13 @@ class AsyncConnectionInvitation:
         """<p>Creates a new connection invitation to establish a partnership with another organization.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation will be created.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            connection_type: <p>The type of connection being requested (e.g., reseller, distributor, technology partner).</p>
-            email: <p>The email address of the person to send the connection invitation to.</p>
-            message: <p>A custom message to include with the connection invitation.</p>
-            name: <p>The name of the person sending the connection invitation.</p>
-            receiver_identifier: <p>The identifier of the organization or partner to invite for connection.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation will be created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            connection_type (capo_partnercentral_account.types.connection_type.ConnectionType): <p>The type of connection being requested (e.g., reseller, distributor, technology partner).</p>
+            email (str): <p>The email address of the person to send the connection invitation to.</p>
+            message (str): <p>A custom message to include with the connection invitation.</p>
+            name (str): <p>The name of the person sending the connection invitation.</p>
+            receiver_identifier (str): <p>The identifier of the organization or partner to invite for connection.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -629,8 +629,8 @@ class AsyncConnectionInvitation:
         """<p>Retrieves detailed information about a specific connection invitation.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to retrieve.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to retrieve.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -709,13 +709,13 @@ class AsyncConnectionInvitation:
         """<p>Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            next_token: <p>The token for retrieving the next page of results in paginated responses.</p>
-            connection_type: <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
-            max_results: <p>The maximum number of connection invitations to return in a single response.</p>
-            other_participant_identifiers: <p>Filter results by specific participant identifiers.</p>
-            participant_type: <p>Filter results by participant type (inviter or invitee).</p>
-            status: <p>Filter results by invitation status (pending, accepted, rejected, canceled, expired).</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results in paginated responses.</p>
+            connection_type (capo_partnercentral_account.types.connection_type.ConnectionType, optional): <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
+            max_results (int, optional): <p>The maximum number of connection invitations to return in a single response.</p>
+            other_participant_identifiers (list[str], optional): <p>Filter results by specific participant identifiers.</p>
+            participant_type (capo_partnercentral_account.types.participant_type.ParticipantType, optional): <p>Filter results by participant type (inviter or invitee).</p>
+            status (capo_partnercentral_account.types.invitation_status.InvitationStatus, optional): <p>Filter results by invitation status (pending, accepted, rejected, canceled, expired).</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -780,9 +780,9 @@ class AsyncConnectionInvitation:
         """<p>Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to accept.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to accept.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -854,9 +854,9 @@ class AsyncConnectionInvitation:
         """<p>Cancels a pending connection invitation before it has been accepted or rejected.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to cancel.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to cancel.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -928,10 +928,10 @@ class AsyncConnectionInvitation:
         """<p>Rejects a connection invitation from another partner, declining the partnership request.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection invitation exists.</p>
-            identifier: <p>The unique identifier of the connection invitation to reject.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            reason: <p>The reason for rejecting the connection invitation.</p>
+            catalog (str): <p>The catalog identifier where the connection invitation exists.</p>
+            identifier (str): <p>The unique identifier of the connection invitation to reject.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            reason (str, optional): <p>The reason for rejecting the connection invitation.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>

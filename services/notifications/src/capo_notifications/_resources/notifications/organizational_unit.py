@@ -48,8 +48,8 @@ class OrganizationalUnit:
         """<p>Associates an organizational unit with a notification configuration.</p>
 
         Args:
-            organizational_unit_id: <p>The unique identifier of the organizational unit to associate.</p>
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration to associate with the organizational unit.</p>
+            organizational_unit_id (str): <p>The unique identifier of the organizational unit to associate.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration to associate with the organizational unit.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -102,8 +102,8 @@ class OrganizationalUnit:
         """<p>Removes the association between an organizational unit and a notification configuration.</p>
 
         Args:
-            organizational_unit_id: <p>The unique identifier of the organizational unit to disassociate.</p>
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration to disassociate from the organizational unit.</p>
+            organizational_unit_id (str): <p>The unique identifier of the organizational unit to disassociate.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration to disassociate from the organizational unit.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -155,9 +155,9 @@ class OrganizationalUnit:
         """<p>Returns a list of organizational units associated with a notification configuration.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the organizational units.</p>
-            max_results: <p>The maximum number of organizational units to return in a single call. Valid values are 1-100.</p>
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the organizational units.</p>
+            max_results (int, optional): <p>The maximum number of organizational units to return in a single call. Valid values are 1-100.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -216,8 +216,8 @@ class AsyncOrganizationalUnit:
         """<p>Associates an organizational unit with a notification configuration.</p>
 
         Args:
-            organizational_unit_id: <p>The unique identifier of the organizational unit to associate.</p>
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration to associate with the organizational unit.</p>
+            organizational_unit_id (str): <p>The unique identifier of the organizational unit to associate.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration to associate with the organizational unit.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -271,8 +271,8 @@ class AsyncOrganizationalUnit:
         """<p>Removes the association between an organizational unit and a notification configuration.</p>
 
         Args:
-            organizational_unit_id: <p>The unique identifier of the organizational unit to disassociate.</p>
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration to disassociate from the organizational unit.</p>
+            organizational_unit_id (str): <p>The unique identifier of the organizational unit to disassociate.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration to disassociate from the organizational unit.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -325,9 +325,9 @@ class AsyncOrganizationalUnit:
         """<p>Returns a list of organizational units associated with a notification configuration.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the organizational units.</p>
-            max_results: <p>The maximum number of organizational units to return in a single call. Valid values are 1-100.</p>
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the organizational units.</p>
+            max_results (int, optional): <p>The maximum number of organizational units to return in a single call. Valid values are 1-100.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

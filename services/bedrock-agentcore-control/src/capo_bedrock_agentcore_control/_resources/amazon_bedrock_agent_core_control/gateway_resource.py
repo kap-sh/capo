@@ -106,21 +106,21 @@ class GatewayResource:
         """<p>Creates a gateway for Amazon Bedrock Agent. A gateway serves as an integration point between your agent and external services.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the gateway. The name must be unique within your account.</p>
-            description: <p>The description of the gateway.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
-            protocol_type: <p>The protocol type for the gateway.</p>
-            protocol_configuration: <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
-            authorizer_type: <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
-            interceptor_configurations: <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
-            policy_engine_configuration: <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-            exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-            tags: <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
-            domain_override: <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+            name (str): <p>The name of the gateway. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
+            protocol_type (capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType, optional): <p>The protocol type for the gateway.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.gateway_protocol_configuration.GatewayProtocolConfiguration, optional): <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType): <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
+            interceptor_configurations (list[capo_bedrock_agentcore_control.types.gateway_interceptor_configuration.GatewayInterceptorConfiguration], optional): <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
+            policy_engine_configuration (capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.GatewayPolicyEngineConfiguration, optional): <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+            exception_level (capo_bedrock_agentcore_control.types.exception_level.ExceptionLevel, optional): <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
+            domain_override (capo_bedrock_agentcore_control.types.domain_override.DomainOverride, optional): <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -220,7 +220,7 @@ class GatewayResource:
         """<p>Deletes a gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to delete.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -270,7 +270,7 @@ class GatewayResource:
         """<p>Retrieves information about a specific Gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -334,8 +334,8 @@ class GatewayResource:
         """<p>Lists all gateways in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -434,21 +434,21 @@ class GatewayResource:
         """<p>Updates an existing gateway.</p> <p>Replaces the entire gateway configuration. Any optional field that you omit, including fields in <code>protocolConfiguration</code>, is reset. For information about retrieving the current configuration, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetGateway.html">GetGateway</a>.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to update.</p>
-            name: <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
-            description: <p>The updated description for the gateway.</p>
-            role_arn: <p>The updated IAM role ARN that provides permissions for the gateway.</p>
-            protocol_type: <p>The updated protocol type for the gateway.</p>
-            authorizer_type: <p>The updated authorizer type for the gateway.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the gateway.</p>
-            kms_key_arn: <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
-            custom_transform_configuration: <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-            interceptor_configurations: <p>The updated interceptor configurations for the gateway.</p>
-            policy_engine_configuration: <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-            exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-            waf_configuration: <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
-            domain_override: <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
-            workload_identity_template_arn: <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to update.</p>
+            name (str): <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
+            description (str, optional): <p>The updated description for the gateway.</p>
+            role_arn (str): <p>The updated IAM role ARN that provides permissions for the gateway.</p>
+            protocol_type (capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType, optional): <p>The updated protocol type for the gateway.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType): <p>The updated authorizer type for the gateway.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the gateway.</p>
+            kms_key_arn (str, optional): <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
+            custom_transform_configuration (capo_bedrock_agentcore_control.types.custom_transform_configuration.CustomTransformConfiguration, optional): <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+            interceptor_configurations (list[capo_bedrock_agentcore_control.types.gateway_interceptor_configuration.GatewayInterceptorConfiguration], optional): <p>The updated interceptor configurations for the gateway.</p>
+            policy_engine_configuration (capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.GatewayPolicyEngineConfiguration, optional): <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+            exception_level (capo_bedrock_agentcore_control.types.exception_level.ExceptionLevel, optional): <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+            waf_configuration (capo_bedrock_agentcore_control.types.waf_configuration.WafConfiguration, optional): <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
+            domain_override (capo_bedrock_agentcore_control.types.domain_override.DomainOverride, optional): <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -590,21 +590,21 @@ class AsyncGatewayResource:
         """<p>Creates a gateway for Amazon Bedrock Agent. A gateway serves as an integration point between your agent and external services.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the gateway. The name must be unique within your account.</p>
-            description: <p>The description of the gateway.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
-            protocol_type: <p>The protocol type for the gateway.</p>
-            protocol_configuration: <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
-            authorizer_type: <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
-            interceptor_configurations: <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
-            policy_engine_configuration: <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-            exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-            tags: <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
-            domain_override: <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+            name (str): <p>The name of the gateway. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
+            protocol_type (capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType, optional): <p>The protocol type for the gateway.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.gateway_protocol_configuration.GatewayProtocolConfiguration, optional): <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType): <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
+            interceptor_configurations (list[capo_bedrock_agentcore_control.types.gateway_interceptor_configuration.GatewayInterceptorConfiguration], optional): <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
+            policy_engine_configuration (capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.GatewayPolicyEngineConfiguration, optional): <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+            exception_level (capo_bedrock_agentcore_control.types.exception_level.ExceptionLevel, optional): <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
+            domain_override (capo_bedrock_agentcore_control.types.domain_override.DomainOverride, optional): <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -705,7 +705,7 @@ class AsyncGatewayResource:
         """<p>Deletes a gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to delete.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -756,7 +756,7 @@ class AsyncGatewayResource:
         """<p>Retrieves information about a specific Gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -821,8 +821,8 @@ class AsyncGatewayResource:
         """<p>Lists all gateways in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -922,21 +922,21 @@ class AsyncGatewayResource:
         """<p>Updates an existing gateway.</p> <p>Replaces the entire gateway configuration. Any optional field that you omit, including fields in <code>protocolConfiguration</code>, is reset. For information about retrieving the current configuration, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetGateway.html">GetGateway</a>.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to update.</p>
-            name: <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
-            description: <p>The updated description for the gateway.</p>
-            role_arn: <p>The updated IAM role ARN that provides permissions for the gateway.</p>
-            protocol_type: <p>The updated protocol type for the gateway.</p>
-            authorizer_type: <p>The updated authorizer type for the gateway.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the gateway.</p>
-            kms_key_arn: <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
-            custom_transform_configuration: <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-            interceptor_configurations: <p>The updated interceptor configurations for the gateway.</p>
-            policy_engine_configuration: <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-            exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-            waf_configuration: <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
-            domain_override: <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
-            workload_identity_template_arn: <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to update.</p>
+            name (str): <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
+            description (str, optional): <p>The updated description for the gateway.</p>
+            role_arn (str): <p>The updated IAM role ARN that provides permissions for the gateway.</p>
+            protocol_type (capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType, optional): <p>The updated protocol type for the gateway.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType): <p>The updated authorizer type for the gateway.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the gateway.</p>
+            kms_key_arn (str, optional): <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
+            custom_transform_configuration (capo_bedrock_agentcore_control.types.custom_transform_configuration.CustomTransformConfiguration, optional): <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+            interceptor_configurations (list[capo_bedrock_agentcore_control.types.gateway_interceptor_configuration.GatewayInterceptorConfiguration], optional): <p>The updated interceptor configurations for the gateway.</p>
+            policy_engine_configuration (capo_bedrock_agentcore_control.types.gateway_policy_engine_configuration.GatewayPolicyEngineConfiguration, optional): <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+            exception_level (capo_bedrock_agentcore_control.types.exception_level.ExceptionLevel, optional): <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+            waf_configuration (capo_bedrock_agentcore_control.types.waf_configuration.WafConfiguration, optional): <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
+            domain_override (capo_bedrock_agentcore_control.types.domain_override.DomainOverride, optional): <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

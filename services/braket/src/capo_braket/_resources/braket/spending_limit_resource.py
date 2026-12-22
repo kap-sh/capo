@@ -55,11 +55,11 @@ class SpendingLimitResource:
         """<p>Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
-            device_arn: <p>The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.</p>
-            spending_limit: <p>The maximum amount that can be spent on the specified device, in USD.</p>
-            time_period: <p>The time period during which the spending limit is active, including start and end dates.</p>
-            tags: <p>The tags to apply to the spending limit. Each tag consists of a key and an optional value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
+            device_arn (str): <p>The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.</p>
+            spending_limit (str): <p>The maximum amount that can be spent on the specified device, in USD.</p>
+            time_period (capo_braket.types.time_period.TimePeriod, optional): <p>The time period during which the spending limit is active, including start and end dates.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the spending limit. Each tag consists of a key and an optional value.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -119,10 +119,10 @@ class SpendingLimitResource:
         """<p>Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately.</p>
 
         Args:
-            spending_limit_arn: <p>The Amazon Resource Name (ARN) of the spending limit to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
-            spending_limit: <p>The new maximum amount that can be spent on the specified device, in USD.</p>
-            time_period: <p>The new time period during which the spending limit is active, including start and end dates.</p>
+            spending_limit_arn (str): <p>The Amazon Resource Name (ARN) of the spending limit to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
+            spending_limit (str, optional): <p>The new maximum amount that can be spent on the specified device, in USD.</p>
+            time_period (capo_braket.types.time_period.TimePeriod, optional): <p>The new time period during which the spending limit is active, including start and end dates.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -178,7 +178,7 @@ class SpendingLimitResource:
         """<p>Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.</p>
 
         Args:
-            spending_limit_arn: <p>The Amazon Resource Name (ARN) of the spending limit to delete.</p>
+            spending_limit_arn (str): <p>The Amazon Resource Name (ARN) of the spending limit to delete.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -233,9 +233,9 @@ class SpendingLimitResource:
         """<p>Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            next_token: <p>The token to retrieve the next page of results. This value is returned from a previous call to SearchSpendingLimits when there are more results available.</p>
-            max_results: <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 100. Default is 20.</p>
-            filters: <p>The filters to apply when searching for spending limits. Use filters to narrow down the results based on specific criteria.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned from a previous call to SearchSpendingLimits when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 100. Default is 20.</p>
+            filters (list[capo_braket.types.search_spending_limits_filter.SearchSpendingLimitsFilter], optional): <p>The filters to apply when searching for spending limits. Use filters to narrow down the results based on specific criteria.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -296,11 +296,11 @@ class AsyncSpendingLimitResource:
         """<p>Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
-            device_arn: <p>The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.</p>
-            spending_limit: <p>The maximum amount that can be spent on the specified device, in USD.</p>
-            time_period: <p>The time period during which the spending limit is active, including start and end dates.</p>
-            tags: <p>The tags to apply to the spending limit. Each tag consists of a key and an optional value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
+            device_arn (str): <p>The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.</p>
+            spending_limit (str): <p>The maximum amount that can be spent on the specified device, in USD.</p>
+            time_period (capo_braket.types.time_period.TimePeriod, optional): <p>The time period during which the spending limit is active, including start and end dates.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the spending limit. Each tag consists of a key and an optional value.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -361,10 +361,10 @@ class AsyncSpendingLimitResource:
         """<p>Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately.</p>
 
         Args:
-            spending_limit_arn: <p>The Amazon Resource Name (ARN) of the spending limit to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
-            spending_limit: <p>The new maximum amount that can be spent on the specified device, in USD.</p>
-            time_period: <p>The new time period during which the spending limit is active, including start and end dates.</p>
+            spending_limit_arn (str): <p>The Amazon Resource Name (ARN) of the spending limit to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
+            spending_limit (str, optional): <p>The new maximum amount that can be spent on the specified device, in USD.</p>
+            time_period (capo_braket.types.time_period.TimePeriod, optional): <p>The new time period during which the spending limit is active, including start and end dates.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -421,7 +421,7 @@ class AsyncSpendingLimitResource:
         """<p>Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.</p>
 
         Args:
-            spending_limit_arn: <p>The Amazon Resource Name (ARN) of the spending limit to delete.</p>
+            spending_limit_arn (str): <p>The Amazon Resource Name (ARN) of the spending limit to delete.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -477,9 +477,9 @@ class AsyncSpendingLimitResource:
         """<p>Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            next_token: <p>The token to retrieve the next page of results. This value is returned from a previous call to SearchSpendingLimits when there are more results available.</p>
-            max_results: <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 100. Default is 20.</p>
-            filters: <p>The filters to apply when searching for spending limits. Use filters to narrow down the results based on specific criteria.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned from a previous call to SearchSpendingLimits when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 100. Default is 20.</p>
+            filters (list[capo_braket.types.search_spending_limits_filter.SearchSpendingLimitsFilter], optional): <p>The filters to apply when searching for spending limits. Use filters to narrow down the results based on specific criteria.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

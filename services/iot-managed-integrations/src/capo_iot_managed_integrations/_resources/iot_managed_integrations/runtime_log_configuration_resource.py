@@ -44,7 +44,7 @@ class RuntimeLogConfigurationResource:
         """<p>Get the runtime log configuration for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The id for a managed thing.</p>
+            managed_thing_id (str): <p>The id for a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -94,8 +94,8 @@ class RuntimeLogConfigurationResource:
         """<p>Set the runtime log configuration for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The id for a managed thing.</p>
-            runtime_log_configurations: <p>The runtime log configuration for a managed thing.</p>
+            managed_thing_id (str): <p>The id for a managed thing.</p>
+            runtime_log_configurations (capo_iot_managed_integrations.types.runtime_log_configurations.RuntimeLogConfigurations): <p>The runtime log configuration for a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -143,7 +143,7 @@ class RuntimeLogConfigurationResource:
         """<p>Reset a runtime log configuration for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The id of a managed thing.</p>
+            managed_thing_id (str): <p>The id of a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -195,7 +195,7 @@ class AsyncRuntimeLogConfigurationResource:
         """<p>Get the runtime log configuration for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The id for a managed thing.</p>
+            managed_thing_id (str): <p>The id for a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -246,8 +246,8 @@ class AsyncRuntimeLogConfigurationResource:
         """<p>Set the runtime log configuration for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The id for a managed thing.</p>
-            runtime_log_configurations: <p>The runtime log configuration for a managed thing.</p>
+            managed_thing_id (str): <p>The id for a managed thing.</p>
+            runtime_log_configurations (capo_iot_managed_integrations.types.runtime_log_configurations.RuntimeLogConfigurations): <p>The runtime log configuration for a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -296,7 +296,7 @@ class AsyncRuntimeLogConfigurationResource:
         """<p>Reset a runtime log configuration for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The id of a managed thing.</p>
+            managed_thing_id (str): <p>The id of a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

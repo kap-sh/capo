@@ -50,11 +50,11 @@ class ServiceSyncConfigResource:
         """<p>Create the Proton Ops configuration file.</p>
 
         Args:
-            service_name: <p>The name of the service the Proton Ops file is for.</p>
-            repository_provider: <p>The provider type for your repository.</p>
-            repository_name: <p>The repository name.</p>
-            branch: <p>The repository branch for your Proton Ops file.</p>
-            file_path: <p>The path to the Proton Ops file.</p>
+            service_name (str): <p>The name of the service the Proton Ops file is for.</p>
+            repository_provider (str): <p>The provider type for your repository.</p>
+            repository_name (str): <p>The repository name.</p>
+            branch (str): <p>The repository branch for your Proton Ops file.</p>
+            file_path (str): <p>The path to the Proton Ops file.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -108,7 +108,7 @@ class ServiceSyncConfigResource:
         """<p>Get detailed information for the service sync configuration.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to get the service sync configuration for.</p>
+            service_name (str): <p>The name of the service that you want to get the service sync configuration for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -161,11 +161,11 @@ class ServiceSyncConfigResource:
         """<p>Update the Proton Ops config file.</p>
 
         Args:
-            service_name: <p>The name of the service the Proton Ops file is for.</p>
-            repository_provider: <p>The name of the repository provider where the Proton Ops file is found.</p>
-            repository_name: <p>The name of the repository where the Proton Ops file is found.</p>
-            branch: <p>The name of the code repository branch where the Proton Ops file is found.</p>
-            file_path: <p>The path to the Proton Ops file.</p>
+            service_name (str): <p>The name of the service the Proton Ops file is for.</p>
+            repository_provider (str): <p>The name of the repository provider where the Proton Ops file is found.</p>
+            repository_name (str): <p>The name of the repository where the Proton Ops file is found.</p>
+            branch (str): <p>The name of the code repository branch where the Proton Ops file is found.</p>
+            file_path (str): <p>The path to the Proton Ops file.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -219,7 +219,7 @@ class ServiceSyncConfigResource:
         """<p>Delete the Proton Ops file.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to delete the service sync configuration for.</p>
+            service_name (str): <p>The name of the service that you want to delete the service sync configuration for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -278,11 +278,11 @@ class AsyncServiceSyncConfigResource:
         """<p>Create the Proton Ops configuration file.</p>
 
         Args:
-            service_name: <p>The name of the service the Proton Ops file is for.</p>
-            repository_provider: <p>The provider type for your repository.</p>
-            repository_name: <p>The repository name.</p>
-            branch: <p>The repository branch for your Proton Ops file.</p>
-            file_path: <p>The path to the Proton Ops file.</p>
+            service_name (str): <p>The name of the service the Proton Ops file is for.</p>
+            repository_provider (str): <p>The provider type for your repository.</p>
+            repository_name (str): <p>The repository name.</p>
+            branch (str): <p>The repository branch for your Proton Ops file.</p>
+            file_path (str): <p>The path to the Proton Ops file.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -337,7 +337,7 @@ class AsyncServiceSyncConfigResource:
         """<p>Get detailed information for the service sync configuration.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to get the service sync configuration for.</p>
+            service_name (str): <p>The name of the service that you want to get the service sync configuration for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -391,11 +391,11 @@ class AsyncServiceSyncConfigResource:
         """<p>Update the Proton Ops config file.</p>
 
         Args:
-            service_name: <p>The name of the service the Proton Ops file is for.</p>
-            repository_provider: <p>The name of the repository provider where the Proton Ops file is found.</p>
-            repository_name: <p>The name of the repository where the Proton Ops file is found.</p>
-            branch: <p>The name of the code repository branch where the Proton Ops file is found.</p>
-            file_path: <p>The path to the Proton Ops file.</p>
+            service_name (str): <p>The name of the service the Proton Ops file is for.</p>
+            repository_provider (str): <p>The name of the repository provider where the Proton Ops file is found.</p>
+            repository_name (str): <p>The name of the repository where the Proton Ops file is found.</p>
+            branch (str): <p>The name of the code repository branch where the Proton Ops file is found.</p>
+            file_path (str): <p>The path to the Proton Ops file.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -450,7 +450,7 @@ class AsyncServiceSyncConfigResource:
         """<p>Delete the Proton Ops file.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to delete the service sync configuration for.</p>
+            service_name (str): <p>The name of the service that you want to delete the service sync configuration for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

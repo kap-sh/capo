@@ -179,47 +179,47 @@ class AutonomousDatabaseResource:
         """<p>Creates a new Autonomous Database.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network to be used for the Autonomous Database.</p>
-            display_name: <p>The user-friendly name for the Autonomous Database. The name does not have to be unique.</p>
-            db_name: <p>The name of the Autonomous Database. The name must begin with an alphabetic character and can contain a maximum of 30 alphanumeric characters. Special characters are not permitted. The name must be unique in the Amazon Web Services account.</p>
-            admin_password: <p>The password for the <code>ADMIN</code> user of the Autonomous Database.</p>
-            compute_count: <p>The compute capacity, in number of Elastic CPUs (ECPUs) or Oracle CPUs (OCPUs), to assign to the Autonomous Database.</p>
-            data_storage_size_in_t_bs: <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
-            data_storage_size_in_g_bs: <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
-            db_workload: <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
-            is_auto_scaling_enabled: <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
-            is_auto_scaling_for_storage_enabled: <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous Database.</p>
-            character_set: <p>The character set to use for the Autonomous Database.</p>
-            ncharacter_set: <p>The national character set to use for the Autonomous Database.</p>
-            db_version: <p>The Oracle Database software version to use for the Autonomous Database.</p>
-            database_edition: <p>The Oracle Database edition to apply to the Autonomous Database.</p>
-            standby_allowlisted_ips_source: <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
-            autonomous_maintenance_schedule_type: <p>The maintenance schedule type for the Autonomous Database.</p>
-            backup_retention_period_in_days: <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
-            byol_compute_count_limit: <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
-            cpu_core_count: <p>The number of CPU cores to allocate to the Autonomous Database.</p>
-            customer_contacts_to_send_to_oci: <p>The list of customer contacts to receive operational notifications from Oracle Cloud Infrastructure (OCI) for the Autonomous Database.</p>
-            private_endpoint_ip: <p>The private endpoint IP address for the Autonomous Database.</p>
-            private_endpoint_label: <p>The private endpoint label for the Autonomous Database.</p>
-            resource_pool_leader_id: <p>The unique identifier of the resource pool leader Autonomous Database.</p>
-            resource_pool_summary: <p>The configuration of the resource pool for the Autonomous Database.</p>
-            scheduled_operations: <p>The list of scheduled start and stop times for the Autonomous Database.</p>
-            standby_allowlisted_ips: <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
-            allowlisted_ips: <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
-            transportable_tablespace: <p>The transportable tablespace configuration to use when creating the Autonomous Database.</p>
-            is_backup_retention_locked: <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
-            is_local_data_guard_enabled: <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
-            is_mtls_connection_required: <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
-            db_tools_details: <p>The list of database management tools to enable for the Autonomous Database.</p>
-            source: <p>The source from which to create the Autonomous Database, such as a clone, backup, or cross-Region copy.</p>
-            source_configuration: <p>The configuration details for the source used to create the Autonomous Database.</p>
-            encryption_key_provider: <p>The provider of the encryption key to use for the Autonomous Database.</p>
-            encryption_key_configuration: <p>The configuration of the encryption key to use for the Autonomous Database.</p>
-            admin_password_source: <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
-            admin_password_source_configuration: <p>The configuration of the admin password source for the Autonomous Database.</p>
-            client_token: <p>A client-provided token to ensure the idempotency of the request.</p>
-            tags: <p>The list of resource tags to apply to the Autonomous Database. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
+            odb_network_id (str, optional): <p>The unique identifier of the ODB network to be used for the Autonomous Database.</p>
+            display_name (str, optional): <p>The user-friendly name for the Autonomous Database. The name does not have to be unique.</p>
+            db_name (str, optional): <p>The name of the Autonomous Database. The name must begin with an alphabetic character and can contain a maximum of 30 alphanumeric characters. Special characters are not permitted. The name must be unique in the Amazon Web Services account.</p>
+            admin_password (str, optional): <p>The password for the <code>ADMIN</code> user of the Autonomous Database.</p>
+            compute_count (float, optional): <p>The compute capacity, in number of Elastic CPUs (ECPUs) or Oracle CPUs (OCPUs), to assign to the Autonomous Database.</p>
+            data_storage_size_in_t_bs (int, optional): <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
+            data_storage_size_in_g_bs (int, optional): <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
+            db_workload (capo_odb.types.db_workload.DbWorkload, optional): <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
+            is_auto_scaling_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
+            is_auto_scaling_for_storage_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous Database.</p>
+            character_set (str, optional): <p>The character set to use for the Autonomous Database.</p>
+            ncharacter_set (str, optional): <p>The national character set to use for the Autonomous Database.</p>
+            db_version (str, optional): <p>The Oracle Database software version to use for the Autonomous Database.</p>
+            database_edition (capo_odb.types.database_edition.DatabaseEdition, optional): <p>The Oracle Database edition to apply to the Autonomous Database.</p>
+            standby_allowlisted_ips_source (capo_odb.types.standby_allowlisted_ips_source.StandbyAllowlistedIpsSource, optional): <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
+            autonomous_maintenance_schedule_type (capo_odb.types.autonomous_maintenance_schedule_type.AutonomousMaintenanceScheduleType, optional): <p>The maintenance schedule type for the Autonomous Database.</p>
+            backup_retention_period_in_days (int, optional): <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
+            byol_compute_count_limit (float, optional): <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
+            cpu_core_count (int, optional): <p>The number of CPU cores to allocate to the Autonomous Database.</p>
+            customer_contacts_to_send_to_oci (list[capo_odb.types.customer_contact.CustomerContact], optional): <p>The list of customer contacts to receive operational notifications from Oracle Cloud Infrastructure (OCI) for the Autonomous Database.</p>
+            private_endpoint_ip (str, optional): <p>The private endpoint IP address for the Autonomous Database.</p>
+            private_endpoint_label (str, optional): <p>The private endpoint label for the Autonomous Database.</p>
+            resource_pool_leader_id (str, optional): <p>The unique identifier of the resource pool leader Autonomous Database.</p>
+            resource_pool_summary (capo_odb.types.resource_pool_summary.ResourcePoolSummary, optional): <p>The configuration of the resource pool for the Autonomous Database.</p>
+            scheduled_operations (list[capo_odb.types.scheduled_operation_details.ScheduledOperationDetails], optional): <p>The list of scheduled start and stop times for the Autonomous Database.</p>
+            standby_allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
+            allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
+            transportable_tablespace (capo_odb.types.transportable_tablespace.TransportableTablespace, optional): <p>The transportable tablespace configuration to use when creating the Autonomous Database.</p>
+            is_backup_retention_locked (bool, optional): <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
+            is_local_data_guard_enabled (bool, optional): <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
+            is_mtls_connection_required (bool, optional): <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
+            db_tools_details (list[capo_odb.types.database_tool.DatabaseTool], optional): <p>The list of database management tools to enable for the Autonomous Database.</p>
+            source (capo_odb.types.source_type.SourceType, optional): <p>The source from which to create the Autonomous Database, such as a clone, backup, or cross-Region copy.</p>
+            source_configuration (capo_odb.types.source_configuration.SourceConfiguration, optional): <p>The configuration details for the source used to create the Autonomous Database.</p>
+            encryption_key_provider (capo_odb.types.encryption_key_provider_input.EncryptionKeyProviderInput, optional): <p>The provider of the encryption key to use for the Autonomous Database.</p>
+            encryption_key_configuration (capo_odb.types.encryption_key_configuration_input.EncryptionKeyConfigurationInput, optional): <p>The configuration of the encryption key to use for the Autonomous Database.</p>
+            admin_password_source (capo_odb.types.admin_password_source.AdminPasswordSource, optional): <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
+            admin_password_source_configuration (capo_odb.types.admin_password_source_configuration_input.AdminPasswordSourceConfigurationInput, optional): <p>The configuration of the admin password source for the Autonomous Database.</p>
+            client_token (str, optional): <p>A client-provided token to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Autonomous Database. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -369,7 +369,7 @@ class AutonomousDatabaseResource:
         """<p>Gets information about a specific Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to retrieve information about.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -510,51 +510,51 @@ class AutonomousDatabaseResource:
         """<p>Updates the properties of an Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to update.</p>
-            admin_password: <p>The new password for the <code>ADMIN</code> user of the Autonomous Database.</p>
-            compute_count: <p>The compute capacity, in number of ECPUs or OCPUs, to assign to the Autonomous Database.</p>
-            cpu_core_count: <p>The number of CPU cores to allocate to the Autonomous Database.</p>
-            data_storage_size_in_t_bs: <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
-            data_storage_size_in_g_bs: <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
-            display_name: <p>The new user-friendly name for the Autonomous Database.</p>
-            db_name: <p>The new name of the Autonomous Database.</p>
-            db_version: <p>The Oracle Database software version to use for the Autonomous Database.</p>
-            db_workload: <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
-            db_tools_details: <p>The list of database management tools to enable for the Autonomous Database.</p>
-            database_edition: <p>The Oracle Database edition to apply to the Autonomous Database.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous Database.</p>
-            is_auto_scaling_enabled: <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
-            is_auto_scaling_for_storage_enabled: <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
-            is_backup_retention_locked: <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
-            is_local_data_guard_enabled: <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
-            is_mtls_connection_required: <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
-            is_refreshable_clone: <p>Specifies whether the Autonomous Database is a refreshable clone.</p>
-            is_disconnect_peer: <p>Specifies whether to disconnect the Autonomous Database from its peer database.</p>
-            backup_retention_period_in_days: <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
-            byol_compute_count_limit: <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
-            local_adg_auto_failover_max_data_loss_limit: <p>The maximum data loss limit, in seconds, for automatic failover to the local Oracle Data Guard standby database.</p>
-            autonomous_maintenance_schedule_type: <p>The maintenance schedule type for the Autonomous Database.</p>
-            customer_contacts_to_send_to_oci: <p>The list of customer contacts to receive operational notifications from OCI for the Autonomous Database.</p>
-            scheduled_operations: <p>The list of scheduled start and stop times for the Autonomous Database.</p>
-            long_term_backup_schedule: <p>The long-term backup schedule for the Autonomous Database.</p>
-            open_mode: <p>The mode in which to open the Autonomous Database, either read-only or read/write.</p>
-            permission_level: <p>The permission level of the Autonomous Database.</p>
-            refreshable_mode: <p>The refresh mode of the refreshable clone Autonomous Database.</p>
-            private_endpoint_ip: <p>The private endpoint IP address for the Autonomous Database.</p>
-            private_endpoint_label: <p>The private endpoint label for the Autonomous Database.</p>
-            peer_db_id: <p>The unique identifier of the peer Autonomous Database.</p>
-            resource_pool_leader_id: <p>The unique identifier of the resource pool leader Autonomous Database.</p>
-            resource_pool_summary: <p>The configuration of the resource pool for the Autonomous Database.</p>
-            standby_allowlisted_ips_source: <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
-            standby_allowlisted_ips: <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
-            allowlisted_ips: <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
-            auto_refresh_frequency_in_seconds: <p>The frequency, in seconds, at which the refreshable clone Autonomous Database is automatically refreshed.</p>
-            auto_refresh_point_lag_in_seconds: <p>The time lag, in seconds, between the refreshable clone and its source Autonomous Database.</p>
-            time_of_auto_refresh_start: <p>The date and time at which the automatic refresh of the refreshable clone Autonomous Database starts.</p>
-            encryption_key_provider: <p>The provider of the encryption key to use for the Autonomous Database.</p>
-            encryption_key_configuration: <p>The configuration of the encryption key to use for the Autonomous Database.</p>
-            admin_password_source: <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
-            admin_password_source_configuration: <p>The configuration of the admin password source for the Autonomous Database.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to update.</p>
+            admin_password (str, optional): <p>The new password for the <code>ADMIN</code> user of the Autonomous Database.</p>
+            compute_count (float, optional): <p>The compute capacity, in number of ECPUs or OCPUs, to assign to the Autonomous Database.</p>
+            cpu_core_count (int, optional): <p>The number of CPU cores to allocate to the Autonomous Database.</p>
+            data_storage_size_in_t_bs (int, optional): <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
+            data_storage_size_in_g_bs (int, optional): <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
+            display_name (str, optional): <p>The new user-friendly name for the Autonomous Database.</p>
+            db_name (str, optional): <p>The new name of the Autonomous Database.</p>
+            db_version (str, optional): <p>The Oracle Database software version to use for the Autonomous Database.</p>
+            db_workload (capo_odb.types.db_workload.DbWorkload, optional): <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
+            db_tools_details (list[capo_odb.types.database_tool.DatabaseTool], optional): <p>The list of database management tools to enable for the Autonomous Database.</p>
+            database_edition (capo_odb.types.database_edition.DatabaseEdition, optional): <p>The Oracle Database edition to apply to the Autonomous Database.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous Database.</p>
+            is_auto_scaling_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
+            is_auto_scaling_for_storage_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
+            is_backup_retention_locked (bool, optional): <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
+            is_local_data_guard_enabled (bool, optional): <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
+            is_mtls_connection_required (bool, optional): <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
+            is_refreshable_clone (bool, optional): <p>Specifies whether the Autonomous Database is a refreshable clone.</p>
+            is_disconnect_peer (bool, optional): <p>Specifies whether to disconnect the Autonomous Database from its peer database.</p>
+            backup_retention_period_in_days (int, optional): <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
+            byol_compute_count_limit (float, optional): <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
+            local_adg_auto_failover_max_data_loss_limit (int, optional): <p>The maximum data loss limit, in seconds, for automatic failover to the local Oracle Data Guard standby database.</p>
+            autonomous_maintenance_schedule_type (capo_odb.types.autonomous_maintenance_schedule_type.AutonomousMaintenanceScheduleType, optional): <p>The maintenance schedule type for the Autonomous Database.</p>
+            customer_contacts_to_send_to_oci (list[capo_odb.types.customer_contact.CustomerContact], optional): <p>The list of customer contacts to receive operational notifications from OCI for the Autonomous Database.</p>
+            scheduled_operations (list[capo_odb.types.scheduled_operation_details.ScheduledOperationDetails], optional): <p>The list of scheduled start and stop times for the Autonomous Database.</p>
+            long_term_backup_schedule (capo_odb.types.long_term_backup_schedule.LongTermBackupSchedule, optional): <p>The long-term backup schedule for the Autonomous Database.</p>
+            open_mode (capo_odb.types.open_mode.OpenMode, optional): <p>The mode in which to open the Autonomous Database, either read-only or read/write.</p>
+            permission_level (capo_odb.types.permission_level.PermissionLevel, optional): <p>The permission level of the Autonomous Database.</p>
+            refreshable_mode (capo_odb.types.refreshable_mode.RefreshableMode, optional): <p>The refresh mode of the refreshable clone Autonomous Database.</p>
+            private_endpoint_ip (str, optional): <p>The private endpoint IP address for the Autonomous Database.</p>
+            private_endpoint_label (str, optional): <p>The private endpoint label for the Autonomous Database.</p>
+            peer_db_id (str, optional): <p>The unique identifier of the peer Autonomous Database.</p>
+            resource_pool_leader_id (str, optional): <p>The unique identifier of the resource pool leader Autonomous Database.</p>
+            resource_pool_summary (capo_odb.types.resource_pool_summary.ResourcePoolSummary, optional): <p>The configuration of the resource pool for the Autonomous Database.</p>
+            standby_allowlisted_ips_source (capo_odb.types.standby_allowlisted_ips_source.StandbyAllowlistedIpsSource, optional): <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
+            standby_allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
+            allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
+            auto_refresh_frequency_in_seconds (int, optional): <p>The frequency, in seconds, at which the refreshable clone Autonomous Database is automatically refreshed.</p>
+            auto_refresh_point_lag_in_seconds (int, optional): <p>The time lag, in seconds, between the refreshable clone and its source Autonomous Database.</p>
+            time_of_auto_refresh_start (datetime.datetime, optional): <p>The date and time at which the automatic refresh of the refreshable clone Autonomous Database starts.</p>
+            encryption_key_provider (capo_odb.types.encryption_key_provider_input.EncryptionKeyProviderInput, optional): <p>The provider of the encryption key to use for the Autonomous Database.</p>
+            encryption_key_configuration (capo_odb.types.encryption_key_configuration_input.EncryptionKeyConfigurationInput, optional): <p>The configuration of the encryption key to use for the Autonomous Database.</p>
+            admin_password_source (capo_odb.types.admin_password_source.AdminPasswordSource, optional): <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
+            admin_password_source_configuration (capo_odb.types.admin_password_source_configuration_input.AdminPasswordSourceConfigurationInput, optional): <p>The configuration of the admin password source for the Autonomous Database.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -716,7 +716,7 @@ class AutonomousDatabaseResource:
         """<p>Deletes the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to delete.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -769,8 +769,8 @@ class AutonomousDatabaseResource:
         """<p>Returns information about the Autonomous Databases owned by your Amazon Web Services account in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -841,12 +841,12 @@ class AutonomousDatabaseResource:
         """<p>Creates a new wallet for the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to create a wallet for.</p>
-            wallet_type: <p>The type of wallet to create, either a regional wallet or an instance wallet.</p>
-            password: <p>The password to encrypt the keys inside the wallet.</p>
-            password_source: <p>The source of the password for encrypting the wallet. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
-            password_source_configuration: <p>The configuration of the password source for the Autonomous Database wallet.</p>
-            client_token: <p>A client-provided token to ensure the idempotency of the request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to create a wallet for.</p>
+            wallet_type (capo_odb.types.wallet_type.WalletType, optional): <p>The type of wallet to create, either a regional wallet or an instance wallet.</p>
+            password (str, optional): <p>The password to encrypt the keys inside the wallet.</p>
+            password_source (capo_odb.types.wallet_password_source.WalletPasswordSource, optional): <p>The source of the password for encrypting the wallet. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
+            password_source_configuration (capo_odb.types.wallet_password_source_configuration_input.WalletPasswordSourceConfigurationInput, optional): <p>The configuration of the password source for the Autonomous Database wallet.</p>
+            client_token (str, optional): <p>A client-provided token to ensure the idempotency of the request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -932,8 +932,8 @@ class AutonomousDatabaseResource:
         """<p>Initiates a failover of the specified Autonomous Database to a standby peer database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to fail over.</p>
-            peer_db_arn: <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to fail over to.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to fail over.</p>
+            peer_db_arn (str, optional): <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to fail over to.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -985,7 +985,7 @@ class AutonomousDatabaseResource:
         """<p>Gets the wallet details for the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to retrieve wallet details for.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to retrieve wallet details for.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1036,9 +1036,9 @@ class AutonomousDatabaseResource:
         """<p>Lists the clones of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the source Autonomous Database whose clones you want to list.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the source Autonomous Database whose clones you want to list.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1107,9 +1107,9 @@ class AutonomousDatabaseResource:
         """<p>Lists the peer databases of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database whose peer databases you want to list.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database whose peer databases you want to list.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1164,9 +1164,9 @@ class AutonomousDatabaseResource:
         """<p>Lists the refreshable clones of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1221,8 +1221,8 @@ class AutonomousDatabaseResource:
         """<p>Reboots the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to reboot.</p>
-            is_online_reboot: <p>Specifies whether to perform an online reboot of the Autonomous Database without interrupting active connections.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to reboot.</p>
+            is_online_reboot (bool, optional): <p>Specifies whether to perform an online reboot of the Autonomous Database without interrupting active connections.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1275,8 +1275,8 @@ class AutonomousDatabaseResource:
         """<p>Restores the specified Autonomous Database to a point in time.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to restore.</p>
-            timestamp: <p>The date and time to which to restore the Autonomous Database.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to restore.</p>
+            timestamp (datetime.datetime): <p>The date and time to which to restore the Autonomous Database.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1327,7 +1327,7 @@ class AutonomousDatabaseResource:
         """<p>Shrinks the storage of the specified Autonomous Database to reclaim unused space.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to shrink.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to shrink.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1379,7 +1379,7 @@ class AutonomousDatabaseResource:
         """<p>Starts the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to start.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to start.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1430,8 +1430,8 @@ class AutonomousDatabaseResource:
         """<p>Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the <code>refreshableStatus</code> of the Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>
-            time_of_refresh_cutoff: <p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>
+            autonomous_database_id (str): <p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>
+            time_of_refresh_cutoff (datetime.datetime, optional): <p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1483,7 +1483,7 @@ class AutonomousDatabaseResource:
         """<p>Stops the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to stop.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to stop.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1534,8 +1534,8 @@ class AutonomousDatabaseResource:
         """<p>Performs a switchover of the specified Autonomous Database to a standby peer database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to switch over.</p>
-            peer_db_arn: <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to switch over to.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to switch over.</p>
+            peer_db_arn (str, optional): <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to switch over to.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1670,47 +1670,47 @@ class AsyncAutonomousDatabaseResource:
         """<p>Creates a new Autonomous Database.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network to be used for the Autonomous Database.</p>
-            display_name: <p>The user-friendly name for the Autonomous Database. The name does not have to be unique.</p>
-            db_name: <p>The name of the Autonomous Database. The name must begin with an alphabetic character and can contain a maximum of 30 alphanumeric characters. Special characters are not permitted. The name must be unique in the Amazon Web Services account.</p>
-            admin_password: <p>The password for the <code>ADMIN</code> user of the Autonomous Database.</p>
-            compute_count: <p>The compute capacity, in number of Elastic CPUs (ECPUs) or Oracle CPUs (OCPUs), to assign to the Autonomous Database.</p>
-            data_storage_size_in_t_bs: <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
-            data_storage_size_in_g_bs: <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
-            db_workload: <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
-            is_auto_scaling_enabled: <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
-            is_auto_scaling_for_storage_enabled: <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous Database.</p>
-            character_set: <p>The character set to use for the Autonomous Database.</p>
-            ncharacter_set: <p>The national character set to use for the Autonomous Database.</p>
-            db_version: <p>The Oracle Database software version to use for the Autonomous Database.</p>
-            database_edition: <p>The Oracle Database edition to apply to the Autonomous Database.</p>
-            standby_allowlisted_ips_source: <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
-            autonomous_maintenance_schedule_type: <p>The maintenance schedule type for the Autonomous Database.</p>
-            backup_retention_period_in_days: <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
-            byol_compute_count_limit: <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
-            cpu_core_count: <p>The number of CPU cores to allocate to the Autonomous Database.</p>
-            customer_contacts_to_send_to_oci: <p>The list of customer contacts to receive operational notifications from Oracle Cloud Infrastructure (OCI) for the Autonomous Database.</p>
-            private_endpoint_ip: <p>The private endpoint IP address for the Autonomous Database.</p>
-            private_endpoint_label: <p>The private endpoint label for the Autonomous Database.</p>
-            resource_pool_leader_id: <p>The unique identifier of the resource pool leader Autonomous Database.</p>
-            resource_pool_summary: <p>The configuration of the resource pool for the Autonomous Database.</p>
-            scheduled_operations: <p>The list of scheduled start and stop times for the Autonomous Database.</p>
-            standby_allowlisted_ips: <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
-            allowlisted_ips: <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
-            transportable_tablespace: <p>The transportable tablespace configuration to use when creating the Autonomous Database.</p>
-            is_backup_retention_locked: <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
-            is_local_data_guard_enabled: <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
-            is_mtls_connection_required: <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
-            db_tools_details: <p>The list of database management tools to enable for the Autonomous Database.</p>
-            source: <p>The source from which to create the Autonomous Database, such as a clone, backup, or cross-Region copy.</p>
-            source_configuration: <p>The configuration details for the source used to create the Autonomous Database.</p>
-            encryption_key_provider: <p>The provider of the encryption key to use for the Autonomous Database.</p>
-            encryption_key_configuration: <p>The configuration of the encryption key to use for the Autonomous Database.</p>
-            admin_password_source: <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
-            admin_password_source_configuration: <p>The configuration of the admin password source for the Autonomous Database.</p>
-            client_token: <p>A client-provided token to ensure the idempotency of the request.</p>
-            tags: <p>The list of resource tags to apply to the Autonomous Database. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
+            odb_network_id (str, optional): <p>The unique identifier of the ODB network to be used for the Autonomous Database.</p>
+            display_name (str, optional): <p>The user-friendly name for the Autonomous Database. The name does not have to be unique.</p>
+            db_name (str, optional): <p>The name of the Autonomous Database. The name must begin with an alphabetic character and can contain a maximum of 30 alphanumeric characters. Special characters are not permitted. The name must be unique in the Amazon Web Services account.</p>
+            admin_password (str, optional): <p>The password for the <code>ADMIN</code> user of the Autonomous Database.</p>
+            compute_count (float, optional): <p>The compute capacity, in number of Elastic CPUs (ECPUs) or Oracle CPUs (OCPUs), to assign to the Autonomous Database.</p>
+            data_storage_size_in_t_bs (int, optional): <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
+            data_storage_size_in_g_bs (int, optional): <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
+            db_workload (capo_odb.types.db_workload.DbWorkload, optional): <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
+            is_auto_scaling_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
+            is_auto_scaling_for_storage_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous Database.</p>
+            character_set (str, optional): <p>The character set to use for the Autonomous Database.</p>
+            ncharacter_set (str, optional): <p>The national character set to use for the Autonomous Database.</p>
+            db_version (str, optional): <p>The Oracle Database software version to use for the Autonomous Database.</p>
+            database_edition (capo_odb.types.database_edition.DatabaseEdition, optional): <p>The Oracle Database edition to apply to the Autonomous Database.</p>
+            standby_allowlisted_ips_source (capo_odb.types.standby_allowlisted_ips_source.StandbyAllowlistedIpsSource, optional): <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
+            autonomous_maintenance_schedule_type (capo_odb.types.autonomous_maintenance_schedule_type.AutonomousMaintenanceScheduleType, optional): <p>The maintenance schedule type for the Autonomous Database.</p>
+            backup_retention_period_in_days (int, optional): <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
+            byol_compute_count_limit (float, optional): <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
+            cpu_core_count (int, optional): <p>The number of CPU cores to allocate to the Autonomous Database.</p>
+            customer_contacts_to_send_to_oci (list[capo_odb.types.customer_contact.CustomerContact], optional): <p>The list of customer contacts to receive operational notifications from Oracle Cloud Infrastructure (OCI) for the Autonomous Database.</p>
+            private_endpoint_ip (str, optional): <p>The private endpoint IP address for the Autonomous Database.</p>
+            private_endpoint_label (str, optional): <p>The private endpoint label for the Autonomous Database.</p>
+            resource_pool_leader_id (str, optional): <p>The unique identifier of the resource pool leader Autonomous Database.</p>
+            resource_pool_summary (capo_odb.types.resource_pool_summary.ResourcePoolSummary, optional): <p>The configuration of the resource pool for the Autonomous Database.</p>
+            scheduled_operations (list[capo_odb.types.scheduled_operation_details.ScheduledOperationDetails], optional): <p>The list of scheduled start and stop times for the Autonomous Database.</p>
+            standby_allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
+            allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
+            transportable_tablespace (capo_odb.types.transportable_tablespace.TransportableTablespace, optional): <p>The transportable tablespace configuration to use when creating the Autonomous Database.</p>
+            is_backup_retention_locked (bool, optional): <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
+            is_local_data_guard_enabled (bool, optional): <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
+            is_mtls_connection_required (bool, optional): <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
+            db_tools_details (list[capo_odb.types.database_tool.DatabaseTool], optional): <p>The list of database management tools to enable for the Autonomous Database.</p>
+            source (capo_odb.types.source_type.SourceType, optional): <p>The source from which to create the Autonomous Database, such as a clone, backup, or cross-Region copy.</p>
+            source_configuration (capo_odb.types.source_configuration.SourceConfiguration, optional): <p>The configuration details for the source used to create the Autonomous Database.</p>
+            encryption_key_provider (capo_odb.types.encryption_key_provider_input.EncryptionKeyProviderInput, optional): <p>The provider of the encryption key to use for the Autonomous Database.</p>
+            encryption_key_configuration (capo_odb.types.encryption_key_configuration_input.EncryptionKeyConfigurationInput, optional): <p>The configuration of the encryption key to use for the Autonomous Database.</p>
+            admin_password_source (capo_odb.types.admin_password_source.AdminPasswordSource, optional): <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
+            admin_password_source_configuration (capo_odb.types.admin_password_source_configuration_input.AdminPasswordSourceConfigurationInput, optional): <p>The configuration of the admin password source for the Autonomous Database.</p>
+            client_token (str, optional): <p>A client-provided token to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Autonomous Database. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1861,7 +1861,7 @@ class AsyncAutonomousDatabaseResource:
         """<p>Gets information about a specific Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to retrieve information about.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2003,51 +2003,51 @@ class AsyncAutonomousDatabaseResource:
         """<p>Updates the properties of an Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to update.</p>
-            admin_password: <p>The new password for the <code>ADMIN</code> user of the Autonomous Database.</p>
-            compute_count: <p>The compute capacity, in number of ECPUs or OCPUs, to assign to the Autonomous Database.</p>
-            cpu_core_count: <p>The number of CPU cores to allocate to the Autonomous Database.</p>
-            data_storage_size_in_t_bs: <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
-            data_storage_size_in_g_bs: <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
-            display_name: <p>The new user-friendly name for the Autonomous Database.</p>
-            db_name: <p>The new name of the Autonomous Database.</p>
-            db_version: <p>The Oracle Database software version to use for the Autonomous Database.</p>
-            db_workload: <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
-            db_tools_details: <p>The list of database management tools to enable for the Autonomous Database.</p>
-            database_edition: <p>The Oracle Database edition to apply to the Autonomous Database.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous Database.</p>
-            is_auto_scaling_enabled: <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
-            is_auto_scaling_for_storage_enabled: <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
-            is_backup_retention_locked: <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
-            is_local_data_guard_enabled: <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
-            is_mtls_connection_required: <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
-            is_refreshable_clone: <p>Specifies whether the Autonomous Database is a refreshable clone.</p>
-            is_disconnect_peer: <p>Specifies whether to disconnect the Autonomous Database from its peer database.</p>
-            backup_retention_period_in_days: <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
-            byol_compute_count_limit: <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
-            local_adg_auto_failover_max_data_loss_limit: <p>The maximum data loss limit, in seconds, for automatic failover to the local Oracle Data Guard standby database.</p>
-            autonomous_maintenance_schedule_type: <p>The maintenance schedule type for the Autonomous Database.</p>
-            customer_contacts_to_send_to_oci: <p>The list of customer contacts to receive operational notifications from OCI for the Autonomous Database.</p>
-            scheduled_operations: <p>The list of scheduled start and stop times for the Autonomous Database.</p>
-            long_term_backup_schedule: <p>The long-term backup schedule for the Autonomous Database.</p>
-            open_mode: <p>The mode in which to open the Autonomous Database, either read-only or read/write.</p>
-            permission_level: <p>The permission level of the Autonomous Database.</p>
-            refreshable_mode: <p>The refresh mode of the refreshable clone Autonomous Database.</p>
-            private_endpoint_ip: <p>The private endpoint IP address for the Autonomous Database.</p>
-            private_endpoint_label: <p>The private endpoint label for the Autonomous Database.</p>
-            peer_db_id: <p>The unique identifier of the peer Autonomous Database.</p>
-            resource_pool_leader_id: <p>The unique identifier of the resource pool leader Autonomous Database.</p>
-            resource_pool_summary: <p>The configuration of the resource pool for the Autonomous Database.</p>
-            standby_allowlisted_ips_source: <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
-            standby_allowlisted_ips: <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
-            allowlisted_ips: <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
-            auto_refresh_frequency_in_seconds: <p>The frequency, in seconds, at which the refreshable clone Autonomous Database is automatically refreshed.</p>
-            auto_refresh_point_lag_in_seconds: <p>The time lag, in seconds, between the refreshable clone and its source Autonomous Database.</p>
-            time_of_auto_refresh_start: <p>The date and time at which the automatic refresh of the refreshable clone Autonomous Database starts.</p>
-            encryption_key_provider: <p>The provider of the encryption key to use for the Autonomous Database.</p>
-            encryption_key_configuration: <p>The configuration of the encryption key to use for the Autonomous Database.</p>
-            admin_password_source: <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
-            admin_password_source_configuration: <p>The configuration of the admin password source for the Autonomous Database.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to update.</p>
+            admin_password (str, optional): <p>The new password for the <code>ADMIN</code> user of the Autonomous Database.</p>
+            compute_count (float, optional): <p>The compute capacity, in number of ECPUs or OCPUs, to assign to the Autonomous Database.</p>
+            cpu_core_count (int, optional): <p>The number of CPU cores to allocate to the Autonomous Database.</p>
+            data_storage_size_in_t_bs (int, optional): <p>The size, in terabytes (TB), of the data volume to allocate for the Autonomous Database.</p>
+            data_storage_size_in_g_bs (int, optional): <p>The size, in gigabytes (GB), of the data volume to allocate for the Autonomous Database.</p>
+            display_name (str, optional): <p>The new user-friendly name for the Autonomous Database.</p>
+            db_name (str, optional): <p>The new name of the Autonomous Database.</p>
+            db_version (str, optional): <p>The Oracle Database software version to use for the Autonomous Database.</p>
+            db_workload (capo_odb.types.db_workload.DbWorkload, optional): <p>The intended use of the Autonomous Database, such as transaction processing, data warehouse, JSON database, or APEX.</p>
+            db_tools_details (list[capo_odb.types.database_tool.DatabaseTool], optional): <p>The list of database management tools to enable for the Autonomous Database.</p>
+            database_edition (capo_odb.types.database_edition.DatabaseEdition, optional): <p>The Oracle Database edition to apply to the Autonomous Database.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous Database.</p>
+            is_auto_scaling_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the compute resources for the Autonomous Database.</p>
+            is_auto_scaling_for_storage_enabled (bool, optional): <p>Specifies whether to enable automatic scaling of the storage for the Autonomous Database.</p>
+            is_backup_retention_locked (bool, optional): <p>Specifies whether to lock the backup retention period of the Autonomous Database to prevent it from being shortened.</p>
+            is_local_data_guard_enabled (bool, optional): <p>Specifies whether to enable local Oracle Data Guard for the Autonomous Database.</p>
+            is_mtls_connection_required (bool, optional): <p>Specifies whether mutual TLS (mTLS) authentication is required to connect to the Autonomous Database.</p>
+            is_refreshable_clone (bool, optional): <p>Specifies whether the Autonomous Database is a refreshable clone.</p>
+            is_disconnect_peer (bool, optional): <p>Specifies whether to disconnect the Autonomous Database from its peer database.</p>
+            backup_retention_period_in_days (int, optional): <p>The retention period, in days, for automatic backups of the Autonomous Database.</p>
+            byol_compute_count_limit (float, optional): <p>The maximum number of compute resources that you can allocate to the Autonomous Database under the bring-your-own-license (BYOL) model.</p>
+            local_adg_auto_failover_max_data_loss_limit (int, optional): <p>The maximum data loss limit, in seconds, for automatic failover to the local Oracle Data Guard standby database.</p>
+            autonomous_maintenance_schedule_type (capo_odb.types.autonomous_maintenance_schedule_type.AutonomousMaintenanceScheduleType, optional): <p>The maintenance schedule type for the Autonomous Database.</p>
+            customer_contacts_to_send_to_oci (list[capo_odb.types.customer_contact.CustomerContact], optional): <p>The list of customer contacts to receive operational notifications from OCI for the Autonomous Database.</p>
+            scheduled_operations (list[capo_odb.types.scheduled_operation_details.ScheduledOperationDetails], optional): <p>The list of scheduled start and stop times for the Autonomous Database.</p>
+            long_term_backup_schedule (capo_odb.types.long_term_backup_schedule.LongTermBackupSchedule, optional): <p>The long-term backup schedule for the Autonomous Database.</p>
+            open_mode (capo_odb.types.open_mode.OpenMode, optional): <p>The mode in which to open the Autonomous Database, either read-only or read/write.</p>
+            permission_level (capo_odb.types.permission_level.PermissionLevel, optional): <p>The permission level of the Autonomous Database.</p>
+            refreshable_mode (capo_odb.types.refreshable_mode.RefreshableMode, optional): <p>The refresh mode of the refreshable clone Autonomous Database.</p>
+            private_endpoint_ip (str, optional): <p>The private endpoint IP address for the Autonomous Database.</p>
+            private_endpoint_label (str, optional): <p>The private endpoint label for the Autonomous Database.</p>
+            peer_db_id (str, optional): <p>The unique identifier of the peer Autonomous Database.</p>
+            resource_pool_leader_id (str, optional): <p>The unique identifier of the resource pool leader Autonomous Database.</p>
+            resource_pool_summary (capo_odb.types.resource_pool_summary.ResourcePoolSummary, optional): <p>The configuration of the resource pool for the Autonomous Database.</p>
+            standby_allowlisted_ips_source (capo_odb.types.standby_allowlisted_ips_source.StandbyAllowlistedIpsSource, optional): <p>The source of the allowlisted IP addresses for the standby Autonomous Database.</p>
+            standby_allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the standby Autonomous Database.</p>
+            allowlisted_ips (list[str], optional): <p>The list of IP addresses that are allowed to access the Autonomous Database.</p>
+            auto_refresh_frequency_in_seconds (int, optional): <p>The frequency, in seconds, at which the refreshable clone Autonomous Database is automatically refreshed.</p>
+            auto_refresh_point_lag_in_seconds (int, optional): <p>The time lag, in seconds, between the refreshable clone and its source Autonomous Database.</p>
+            time_of_auto_refresh_start (datetime.datetime, optional): <p>The date and time at which the automatic refresh of the refreshable clone Autonomous Database starts.</p>
+            encryption_key_provider (capo_odb.types.encryption_key_provider_input.EncryptionKeyProviderInput, optional): <p>The provider of the encryption key to use for the Autonomous Database.</p>
+            encryption_key_configuration (capo_odb.types.encryption_key_configuration_input.EncryptionKeyConfigurationInput, optional): <p>The configuration of the encryption key to use for the Autonomous Database.</p>
+            admin_password_source (capo_odb.types.admin_password_source.AdminPasswordSource, optional): <p>The source of the admin password for the Autonomous Database. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the admin password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
+            admin_password_source_configuration (capo_odb.types.admin_password_source_configuration_input.AdminPasswordSourceConfigurationInput, optional): <p>The configuration of the admin password source for the Autonomous Database.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2210,7 +2210,7 @@ class AsyncAutonomousDatabaseResource:
         """<p>Deletes the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to delete.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2264,8 +2264,8 @@ class AsyncAutonomousDatabaseResource:
         """<p>Returns information about the Autonomous Databases owned by your Amazon Web Services account in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2337,12 +2337,12 @@ class AsyncAutonomousDatabaseResource:
         """<p>Creates a new wallet for the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to create a wallet for.</p>
-            wallet_type: <p>The type of wallet to create, either a regional wallet or an instance wallet.</p>
-            password: <p>The password to encrypt the keys inside the wallet.</p>
-            password_source: <p>The source of the password for encrypting the wallet. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
-            password_source_configuration: <p>The configuration of the password source for the Autonomous Database wallet.</p>
-            client_token: <p>A client-provided token to ensure the idempotency of the request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to create a wallet for.</p>
+            wallet_type (capo_odb.types.wallet_type.WalletType, optional): <p>The type of wallet to create, either a regional wallet or an instance wallet.</p>
+            password (str, optional): <p>The password to encrypt the keys inside the wallet.</p>
+            password_source (capo_odb.types.wallet_password_source.WalletPasswordSource, optional): <p>The source of the password for encrypting the wallet. When set to <code>CUSTOMER_MANAGED_AWS_SECRET</code>, the password is retrieved from an Amazon Web Services Secrets Manager secret.</p>
+            password_source_configuration (capo_odb.types.wallet_password_source_configuration_input.WalletPasswordSourceConfigurationInput, optional): <p>The configuration of the password source for the Autonomous Database wallet.</p>
+            client_token (str, optional): <p>A client-provided token to ensure the idempotency of the request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2429,8 +2429,8 @@ class AsyncAutonomousDatabaseResource:
         """<p>Initiates a failover of the specified Autonomous Database to a standby peer database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to fail over.</p>
-            peer_db_arn: <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to fail over to.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to fail over.</p>
+            peer_db_arn (str, optional): <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to fail over to.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2483,7 +2483,7 @@ class AsyncAutonomousDatabaseResource:
         """<p>Gets the wallet details for the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to retrieve wallet details for.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to retrieve wallet details for.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2535,9 +2535,9 @@ class AsyncAutonomousDatabaseResource:
         """<p>Lists the clones of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the source Autonomous Database whose clones you want to list.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the source Autonomous Database whose clones you want to list.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2607,9 +2607,9 @@ class AsyncAutonomousDatabaseResource:
         """<p>Lists the peer databases of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database whose peer databases you want to list.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database whose peer databases you want to list.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2665,9 +2665,9 @@ class AsyncAutonomousDatabaseResource:
         """<p>Lists the refreshable clones of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2723,8 +2723,8 @@ class AsyncAutonomousDatabaseResource:
         """<p>Reboots the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to reboot.</p>
-            is_online_reboot: <p>Specifies whether to perform an online reboot of the Autonomous Database without interrupting active connections.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to reboot.</p>
+            is_online_reboot (bool, optional): <p>Specifies whether to perform an online reboot of the Autonomous Database without interrupting active connections.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2778,8 +2778,8 @@ class AsyncAutonomousDatabaseResource:
         """<p>Restores the specified Autonomous Database to a point in time.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to restore.</p>
-            timestamp: <p>The date and time to which to restore the Autonomous Database.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to restore.</p>
+            timestamp (datetime.datetime): <p>The date and time to which to restore the Autonomous Database.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2831,7 +2831,7 @@ class AsyncAutonomousDatabaseResource:
         """<p>Shrinks the storage of the specified Autonomous Database to reclaim unused space.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to shrink.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to shrink.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2884,7 +2884,7 @@ class AsyncAutonomousDatabaseResource:
         """<p>Starts the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to start.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to start.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2936,8 +2936,8 @@ class AsyncAutonomousDatabaseResource:
         """<p>Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the <code>refreshableStatus</code> of the Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>
-            time_of_refresh_cutoff: <p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>
+            autonomous_database_id (str): <p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>
+            time_of_refresh_cutoff (datetime.datetime, optional): <p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -2990,7 +2990,7 @@ class AsyncAutonomousDatabaseResource:
         """<p>Stops the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to stop.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to stop.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -3042,8 +3042,8 @@ class AsyncAutonomousDatabaseResource:
         """<p>Performs a switchover of the specified Autonomous Database to a standby peer database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to switch over.</p>
-            peer_db_arn: <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to switch over to.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to switch over.</p>
+            peer_db_arn (str, optional): <p>The Amazon Resource Name (ARN) of the peer Autonomous Database to switch over to.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

@@ -178,9 +178,9 @@ class AsyncMigrationHubConfigClient:
         """<p>This API sets up the home region for the calling account only.</p>
 
         Args:
-            home_region: <p>The name of the home region of the calling account.</p>
-            target: <p>The account for which this command sets up a home region control. The <code>Target</code> is always of type <code>ACCOUNT</code>.</p>
-            dry_run: <p>Optional Boolean flag to indicate whether any effect should take place. It tests whether the caller has permission to make the call.</p>
+            home_region (str): <p>The name of the home region of the calling account.</p>
+            target (capo_migrationhub_config.types.target.Target): <p>The account for which this command sets up a home region control. The <code>Target</code> is always of type <code>ACCOUNT</code>.</p>
+            dry_run (bool, optional): <p>Optional Boolean flag to indicate whether any effect should take place. It tests whether the caller has permission to make the call.</p>
 
         Raises:
             capo_migrationhub_config.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -234,7 +234,7 @@ class AsyncMigrationHubConfigClient:
         """<p>This operation deletes the home region configuration for the calling account. The operation does not delete discovery or migration tracking data in the home region.</p>
 
         Args:
-            control_id: <p>A unique identifier that's generated for each home region control. It's always a string that begins with "hrc-" followed by 12 lowercase letters and numbers.</p>
+            control_id (str): <p>A unique identifier that's generated for each home region control. It's always a string that begins with "hrc-" followed by 12 lowercase letters and numbers.</p>
 
         Raises:
             capo_migrationhub_config.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -294,11 +294,11 @@ class AsyncMigrationHubConfigClient:
         """<p>This API permits filtering on the <code>ControlId</code> and <code>HomeRegion</code> fields.</p>
 
         Args:
-            control_id: <p>The <code>ControlID</code> is a unique identifier string of your <code>HomeRegionControl</code> object.</p>
-            home_region: <p>The name of the home region you'd like to view.</p>
-            target: <p>The target parameter specifies the identifier to which the home region is applied, which is always of type <code>ACCOUNT</code>. It applies the home region to the current <code>ACCOUNT</code>.</p>
-            max_results: <p>The maximum number of filtering results to display per page. </p>
-            next_token: <p>If a <code>NextToken</code> was returned by a previous call, more results are available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
+            control_id (str, optional): <p>The <code>ControlID</code> is a unique identifier string of your <code>HomeRegionControl</code> object.</p>
+            home_region (str, optional): <p>The name of the home region you'd like to view.</p>
+            target (capo_migrationhub_config.types.target.Target, optional): <p>The target parameter specifies the identifier to which the home region is applied, which is always of type <code>ACCOUNT</code>. It applies the home region to the current <code>ACCOUNT</code>.</p>
+            max_results (int, optional): <p>The maximum number of filtering results to display per page. </p>
+            next_token (str, optional): <p>If a <code>NextToken</code> was returned by a previous call, more results are available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
 
         Raises:
             capo_migrationhub_config.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

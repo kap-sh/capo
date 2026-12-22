@@ -50,7 +50,7 @@ class GatewayInstanceResource:
         """<p> Displays the details of an instance. </p>
 
         Args:
-            gateway_instance_arn: <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
+            gateway_instance_arn (str): <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -104,8 +104,8 @@ class GatewayInstanceResource:
         """<p>Updates an existing gateway instance. </p>
 
         Args:
-            bridge_placement: <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
-            gateway_instance_arn: <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
+            bridge_placement (capo_mediaconnect.types.bridge_placement.BridgePlacement, optional): <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
+            gateway_instance_arn (str): <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -159,8 +159,8 @@ class GatewayInstanceResource:
         """<p> Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option.</p>
 
         Args:
-            force: <p> Force the deregistration of an instance. Force will deregister an instance, even if there are bridges running on it.</p>
-            gateway_instance_arn: <p> The Amazon Resource Name (ARN) of the gateway that contains the instance that you want to deregister.</p>
+            force (bool, optional): <p> Force the deregistration of an instance. Force will deregister an instance, even if there are bridges running on it.</p>
+            gateway_instance_arn (str): <p> The Amazon Resource Name (ARN) of the gateway that contains the instance that you want to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -215,9 +215,9 @@ class GatewayInstanceResource:
         """<p> Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN).</p>
 
         Args:
-            filter_arn: <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
+            filter_arn (str, optional): <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -275,7 +275,7 @@ class AsyncGatewayInstanceResource:
         """<p> Displays the details of an instance. </p>
 
         Args:
-            gateway_instance_arn: <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
+            gateway_instance_arn (str): <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -330,8 +330,8 @@ class AsyncGatewayInstanceResource:
         """<p>Updates an existing gateway instance. </p>
 
         Args:
-            bridge_placement: <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
-            gateway_instance_arn: <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
+            bridge_placement (capo_mediaconnect.types.bridge_placement.BridgePlacement, optional): <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
+            gateway_instance_arn (str): <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -386,8 +386,8 @@ class AsyncGatewayInstanceResource:
         """<p> Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option.</p>
 
         Args:
-            force: <p> Force the deregistration of an instance. Force will deregister an instance, even if there are bridges running on it.</p>
-            gateway_instance_arn: <p> The Amazon Resource Name (ARN) of the gateway that contains the instance that you want to deregister.</p>
+            force (bool, optional): <p> Force the deregistration of an instance. Force will deregister an instance, even if there are bridges running on it.</p>
+            gateway_instance_arn (str): <p> The Amazon Resource Name (ARN) of the gateway that contains the instance that you want to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -443,9 +443,9 @@ class AsyncGatewayInstanceResource:
         """<p> Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN).</p>
 
         Args:
-            filter_arn: <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
+            filter_arn (str, optional): <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
