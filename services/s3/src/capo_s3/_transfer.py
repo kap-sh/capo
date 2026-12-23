@@ -5758,6 +5758,8 @@ class AsyncTransferManager:
             """The chunks of one part, each with its offset in the object."""
             e_tag = state.get("e_tag", if_match)
             async with slot():
+                if workers is not None and workers.stopped:
+                    return
                 if download_type == "part":
                     response = self.client.get_object(
                         bucket=bucket,
