@@ -87,27 +87,27 @@ from ._services._pipeline import (
 )
 from ._services.async_s3 import AsyncS3Client as AsyncS3Client
 from ._services.s3 import S3Client as S3Client
-from ._transfer import AsyncCopy as AsyncCopy
-from ._transfer import AsyncDownload as AsyncDownload
-from ._transfer import AsyncDownloadEvents as AsyncDownloadEvents
-from ._transfer import AsyncTransferManager as AsyncTransferManager
-from ._transfer import AsyncUpload as AsyncUpload
-from ._transfer import Copy as Copy
-from ._transfer import Download as Download
-from ._transfer import DownloadCheckpoint as DownloadCheckpoint
-from ._transfer import DownloadCheckpointRequest as DownloadCheckpointRequest
-from ._transfer import Downloaded as Downloaded
-from ._transfer import DownloadEvents as DownloadEvents
-from ._transfer import DownloadRequest as DownloadRequest
-from ._transfer import FileDownloadFailed as FileDownloadFailed
-from ._transfer import FileUploadFailed as FileUploadFailed
-from ._transfer import TransferConfig as TransferConfig
-from ._transfer import TransferManager as TransferManager
-from ._transfer import Transferred as Transferred
-from ._transfer import Upload as Upload
-from ._transfer import UploadCheckpoint as UploadCheckpoint
-from ._transfer import UploadCheckpointRequest as UploadCheckpointRequest
-from ._transfer import UploadRequest as UploadRequest
+from ._transfer._async import AsyncCopy as AsyncCopy
+from ._transfer._async import AsyncDownload as AsyncDownload
+from ._transfer._async import AsyncDownloadEvents as AsyncDownloadEvents
+from ._transfer._async import AsyncTransferManager as AsyncTransferManager
+from ._transfer._async import AsyncUpload as AsyncUpload
+from ._transfer._common import DownloadCheckpoint as DownloadCheckpoint
+from ._transfer._common import DownloadCheckpointRequest as DownloadCheckpointRequest
+from ._transfer._common import Downloaded as Downloaded
+from ._transfer._common import DownloadRequest as DownloadRequest
+from ._transfer._common import FileDownloadFailed as FileDownloadFailed
+from ._transfer._common import FileUploadFailed as FileUploadFailed
+from ._transfer._common import TransferConfig as TransferConfig
+from ._transfer._common import Transferred as Transferred
+from ._transfer._common import UploadCheckpoint as UploadCheckpoint
+from ._transfer._common import UploadCheckpointRequest as UploadCheckpointRequest
+from ._transfer._common import UploadRequest as UploadRequest
+from ._transfer._sync import Copy as Copy
+from ._transfer._sync import Download as Download
+from ._transfer._sync import DownloadEvents as DownloadEvents
+from ._transfer._sync import TransferManager as TransferManager
+from ._transfer._sync import Upload as Upload
 from .types._unknown import (
     UnknownEvent as UnknownEvent,
 )
