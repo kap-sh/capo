@@ -18,7 +18,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "zapros>=0.23.0",
+    "zapros>=0.30.0",
 ]
 
 [project.urls]

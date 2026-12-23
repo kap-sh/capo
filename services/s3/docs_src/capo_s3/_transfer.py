@@ -1,1 +1,0 @@
-../../src/capo_s3/_transfer.py
