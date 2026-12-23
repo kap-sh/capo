@@ -399,14 +399,6 @@ def _multipart_size(total: int, target: int) -> int:
     return size
 
 
-def _is_invalid_range(error: Exception) -> bool:
-    response = getattr(error, "response", None)
-    status = getattr(response, "status", None)
-    if status is None:
-        status = getattr(response, "status_code", None)
-    return getattr(error, "code", None) == "InvalidRange" or status == 416
-
-
 def _download_bounds(
     content_range: str | None, content_length: int | None
 ) -> tuple[int, int, int]:

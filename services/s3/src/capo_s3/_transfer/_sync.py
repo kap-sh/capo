@@ -43,7 +43,6 @@ from capo_s3._transfer._common import (
     UploadRequest,
     _copy_source,
     _download_bounds,
-    _is_invalid_range,
     _JobEnd,
     _multipart_size,
     _PartEnd,
@@ -51,7 +50,7 @@ from capo_s3._transfer._common import (
     _saved_time,
     _StagedFile,
 )
-from capo_s3.errors import SourceFileChangedError, TransferError
+from capo_s3.errors import ServiceError, SourceFileChangedError, TransferError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -297,10 +296,7 @@ def _abort_incomplete(
     except Exception as cleanup:
         if primary is None:
             raise
-        if hasattr(primary, "add_note"):
-            primary.add_note(
-                f"AbortMultipartUpload also failed ({type(cleanup).__name__})"
-            )
+        primary.add_note(f"AbortMultipartUpload also failed ({type(cleanup).__name__})")
 
 
 class Upload:
@@ -2157,13 +2153,13 @@ class TransferManager:
                     for item in items:
                         if (event := received(item)) is not None:
                             yield event
-            except Exception as error:
-                # Only opening the first range can signal an empty object.
+            except ServiceError as error:
+                # Only opening the first range can signal an empty object: no range is valid there.
                 # Never retry a failed read, write or close as an empty GET.
                 if (
                     "total_bytes" in state
                     or download_type != "range"
-                    or not _is_invalid_range(error)
+                    or error.response.status != 416
                 ):
                     raise
                 with slot():
