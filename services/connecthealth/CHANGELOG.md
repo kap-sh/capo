@@ -1,5 +1,14 @@
 # aws-sdk-connecthealth
 
+## 0.18.0
+
+### Minor Changes
+
+- 2cdcea2: feat: sync smithy models for 22 services
+- 508c071: fix: free the connection of a cancelled async request
+
+  Cancelling an async request, with a timeout for example, could keep its connection slot taken. After 10 of those, every later request to the same host waited forever, most easily under trio. The clients now require `zapros` 0.30.0, which fixes this. Sync clients were not affected.
+
 ## 0.17.0
 
 ### Minor Changes
