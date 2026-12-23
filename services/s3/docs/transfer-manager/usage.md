@@ -191,7 +191,7 @@ parts. Annotations are not copied.
 ## Limit the requests in flight
 
 `max_concurrency` is how many S3 requests the manager has in flight at once, over all its
-transfers. The default is 10, and it has to be at least 1. Use one manager for all your
+transfers. The default is 10, and less than 1 counts as 1. Use one manager for all your
 transfers, and they share that limit.
 
 === "Async"

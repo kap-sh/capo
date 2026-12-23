@@ -36,7 +36,7 @@ Use `source_version_id` to copy a specific version. Copies preserve metadata and
 | `multipart_upload_threshold_bytes` | `8 * 1024**2` |
 | `multipart_download_type` | `"part"` |
 
-- `max_concurrency` limits the S3 requests in flight over all transfers of one manager, so share one manager. It must be at least 1. With 1, a transfer moves one part at a time, in order. Uploads hold up to that many parts in memory. For one call, `transfer_config_overrides={"max_concurrency": 2}` can only lower a transfer's share. In a directory it caps each file.
+- `max_concurrency` limits the S3 requests in flight over all transfers of one manager, so share one manager. Less than 1 counts as 1. With 1, a transfer moves one part at a time, in order. Uploads hold up to that many parts in memory. For one call, `transfer_config_overrides={"max_concurrency": 2}` can only lower a transfer's share. In a directory it caps each file.
 - A client opens at most 10 connections per host by default. `max_concurrency` above 10 doesn't help without more, and waiting uploads still hold their part in memory. Pass `http_handler=AsyncStdNetworkHandler(http1={"max_connections_per_host": 36})` from `zapros` to `AsyncS3Client` for `max_concurrency=32`. Use `StdNetworkHandler` with `S3Client`.
 - Nonempty uploads switch to multipart at the threshold. A single PUT buffers the file. Empty files always use a single PUT. Copies that fit in one part use a single copy. Above 5 GiB, both uploads and copies use multipart.
 - Choose a positive target up to 5 GiB and a nonnegative threshold. Multipart uploads and copies raise the target to at least 5 MiB and enough to stay within 10,000 parts.

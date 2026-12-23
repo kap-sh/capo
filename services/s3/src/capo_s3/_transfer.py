@@ -2246,7 +2246,7 @@ class TransferManager:
         target_part_size_bytes: Positive target of at most 5 GiB. Multipart uploads and copies raise it to at least 5 MiB and enough to stay within 10,000 parts. Range downloads use the exact target.
         multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies that fit in one part always use CopyObject. Single PUTs buffer the file in memory.
         multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
-        max_concurrency: How many S3 requests this manager has in flight at once, over all its transfers, at least 1. The abort that cleans up after a failed transfer, a ``download_iter`` that is only iterated and the listing of ``download_directory`` come on top. 1 transfers one part at a time, in order. A client opens at most 10 connections to a host by default, so more than 10 also needs an ``http_handler`` that allows more.
+        max_concurrency: How many S3 requests this manager has in flight at once, over all its transfers. Less than 1 counts as 1. The abort that cleans up after a failed transfer, a ``download_iter`` that is only iterated and the listing of ``download_directory`` come on top. 1 transfers one part at a time, in order. A client opens at most 10 connections to a host by default, so more than 10 also needs an ``http_handler`` that allows more.
     """
 
     def __init__(
@@ -2262,8 +2262,8 @@ class TransferManager:
         self.target_part_size_bytes = target_part_size_bytes
         self.multipart_upload_threshold_bytes = multipart_upload_threshold_bytes
         self.multipart_download_type: Literal["part", "range"] = multipart_download_type
-        self.max_concurrency = max_concurrency
-        self._budget = _Budget(max_concurrency)
+        self.max_concurrency = max(1, max_concurrency)
+        self._budget = _Budget(self.max_concurrency)
 
     def upload_iter(
         self,
@@ -5192,7 +5192,7 @@ class AsyncTransferManager:
         target_part_size_bytes: Positive target of at most 5 GiB. Multipart uploads and copies raise it to at least 5 MiB and enough to stay within 10,000 parts. Range downloads use the exact target.
         multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies that fit in one part always use CopyObject. Single PUTs buffer the file in memory.
         multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
-        max_concurrency: How many S3 requests this manager has in flight at once, over all its transfers, at least 1. The abort that cleans up after a failed transfer, a ``download_iter`` that is only iterated and the listing of ``download_directory`` come on top. 1 transfers one part at a time, in order. A client opens at most 10 connections to a host by default, so more than 10 also needs an ``http_handler`` that allows more.
+        max_concurrency: How many S3 requests this manager has in flight at once, over all its transfers. Less than 1 counts as 1. The abort that cleans up after a failed transfer, a ``download_iter`` that is only iterated and the listing of ``download_directory`` come on top. 1 transfers one part at a time, in order. A client opens at most 10 connections to a host by default, so more than 10 also needs an ``http_handler`` that allows more.
     """
 
     def __init__(
@@ -5208,8 +5208,8 @@ class AsyncTransferManager:
         self.target_part_size_bytes = target_part_size_bytes
         self.multipart_upload_threshold_bytes = multipart_upload_threshold_bytes
         self.multipart_download_type: Literal["part", "range"] = multipart_download_type
-        self.max_concurrency = max_concurrency
-        self._budget = _AsyncBudget(max_concurrency)
+        self.max_concurrency = max(1, max_concurrency)
+        self._budget = _AsyncBudget(self.max_concurrency)
 
     def upload_iter(
         self,
