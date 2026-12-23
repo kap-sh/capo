@@ -7,6 +7,10 @@ on:
         description: Space-separated services to publish
         required: true
         type: string
+      environment:
+        description: GitHub environment, which selects the PyPI trusted publisher
+        default: pypi
+        type: string
 
 permissions:
   contents: read
@@ -41,7 +45,7 @@ jobs:
   publish:
     needs: discover
     runs-on: ubuntu-latest
-    environment: pypi
+    environment: ${{ inputs.environment }}
     permissions:
       contents: read
       id-token: write
