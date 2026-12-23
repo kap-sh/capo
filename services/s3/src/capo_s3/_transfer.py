@@ -28,6 +28,7 @@ from contextlib import (
     contextmanager,
     nullcontext,
 )
+from contextvars import copy_context
 from dataclasses import dataclass, field
 from functools import partial
 from itertools import count, takewhile
@@ -272,6 +273,7 @@ class DownloadCheckpoint(TypedDict, total=False, closed=True):
     destination: str  # set by download, not by download_iter
     temporary_file: str
     file_inode: int
+    file_size: int  # at the last write, or longer by now
     file_mode: int  # final mode, while the temporary stays private
     e_tag: str
     total_bytes: int
@@ -597,7 +599,9 @@ class _StagedFile:
         self.snapshot = info = os.fstat(self.fd)
         if self.checkpoint is not None:
             self.checkpoint.update(
-                temporary_file=str(self.temporary), file_inode=info.st_ino
+                temporary_file=str(self.temporary),
+                file_inode=info.st_ino,
+                file_size=info.st_size,
             )
 
     def _resume(self, state: DownloadCheckpoint) -> bool:
@@ -622,8 +626,8 @@ class _StagedFile:
         self.temporary = candidate
         if self.final_mode is None:
             self.final_mode = state.get("file_mode", 0o600) & 0o777
-        # Parts are listed once they were written, so a shorter file has lost some of them.
-        return opened.st_size >= state.get("transferred_bytes", 0)
+        # The parts come in any order, so only the size it had tells whether the file lost its end.
+        return opened.st_size >= state.get("file_size", 0)
 
     def _open_sink(self, info: os.stat_result, descriptor: int | None = None) -> None:
         """Only explicit descriptors and special files may bypass staging."""
@@ -851,7 +855,9 @@ async def _async_closing(items: AsyncIterator[_T]) -> AsyncIterator[AsyncIterato
 
 
 class _Pool:
-    """At most ``limit`` daemon threads, each of which ends when no work is left."""
+    """At most ``limit`` daemon threads, each of which ends when no work is left.
+
+    Work runs in a copy of the context it was submitted in, as a task does."""
 
     def __init__(self, limit: int):
         self._limit = limit
@@ -865,7 +871,7 @@ class _Pool:
             if self._threads < self._limit:
                 threading.Thread(target=self._run, daemon=True).start()
                 self._threads += 1
-            self._work.append((future, fn))
+            self._work.append((future, partial(copy_context().run, fn)))
         return future
 
     def _run(self) -> None:
@@ -1496,6 +1502,8 @@ class Upload:
                 raise SourceFileChangedError(
                     f"Short read from {self._path} at {offset}"
                 )
+            if self._workers.stopped:
+                return
             out = self._client.upload_part(
                 bucket=self._bucket,
                 key=self._key,
@@ -1982,6 +1990,8 @@ class Copy:
         start = (number - 1) * self._part_size
         end = min(start + self._part_size, self.total_bytes) - 1
         with self._budget.slot():
+            if self._workers.stopped:
+                return
             out = self._client.upload_part_copy(
                 bucket=self._bucket,
                 copy_source=self._copy_source,
@@ -2383,7 +2393,10 @@ class TransferManager:
             expected_bucket_owner=expected_bucket_owner,
             checkpoint=checkpoint,
             budget=self._budget,
-            concurrency=overrides.get("max_concurrency", self.max_concurrency),
+            concurrency=min(
+                self.max_concurrency,
+                overrides.get("max_concurrency", self.max_concurrency),
+            ),
         )
 
     def upload(
@@ -2691,7 +2704,12 @@ class TransferManager:
             checkpoint=checkpoint,
         )
         return DownloadEvents(
-            start, overrides.get("max_concurrency", self.max_concurrency), self._budget
+            start,
+            min(
+                self.max_concurrency,
+                overrides.get("max_concurrency", self.max_concurrency),
+            ),
+            self._budget,
         )
 
     def _download_events(
@@ -2792,6 +2810,8 @@ class TransferManager:
             """The chunks of one part, each with its offset in the object."""
             e_tag = state.get("e_tag", if_match)
             with slot():
+                if workers is not None and workers.stopped:
+                    return
                 if download_type == "part":
                     response = self.client.get_object(
                         bucket=bucket,
@@ -3288,7 +3308,10 @@ class TransferManager:
             expected_bucket_owner=expected_bucket_owner,
             expected_source_bucket_owner=expected_source_bucket_owner,
             budget=self._budget,
-            concurrency=overrides.get("max_concurrency", self.max_concurrency),
+            concurrency=min(
+                self.max_concurrency,
+                overrides.get("max_concurrency", self.max_concurrency),
+            ),
         )
 
     def copy(
@@ -3529,9 +3552,9 @@ class TransferManager:
         Carries on past one that fails, as Java does, and returns those, in the order they failed.
         """
         failed: list[FileUploadFailed] = []
-        # As in Java: only a delimiter that a file name can hold gives two files one key.
+        # Only a transform, or a delimiter that a file name can hold, gives two files one key.
         sources: dict[tuple[str, str], Path] | None = (
-            None if delimiter in ("/", os.sep) else {}
+            None if transform is None and delimiter in ("/", os.sep) else {}
         )
 
         def run(upload: Upload) -> Iterator[FileUploadFailed]:
@@ -5316,7 +5339,10 @@ class AsyncTransferManager:
             expected_bucket_owner=expected_bucket_owner,
             checkpoint=checkpoint,
             budget=self._budget,
-            concurrency=overrides.get("max_concurrency", self.max_concurrency),
+            concurrency=min(
+                self.max_concurrency,
+                overrides.get("max_concurrency", self.max_concurrency),
+            ),
         )
 
     async def upload(
@@ -5624,7 +5650,12 @@ class AsyncTransferManager:
             checkpoint=checkpoint,
         )
         return AsyncDownloadEvents(
-            start, overrides.get("max_concurrency", self.max_concurrency), self._budget
+            start,
+            min(
+                self.max_concurrency,
+                overrides.get("max_concurrency", self.max_concurrency),
+            ),
+            self._budget,
         )
 
     async def _download_events(
@@ -6223,7 +6254,10 @@ class AsyncTransferManager:
             expected_bucket_owner=expected_bucket_owner,
             expected_source_bucket_owner=expected_source_bucket_owner,
             budget=self._budget,
-            concurrency=overrides.get("max_concurrency", self.max_concurrency),
+            concurrency=min(
+                self.max_concurrency,
+                overrides.get("max_concurrency", self.max_concurrency),
+            ),
         )
 
     async def copy(
@@ -6466,9 +6500,9 @@ class AsyncTransferManager:
         Carries on past one that fails, as Java does, and returns those, in the order they failed.
         """
         failed: list[FileUploadFailed] = []
-        # As in Java: only a delimiter that a file name can hold gives two files one key.
+        # Only a transform, or a delimiter that a file name can hold, gives two files one key.
         sources: dict[tuple[str, str], Path] | None = (
-            None if delimiter in ("/", os.sep) else {}
+            None if transform is None and delimiter in ("/", os.sep) else {}
         )
 
         async def run(upload: AsyncUpload) -> AsyncIterator[FileUploadFailed]:

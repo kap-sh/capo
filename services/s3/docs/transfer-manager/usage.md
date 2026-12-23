@@ -434,8 +434,8 @@ with the arguments it was uploaded with and the error, and an empty list means e
 made it.
 
 With a `delimiter` other than `/`, two files can end up with the same key: with
-`delimiter="-"`, both `a/b` and `a-b` go up as `a-b`. Only the first is uploaded, and the
-others come back as failed.
+`delimiter="-"`, both `a/b` and `a-b` go up as `a-b`. A `transform` can do that too. Only the
+first is uploaded, and the others come back as failed.
 
 `download_directory` does the reverse: every object under `prefix` is written below the
 destination, at its key after the prefix. A key ending in `/` is the marker of a folder and
