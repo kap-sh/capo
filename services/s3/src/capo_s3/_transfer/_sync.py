@@ -146,41 +146,48 @@ def _closing(items: Iterator[_T]) -> Iterator[Iterator[_T]]:
             close()
 
 
+_IDLE_SECONDS = 10  # how long a thread waits for more work
+
+
 class _Pool:
-    """At most ``limit`` daemon threads, each of which ends when no work is left.
+    """At most ``limit`` daemon threads, each of which ends once it had no work for a while.
 
     Work runs in a copy of the context it was submitted in, as a task does."""
 
     def __init__(self, limit: int):
         self._limit = limit
-        self._lock = threading.Lock()
+        self._ready = threading.Condition()
         self._work: deque[tuple[Future[None], Callable[[], None]]] = deque()
-        self._threads = 0
+        self._threads = self._idle = 0
 
     def submit(self, fn: Callable[[], None]) -> Future[None]:
         future: Future[None] = Future()
-        with self._lock:
-            if self._threads < self._limit:
+        with self._ready:
+            if self._idle <= len(self._work) and self._threads < self._limit:
                 threading.Thread(target=self._run, daemon=True).start()
                 self._threads += 1
             self._work.append((future, partial(copy_context().run, fn)))
+            self._ready.notify()
         return future
 
     def _run(self) -> None:
         while True:
-            with self._lock:
+            with self._ready:
+                self._idle += 1
+                self._ready.wait_for(lambda: self._work, _IDLE_SECONDS)
+                self._idle -= 1
                 if not self._work:
                     self._threads -= 1
                     return
                 future, fn = self._work.popleft()
-            if not future.set_running_or_notify_cancel():
-                continue
-            try:
-                fn()
-            except BaseException as exc:
-                future.set_exception(exc)
-            else:
-                future.set_result(None)
+            if future.set_running_or_notify_cancel():
+                try:
+                    fn()
+                except BaseException as exc:
+                    future.set_exception(exc)
+                else:
+                    future.set_result(None)
+            del future, fn  # an idle thread must not keep the client and a body alive
 
 
 class _Budget:
