@@ -34,19 +34,19 @@ class CIMDPolicyType(TypedDict, closed=True):
     cache_duration: NotRequired[
         "capo_cognito_identity_provider.types.cache_duration_type.CacheDurationType"
     ]
-    """<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy.</p>"""
+    """<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's <code>Cache-Control</code> header doesn't set a <code>max-age</code> between one day and one year. When the header sets a <code>max-age</code> in that range, Amazon Cognito uses the header value instead.</p>"""
     url_patterns: NotRequired[
         "capo_cognito_identity_provider.types.url_pattern_list_type.URLPatternListType"
     ]
-    """<p>The HTTPS URL patterns that a client ID metadata document URL must match.</p>"""
+    """<p>The HTTPS URL patterns that a client ID metadata document URL must match. Each pattern contains at most one <code>*</code> wildcard.</p>"""
     creation_date: NotRequired[
         "capo_cognito_identity_provider.types.date_type.DateType"
     ]
-    """<p>The date and time when the CIMD policy was created.</p>"""
+    """<p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"""
     last_modified_date: NotRequired[
         "capo_cognito_identity_provider.types.date_type.DateType"
     ]
-    """<p>The date and time when the CIMD policy was last modified.</p>"""
+    """<p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

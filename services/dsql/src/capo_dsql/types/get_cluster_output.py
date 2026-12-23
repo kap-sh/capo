@@ -14,12 +14,15 @@ if TYPE_CHECKING:
     import capo_dsql.types.cluster_status_reason
     import capo_dsql.types.creation_progress_percent
     import capo_dsql.types.deletion_protection_enabled
+    import capo_dsql.types.early_access_feature_list
     import capo_dsql.types.encryption_details
     import capo_dsql.types.endpoint
+    import capo_dsql.types.ephemeral_details
     import capo_dsql.types.metric_group_response_list
     import capo_dsql.types.multi_region_properties
     import capo_dsql.types.recovery_details
     import capo_dsql.types.tag_map
+    import capo_dsql.types.version_entry_response_list
 
 
 class GetClusterOutput(TypedDict, closed=True):
@@ -42,7 +45,7 @@ class GetClusterOutput(TypedDict, closed=True):
     multi_region_properties: NotRequired[
         "capo_dsql.types.multi_region_properties.MultiRegionProperties"
     ]
-    """<p>The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the witness Region.</p>"""
+    """<p>The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.</p>"""
     tags: NotRequired["capo_dsql.types.tag_map.TagMap"]
     encryption_details: NotRequired[
         "capo_dsql.types.encryption_details.EncryptionDetails"
@@ -66,6 +69,16 @@ class GetClusterOutput(TypedDict, closed=True):
         "capo_dsql.types.metric_group_response_list.MetricGroupResponseList"
     ]
     """<p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>"""
+    versions: NotRequired[
+        "capo_dsql.types.version_entry_response_list.VersionEntryResponseList"
+    ]
+    """<p>The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.</p>"""
+    ephemeral: NotRequired["capo_dsql.types.ephemeral_details.EphemeralDetails"]
+    """<p>When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.</p>"""
+    early_access: NotRequired[
+        "capo_dsql.types.early_access_feature_list.EarlyAccessFeatureList"
+    ]
+    """<p>The early-access features that are in effect on the cluster.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -133,6 +146,24 @@ def serialize_json(value: GetClusterOutput) -> dict:
 
         out["metricGroups"] = capo_dsql.types.metric_group_response_list.serialize_json(
             value["metric_groups"]
+        )
+    if "versions" in value:
+        import capo_dsql.types.version_entry_response_list
+
+        out["versions"] = capo_dsql.types.version_entry_response_list.serialize_json(
+            value["versions"]
+        )
+    if "ephemeral" in value:
+        import capo_dsql.types.ephemeral_details
+
+        out["ephemeral"] = capo_dsql.types.ephemeral_details.serialize_json(
+            value["ephemeral"]
+        )
+    if "early_access" in value:
+        import capo_dsql.types.early_access_feature_list
+
+        out["earlyAccess"] = capo_dsql.types.early_access_feature_list.serialize_json(
+            value["early_access"]
         )
     return out
 
@@ -223,6 +254,26 @@ def deserialize_json(data: dict) -> GetClusterOutput:
         out["metric_groups"] = (
             capo_dsql.types.metric_group_response_list.deserialize_json(
                 data["metricGroups"]
+            )
+        )
+    if data.get("versions") is not None:
+        import capo_dsql.types.version_entry_response_list
+
+        out["versions"] = capo_dsql.types.version_entry_response_list.deserialize_json(
+            data["versions"]
+        )
+    if data.get("ephemeral") is not None:
+        import capo_dsql.types.ephemeral_details
+
+        out["ephemeral"] = capo_dsql.types.ephemeral_details.deserialize_json(
+            data["ephemeral"]
+        )
+    if data.get("earlyAccess") is not None:
+        import capo_dsql.types.early_access_feature_list
+
+        out["early_access"] = (
+            capo_dsql.types.early_access_feature_list.deserialize_json(
+                data["earlyAccess"]
             )
         )
     return out

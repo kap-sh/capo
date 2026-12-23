@@ -63,7 +63,36 @@ if TYPE_CHECKING:
     import capo_connect.types.allowed_flow_modules
     import capo_connect.types.allowed_monitor_capabilities
     import capo_connect.types.analytics_configuration
+    import capo_connect.types.analytics_dashboard_definition
+    import capo_connect.types.analytics_dashboard_description
+    import capo_connect.types.analytics_dashboard_id
+    import capo_connect.types.analytics_dashboard_name
+    import capo_connect.types.analytics_dashboard_owner_id
+    import capo_connect.types.analytics_dashboard_search_criteria
+    import capo_connect.types.analytics_dashboard_search_filter
+    import capo_connect.types.analytics_dashboard_status
+    import capo_connect.types.analytics_dashboard_summary
+    import capo_connect.types.analytics_dashboard_template_type
+    import capo_connect.types.analytics_dashboard_template_version
+    import capo_connect.types.analytics_dashboard_type
+    import capo_connect.types.analytics_dashboard_widget_list
+    import capo_connect.types.analytics_data_segment_list
+    import capo_connect.types.analytics_filter_option_list
+    import capo_connect.types.analytics_filter_search_criteria
     import capo_connect.types.analytics_modes
+    import capo_connect.types.analytics_widget_definition
+    import capo_connect.types.analytics_widget_description
+    import capo_connect.types.analytics_widget_id
+    import capo_connect.types.analytics_widget_metric_configuration
+    import capo_connect.types.analytics_widget_name
+    import capo_connect.types.analytics_widget_presentation
+    import capo_connect.types.analytics_widget_search_criteria
+    import capo_connect.types.analytics_widget_search_filter
+    import capo_connect.types.analytics_widget_status
+    import capo_connect.types.analytics_widget_summary
+    import capo_connect.types.analytics_widget_template_type
+    import capo_connect.types.analytics_widget_template_version
+    import capo_connect.types.analytics_widget_type
     import capo_connect.types.answer_machine_detection_config
     import capo_connect.types.application
     import capo_connect.types.applications
@@ -196,6 +225,10 @@ if TYPE_CHECKING:
     import capo_connect.types.content_disposition
     import capo_connect.types.create_agent_status_request
     import capo_connect.types.create_agent_status_response
+    import capo_connect.types.create_analytics_dashboard_request
+    import capo_connect.types.create_analytics_dashboard_response
+    import capo_connect.types.create_analytics_widget_request
+    import capo_connect.types.create_analytics_widget_response
     import capo_connect.types.create_attached_file_request
     import capo_connect.types.create_attached_file_response
     import capo_connect.types.create_auth_code_request
@@ -306,6 +339,10 @@ if TYPE_CHECKING:
     import capo_connect.types.default_vocabulary
     import capo_connect.types.delete_all_entity_sessions_request
     import capo_connect.types.delete_all_entity_sessions_response
+    import capo_connect.types.delete_analytics_dashboard_request
+    import capo_connect.types.delete_analytics_dashboard_response
+    import capo_connect.types.delete_analytics_widget_request
+    import capo_connect.types.delete_analytics_widget_response
     import capo_connect.types.delete_attached_file_request
     import capo_connect.types.delete_attached_file_response
     import capo_connect.types.delete_contact_data_request
@@ -374,6 +411,10 @@ if TYPE_CHECKING:
     import capo_connect.types.delete_workspace_response
     import capo_connect.types.describe_agent_status_request
     import capo_connect.types.describe_agent_status_response
+    import capo_connect.types.describe_analytics_dashboard_request
+    import capo_connect.types.describe_analytics_dashboard_response
+    import capo_connect.types.describe_analytics_widget_request
+    import capo_connect.types.describe_analytics_widget_response
     import capo_connect.types.describe_attached_files_configuration_request
     import capo_connect.types.describe_attached_files_configuration_response
     import capo_connect.types.describe_authentication_profile_request
@@ -628,10 +669,14 @@ if TYPE_CHECKING:
     import capo_connect.types.lex_version
     import capo_connect.types.list_agent_status_request
     import capo_connect.types.list_agent_status_response
+    import capo_connect.types.list_analytics_dashboards_request
+    import capo_connect.types.list_analytics_dashboards_response
     import capo_connect.types.list_analytics_data_associations_request
     import capo_connect.types.list_analytics_data_associations_response
     import capo_connect.types.list_analytics_data_lake_data_sets_request
     import capo_connect.types.list_analytics_data_lake_data_sets_response
+    import capo_connect.types.list_analytics_widgets_request
+    import capo_connect.types.list_analytics_widgets_response
     import capo_connect.types.list_approved_origins_request
     import capo_connect.types.list_approved_origins_response
     import capo_connect.types.list_associated_contacts_request
@@ -942,6 +987,10 @@ if TYPE_CHECKING:
     import capo_connect.types.s3_uri
     import capo_connect.types.search_agent_statuses_request
     import capo_connect.types.search_agent_statuses_response
+    import capo_connect.types.search_analytics_dashboards_request
+    import capo_connect.types.search_analytics_dashboards_response
+    import capo_connect.types.search_analytics_widgets_request
+    import capo_connect.types.search_analytics_widgets_response
     import capo_connect.types.search_available_phone_numbers_request
     import capo_connect.types.search_available_phone_numbers_response
     import capo_connect.types.search_contact_evaluations_request
@@ -1125,6 +1174,14 @@ if TYPE_CHECKING:
     import capo_connect.types.untag_resource_request
     import capo_connect.types.update_agent_status_description
     import capo_connect.types.update_agent_status_request
+    import capo_connect.types.update_analytics_dashboard_content_request
+    import capo_connect.types.update_analytics_dashboard_content_response
+    import capo_connect.types.update_analytics_dashboard_metadata_request
+    import capo_connect.types.update_analytics_dashboard_metadata_response
+    import capo_connect.types.update_analytics_widget_content_request
+    import capo_connect.types.update_analytics_widget_content_response
+    import capo_connect.types.update_analytics_widget_metadata_request
+    import capo_connect.types.update_analytics_widget_metadata_response
     import capo_connect.types.update_attached_files_configuration_request
     import capo_connect.types.update_attached_files_configuration_response
     import capo_connect.types.update_authentication_profile_request
@@ -1544,7 +1601,7 @@ class ConnectClient:
         config_overrides: Optional[ConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
-        """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Associates an approved origin to an Connect Customer instance.</p>
+        """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Associates an approved origin to a Connect Customer instance.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -1775,7 +1832,7 @@ class ConnectClient:
         config_overrides: Optional[ConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.associate_email_address_alias_response.AssociateEmailAddressAliasResponse":
-        """<p>Associates an email address alias with an existing email address in an Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Unified customer support</b>: Create multiple entry points (for example, support@example.com, help@example.com, customercare@example.com) that all forward to a single agent queue for streamlined management.</p> </li> <li> <p> <b>Department consolidation</b>: Forward emails from legacy department addresses (for example, sales@example.com, info@example.com) to a centralized customer service email during organizational restructuring.</p> </li> <li> <p> <b>Brand management</b>: Enable you to use familiar brand-specific email addresses that forward to the appropriate Connect Customer instance email address.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Each email address can have a maximum of one alias. You cannot create multiple aliases for the same email address. </p> </li> <li> <p>If the alias email address already receives direct emails, it continues to receive direct emails plus forwarded emails.</p> </li> <li> <p>You cannot chain email aliases together (that is, create an alias of an alias).</p> </li> </ul> <p> <code>AssociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>A confirmation of the alias relationship details (you must call <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a> to verify).</p> </li> <li> <p>The timestamp of when the association occurred.</p> </li> <li> <p>The status of the forwarding configuration.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>: Removes the alias association between two email addresses in an Connect Customer instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>
+        """<p>Associates an email address alias with an existing email address in a Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Unified customer support</b>: Create multiple entry points (for example, support@example.com, help@example.com, customercare@example.com) that all forward to a single agent queue for streamlined management.</p> </li> <li> <p> <b>Department consolidation</b>: Forward emails from legacy department addresses (for example, sales@example.com, info@example.com) to a centralized customer service email during organizational restructuring.</p> </li> <li> <p> <b>Brand management</b>: Enable you to use familiar brand-specific email addresses that forward to the appropriate Connect Customer instance email address.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Each email address can have a maximum of one alias. You cannot create multiple aliases for the same email address. </p> </li> <li> <p>If the alias email address already receives direct emails, it continues to receive direct emails plus forwarded emails.</p> </li> <li> <p>You cannot chain email aliases together (that is, create an alias of an alias).</p> </li> </ul> <p> <code>AssociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>A confirmation of the alias relationship details (you must call <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a> to verify).</p> </li> <li> <p>The timestamp of when the association occurred.</p> </li> <li> <p>The status of the forwarding configuration.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>: Removes the alias association between two email addresses in a Connect Customer instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>
 
         Args:
             email_address_id (str): <p>The identifier of the email address.</p>
@@ -3348,6 +3405,211 @@ class ConnectClient:
         response.response.close()
         return response.output
 
+    def create_analytics_dashboard(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        name: "capo_connect.types.analytics_dashboard_name.AnalyticsDashboardName",
+        status: "capo_connect.types.analytics_dashboard_status.AnalyticsDashboardStatus",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        description: Optional[
+            "capo_connect.types.analytics_dashboard_description.AnalyticsDashboardDescription"
+        ] = None,
+        owner_id: Optional[
+            "capo_connect.types.analytics_dashboard_owner_id.AnalyticsDashboardOwnerId"
+        ] = None,
+        data_segments: Optional[
+            "capo_connect.types.analytics_data_segment_list.AnalyticsDataSegmentList"
+        ] = None,
+        filters: Optional[
+            "capo_connect.types.analytics_filter_search_criteria.AnalyticsFilterSearchCriteria"
+        ] = None,
+        filter_options: Optional[
+            "capo_connect.types.analytics_filter_option_list.AnalyticsFilterOptionList"
+        ] = None,
+        template_type: Optional[
+            "capo_connect.types.analytics_dashboard_template_type.AnalyticsDashboardTemplateType"
+        ] = None,
+        template_version: Optional[
+            "capo_connect.types.analytics_dashboard_template_version.AnalyticsDashboardTemplateVersion"
+        ] = None,
+        tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
+        widgets: Optional[
+            "capo_connect.types.analytics_dashboard_widget_list.AnalyticsDashboardWidgetList"
+        ] = None,
+        client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
+    ) -> "capo_connect.types.create_analytics_dashboard_response.CreateAnalyticsDashboardResponse":
+        """<p>Creates an analytics dashboard for the specified Connect Customer instance. A dashboard contains data segments, optional filters and filter options, and a list of widgets. Each widget is either a link to a saved analytics widget or an inline widget that is defined in the dashboard itself.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            name (str): <p>The name of the dashboard.</p>
+            description (str, optional): <p>The description of the dashboard.</p>
+            status (capo_connect.types.analytics_dashboard_status.AnalyticsDashboardStatus): <p>The status of the dashboard. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>. Set to <code>PUBLISHED</code> to make the dashboard available to users, or <code>SAVED</code> to keep it in draft state.</p>
+            owner_id (str, optional): <p>The identifier of the owner of the dashboard. This would correspond to a Connect Customer user id.</p>
+            data_segments (list[capo_connect.types.analytics_data_segment.AnalyticsDataSegment], optional): <p>The data segments of the dashboard, which narrows the set of data to retrieve to a specified time range or filters. A dashboard has one or two data segments, and one of them must have the <code>Id</code> <code>Initial</code> with a time range set.</p>
+            filters (capo_connect.types.analytics_filter_search_criteria.AnalyticsFilterSearchCriteria, optional): <p>The filters applied to all widgets on the dashboard.</p>
+            filter_options (list[capo_connect.types.analytics_filter_option.AnalyticsFilterOption], optional): <p>The filters that users viewing the dashboard can change.</p>
+            template_type (str, optional): <p>The template type that the dashboard is created from.</p>
+            template_version (int, optional): <p>The template version that the dashboard is created from.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>
+            widgets (list[capo_connect.types.analytics_dashboard_widget.AnalyticsDashboardWidget], optional): <p>The widgets on the dashboard. A dashboard can have 1 to 11 widgets.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the specified parameters are not valid.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.limit_exceeded_exception.LimitExceededException: <p>The allowed limit for the resource has been exceeded.</p>
+            capo_connect.errors.resource_conflict_exception.ResourceConflictException: <p>A resource already has that name.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.create_analytics_dashboard_request.CreateAnalyticsDashboardRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.create_analytics_dashboard_response.CreateAnalyticsDashboardResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.create_analytics_dashboard
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.create_analytics_dashboard.create_analytics_dashboard(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateAnalyticsDashboard")
+        )
+        input_: capo_connect.types.create_analytics_dashboard_request.CreateAnalyticsDashboardRequest = {
+            "instance_id": instance_id,
+            "name": name,
+            "status": status,
+        }
+        if description is not None:
+            input_["description"] = description
+        if owner_id is not None:
+            input_["owner_id"] = owner_id
+        if data_segments is not None:
+            input_["data_segments"] = data_segments
+        if filters is not None:
+            input_["filters"] = filters
+        if filter_options is not None:
+            input_["filter_options"] = filter_options
+        if template_type is not None:
+            input_["template_type"] = template_type
+        if template_version is not None:
+            input_["template_version"] = template_version
+        if tags is not None:
+            input_["tags"] = tags
+        if widgets is not None:
+            input_["widgets"] = widgets
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_analytics_widget(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        name: "capo_connect.types.analytics_widget_name.AnalyticsWidgetName",
+        status: "capo_connect.types.analytics_widget_status.AnalyticsWidgetStatus",
+        presentation: "capo_connect.types.analytics_widget_presentation.AnalyticsWidgetPresentation",
+        metric_configuration: "capo_connect.types.analytics_widget_metric_configuration.AnalyticsWidgetMetricConfiguration",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        description: Optional[
+            "capo_connect.types.analytics_widget_description.AnalyticsWidgetDescription"
+        ] = None,
+        tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
+        template_type: Optional[
+            "capo_connect.types.analytics_widget_template_type.AnalyticsWidgetTemplateType"
+        ] = None,
+        template_version: Optional[
+            "capo_connect.types.analytics_widget_template_version.AnalyticsWidgetTemplateVersion"
+        ] = None,
+        client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
+    ) -> "capo_connect.types.create_analytics_widget_response.CreateAnalyticsWidgetResponse":
+        """<p>Creates an analytics widget for the specified Connect Customer instance. A widget defines the metrics, groupings, data segments, filters, and presentation of a visualization. You can link a saved widget from one or more dashboards.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            name (str): <p>The name of the widget.</p>
+            description (str, optional): <p>The description of the widget.</p>
+            status (capo_connect.types.analytics_widget_status.AnalyticsWidgetStatus): <p>The status of the widget. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>. Set to <code>PUBLISHED</code> to make the widget available for use in dashboards, or <code>SAVED</code> to keep it in draft state.</p>
+            presentation (str): <p>The presentation of the widget, as a JSON string.</p>
+            metric_configuration (capo_connect.types.analytics_widget_metric_configuration.AnalyticsWidgetMetricConfiguration): <p>The metric configuration of the widget, including its metrics, groupings, data segments, sort order, and filters.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>
+            template_type (str, optional): <p>The template type that the widget is created from. This is mostly relevant for Amazon Web Services managed widget templates.</p>
+            template_version (int, optional): <p>The template version that the widget is created from. This is mostly relevant for Amazon Web Services managed widget templates.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.limit_exceeded_exception.LimitExceededException: <p>The allowed limit for the resource has been exceeded.</p>
+            capo_connect.errors.resource_conflict_exception.ResourceConflictException: <p>A resource already has that name.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.create_analytics_widget_request.CreateAnalyticsWidgetRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.create_analytics_widget_response.CreateAnalyticsWidgetResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.create_analytics_widget
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.create_analytics_widget.create_analytics_widget(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateAnalyticsWidget")
+        )
+        input_: capo_connect.types.create_analytics_widget_request.CreateAnalyticsWidgetRequest = {
+            "instance_id": instance_id,
+            "name": name,
+            "status": status,
+            "presentation": presentation,
+            "metric_configuration": metric_configuration,
+        }
+        if description is not None:
+            input_["description"] = description
+        if tags is not None:
+            input_["tags"] = tags
+        if template_type is not None:
+            input_["template_type"] = template_type
+        if template_version is not None:
+            input_["template_version"] = template_version
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_attached_file(
         self,
         instance_id: "capo_connect.types.instance_id.InstanceId",
@@ -4568,7 +4830,7 @@ class ConnectClient:
         ] = None,
         override_type: Optional["capo_connect.types.override_type.OverrideType"] = None,
     ) -> "capo_connect.types.create_hours_of_operation_override_response.CreateHoursOfOperationOverrideResponse":
-        """<p>Creates an hours of operation override in an Connect Customer hours of operation resource.</p>
+        """<p>Creates an hours of operation override in a Connect Customer hours of operation resource.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance.</p>
@@ -4646,7 +4908,7 @@ class ConnectClient:
         directory_id: Optional["capo_connect.types.directory_id.DirectoryId"] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
     ) -> "capo_connect.types.create_instance_response.CreateInstanceResponse":
-        """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Initiates an Connect Customer instance with all the supported channels enabled. It does not attach any storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It also does not allow for any configurations on features, such as Contact Lens for Connect Customer. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html">Create an Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p> <p>Connect Customer enforces a limit on the total number of instances that you can create or delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.</p>
+        """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Initiates a Connect Customer instance with all the supported channels enabled. It does not attach any storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It also does not allow for any configurations on features, such as Contact Lens for Connect Customer. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html">Create a Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p> <p>Connect Customer enforces a limit on the total number of instances that you can create or delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.</p>
 
         Args:
             client_token (str, optional): <p>The idempotency token.</p>
@@ -4728,7 +4990,7 @@ class ConnectClient:
         source_type: Optional["capo_connect.types.source_type.SourceType"] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
     ) -> "capo_connect.types.create_integration_association_response.CreateIntegrationAssociationResponse":
-        """<p>Creates an Amazon Web Services resource association with an Connect Customer instance.</p>
+        """<p>Creates an Amazon Web Services resource association with a Connect Customer instance.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -5963,7 +6225,7 @@ class ConnectClient:
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
     ) -> "capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse":
-        """<p>Creates a traffic distribution group given an Connect Customer instance that has been replicated.</p> <note> <p>The <code>SignInConfig</code> distribution is available only on a default <code>TrafficDistributionGroup</code> (see the <code>IsDefault</code> parameter in the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html">TrafficDistributionGroup</a> data type). If you call <code>UpdateTrafficDistribution</code> with a modified <code>SignInConfig</code> and a non-default <code>TrafficDistributionGroup</code>, an <code>InvalidRequestException</code> is returned.</p> </note> <p>For more information about creating traffic distribution groups, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-traffic-distribution-groups.html">Set up traffic distribution groups</a> in the <i>Connect Customer Administrator Guide</i>. </p>
+        """<p>Creates a traffic distribution group given a Connect Customer instance that has been replicated.</p> <note> <p>The <code>SignInConfig</code> distribution is available only on a default <code>TrafficDistributionGroup</code> (see the <code>IsDefault</code> parameter in the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html">TrafficDistributionGroup</a> data type). If you call <code>UpdateTrafficDistribution</code> with a modified <code>SignInConfig</code> and a non-default <code>TrafficDistributionGroup</code>, an <code>InvalidRequestException</code> is returned.</p> </note> <p>For more information about creating traffic distribution groups, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-traffic-distribution-groups.html">Set up traffic distribution groups</a> in the <i>Connect Customer Administrator Guide</i>. </p>
 
         Args:
             name (str): <p>The name for the traffic distribution group. </p>
@@ -6762,6 +7024,113 @@ class ConnectClient:
             "instance_id": instance_id,
             "entity_id": entity_id,
             "entity_type": entity_type,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_analytics_dashboard(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+    ) -> "capo_connect.types.delete_analytics_dashboard_response.DeleteAnalyticsDashboardResponse":
+        """<p>Deletes an analytics dashboard from the specified Connect Customer instance.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            dashboard_id (str): <p>The identifier of the dashboard to delete.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the specified parameters are not valid.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_conflict_exception.ResourceConflictException: <p>A resource already has that name.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.delete_analytics_dashboard_request.DeleteAnalyticsDashboardRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.delete_analytics_dashboard_response.DeleteAnalyticsDashboardResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.delete_analytics_dashboard
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.delete_analytics_dashboard.delete_analytics_dashboard(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAnalyticsDashboard")
+        )
+        input_: capo_connect.types.delete_analytics_dashboard_request.DeleteAnalyticsDashboardRequest = {
+            "instance_id": instance_id,
+            "dashboard_id": dashboard_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_analytics_widget(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+    ) -> "capo_connect.types.delete_analytics_widget_response.DeleteAnalyticsWidgetResponse":
+        """<p>Deletes an analytics widget from the specified Connect Customer instance. This operation fails with <code>ResourceInUseException</code> if the widget is linked from a dashboard.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            widget_id (str): <p>The identifier of the widget to delete.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_in_use_exception.ResourceInUseException: <p>That resource is already in use (for example, you're trying to add a record with the same name as an existing record). If you are trying to delete a resource (for example, DeleteHoursOfOperation or DeletePredefinedAttribute), remove its reference from related resources and then try again.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.delete_analytics_widget_request.DeleteAnalyticsWidgetRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.delete_analytics_widget_response.DeleteAnalyticsWidgetResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.delete_analytics_widget
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.delete_analytics_widget.delete_analytics_widget(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAnalyticsWidget")
+        )
+        input_: capo_connect.types.delete_analytics_widget_request.DeleteAnalyticsWidgetRequest = {
+            "instance_id": instance_id,
+            "widget_id": widget_id,
         }
 
         response = execute_pipeline(
@@ -7594,7 +7963,7 @@ class ConnectClient:
         *,
         config_overrides: Optional[ConnectClientConfig] = None,
     ) -> None:
-        """<p>Deletes an hours of operation override in an Connect Customer hours of operation resource.</p>
+        """<p>Deletes an hours of operation override in a Connect Customer hours of operation resource.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance.</p>
@@ -7696,7 +8065,7 @@ class ConnectClient:
         *,
         config_overrides: Optional[ConnectClientConfig] = None,
     ) -> None:
-        """<p>Deletes an Amazon Web Services resource association from an Connect Customer instance. The association must not have any use cases associated with it.</p>
+        """<p>Deletes an Amazon Web Services resource association from a Connect Customer instance. The association must not have any use cases associated with it.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -8990,6 +9359,110 @@ class ConnectClient:
         input_: capo_connect.types.describe_agent_status_request.DescribeAgentStatusRequest = {
             "instance_id": instance_id,
             "agent_status_id": agent_status_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def describe_analytics_dashboard(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+    ) -> "capo_connect.types.describe_analytics_dashboard_response.DescribeAnalyticsDashboardResponse":
+        """<p>Retrieves the full definition of an analytics dashboard in the specified Connect Customer instance.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            dashboard_id (str): <p>The identifier of the dashboard.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.describe_analytics_dashboard_request.DescribeAnalyticsDashboardRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.describe_analytics_dashboard_response.DescribeAnalyticsDashboardResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.describe_analytics_dashboard
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.describe_analytics_dashboard.describe_analytics_dashboard(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeAnalyticsDashboard")
+        )
+        input_: capo_connect.types.describe_analytics_dashboard_request.DescribeAnalyticsDashboardRequest = {
+            "instance_id": instance_id,
+            "dashboard_id": dashboard_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def describe_analytics_widget(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+    ) -> "capo_connect.types.describe_analytics_widget_response.DescribeAnalyticsWidgetResponse":
+        """<p>Retrieves the full definition of an analytics widget in the specified Connect Customer instance.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            widget_id (str): <p>The identifier of the widget.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.describe_analytics_widget_request.DescribeAnalyticsWidgetRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.describe_analytics_widget_response.DescribeAnalyticsWidgetResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.describe_analytics_widget
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.describe_analytics_widget.describe_analytics_widget(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeAnalyticsWidget")
+        )
+        input_: capo_connect.types.describe_analytics_widget_request.DescribeAnalyticsWidgetRequest = {
+            "instance_id": instance_id,
+            "widget_id": widget_id,
         }
 
         response = execute_pipeline(
@@ -10794,7 +11267,7 @@ class ConnectClient:
         *,
         config_overrides: Optional[ConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_view_response.DescribeViewResponse":
-        """<p>Retrieves the view for the specified Connect Customer instance and view identifier.</p> <p>The view identifier can be supplied as a ViewId or ARN.</p> <p> <code>$SAVED</code> needs to be supplied if a view is unpublished.</p> <p>The view identifier can contain an optional qualifier, for example, <code><view-id>:$SAVED</code>, which is either an actual version number or an Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>
+        """<p>Retrieves the view for the specified Connect Customer instance and view identifier.</p> <p>The view identifier can be supplied as a ViewId or ARN.</p> <p> <code>$SAVED</code> needs to be supplied if a view is unpublished.</p> <p>The view identifier can contain an optional qualifier, for example, <code><view-id>:$SAVED</code>, which is either an actual version number or a Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>
@@ -11131,7 +11604,7 @@ class ConnectClient:
         config_overrides: Optional[ConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.disassociate_email_address_alias_response.DisassociateEmailAddressAliasResponse":
-        """<p>Removes the alias association between two email addresses in an Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Department separation</b>: Remove alias relationships when splitting a consolidated support queue back into separate department-specific queues.</p> </li> <li> <p> <b>Email address retirement</b>: Cleanly remove forwarding relationships before decommissioning old email addresses.</p> </li> <li> <p> <b>Organizational restructuring</b>: Reconfigure email routing when business processes change and aliases are no longer needed.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Concurrent operations: This API uses distributed locking, so concurrent operations on the same email addresses may be temporarily blocked.</p> </li> <li> <p>Emails sent to the former alias address are still delivered directly to that address if it exists.</p> </li> <li> <p>You do not need to delete the email addresses after disassociation. Both addresses remain active independently.</p> </li> <li> <p>After a successful disassociation, you can immediately create a new alias relationship with the same addresses.</p> </li> <li> <p>200 status means alias was successfully disassociated.</p> </li> </ul> <p> <code>DisassociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>Details in the response about the email that was disassociated. The response returns an empty body.</p> </li> <li> <p>The timestamp of when the disassociation occurred.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>: Associates an email address alias with an existing email address in an Connect Customer instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>
+        """<p>Removes the alias association between two email addresses in a Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Department separation</b>: Remove alias relationships when splitting a consolidated support queue back into separate department-specific queues.</p> </li> <li> <p> <b>Email address retirement</b>: Cleanly remove forwarding relationships before decommissioning old email addresses.</p> </li> <li> <p> <b>Organizational restructuring</b>: Reconfigure email routing when business processes change and aliases are no longer needed.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Concurrent operations: This API uses distributed locking, so concurrent operations on the same email addresses may be temporarily blocked.</p> </li> <li> <p>Emails sent to the former alias address are still delivered directly to that address if it exists.</p> </li> <li> <p>You do not need to delete the email addresses after disassociation. Both addresses remain active independently.</p> </li> <li> <p>After a successful disassociation, you can immediately create a new alias relationship with the same addresses.</p> </li> <li> <p>200 status means alias was successfully disassociated.</p> </li> </ul> <p> <code>DisassociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>Details in the response about the email that was disassociated. The response returns an empty body.</p> </li> <li> <p>The timestamp of when the disassociation occurred.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>: Associates an email address alias with an existing email address in a Connect Customer instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>
 
         Args:
             email_address_id (str): <p>The identifier of the email address.</p>
@@ -12889,7 +13362,7 @@ class ConnectClient:
         """<p>Gets metric data from the specified Connect Customer instance. </p> <p> <code>GetMetricDataV2</code> offers more features than <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_GetMetricData.html">GetMetricData</a>, the previous version of this API. It has new metrics, offers filtering at a metric level, and offers the ability to filter and group data by channels, queues, routing profiles, agents, and agent hierarchy levels. It can retrieve historical data for the last 3 months, at varying intervals. It does not support agent queues.</p> <p>For a description of the historical metrics that are supported by <code>GetMetricDataV2</code> and <code>GetMetricData</code>, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html">Metrics definitions</a> in the <i>Connect Customer Administrator Guide</i>.</p> <note> <p>When you make a successful API request, you can expect the following metric values in the response:</p> <ol> <li> <p> <b>Metric value is null</b>: The calculation cannot be performed due to divide by zero or insufficient data</p> </li> <li> <p> <b>Metric value is a number (including 0) of defined type</b>: The number provided is the calculation result</p> </li> <li> <p> <b>MetricResult list is empty</b>: The request cannot find any data in the system</p> </li> </ol> <p>The following guidelines can help you work with the API:</p> <ul> <li> <p>Each dimension in the metric response must contain a value</p> </li> <li> <p>Each item in MetricResult must include all requested metrics</p> </li> <li> <p>If the response is slow due to large result sets, try these approaches:</p> <ul> <li> <p>Narrow the time range of your request</p> </li> <li> <p>Add filters to reduce the amount of data returned</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>
             start_time (datetime.datetime): <p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.</p>
             end_time (datetime.datetime): <p>The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp.</p>
             interval (capo_connect.types.interval_details.IntervalDetails, optional): <p>The interval period and timezone to apply to returned metrics.</p> <ul> <li> <p> <code>IntervalPeriod</code>: An aggregated grouping applied to request metrics. Valid <code>IntervalPeriod</code> values are: <code>FIFTEEN_MIN</code> | <code>THIRTY_MIN</code> | <code>HOUR</code> | <code>DAY</code> | <code>WEEK</code> | <code>TOTAL</code>. </p> <p>For example, if <code>IntervalPeriod</code> is selected <code>THIRTY_MIN</code>, <code>StartTime</code> and <code>EndTime</code> differs by 1 day, then Connect Customer returns 48 results in the response. Each result is aggregated by the THIRTY_MIN period. By default Connect Customer aggregates results based on the <code>TOTAL</code> interval period. </p> <p>The following list describes restrictions on <code>StartTime</code> and <code>EndTime</code> based on which <code>IntervalPeriod</code> is requested. </p> <ul> <li> <p> <code>FIFTEEN_MIN</code>: The difference between <code>StartTime</code> and <code>EndTime</code> must be less than 3 days.</p> </li> <li> <p> <code>THIRTY_MIN</code>: The difference between <code>StartTime</code> and <code>EndTime</code> must be less than 3 days.</p> </li> <li> <p> <code>HOUR</code>: The difference between <code>StartTime</code> and <code>EndTime</code> must be less than 3 days.</p> </li> <li> <p> <code>DAY</code>: The difference between <code>StartTime</code> and <code>EndTime</code> must be less than 35 days.</p> </li> <li> <p> <code>WEEK</code>: The difference between <code>StartTime</code> and <code>EndTime</code> must be less than 35 days.</p> </li> <li> <p> <code>TOTAL</code>: The difference between <code>StartTime</code> and <code>EndTime</code> must be less than 35 days.</p> </li> </ul> </li> <li> <p> <code>TimeZone</code>: The timezone applied to requested metrics.</p> </li> </ul>
@@ -13212,7 +13685,7 @@ class ConnectClient:
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.import_phone_number_response.ImportPhoneNumberResponse":
-        """<p>Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into an Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.</p> <important> <p>Call the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a> API to verify the status of a previous <code>ImportPhoneNumber</code> operation. </p> </important> <p>If you plan to claim or import numbers and then release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired. </p> <p> By default you can claim or import and then release up to 200% of your maximum number of active phone numbers. If you claim or import and then release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming or importing any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed or imported numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services Support ticket. </p>
+        """<p>Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into a Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.</p> <important> <p>Call the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a> API to verify the status of a previous <code>ImportPhoneNumber</code> operation. </p> </important> <p>If you plan to claim or import numbers and then release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired. </p> <p> By default you can claim or import and then release up to 200% of your maximum number of active phone numbers. If you claim or import and then release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming or importing any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed or imported numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services Support ticket. </p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -13417,6 +13890,98 @@ class ConnectClient:
                 break
             _token = _next_token
 
+    def list_analytics_dashboards(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        type: Optional[
+            "capo_connect.types.analytics_dashboard_type.AnalyticsDashboardType"
+        ] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+    ) -> "capo_connect.types.list_analytics_dashboards_response.ListAnalyticsDashboardsResponse":
+        """<p>Retrieves a paginated list of analytics dashboard summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            type (capo_connect.types.analytics_dashboard_type.AnalyticsDashboardType, optional): <p>The type of dashboards to list. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the specified parameters are not valid.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.list_analytics_dashboards_request.ListAnalyticsDashboardsRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.list_analytics_dashboards_response.ListAnalyticsDashboardsResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.list_analytics_dashboards
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.list_analytics_dashboards.list_analytics_dashboards(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAnalyticsDashboards")
+        )
+        input_: capo_connect.types.list_analytics_dashboards_request.ListAnalyticsDashboardsRequest = {
+            "instance_id": instance_id
+        }
+        if type is not None:
+            input_["type"] = type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_analytics_dashboards(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        type: Optional[
+            "capo_connect.types.analytics_dashboard_type.AnalyticsDashboardType"
+        ] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_connect.types.analytics_dashboard_summary.AnalyticsDashboardSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_analytics_dashboards(
+                instance_id=instance_id,
+                config_overrides=config_overrides,
+                type=type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("dashboard_summary_list",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
     def list_analytics_data_associations(
         self,
         instance_id: "capo_connect.types.instance_id.InstanceId",
@@ -13534,6 +14099,97 @@ class ConnectClient:
         )
         response.response.close()
         return response.output
+
+    def list_analytics_widgets(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        type: Optional[
+            "capo_connect.types.analytics_widget_type.AnalyticsWidgetType"
+        ] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+    ) -> "capo_connect.types.list_analytics_widgets_response.ListAnalyticsWidgetsResponse":
+        """<p>Retrieves a paginated list of analytics widget summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            type (capo_connect.types.analytics_widget_type.AnalyticsWidgetType, optional): <p>The type of widgets to list. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.list_analytics_widgets_request.ListAnalyticsWidgetsRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.list_analytics_widgets_response.ListAnalyticsWidgetsResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.list_analytics_widgets
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.list_analytics_widgets.list_analytics_widgets(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAnalyticsWidgets")
+        )
+        input_: capo_connect.types.list_analytics_widgets_request.ListAnalyticsWidgetsRequest = {
+            "instance_id": instance_id
+        }
+        if type is not None:
+            input_["type"] = type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_analytics_widgets(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        type: Optional[
+            "capo_connect.types.analytics_widget_type.AnalyticsWidgetType"
+        ] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_connect.types.analytics_widget_summary.AnalyticsWidgetSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_analytics_widgets(
+                instance_id=instance_id,
+                config_overrides=config_overrides,
+                type=type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("widget_summary_list",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
 
     def list_approved_origins(
         self,
@@ -19867,7 +20523,7 @@ class ConnectClient:
         config_overrides: Optional[ConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
-        """<p>Releases a phone number previously claimed to an Connect Customer instance or traffic distribution group. You can call this API only in the Amazon Web Services Region where the number was claimed.</p> <important> <p>To release phone numbers from a traffic distribution group, use the <code>ReleasePhoneNumber</code> API, not the Connect Customer admin website.</p> <p>After releasing a phone number, the phone number enters into a cooldown period for up to 180 days. It cannot be searched for or claimed again until the period has ended. If you accidentally release a phone number, contact Amazon Web Services Support.</p> </important> <p>If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.</p> <p>By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.</p>
+        """<p>Releases a phone number previously claimed to a Connect Customer instance or traffic distribution group. You can call this API only in the Amazon Web Services Region where the number was claimed.</p> <important> <p>To release phone numbers from a traffic distribution group, use the <code>ReleasePhoneNumber</code> API, not the Connect Customer admin website.</p> <p>After releasing a phone number, the phone number enters into a cooldown period for up to 180 days. It cannot be searched for or claimed again until the period has ended. If you accidentally release a phone number, contact Amazon Web Services Support.</p> </important> <p>If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.</p> <p>By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.</p>
 
         Args:
             phone_number_id (str): <p>A unique identifier for the phone number.</p>
@@ -19925,7 +20581,7 @@ class ConnectClient:
             "capo_connect.types.directory_alias.DirectoryAlias"
         ] = None,
     ) -> "capo_connect.types.replicate_instance_response.ReplicateInstanceResponse":
-        """<p>Replicates an Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions. </p> <p>For more information about replicating an Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+        """<p>Replicates a Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions. </p> <p>For more information about replicating a Connect Customer instance, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance. You can provide the <code>InstanceId</code>, or the entire ARN.</p>
@@ -20126,7 +20782,7 @@ class ConnectClient:
     ) -> (
         "capo_connect.types.search_agent_statuses_response.SearchAgentStatusesResponse"
     ):
-        """<p>Searches AgentStatuses in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches AgentStatuses in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>
@@ -20206,6 +20862,208 @@ class ConnectClient:
                 search_criteria=search_criteria,
             )
             _page = _resolve_path(_response, ("agent_statuses",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def search_analytics_dashboards(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        search_filter: Optional[
+            "capo_connect.types.analytics_dashboard_search_filter.AnalyticsDashboardSearchFilter"
+        ] = None,
+        search_criteria: Optional[
+            "capo_connect.types.analytics_dashboard_search_criteria.AnalyticsDashboardSearchCriteria"
+        ] = None,
+    ) -> "capo_connect.types.search_analytics_dashboards_response.SearchAnalyticsDashboardsResponse":
+        """<p>Searches for analytics dashboards in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            search_filter (capo_connect.types.analytics_dashboard_search_filter.AnalyticsDashboardSearchFilter, optional): <p>Filters to be applied to search results.</p>
+            search_criteria (capo_connect.types.analytics_dashboard_search_criteria.AnalyticsDashboardSearchCriteria, optional): <p>The search criteria to be used to return dashboards.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.search_analytics_dashboards_request.SearchAnalyticsDashboardsRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.search_analytics_dashboards_response.SearchAnalyticsDashboardsResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.search_analytics_dashboards
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.search_analytics_dashboards.search_analytics_dashboards(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("SearchAnalyticsDashboards")
+        )
+        input_: capo_connect.types.search_analytics_dashboards_request.SearchAnalyticsDashboardsRequest = {
+            "instance_id": instance_id
+        }
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if search_filter is not None:
+            input_["search_filter"] = search_filter
+        if search_criteria is not None:
+            input_["search_criteria"] = search_criteria
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_search_analytics_dashboards(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        search_filter: Optional[
+            "capo_connect.types.analytics_dashboard_search_filter.AnalyticsDashboardSearchFilter"
+        ] = None,
+        search_criteria: Optional[
+            "capo_connect.types.analytics_dashboard_search_criteria.AnalyticsDashboardSearchCriteria"
+        ] = None,
+    ) -> "Iterator[capo_connect.types.analytics_dashboard_definition.AnalyticsDashboardDefinition]":
+        _token = next_token
+        while True:
+            _response = self.search_analytics_dashboards(
+                instance_id=instance_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                search_filter=search_filter,
+                search_criteria=search_criteria,
+            )
+            _page = _resolve_path(_response, ("dashboards",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def search_analytics_widgets(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        search_filter: Optional[
+            "capo_connect.types.analytics_widget_search_filter.AnalyticsWidgetSearchFilter"
+        ] = None,
+        search_criteria: Optional[
+            "capo_connect.types.analytics_widget_search_criteria.AnalyticsWidgetSearchCriteria"
+        ] = None,
+    ) -> "capo_connect.types.search_analytics_widgets_response.SearchAnalyticsWidgetsResponse":
+        """<p>Searches for analytics widgets in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            search_filter (capo_connect.types.analytics_widget_search_filter.AnalyticsWidgetSearchFilter, optional): <p>Filters to be applied to search results.</p>
+            search_criteria (capo_connect.types.analytics_widget_search_criteria.AnalyticsWidgetSearchCriteria, optional): <p>The search criteria to be used to return widgets.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.search_analytics_widgets_request.SearchAnalyticsWidgetsRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.search_analytics_widgets_response.SearchAnalyticsWidgetsResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.search_analytics_widgets
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.search_analytics_widgets.search_analytics_widgets(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("SearchAnalyticsWidgets")
+        )
+        input_: capo_connect.types.search_analytics_widgets_request.SearchAnalyticsWidgetsRequest = {
+            "instance_id": instance_id
+        }
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if search_filter is not None:
+            input_["search_filter"] = search_filter
+        if search_criteria is not None:
+            input_["search_criteria"] = search_criteria
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_search_analytics_widgets(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
+        search_filter: Optional[
+            "capo_connect.types.analytics_widget_search_filter.AnalyticsWidgetSearchFilter"
+        ] = None,
+        search_criteria: Optional[
+            "capo_connect.types.analytics_widget_search_criteria.AnalyticsWidgetSearchCriteria"
+        ] = None,
+    ) -> "Iterator[capo_connect.types.analytics_widget_definition.AnalyticsWidgetDefinition]":
+        _token = next_token
+        while True:
+            _response = self.search_analytics_widgets(
+                instance_id=instance_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                search_filter=search_filter,
+                search_criteria=search_criteria,
+            )
+            _page = _resolve_path(_response, ("widgets",))
             for _item in _page or []:
                 yield _item
             _next_token = _resolve_path(_response, ("next_token",))
@@ -20338,7 +21196,7 @@ class ConnectClient:
             "capo_connect.types.evaluation_search_filter.EvaluationSearchFilter"
         ] = None,
     ) -> "capo_connect.types.search_contact_evaluations_response.SearchContactEvaluationsResponse":
-        """<p>Searches contact evaluations in an Connect Customer instance, with optional filtering. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Find contact evaluations by using specific search criteria.</p> </li> <li> <p>Find contact evaluations that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
+        """<p>Searches contact evaluations in a Connect Customer instance, with optional filtering. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Find contact evaluations by using specific search criteria.</p> </li> <li> <p>Find contact evaluations that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -20407,7 +21265,7 @@ class ConnectClient:
             "capo_connect.types.contact_flow_module_search_criteria.ContactFlowModuleSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_contact_flow_modules_response.SearchContactFlowModulesResponse":
-        """<p>Searches the flow modules in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches the flow modules in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.</p>
@@ -20508,7 +21366,7 @@ class ConnectClient:
             "capo_connect.types.contact_flow_search_criteria.ContactFlowSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_contact_flows_response.SearchContactFlowsResponse":
-        """<p>Searches the flows in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches the flows in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.</p>
@@ -20610,7 +21468,7 @@ class ConnectClient:
         ] = None,
         sort: Optional["capo_connect.types.sort.Sort"] = None,
     ) -> "capo_connect.types.search_contacts_response.SearchContactsResponse":
-        """<p>Searches contacts in an Connect Customer instance.</p>
+        """<p>Searches contacts in a Connect Customer instance.</p>
 
         Args:
             instance_id (str): <p>The identifier of Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.</p>
@@ -20915,7 +21773,7 @@ class ConnectClient:
             "capo_connect.types.evaluation_form_search_filter.EvaluationFormSearchFilter"
         ] = None,
     ) -> "capo_connect.types.search_evaluation_forms_response.SearchEvaluationFormsResponse":
-        """<p>Searches evaluation forms in an Connect Customer instance, with optional filtering.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>List all evaluation forms in an instance.</p> </li> <li> <p>Find all evaluation forms that meet specific criteria, such as Title, Description, Status, and more.</p> </li> <li> <p>Find all evaluation forms that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
+        """<p>Searches evaluation forms in a Connect Customer instance, with optional filtering.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>List all evaluation forms in an instance.</p> </li> <li> <p>Find all evaluation forms that meet specific criteria, such as Title, Description, Status, and more.</p> </li> <li> <p>Find all evaluation forms that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21084,7 +21942,7 @@ class ConnectClient:
             "capo_connect.types.hours_of_operation_search_criteria.HoursOfOperationSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_hours_of_operations_response.SearchHoursOfOperationsResponse":
-        """<p>Searches the hours of operation in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches the hours of operation in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21448,7 +22306,7 @@ class ConnectClient:
             "capo_connect.types.prompt_search_criteria.PromptSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_prompts_response.SearchPromptsResponse":
-        """<p>Searches prompts in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches prompts in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21549,7 +22407,7 @@ class ConnectClient:
             "capo_connect.types.queue_search_criteria.QueueSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_queues_response.SearchQueuesResponse":
-        """<p>Searches queues in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches queues in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21652,7 +22510,7 @@ class ConnectClient:
     ) -> (
         "capo_connect.types.search_quick_connects_response.SearchQuickConnectsResponse"
     ):
-        """<p>Searches quick connects in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches quick connects in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21753,7 +22611,7 @@ class ConnectClient:
             "capo_connect.types.resource_tags_search_criteria.ResourceTagsSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_resource_tags_response.SearchResourceTagsResponse":
-        """<p>Searches tags used in an Connect Customer instance using optional search criteria.</p>
+        """<p>Searches tags used in a Connect Customer instance using optional search criteria.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can find the instanceId in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21855,7 +22713,7 @@ class ConnectClient:
             "capo_connect.types.routing_profile_search_criteria.RoutingProfileSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_routing_profiles_response.SearchRoutingProfilesResponse":
-        """<p>Searches routing profiles in an Connect Customer instance, with optional filtering.</p> <note> <p> <code>SearchRoutingProfiles</code> does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html">DescribeRoutingProfile</a> does.</p> </note>
+        """<p>Searches routing profiles in a Connect Customer instance, with optional filtering.</p> <note> <p> <code>SearchRoutingProfiles</code> does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html">DescribeRoutingProfile</a> does.</p> </note>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -21956,7 +22814,7 @@ class ConnectClient:
             "capo_connect.types.rules_search_filter.RulesSearchFilter"
         ] = None,
     ) -> "capo_connect.types.search_rules_response.SearchRulesResponse":
-        """<p>Searches rules in an Connect Customer instance, with optional filtering.</p>
+        """<p>Searches rules in a Connect Customer instance, with optional filtering.</p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -22064,7 +22922,7 @@ class ConnectClient:
             "capo_connect.types.security_profiles_search_filter.SecurityProfilesSearchFilter"
         ] = None,
     ) -> "capo_connect.types.search_security_profiles_response.SearchSecurityProfilesResponse":
-        """<p>Searches security profiles in an Connect Customer instance, with optional filtering.</p> <p>For information about security profiles, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html">List of security profile permissions</a>. </p>
+        """<p>Searches security profiles in a Connect Customer instance, with optional filtering.</p> <p>For information about security profiles, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html">List of security profile permissions</a>. </p>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -22277,7 +23135,7 @@ class ConnectClient:
             "capo_connect.types.user_hierarchy_group_search_criteria.UserHierarchyGroupSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_user_hierarchy_groups_response.SearchUserHierarchyGroupsResponse":
-        """<p>Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.</p> <important> <p>The UserHierarchyGroup with <code>"LevelId": "0"</code> is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.</p> </important>
+        """<p>Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.</p> <important> <p>The UserHierarchyGroup with <code>"LevelId": "0"</code> is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.</p> </important>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>
@@ -22378,7 +23236,7 @@ class ConnectClient:
             "capo_connect.types.user_search_criteria.UserSearchCriteria"
         ] = None,
     ) -> "capo_connect.types.search_users_response.SearchUsersResponse":
-        """<p>Searches users in an Connect Customer instance, with optional filtering. </p> <note> <p> <code>AfterContactWorkTimeLimit</code> is returned in milliseconds. </p> </note>
+        """<p>Searches users in a Connect Customer instance, with optional filtering. </p> <note> <p> <code>AfterContactWorkTimeLimit</code> is returned in milliseconds. </p> </note>
 
         Args:
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -23148,7 +24006,7 @@ class ConnectClient:
             attributes (dict[str, str], optional): <p>A map of key-value pairs to associate with the contact. We make these attributes available to flows as standard contact attributes.</p> <p>You can provide up to 32,768 UTF-8 bytes across all key-value pairs for each contact.</p>
             client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
             persistent_chat (capo_connect.types.persistent_chat.PersistentChat, optional): <p>The configuration that enables persistent chat. For more information about persistent chat and its use cases, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html">Enable persistent chat</a>.</p>
-            related_contact_id (str, optional): <p>The identifier of an Connect Customer contact related to the new assistant contact.</p> <note> <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p> </note>
+            related_contact_id (str, optional): <p>The identifier of a Connect Customer contact related to the new assistant contact.</p> <note> <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p> </note>
 
         Raises:
             capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -23336,7 +24194,7 @@ class ConnectClient:
             chat_duration_in_minutes (int, optional): <p>The total duration of the newly started chat session. If not specified, the chat session duration defaults to 25 hour. The minimum configurable time is 60 minutes. The maximum configurable time is 10,080 minutes (7 days).</p>
             supported_messaging_content_types (list[str], optional): <p>The supported chat message content types. Supported types are <code>text/plain</code>, <code>text/markdown</code>, <code>application/json</code>, <code>application/vnd.amazonaws.connect.message.interactive</code>, and <code>application/vnd.amazonaws.connect.message.interactive.response</code>. </p> <p>Content types must always contain <code>text/plain</code>. You can then put any other supported type in the list. For example, all the following lists are valid because they contain <code>text/plain</code>: <code>[text/plain, text/markdown, application/json]</code>, <code>[text/markdown, text/plain]</code>, <code>[text/plain, application/json, application/vnd.amazonaws.connect.message.interactive.response]</code>. </p> <note> <p>The type <code>application/vnd.amazonaws.connect.message.interactive</code> is required to use the <a href="https://docs.aws.amazon.com/connect/latest/adminguide/show-view-block.html">Show view</a> flow block.</p> </note>
             persistent_chat (capo_connect.types.persistent_chat.PersistentChat, optional): <p>Enable persistent chats. For more information about enabling persistent chat, and for example use cases and how to configure for them, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html">Enable persistent chat</a>.</p>
-            related_contact_id (str, optional): <p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p> <note> <p>You cannot provide data for both RelatedContactId and PersistentChat. </p> </note>
+            related_contact_id (str, optional): <p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p> <note> <p>You cannot provide data for both RelatedContactId and PersistentChat. </p> </note>
             segment_attributes (dict[str, capo_connect.types.segment_attribute_value.SegmentAttributeValue], optional): <p>A set of system defined key-value pairs stored on individual contact segments using an attribute map. The attributes are standard Connect Customer attributes. They can be accessed in flows.</p> <p>Attribute keys can include only alphanumeric, -, and _.</p> <p>This field can be used to show channel subtype, such as <code>connect:Guide</code>.</p> <note> <p>The types <code>application/vnd.amazonaws.connect.message.interactive</code> and <code>application/vnd.amazonaws.connect.message.interactive.response</code> must be present in the SupportedMessagingContentTypes field of this API in order to set <code>SegmentAttributes</code> as {<code> "connect:Subtype": {"valueString" : "connect:Guide" }}</code>.</p> </note>
             customer_id (str, optional): <p>The customer's identification number. For example, the <code>CustomerId</code> may be a customer number from your CRM.</p>
             disconnect_on_customer_exit (list[capo_connect.types.disconnect_on_customer_exit_participant_type.DisconnectOnCustomerExitParticipantType], optional): <p>A list of participant types to automatically disconnect when the end customer ends the chat session, allowing them to continue through disconnect flows such as surveys or feedback forms.</p>
@@ -23958,7 +24816,7 @@ class ConnectClient:
             attributes (dict[str, str], optional): <p>A custom key-value pair using an attribute map. The attributes are standard Connect Customer attributes, and can be accessed in flows just like any other contact attributes.</p>
             contact_flow_id (str): <p>The identifier of the flow for the call. To see the ContactFlowId in the Connect Customer console user interface, on the navigation menu go to <b>Routing, Contact Flows</b>. Choose the flow. On the flow page, under the name of the flow, choose <b>Show additional flow information</b>. The ContactFlowId is the last part of the ARN, shown here in bold:</p> <ul> <li> <p>arn:aws:connect:us-west-2:xxxxxxxxxxxx:instance/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/contact-flow/<b>123ec456-a007-89c0-1234-xxxxxxxxxxxx</b> </p> </li> </ul>
             chat_duration_in_minutes (int, optional): <p>The total duration of the newly started chat session. If not specified, the chat session duration defaults to 25 hour. The minimum configurable time is 60 minutes. The maximum configurable time is 10,080 minutes (7 days).</p>
-            related_contact_id (str, optional): <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+            related_contact_id (str, optional): <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
             supported_messaging_content_types (list[str], optional): <p>The supported chat message content types. Supported types are:</p> <ul> <li> <p> <code>text/plain</code> </p> </li> <li> <p> <code>text/markdown</code> </p> </li> <li> <p> <code>application/json, application/vnd.amazonaws.connect.message.interactive</code> </p> </li> <li> <p> <code>application/vnd.amazonaws.connect.message.interactive.response</code> </p> </li> </ul> <p>Content types must always contain <code>text/plain</code>. You can then put any other supported type in the list. For example, all the following lists are valid because they contain <code>text/plain</code>:</p> <ul> <li> <p> <code>[text/plain, text/markdown, application/json]</code> </p> </li> <li> <p> <code>[text/markdown, text/plain]</code> </p> </li> <li> <p> <code>[text/plain, application/json, application/vnd.amazonaws.connect.message.interactive.response]</code> </p> </li> </ul>
             client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>. The token is valid for 7 days after creation. If a contact is already started, the contact ID is returned.</p>
 
@@ -24514,7 +25372,7 @@ class ConnectClient:
             contact_flow_id (str): <p>The identifier of the flow for the call. To see the ContactFlowId in the Connect Customer admin website, on the navigation menu go to <b>Routing</b>, <b>Flows</b>. Choose the flow. On the flow page, under the name of the flow, choose <b>Show additional flow information</b>. The ContactFlowId is the last part of the ARN, shown here in bold: </p> <p>arn:aws:connect:us-west-2:xxxxxxxxxxxx:instance/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/contact-flow/<b>846ec553-a005-41c0-8341-xxxxxxxxxxxx</b> </p>
             instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
             allowed_capabilities (capo_connect.types.allowed_capabilities.AllowedCapabilities, optional): <p>Information about the video sharing capabilities of the participants (customer, agent).</p>
-            related_contact_id (str, optional): <p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>
+            related_contact_id (str, optional): <p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>
             references (dict[str, capo_connect.types.reference.Reference], optional): <p>A formatted URL that is shown to an agent in the Contact Control Panel (CCP). Tasks can have the following reference types at the time of creation: <code>URL</code> | <code>NUMBER</code> | <code>STRING</code> | <code>DATE</code> | <code>EMAIL</code>. <code>ATTACHMENT</code> is not a supported reference type during task creation.</p>
             description (str, optional): <p>A description of the task that is shown to an agent in the Contact Control Panel (CCP).</p>
             segment_attributes (dict[str, capo_connect.types.segment_attribute_value.SegmentAttributeValue], optional): <p>A map of system-defined attributes for the WebRTC contact segment. Use the <code>connect:Subtype</code> attribute to specify the channel subtype, such as <code>connect:WebRTC</code>.</p>
@@ -24608,7 +25466,7 @@ class ConnectClient:
             "capo_connect.types.disconnect_reason.DisconnectReason"
         ] = None,
     ) -> "capo_connect.types.stop_contact_response.StopContactResponse":
-        """<p>Ends the specified contact. Use this API to stop queued callbacks. It does not work for voice contacts that use the following initiation methods:</p> <ul> <li> <p>DISCONNECT</p> </li> <li> <p>TRANSFER</p> </li> <li> <p>QUEUE_TRANSFER</p> </li> <li> <p>EXTERNAL_OUTBOUND</p> </li> <li> <p>MONITOR</p> </li> </ul> <p>Chat and task contacts can be terminated in any state, regardless of initiation method.</p>
+        """<p>Ends the specified contact. Use this API to stop queued callbacks. It does not work for voice contacts that use the following initiation methods:</p> <ul> <li> <p>DISCONNECT</p> </li> <li> <p>TRANSFER</p> </li> <li> <p>QUEUE_TRANSFER</p> </li> <li> <p>EXTERNAL_OUTBOUND</p> </li> <li> <p>MONITOR</p> </li> </ul> <p>For voice contacts that use these initiation methods, <code>StopContact</code> returns <code>InvalidRequestException</code>. If the contact has already disconnected, <code>StopContact</code> may result in receiving its contact record more than once. For more information, see <i>Important things to know</i> in <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html">Data model for contact records</a>.</p> <p>You can end chat and task contacts in any state, regardless of initiation method.</p>
 
         Args:
             contact_id (str): <p>The ID of the contact.</p>
@@ -25369,6 +26227,322 @@ class ConnectClient:
             input_["display_order"] = display_order
         if reset_order_number is not None:
             input_["reset_order_number"] = reset_order_number
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_analytics_dashboard_content(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        data_segments: Optional[
+            "capo_connect.types.analytics_data_segment_list.AnalyticsDataSegmentList"
+        ] = None,
+        filters: Optional[
+            "capo_connect.types.analytics_filter_search_criteria.AnalyticsFilterSearchCriteria"
+        ] = None,
+        filter_options: Optional[
+            "capo_connect.types.analytics_filter_option_list.AnalyticsFilterOptionList"
+        ] = None,
+        template_type: Optional[
+            "capo_connect.types.analytics_dashboard_template_type.AnalyticsDashboardTemplateType"
+        ] = None,
+        template_version: Optional[
+            "capo_connect.types.analytics_dashboard_template_version.AnalyticsDashboardTemplateVersion"
+        ] = None,
+        widgets: Optional[
+            "capo_connect.types.analytics_dashboard_widget_list.AnalyticsDashboardWidgetList"
+        ] = None,
+    ) -> "capo_connect.types.update_analytics_dashboard_content_response.UpdateAnalyticsDashboardContentResponse":
+        """<p>Updates the content of an analytics dashboard in the specified Connect Customer instance: its data segments, filters, filter options, template, and widgets. To update the name, description, status, or owner, use <code>UpdateAnalyticsDashboardMetadata</code>.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            dashboard_id (str): <p>The identifier of the dashboard to update.</p>
+            data_segments (list[capo_connect.types.analytics_data_segment.AnalyticsDataSegment], optional): <p>The updated data segments of the dashboard. One of them must have the <code>Id</code> <code>Initial</code>.</p>
+            filters (capo_connect.types.analytics_filter_search_criteria.AnalyticsFilterSearchCriteria, optional): <p>The updated filters applied to all widgets on the dashboard.</p>
+            filter_options (list[capo_connect.types.analytics_filter_option.AnalyticsFilterOption], optional): <p>The updated filters that users viewing the dashboard can change.</p>
+            template_type (str, optional): <p>The updated template type of the dashboard.</p>
+            template_version (int, optional): <p>The updated template version of the dashboard.</p>
+            widgets (list[capo_connect.types.analytics_dashboard_widget.AnalyticsDashboardWidget], optional): <p>The updated widgets on the dashboard. A dashboard can have 1 to 11 widgets.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the specified parameters are not valid.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_conflict_exception.ResourceConflictException: <p>A resource already has that name.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.update_analytics_dashboard_content_request.UpdateAnalyticsDashboardContentRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.update_analytics_dashboard_content_response.UpdateAnalyticsDashboardContentResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.update_analytics_dashboard_content
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.update_analytics_dashboard_content.update_analytics_dashboard_content(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAnalyticsDashboardContent")
+        )
+        input_: capo_connect.types.update_analytics_dashboard_content_request.UpdateAnalyticsDashboardContentRequest = {
+            "instance_id": instance_id,
+            "dashboard_id": dashboard_id,
+        }
+        if data_segments is not None:
+            input_["data_segments"] = data_segments
+        if filters is not None:
+            input_["filters"] = filters
+        if filter_options is not None:
+            input_["filter_options"] = filter_options
+        if template_type is not None:
+            input_["template_type"] = template_type
+        if template_version is not None:
+            input_["template_version"] = template_version
+        if widgets is not None:
+            input_["widgets"] = widgets
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_analytics_dashboard_metadata(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        name: Optional[
+            "capo_connect.types.analytics_dashboard_name.AnalyticsDashboardName"
+        ] = None,
+        description: Optional[
+            "capo_connect.types.analytics_dashboard_description.AnalyticsDashboardDescription"
+        ] = None,
+        status: Optional[
+            "capo_connect.types.analytics_dashboard_status.AnalyticsDashboardStatus"
+        ] = None,
+        owner_id: Optional[
+            "capo_connect.types.analytics_dashboard_owner_id.AnalyticsDashboardOwnerId"
+        ] = None,
+    ) -> "capo_connect.types.update_analytics_dashboard_metadata_response.UpdateAnalyticsDashboardMetadataResponse":
+        """<p>Updates the name, description, status, and owner of an analytics dashboard in the specified Connect Customer instance. To update the widgets, filters, or data segments, use <code>UpdateAnalyticsDashboardContent</code>.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            dashboard_id (str): <p>The identifier of the dashboard to update.</p>
+            name (str, optional): <p>The updated name of the dashboard.</p>
+            description (str, optional): <p>The updated description of the dashboard.</p>
+            status (capo_connect.types.analytics_dashboard_status.AnalyticsDashboardStatus, optional): <p>The updated status of the dashboard. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>
+            owner_id (str, optional): <p>The updated identifier of the owner of the dashboard.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.duplicate_resource_exception.DuplicateResourceException: <p>A resource with the specified name already exists.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the specified parameters are not valid.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.update_analytics_dashboard_metadata_request.UpdateAnalyticsDashboardMetadataRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.update_analytics_dashboard_metadata_response.UpdateAnalyticsDashboardMetadataResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.update_analytics_dashboard_metadata
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.update_analytics_dashboard_metadata.update_analytics_dashboard_metadata(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAnalyticsDashboardMetadata")
+        )
+        input_: capo_connect.types.update_analytics_dashboard_metadata_request.UpdateAnalyticsDashboardMetadataRequest = {
+            "instance_id": instance_id,
+            "dashboard_id": dashboard_id,
+        }
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if status is not None:
+            input_["status"] = status
+        if owner_id is not None:
+            input_["owner_id"] = owner_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_analytics_widget_content(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        presentation: Optional[
+            "capo_connect.types.analytics_widget_presentation.AnalyticsWidgetPresentation"
+        ] = None,
+        metric_configuration: Optional[
+            "capo_connect.types.analytics_widget_metric_configuration.AnalyticsWidgetMetricConfiguration"
+        ] = None,
+        template_type: Optional[
+            "capo_connect.types.analytics_widget_template_type.AnalyticsWidgetTemplateType"
+        ] = None,
+        template_version: Optional[
+            "capo_connect.types.analytics_widget_template_version.AnalyticsWidgetTemplateVersion"
+        ] = None,
+    ) -> "capo_connect.types.update_analytics_widget_content_response.UpdateAnalyticsWidgetContentResponse":
+        """<p>Updates the presentation and metric configuration of an analytics widget in the specified Connect Customer instance. To update the name, description, or status, use <code>UpdateAnalyticsWidgetMetadata</code>.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            widget_id (str): <p>The identifier of the widget to update.</p>
+            presentation (str, optional): <p>The updated presentation of the widget, as a JSON string.</p>
+            metric_configuration (capo_connect.types.analytics_widget_metric_configuration.AnalyticsWidgetMetricConfiguration, optional): <p>The updated metric configuration of the widget.</p>
+            template_type (str, optional): <p>The updated template type of the widget. This is mostly relevant for Amazon Web Services managed widget templates.</p>
+            template_version (int, optional): <p>The updated template version of the widget. This is mostly relevant for Amazon Web Services managed widget templates.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_conflict_exception.ResourceConflictException: <p>A resource already has that name.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.update_analytics_widget_content_request.UpdateAnalyticsWidgetContentRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.update_analytics_widget_content_response.UpdateAnalyticsWidgetContentResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.update_analytics_widget_content
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.update_analytics_widget_content.update_analytics_widget_content(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAnalyticsWidgetContent")
+        )
+        input_: capo_connect.types.update_analytics_widget_content_request.UpdateAnalyticsWidgetContentRequest = {
+            "instance_id": instance_id,
+            "widget_id": widget_id,
+        }
+        if presentation is not None:
+            input_["presentation"] = presentation
+        if metric_configuration is not None:
+            input_["metric_configuration"] = metric_configuration
+        if template_type is not None:
+            input_["template_type"] = template_type
+        if template_version is not None:
+            input_["template_version"] = template_version
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_analytics_widget_metadata(
+        self,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
+        widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
+        *,
+        config_overrides: Optional[ConnectClientConfig] = None,
+        name: Optional[
+            "capo_connect.types.analytics_widget_name.AnalyticsWidgetName"
+        ] = None,
+        description: Optional[
+            "capo_connect.types.analytics_widget_description.AnalyticsWidgetDescription"
+        ] = None,
+        status: Optional[
+            "capo_connect.types.analytics_widget_status.AnalyticsWidgetStatus"
+        ] = None,
+    ) -> "capo_connect.types.update_analytics_widget_metadata_response.UpdateAnalyticsWidgetMetadataResponse":
+        """<p>Updates the name, description, and status of an analytics widget in the specified Connect Customer instance. To update the presentation or the metrics, use <code>UpdateAnalyticsWidgetContent</code>.</p>
+
+        Args:
+            instance_id (str): <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+            widget_id (str): <p>The identifier of the widget to update.</p>
+            name (str, optional): <p>The updated name of the widget.</p>
+            description (str, optional): <p>The updated description of the widget.</p>
+            status (capo_connect.types.analytics_widget_status.AnalyticsWidgetStatus, optional): <p>The updated status of the widget. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>
+
+        Raises:
+            capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_connect.errors.duplicate_resource_exception.DuplicateResourceException: <p>A resource with the specified name already exists.</p>
+            capo_connect.errors.internal_service_exception.InternalServiceException: <p>Request processing failed because of an error or failure with the service.</p>
+            capo_connect.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
+            capo_connect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_connect.errors.throttling_exception.ThrottlingException: <p>The throttling limit has been exceeded.</p>
+            capo_connect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_connect.types.update_analytics_widget_metadata_request.UpdateAnalyticsWidgetMetadataRequest]",
+        ) -> OperationResponse[
+            "capo_connect.types.update_analytics_widget_metadata_response.UpdateAnalyticsWidgetMetadataResponse"
+        ]:
+            import capo_connect._operations.amazon_connect_service.update_analytics_widget_metadata
+
+            output, http_response = (
+                capo_connect._operations.amazon_connect_service.update_analytics_widget_metadata.update_analytics_widget_metadata(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAnalyticsWidgetMetadata")
+        )
+        input_: capo_connect.types.update_analytics_widget_metadata_request.UpdateAnalyticsWidgetMetadataRequest = {
+            "instance_id": instance_id,
+            "widget_id": widget_id,
+        }
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if status is not None:
+            input_["status"] = status
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

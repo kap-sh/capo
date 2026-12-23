@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 class GetMetricDataV2Request(TypedDict, closed=True):
     resource_arn: "capo_connect.types.arn.ARN"
-    """<p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>"""
     start_time: "capo_connect.types.timestamp.Timestamp"
     """<p>The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the <code>IntervalPeriod</code> selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.</p>"""
     end_time: "capo_connect.types.timestamp.Timestamp"

@@ -18,6 +18,7 @@ import capo_account.errors.too_many_requests_exception
 import capo_account.errors.validation_exception
 import capo_account.types.get_primary_email_update_status_request
 import capo_account.types.get_primary_email_update_status_response
+import capo_account.types.primary_email_mpa_status
 from capo_account._protocol.errors import parse_error_metadata_json
 from capo_account._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_account._services._pipeline import (

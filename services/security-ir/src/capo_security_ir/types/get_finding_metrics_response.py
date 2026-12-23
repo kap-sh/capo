@@ -13,7 +13,7 @@ class GetFindingMetricsResponse(TypedDict, closed=True):
     findings_triaged_false_positive: "int"
     """<p>The number of triaged findings that were closed as false positives during the requested date range.</p>"""
     total_findings_investigated: NotRequired["int"]
-    """The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it."""
+    """The total number of findings investigated during the requested date range."""
     findings_investigated: "int"
     """<p>The number of findings investigated during the requested date range.</p>"""
     findings_investigated_false_positive: "int"
@@ -25,13 +25,13 @@ class GetFindingMetricsResponse(TypedDict, closed=True):
     findings_true_positive: "int"
     """<p>The number of findings confirmed as true positives during the requested date range.</p>"""
     findings_triaged_in_progress: NotRequired["int"]
-    """The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it."""
+    """The number of findings whose triage was in progress during the requested date range."""
     findings_investigated_in_progress: "int"
     """<p>The number of findings whose investigation was in progress during the requested date range.</p>"""
     findings_escalated_in_progress: "int"
     """<p>The number of findings whose escalation was in progress during the requested date range.</p>"""
     posture_findings: NotRequired["int"]
-    """The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it."""
+    """The number of findings triaged as posture or low-fidelity during the requested date range."""
 
 
 # --- restJson1 ser/de ---

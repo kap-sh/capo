@@ -10,6 +10,7 @@ from capo_connectcampaignsv2.types._unknown import UnknownUnionMember
 if TYPE_CHECKING:
     import capo_connectcampaignsv2.types.email_channel_subtype_parameters
     import capo_connectcampaignsv2.types.sms_channel_subtype_parameters
+    import capo_connectcampaignsv2.types.task_channel_subtype_parameters
     import capo_connectcampaignsv2.types.telephony_channel_subtype_parameters
     import capo_connectcampaignsv2.types.whats_app_channel_subtype_parameters
 
@@ -30,11 +31,16 @@ class ChannelSubtypeParametersWhatsAppMember(TypedDict, closed=True):
     whatsApp: "capo_connectcampaignsv2.types.whats_app_channel_subtype_parameters.WhatsAppChannelSubtypeParameters"
 
 
+class ChannelSubtypeParametersTaskMember(TypedDict, closed=True):
+    task: "capo_connectcampaignsv2.types.task_channel_subtype_parameters.TaskChannelSubtypeParameters"
+
+
 ChannelSubtypeParameters: TypeAlias = (
     ChannelSubtypeParametersTelephonyMember
     | ChannelSubtypeParametersSmsMember
     | ChannelSubtypeParametersEmailMember
     | ChannelSubtypeParametersWhatsAppMember
+    | ChannelSubtypeParametersTaskMember
     | UnknownUnionMember
 )
 
@@ -77,6 +83,14 @@ def serialize_json(value: ChannelSubtypeParameters) -> dict:
                 value["whatsApp"]
             )
         }
+    elif "task" in value:
+        import capo_connectcampaignsv2.types.task_channel_subtype_parameters
+
+        return {
+            "task": capo_connectcampaignsv2.types.task_channel_subtype_parameters.serialize_json(
+                value["task"]
+            )
+        }
     else:
         raise SerializationError("ChannelSubtypeParameters: no variant present")
 
@@ -112,6 +126,14 @@ def deserialize_json(data: dict) -> ChannelSubtypeParameters:
         return {
             "whatsApp": capo_connectcampaignsv2.types.whats_app_channel_subtype_parameters.deserialize_json(
                 data["whatsApp"]
+            )
+        }
+    elif data.get("task") is not None:
+        import capo_connectcampaignsv2.types.task_channel_subtype_parameters
+
+        return {
+            "task": capo_connectcampaignsv2.types.task_channel_subtype_parameters.deserialize_json(
+                data["task"]
             )
         }
     else:
@@ -157,6 +179,14 @@ def redact_sensitive(value: ChannelSubtypeParameters) -> dict[str, Any]:
         out["whatsApp"] = (
             capo_connectcampaignsv2.types.whats_app_channel_subtype_parameters.redact_sensitive(
                 value["whatsApp"]
+            )
+        )
+    if "task" in value:
+        import capo_connectcampaignsv2.types.task_channel_subtype_parameters
+
+        out["task"] = (
+            capo_connectcampaignsv2.types.task_channel_subtype_parameters.redact_sensitive(
+                value["task"]
             )
         )
     return out

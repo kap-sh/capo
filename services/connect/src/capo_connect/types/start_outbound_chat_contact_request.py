@@ -44,7 +44,7 @@ class StartOutboundChatContactRequest(TypedDict, closed=True):
         "capo_connect.types.templated_message_config.TemplatedMessageConfig"
     ]
     related_contact_id: NotRequired["capo_connect.types.contact_id.ContactId"]
-    """<p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>"""
+    """<p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>"""
     supported_messaging_content_types: NotRequired[
         "capo_connect.types.supported_messaging_content_types.SupportedMessagingContentTypes"
     ]

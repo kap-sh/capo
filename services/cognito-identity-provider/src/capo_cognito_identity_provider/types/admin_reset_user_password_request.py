@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type
     import capo_cognito_identity_provider.types.client_metadata_type
     import capo_cognito_identity_provider.types.user_pool_id_type
     import capo_cognito_identity_provider.types.username_type
@@ -21,6 +22,10 @@ class AdminResetUserPasswordRequest(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
     ]
     """<p>A map of custom key-value pairs that you can provide as input for any custom workflows that this action triggers. You create custom workflows by assigning Lambda functions to user pool triggers.</p> <p>When Amazon Cognito invokes any of these functions, it passes a JSON payload, which the function receives as input. This payload contains a <code>clientMetadata</code> attribute that provides the data that you assigned to the ClientMetadata parameter in your request. In your function code, you can process the <code>clientMetadata</code> value to enhance your workflow for your specific needs.</p> <p>To review the Lambda trigger types that Amazon Cognito invokes at runtime with API requests, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event"> Connecting API actions to Lambda triggers</a> in the <i>Amazon Cognito Developer Guide</i>.</p> <note> <p>When you use the <code>ClientMetadata</code> parameter, note that Amazon Cognito won't do the following:</p> <ul> <li> <p>Store the <code>ClientMetadata</code> value. This data is available only to Lambda triggers that are assigned to a user pool to support custom workflows. If your user pool configuration doesn't include triggers, the <code>ClientMetadata</code> parameter serves no purpose.</p> </li> <li> <p>Validate the <code>ClientMetadata</code> value.</p> </li> <li> <p>Encrypt the <code>ClientMetadata</code> value. Don't send sensitive information in this parameter.</p> </li> </ul> </note>"""
+    message_action: NotRequired[
+        "capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.AdminResetUserPasswordMessageActionType"
+    ]
+    """<p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -34,6 +39,14 @@ def serialize_aws_json_1_1(value: AdminResetUserPasswordRequest) -> dict:
         out["ClientMetadata"] = (
             capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
                 value["client_metadata"]
+            )
+        )
+    if "message_action" in value:
+        import capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type
+
+        out["MessageAction"] = (
+            capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.serialize_aws_json_1_1(
+                value["message_action"]
             )
         )
     return out
@@ -55,6 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> AdminResetUserPasswordRequest:
         out["client_metadata"] = (
             capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
                 data["ClientMetadata"]
+            )
+        )
+    if data.get("MessageAction") is not None:
+        import capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type
+
+        out["message_action"] = (
+            capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.deserialize_aws_json_1_1(
+                data["MessageAction"]
             )
         )
     return out

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import datetime
 
     import capo_continuum.types.affected_package_list
+    import capo_continuum.types.code_source_repository
     import capo_continuum.types.cve_id
     import capo_continuum.types.cwe_id_list
     import capo_continuum.types.environment_id
@@ -146,7 +147,7 @@ class GetCodeFindingOutput(TypedDict, closed=True):
     reported_at: "datetime.datetime"
     """<p>The reported At.</p>"""
     status: "capo_continuum.types.finding_status.FindingStatus"
-    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>"""
+    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>"""
     status_updated_at: "datetime.datetime"
     """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
@@ -171,6 +172,10 @@ class GetCodeFindingOutput(TypedDict, closed=True):
     """<p>The identifier of the created Issue.</p>"""
     completed_at: NotRequired["datetime.datetime"]
     """<p>The completed At.</p>"""
+    source_repository: NotRequired[
+        "capo_continuum.types.code_source_repository.CodeSourceRepository"
+    ]
+    """The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance."""
     not_pursued_reason: NotRequired[
         "capo_continuum.types.not_pursued_reason.NotPursuedReason"
     ]
@@ -367,6 +372,14 @@ def serialize_json(value: GetCodeFindingOutput) -> dict:
 
         out["completedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
             value["completed_at"]
+        )
+    if "source_repository" in value:
+        import capo_continuum.types.code_source_repository
+
+        out["sourceRepository"] = (
+            capo_continuum.types.code_source_repository.serialize_json(
+                value["source_repository"]
+            )
         )
     if "not_pursued_reason" in value:
         import capo_continuum.types.not_pursued_reason
@@ -622,6 +635,14 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
 
         out["completed_at"] = datetime.datetime.fromisoformat(
             data["completedAt"].replace("Z", "+00:00")
+        )
+    if data.get("sourceRepository") is not None:
+        import capo_continuum.types.code_source_repository
+
+        out["source_repository"] = (
+            capo_continuum.types.code_source_repository.deserialize_json(
+                data["sourceRepository"]
+            )
         )
     if data.get("notPursuedReason") is not None:
         import capo_continuum.types.not_pursued_reason

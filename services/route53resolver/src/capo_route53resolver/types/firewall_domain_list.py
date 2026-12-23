@@ -30,7 +30,7 @@ class FirewallDomainList(TypedDict, closed=True):
     status: NotRequired[
         "capo_route53resolver.types.firewall_domain_list_status.FirewallDomainListStatus"
     ]
-    """<p>The status of the domain list. </p>"""
+    """<p>The status of the domain list. For the status values of an AutoAllowlist rule's managed domain list, see <a>FirewallDomainListMetadata</a>.</p>"""
     status_message: NotRequired[
         "capo_route53resolver.types.status_message.StatusMessage"
     ]

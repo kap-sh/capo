@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import datetime
 
+    import capo_continuum.types.code_source_repository
     import capo_continuum.types.environment_id
     import capo_continuum.types.finding_arn
     import capo_continuum.types.finding_category
@@ -39,7 +40,7 @@ class FindingSummary(TypedDict, closed=True):
     reported_at: "datetime.datetime"
     """<p>The reported At.</p>"""
     status: "capo_continuum.types.finding_status.FindingStatus"
-    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>"""
+    """<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>"""
     status_updated_at: "datetime.datetime"
     """<p>The status Updated At.</p>"""
     created_at: "datetime.datetime"
@@ -64,6 +65,10 @@ class FindingSummary(TypedDict, closed=True):
     """<p>The identifier of the created Issue.</p>"""
     completed_at: NotRequired["datetime.datetime"]
     """<p>The completed At.</p>"""
+    source_repository: NotRequired[
+        "capo_continuum.types.code_source_repository.CodeSourceRepository"
+    ]
+    """The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance."""
     type: "capo_continuum.types.finding_type.FindingType"
     """<p>What kind of finding this is, and who produced it.</p>"""
     title: "capo_continuum.types.finding_title.FindingTitle"
@@ -129,6 +134,14 @@ def serialize_json(value: FindingSummary) -> dict:
 
         out["completedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
             value["completed_at"]
+        )
+    if "source_repository" in value:
+        import capo_continuum.types.code_source_repository
+
+        out["sourceRepository"] = (
+            capo_continuum.types.code_source_repository.serialize_json(
+                value["source_repository"]
+            )
         )
     import capo_continuum.types.finding_type
 
@@ -245,6 +258,14 @@ def deserialize_json(data: dict) -> FindingSummary:
 
         out["completed_at"] = datetime.datetime.fromisoformat(
             data["completedAt"].replace("Z", "+00:00")
+        )
+    if data.get("sourceRepository") is not None:
+        import capo_continuum.types.code_source_repository
+
+        out["source_repository"] = (
+            capo_continuum.types.code_source_repository.deserialize_json(
+                data["sourceRepository"]
+            )
         )
     if data.get("type") is not None:
         import capo_continuum.types.finding_type

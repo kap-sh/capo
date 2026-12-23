@@ -33,7 +33,7 @@ class StartAssistantContactRequest(TypedDict, closed=True):
     persistent_chat: NotRequired["capo_connect.types.persistent_chat.PersistentChat"]
     """<p>The configuration that enables persistent chat. For more information about persistent chat and its use cases, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html">Enable persistent chat</a>.</p>"""
     related_contact_id: NotRequired["capo_connect.types.contact_id.ContactId"]
-    """<p>The identifier of an Connect Customer contact related to the new assistant contact.</p> <note> <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p> </note>"""
+    """<p>The identifier of a Connect Customer contact related to the new assistant contact.</p> <note> <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p> </note>"""
 
 
 # --- restJson1 ser/de ---

@@ -16,6 +16,7 @@ import capo_workspaces.errors.operation_not_supported_exception
 import capo_workspaces.errors.resource_not_found_exception
 import capo_workspaces.types.restore_workspace_request
 import capo_workspaces.types.restore_workspace_result
+import capo_workspaces.types.timestamp
 from capo_workspaces._protocol import cbor
 from capo_workspaces._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_workspaces._services._pipeline import (

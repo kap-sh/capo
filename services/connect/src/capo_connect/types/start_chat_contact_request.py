@@ -53,7 +53,7 @@ class StartChatContactRequest(TypedDict, closed=True):
     persistent_chat: NotRequired["capo_connect.types.persistent_chat.PersistentChat"]
     """<p>Enable persistent chats. For more information about enabling persistent chat, and for example use cases and how to configure for them, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html">Enable persistent chat</a>.</p>"""
     related_contact_id: NotRequired["capo_connect.types.contact_id.ContactId"]
-    """<p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p> <note> <p>You cannot provide data for both RelatedContactId and PersistentChat. </p> </note>"""
+    """<p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p> <note> <p>You cannot provide data for both RelatedContactId and PersistentChat. </p> </note>"""
     segment_attributes: NotRequired[
         "capo_connect.types.segment_attributes.SegmentAttributes"
     ]

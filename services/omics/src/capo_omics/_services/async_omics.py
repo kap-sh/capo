@@ -4425,8 +4425,15 @@ class AsyncOmicsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_omics.types.get_run_response.GetRunResponse",
+        ) -> dict[str, Any]:
+            import capo_omics.types.get_run_response
+
+            return capo_omics.types.get_run_response.redact_sensitive(output)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetRun")
+            config_overrides, OperationLogging("GetRun", redact_output=_redact_output)
         )
         input_: capo_omics.types.get_run_request.GetRunRequest = {"id": id}
         if export is not None:

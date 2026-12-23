@@ -21,7 +21,7 @@ class GetAccountInformationResponse(TypedDict, closed=True):
     ]
     """<p>The date and time the account was created.</p>"""
     account_state: NotRequired["capo_account.types.account_state.AccountState"]
-    """<p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p> <p>Valid values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code> </p>"""
+    """<p>The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage account access, automate workflows, or trigger actions based on account state changes.</p>"""
 
 
 # --- restJson1 ser/de ---

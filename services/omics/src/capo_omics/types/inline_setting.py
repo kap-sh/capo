@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_omics.types.run_name
     import capo_omics.types.run_output_uri
     import capo_omics.types.run_parameters
+    import capo_omics.types.run_parameters_uri
     import capo_omics.types.run_setting_id
     import capo_omics.types.tag_map
 
@@ -24,13 +25,15 @@ class InlineSetting(TypedDict, closed=True):
     priority: NotRequired["int"]
     """<p>Override the priority for this run.</p>"""
     parameters: NotRequired["capo_omics.types.run_parameters.RunParameters"]
-    """<p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>"""
+    """<p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>"""
     output_bucket_owner_id: NotRequired["capo_omics.types.aws_account_id.AwsAccountId"]
     """<p>The expected Amazon Web Services account ID of the owner of the output S3 bucket for this run.</p>"""
     run_tags: NotRequired["capo_omics.types.tag_map.TagMap"]
     """<p>Per-run Amazon Web Services tags. Merged with <code>defaultRunSetting.runTags</code>; values in this object take precedence when keys overlap.</p>"""
     engine_settings: NotRequired["capo_omics.types.engine_settings.EngineSettings"]
     """<p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>"""
+    parameters_uri: NotRequired["capo_omics.types.run_parameters_uri.RunParametersUri"]
+    """<p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p> <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -53,6 +56,8 @@ def serialize_json(value: InlineSetting) -> dict:
         out["runTags"] = capo_omics.types.tag_map.serialize_json(value["run_tags"])
     if "engine_settings" in value:
         out["engineSettings"] = value["engine_settings"]
+    if "parameters_uri" in value:
+        out["parametersUri"] = value["parameters_uri"]
     return out
 
 
@@ -78,4 +83,6 @@ def deserialize_json(data: dict) -> InlineSetting:
         out["run_tags"] = capo_omics.types.tag_map.deserialize_json(data["runTags"])
     if data.get("engineSettings") is not None:
         out["engine_settings"] = data["engineSettings"]
+    if data.get("parametersUri") is not None:
+        out["parameters_uri"] = data["parametersUri"]
     return out

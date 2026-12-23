@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class DataRecoveryTargets(TypedDict, closed=True):
     time_between_backups_in_minutes: NotRequired["int"]
-    """<p>The target time between backups, in minutes.</p>"""
+    """<p>Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days).</p>"""
 
 
 # --- restJson1 ser/de ---

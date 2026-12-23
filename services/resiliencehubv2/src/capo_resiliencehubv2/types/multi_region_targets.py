@@ -10,9 +10,9 @@ if TYPE_CHECKING:
 
 class MultiRegionTargets(TypedDict, closed=True):
     rto_in_minutes: NotRequired["int"]
-    """<p>The recovery time objective (RTO) target for multi-Region, in minutes.</p>"""
+    """<p>Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days).</p>"""
     rpo_in_minutes: NotRequired["int"]
-    """<p>The recovery point objective (RPO) target for multi-Region, in minutes.</p>"""
+    """<p>Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days).</p>"""
     disaster_recovery_approach: NotRequired[
         "capo_resiliencehubv2.types.multi_region_disaster_recovery_approach.MultiRegionDisasterRecoveryApproach"
     ]

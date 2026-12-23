@@ -38,7 +38,7 @@ class ContactInformationResource:
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
-        """<p>Updates the primary contact information of an Amazon Web Services account.</p> <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
+        """<p>Updates the primary contact information of an Amazon Web Services account.</p> <p>Changing the phone number doesn't send a verification code. To verify the new phone number, call <a>SendPhoneNumberVerification</a>.</p> <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
 
         Args:
             contact_information (capo_account.types.contact_information.ContactInformation): <p>Contains the details of the primary contact information associated with an Amazon Web Services account.</p>
@@ -162,7 +162,7 @@ class AsyncContactInformationResource:
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
-        """<p>Updates the primary contact information of an Amazon Web Services account.</p> <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
+        """<p>Updates the primary contact information of an Amazon Web Services account.</p> <p>Changing the phone number doesn't send a verification code. To verify the new phone number, call <a>SendPhoneNumberVerification</a>.</p> <p>For complete details about how to use the primary contact operations, see <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update the primary contact for your Amazon Web Services account</a>.</p>
 
         Args:
             contact_information (capo_account.types.contact_information.ContactInformation): <p>Contains the details of the primary contact information associated with an Amazon Web Services account.</p>

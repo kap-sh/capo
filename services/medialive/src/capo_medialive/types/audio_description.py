@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_medialive.types.__integer_min0_max3
     import capo_medialive.types.__list_of_dash_role_audio
     import capo_medialive.types.__string
     import capo_medialive.types.__string_max255
@@ -62,6 +63,10 @@ class AudioDescription(TypedDict, closed=True):
         "capo_medialive.types.dvb_dash_accessibility.DvbDashAccessibility"
     ]
     """Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers."""
+    arib_dynamic_audio_track: NotRequired[
+        "capo_medialive.types.__integer_min0_max3.__integerMin0Max3"
+    ]
+    """When set to a non-zero value, input audio channel selection and AAC settings will be dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo."""
 
 
 # --- restJson1 ser/de ---
@@ -141,6 +146,8 @@ def serialize_json(value: AudioDescription) -> dict:
                 value["dvb_dash_accessibility"]
             )
         )
+    if "arib_dynamic_audio_track" in value:
+        out["aribDynamicAudioTrack"] = value["arib_dynamic_audio_track"]
     return out
 
 
@@ -222,4 +229,6 @@ def deserialize_json(data: dict) -> AudioDescription:
                 data["dvbDashAccessibility"]
             )
         )
+    if data.get("aribDynamicAudioTrack") is not None:
+        out["arib_dynamic_audio_track"] = data["aribDynamicAudioTrack"]
     return out

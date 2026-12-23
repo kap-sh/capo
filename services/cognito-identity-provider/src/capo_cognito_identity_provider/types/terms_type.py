@@ -1,13 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.cognitoidentityprovider#TermsType``."""
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
 if TYPE_CHECKING:
-    import capo_cognito_identity_provider.types.client_id_type
     import capo_cognito_identity_provider.types.date_type
     import capo_cognito_identity_provider.types.links_type
+    import capo_cognito_identity_provider.types.optional_client_id_type
     import capo_cognito_identity_provider.types.terms_enforcement_type
     import capo_cognito_identity_provider.types.terms_id_type
     import capo_cognito_identity_provider.types.terms_name_type
@@ -22,8 +22,8 @@ class TermsType(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType"
     )
     """<p>The ID of the user pool that contains the terms documents.</p>"""
-    client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
-    """<p>The ID of the app client that the terms documents are assigned to.</p>"""
+    client_id: "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
+    """<p>The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string.</p>"""
     terms_name: "capo_cognito_identity_provider.types.terms_name_type.TermsNameType"
     """<p>The type and friendly name of the terms documents.</p>"""
     terms_source: (
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: TermsType) -> dict:
     out: dict = {}
     out["TermsId"] = value["terms_id"]
     out["UserPoolId"] = value["user_pool_id"]
-    out["ClientId"] = value["client_id"]
+    out["ClientId"] = value.get("client_id", "")
     out["TermsName"] = value["terms_name"]
     import capo_cognito_identity_provider.types.terms_source_type
 
@@ -170,11 +170,4 @@ def deserialize_aws_json_1_1(data: dict) -> TermsType:
         out["last_modified_date"] = datetime.datetime.fromtimestamp(
             0, tz=datetime.timezone.utc
         )
-    return out
-
-
-def redact_sensitive(value: TermsType) -> dict[str, Any]:
-    out: dict[str, Any] = dict(value)
-    if "client_id" in value:
-        out["client_id"] = "*** Sensitive Data Redacted ***"
     return out

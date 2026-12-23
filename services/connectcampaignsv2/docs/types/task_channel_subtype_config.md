@@ -1,0 +1,8 @@
+---
+title: TaskChannelSubtypeConfig
+---
+
+::: capo_connectcampaignsv2.types.task_channel_subtype_config.TaskChannelSubtypeConfig
+    options:
+      show_source: true
+      merge_init_into_class: false

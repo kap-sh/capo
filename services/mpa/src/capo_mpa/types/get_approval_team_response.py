@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_mpa.types.approval_strategy_response
     import capo_mpa.types.approval_team_status
     import capo_mpa.types.approval_team_status_code
+    import capo_mpa.types.deletion_failure_details_list
     import capo_mpa.types.description
     import capo_mpa.types.get_approval_team_response_approvers
     import capo_mpa.types.iso_timestamp
@@ -54,6 +55,10 @@ class GetApprovalTeamResponse(TypedDict, closed=True):
     """<p>Timestamp when the team was last updated.</p>"""
     pending_update: NotRequired["capo_mpa.types.pending_update.PendingUpdate"]
     """<p>A <code>PendingUpdate</code> object. Contains details for the pending updates for the team, if applicable.</p>"""
+    deletion_failure_details: NotRequired[
+        "capo_mpa.types.deletion_failure_details_list.DeletionFailureDetailsList"
+    ]
+    """<p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -125,6 +130,14 @@ def serialize_json(value: GetApprovalTeamResponse) -> dict:
         out["PendingUpdate"] = capo_mpa.types.pending_update.serialize_json(
             value["pending_update"]
         )
+    if "deletion_failure_details" in value:
+        import capo_mpa.types.deletion_failure_details_list
+
+        out["DeletionFailureDetails"] = (
+            capo_mpa.types.deletion_failure_details_list.serialize_json(
+                value["deletion_failure_details"]
+            )
+        )
     return out
 
 
@@ -195,6 +208,14 @@ def deserialize_json(data: dict) -> GetApprovalTeamResponse:
 
         out["pending_update"] = capo_mpa.types.pending_update.deserialize_json(
             data["PendingUpdate"]
+        )
+    if data.get("DeletionFailureDetails") is not None:
+        import capo_mpa.types.deletion_failure_details_list
+
+        out["deletion_failure_details"] = (
+            capo_mpa.types.deletion_failure_details_list.deserialize_json(
+                data["DeletionFailureDetails"]
+            )
         )
     return out
 

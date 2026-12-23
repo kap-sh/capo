@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.boolean_type
     import capo_cognito_identity_provider.types.document
     import capo_cognito_identity_provider.types.managed_login_branding_id_type
+    import capo_cognito_identity_provider.types.managed_login_branding_name_type
     import capo_cognito_identity_provider.types.user_pool_id_type
 
 
@@ -21,6 +22,10 @@ class UpdateManagedLoginBrandingRequest(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType"
     ]
     """<p>The ID of the managed login branding style that you want to update.</p>"""
+    managed_login_branding_name: NotRequired[
+        "capo_cognito_identity_provider.types.managed_login_branding_name_type.ManagedLoginBrandingNameType"
+    ]
+    """<p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>"""
     use_cognito_provided_values: NotRequired[
         "capo_cognito_identity_provider.types.boolean_type.BooleanType"
     ]
@@ -40,6 +45,8 @@ def serialize_aws_json_1_1(value: UpdateManagedLoginBrandingRequest) -> dict:
         out["UserPoolId"] = value["user_pool_id"]
     if "managed_login_branding_id" in value:
         out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
+    if "managed_login_branding_name" in value:
+        out["ManagedLoginBrandingName"] = value["managed_login_branding_name"]
     if "use_cognito_provided_values" in value:
         out["UseCognitoProvidedValues"] = value["use_cognito_provided_values"]
     if "settings" in value:
@@ -61,6 +68,8 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateManagedLoginBrandingRequest:
         out["user_pool_id"] = data["UserPoolId"]
     if data.get("ManagedLoginBrandingId") is not None:
         out["managed_login_branding_id"] = data["ManagedLoginBrandingId"]
+    if data.get("ManagedLoginBrandingName") is not None:
+        out["managed_login_branding_name"] = data["ManagedLoginBrandingName"]
     if data.get("UseCognitoProvidedValues") is not None:
         out["use_cognito_provided_values"] = data["UseCognitoProvidedValues"]
     if data.get("Settings") is not None:

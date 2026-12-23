@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.dependency_criticality
     import capo_resiliencehubv2.types.query_range
     import capo_resiliencehubv2.types.region_list
+    import capo_resiliencehubv2.types.top_attributed_resource_list
     import capo_resiliencehubv2.types.uuid
 
 
@@ -40,6 +41,12 @@ class DependencySummary(TypedDict, closed=True):
     """<p>The criticality level of the dependency.</p>"""
     comment: NotRequired["str"]
     """<p>A user-provided comment about the dependency.</p>"""
+    top_attributed_resources: NotRequired[
+        "capo_resiliencehubv2.types.top_attributed_resource_list.TopAttributedResourceList"
+    ]
+    """<p>The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count.</p>"""
+    attributed_resource_count: NotRequired["int"]
+    """<p>The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -78,6 +85,16 @@ def serialize_json(value: DependencySummary) -> dict:
     )
     if "comment" in value:
         out["comment"] = value["comment"]
+    if "top_attributed_resources" in value:
+        import capo_resiliencehubv2.types.top_attributed_resource_list
+
+        out["topAttributedResources"] = (
+            capo_resiliencehubv2.types.top_attributed_resource_list.serialize_json(
+                value["top_attributed_resources"]
+            )
+        )
+    if "attributed_resource_count" in value:
+        out["attributedResourceCount"] = value["attributed_resource_count"]
     return out
 
 
@@ -152,4 +169,14 @@ def deserialize_json(data: dict) -> DependencySummary:
         )
     if data.get("comment") is not None:
         out["comment"] = data["comment"]
+    if data.get("topAttributedResources") is not None:
+        import capo_resiliencehubv2.types.top_attributed_resource_list
+
+        out["top_attributed_resources"] = (
+            capo_resiliencehubv2.types.top_attributed_resource_list.deserialize_json(
+                data["topAttributedResources"]
+            )
+        )
+    if data.get("attributedResourceCount") is not None:
+        out["attributed_resource_count"] = data["attributedResourceCount"]
     return out

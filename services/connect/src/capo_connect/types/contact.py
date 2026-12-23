@@ -70,7 +70,7 @@ class Contact(TypedDict, closed=True):
     queue_info: NotRequired["capo_connect.types.queue_info.QueueInfo"]
     """<p>If this contact was queued, this contains information about the queue. </p>"""
     agent_info: NotRequired["capo_connect.types.agent_info.AgentInfo"]
-    """<p>Information about the agent who accepted the contact.</p>"""
+    """<p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>"""
     initiation_timestamp: NotRequired["capo_connect.types.timestamp.Timestamp"]
     """<p>The date and time this contact was initiated, in UTC time. For <code>INBOUND</code>, this is when the contact arrived. For <code>OUTBOUND</code>, this is when the agent began dialing. For <code>CALLBACK</code>, this is when the callback contact was created. For <code>TRANSFER</code> and <code>QUEUE_TRANSFER</code>, this is when the transfer was initiated. For <code>API</code>, this is when the request arrived. For <code>EXTERNAL_OUTBOUND</code>, this is when the agent started dialing the external participant. For <code>MONITOR</code>, this is when the supervisor started listening to a contact.</p>"""
     disconnect_timestamp: NotRequired["capo_connect.types.timestamp.Timestamp"]

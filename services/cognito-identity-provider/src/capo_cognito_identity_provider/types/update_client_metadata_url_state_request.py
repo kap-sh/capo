@@ -23,7 +23,7 @@ class UpdateClientMetadataURLStateRequest(TypedDict, closed=True):
     url: "capo_cognito_identity_provider.types.metadata_url_type.MetadataURLType"
     """<p>The client metadata document URL whose cache state you want to change.</p>"""
     action: "capo_cognito_identity_provider.types.cimd_cache_action_type.CIMDCacheActionType"
-    """<p>The action to take on the cached client metadata document. <code>REFRESH</code> retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached document.</p>"""
+    """<p>The action to take on the cached client metadata document. Valid values are as follows:</p> <ul> <li> <p> <code>REFRESH</code>: Retrieve the document from the URL again.</p> </li> <li> <p> <code>INVALIDATE</code>: Remove the cached document.</p> </li> </ul>"""
 
 
 # --- awsJson1_1 ser/de ---

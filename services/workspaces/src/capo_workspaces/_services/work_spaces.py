@@ -395,6 +395,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.terminate_workspaces_request
     import capo_workspaces.types.terminate_workspaces_result
     import capo_workspaces.types.timeout_settings
+    import capo_workspaces.types.timestamp
     import capo_workspaces.types.update_agentic_connector_activation_status_request
     import capo_workspaces.types.update_agentic_connector_activation_status_result
     import capo_workspaces.types.update_connect_client_add_in_request
@@ -8431,6 +8432,7 @@ class WorkSpacesClient:
             rebuild_workspace_requests (list[capo_workspaces.types.rebuild_request.RebuildRequest]): <p>The WorkSpace to rebuild. You can specify a single WorkSpace.</p>
 
         Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
             capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException: <p>This operation is not supported.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -8672,11 +8674,15 @@ class WorkSpacesClient:
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         *,
         config_overrides: Optional[WorkSpacesClientConfig] = None,
+        selected_snapshot_timestamp: Optional[
+            "capo_workspaces.types.timestamp.Timestamp"
+        ] = None,
     ) -> "capo_workspaces.types.restore_workspace_result.RestoreWorkspaceResult":
         """<p>Restores the specified WorkSpace to its last known healthy state.</p> <p>You cannot restore a WorkSpace unless its state is <code> AVAILABLE</code>, <code>ERROR</code>, <code>UNHEALTHY</code>, or <code>STOPPED</code>.</p> <p>Restoring a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/restore-workspace.html">Restore a WorkSpace</a>.</p> <p>This operation is asynchronous and returns before the WorkSpace is completely restored.</p>
 
         Args:
             workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            selected_snapshot_timestamp (datetime.datetime, optional): <p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8717,6 +8723,8 @@ class WorkSpacesClient:
         input_: capo_workspaces.types.restore_workspace_request.RestoreWorkspaceRequest = {
             "workspace_id": workspace_id
         }
+        if selected_snapshot_timestamp is not None:
+            input_["selected_snapshot_timestamp"] = selected_snapshot_timestamp
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

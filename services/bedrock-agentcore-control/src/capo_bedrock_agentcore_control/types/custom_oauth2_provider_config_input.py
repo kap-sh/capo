@@ -43,7 +43,7 @@ class CustomOauth2ProviderConfigInput(TypedDict, closed=True):
     token_refresh_config: NotRequired[
         "capo_bedrock_agentcore_control.types.token_refresh_config_type.TokenRefreshConfigType"
     ]
-    """<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"""
+    """<p>The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token.</p>"""
     client_authentication_method: NotRequired[
         "capo_bedrock_agentcore_control.types.client_authentication_method_type.ClientAuthenticationMethodType"
     ]

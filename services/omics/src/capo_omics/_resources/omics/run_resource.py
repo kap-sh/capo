@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING, Any, Optional
 
 import capo_omics._auth._signers
 import capo_omics._auth._sigv4
@@ -271,8 +271,15 @@ class RunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_omics.types.get_run_response.GetRunResponse",
+        ) -> dict[str, Any]:
+            import capo_omics.types.get_run_response
+
+            return capo_omics.types.get_run_response.redact_sensitive(output)
+
         interceptors_, options_ = self._service.operation_options(
-            config_overrides, OperationLogging("GetRun")
+            config_overrides, OperationLogging("GetRun", redact_output=_redact_output)
         )
         input_: capo_omics.types.get_run_request.GetRunRequest = {"id": id}
         if export is not None:
@@ -666,8 +673,15 @@ class AsyncRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_omics.types.get_run_response.GetRunResponse",
+        ) -> dict[str, Any]:
+            import capo_omics.types.get_run_response
+
+            return capo_omics.types.get_run_response.redact_sensitive(output)
+
         interceptors_, options_ = self._service.operation_options(
-            config_overrides, OperationLogging("GetRun")
+            config_overrides, OperationLogging("GetRun", redact_output=_redact_output)
         )
         input_: capo_omics.types.get_run_request.GetRunRequest = {"id": id}
         if export is not None:

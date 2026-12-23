@@ -17,15 +17,15 @@ class ListFirewallRuleDomainsRequest(TypedDict, closed=True):
     firewall_threat_protection_id: NotRequired[
         "capo_route53resolver.types.resource_id.ResourceId"
     ]
-    """<p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.</p>"""
+    """<p>The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>"""
     firewall_domain_list_id: NotRequired[
         "capo_route53resolver.types.resource_id.ResourceId"
     ]
-    """<p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.</p>"""
+    """<p>The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows. Only the AutoAllowlist rule's managed domain list is accepted. In this mode, each returned domain includes only <code>DomainName</code>, which ends with a trailing period (for example, <code>example.com.</code>), and you can't specify <code>QueryOptions</code>. Specify either <code>FirewallThreatProtectionId</code> or <code>FirewallDomainListId</code>, but not both.</p>"""
     query_options: NotRequired[
         "capo_route53resolver.types.list_firewall_rule_domains_query_options.ListFirewallRuleDomainsQueryOptions"
     ]
-    """<p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. See <a>ListFirewallRuleDomainsQueryOptions</a>.</p>"""
+    """<p>Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the <code>OBSERVED</code> domains sorted by <code>TIME_ADDED</code> in descending order. Valid only with <code>FirewallThreatProtectionId</code>. See <a>ListFirewallRuleDomainsQueryOptions</a>.</p>"""
     max_results: NotRequired["capo_route53resolver.types.max_results.MaxResults"]
     """<p>The maximum number of domains that you want to return in a single call. If more domains remain than can be returned, the response includes a <code>NextToken</code> value that you can use in a subsequent call to get the next batch. The default is 100.</p>"""
     next_token: NotRequired["capo_route53resolver.types.next_token.NextToken"]

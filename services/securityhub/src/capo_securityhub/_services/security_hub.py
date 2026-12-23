@@ -50,6 +50,9 @@ if TYPE_CHECKING:
     import capo_securityhub.types.alpha_numeric_non_empty_string
     import capo_securityhub.types.arn_list
     import capo_securityhub.types.association_filters
+    import capo_securityhub.types.auto_deployment_mode
+    import capo_securityhub.types.auto_deployment_region_list
+    import capo_securityhub.types.auto_deployment_resource_id
     import capo_securityhub.types.auto_enable_standards
     import capo_securityhub.types.automation_rules_action_list_v2
     import capo_securityhub.types.automation_rules_arns_list
@@ -86,6 +89,7 @@ if TYPE_CHECKING:
     import capo_securityhub.types.boolean
     import capo_securityhub.types.cancel_export_job_v2_request
     import capo_securityhub.types.cancel_export_job_v2_response
+    import capo_securityhub.types.capability_id
     import capo_securityhub.types.client_token
     import capo_securityhub.types.configuration_policy_association_summary
     import capo_securityhub.types.configuration_policy_associations_list
@@ -114,15 +118,21 @@ if TYPE_CHECKING:
     import capo_securityhub.types.create_insight_response
     import capo_securityhub.types.create_members_request
     import capo_securityhub.types.create_members_response
+    import capo_securityhub.types.create_provider_deployment_request
+    import capo_securityhub.types.create_provider_deployment_response
+    import capo_securityhub.types.create_provider_tenant_request
+    import capo_securityhub.types.create_provider_tenant_response
     import capo_securityhub.types.create_ticket_v2_request
     import capo_securityhub.types.create_ticket_v2_response
     import capo_securityhub.types.criteria
     import capo_securityhub.types.cross_account_max_results
+    import capo_securityhub.types.cross_account_role_arn_list
     import capo_securityhub.types.cspm_connector_provider_name
     import capo_securityhub.types.cspm_connector_status
     import capo_securityhub.types.cspm_enablement_status
     import capo_securityhub.types.cspm_provider_configuration
     import capo_securityhub.types.cspm_provider_update_configuration
+    import capo_securityhub.types.customer_account_id
     import capo_securityhub.types.decline_invitations_request
     import capo_securityhub.types.decline_invitations_response
     import capo_securityhub.types.delete_action_target_request
@@ -145,6 +155,12 @@ if TYPE_CHECKING:
     import capo_securityhub.types.delete_invitations_response
     import capo_securityhub.types.delete_members_request
     import capo_securityhub.types.delete_members_response
+    import capo_securityhub.types.delete_provider_deployment_request
+    import capo_securityhub.types.delete_provider_deployment_response
+    import capo_securityhub.types.delete_provider_tenant_request
+    import capo_securityhub.types.delete_provider_tenant_response
+    import capo_securityhub.types.deployment_parameter_list
+    import capo_securityhub.types.deployment_targets
     import capo_securityhub.types.describe_action_targets_request
     import capo_securityhub.types.describe_action_targets_response
     import capo_securityhub.types.describe_hub_request
@@ -188,6 +204,7 @@ if TYPE_CHECKING:
     import capo_securityhub.types.enable_security_hub_v2_request
     import capo_securityhub.types.enable_security_hub_v2_response
     import capo_securityhub.types.enablement_status
+    import capo_securityhub.types.encryption_key_type
     import capo_securityhub.types.export_data_type
     import capo_securityhub.types.export_destination
     import capo_securityhub.types.export_job_id
@@ -198,6 +215,7 @@ if TYPE_CHECKING:
     import capo_securityhub.types.export_status
     import capo_securityhub.types.export_summary
     import capo_securityhub.types.exposure_finding
+    import capo_securityhub.types.failed_reason
     import capo_securityhub.types.feature_name
     import capo_securityhub.types.field_map
     import capo_securityhub.types.finding_aggregator
@@ -248,6 +266,10 @@ if TYPE_CHECKING:
     import capo_securityhub.types.get_master_account_response
     import capo_securityhub.types.get_members_request
     import capo_securityhub.types.get_members_response
+    import capo_securityhub.types.get_provider_deployment_request
+    import capo_securityhub.types.get_provider_deployment_response
+    import capo_securityhub.types.get_provider_tenant_request
+    import capo_securityhub.types.get_provider_tenant_response
     import capo_securityhub.types.get_recommended_policy_v2_request
     import capo_securityhub.types.get_recommended_policy_v2_response
     import capo_securityhub.types.get_remediations_v2_request
@@ -268,11 +290,13 @@ if TYPE_CHECKING:
     import capo_securityhub.types.get_software_v2_response
     import capo_securityhub.types.group_by_rules
     import capo_securityhub.types.guidance_format
+    import capo_securityhub.types.iam_role_arn
     import capo_securityhub.types.insight
     import capo_securityhub.types.integer
     import capo_securityhub.types.invitation
     import capo_securityhub.types.invite_members_request
     import capo_securityhub.types.invite_members_response
+    import capo_securityhub.types.kms_encryption_key_id
     import capo_securityhub.types.list_aggregators_v2_request
     import capo_securityhub.types.list_aggregators_v2_response
     import capo_securityhub.types.list_automation_rules_request
@@ -303,6 +327,10 @@ if TYPE_CHECKING:
     import capo_securityhub.types.list_members_response
     import capo_securityhub.types.list_organization_admin_accounts_request
     import capo_securityhub.types.list_organization_admin_accounts_response
+    import capo_securityhub.types.list_provider_deployments_request
+    import capo_securityhub.types.list_provider_deployments_response
+    import capo_securityhub.types.list_provider_tenants_request
+    import capo_securityhub.types.list_provider_tenants_response
     import capo_securityhub.types.list_security_control_definitions_request
     import capo_securityhub.types.list_security_control_definitions_response
     import capo_securityhub.types.list_standards_control_associations_request
@@ -312,6 +340,7 @@ if TYPE_CHECKING:
     import capo_securityhub.types.max_results
     import capo_securityhub.types.max_statistic_results
     import capo_securityhub.types.member
+    import capo_securityhub.types.message_id
     import capo_securityhub.types.metadata_uid_list
     import capo_securityhub.types.next_token
     import capo_securityhub.types.non_empty_string
@@ -323,9 +352,16 @@ if TYPE_CHECKING:
     import capo_securityhub.types.parameters
     import capo_securityhub.types.policy
     import capo_securityhub.types.product
+    import capo_securityhub.types.product_id
     import capo_securityhub.types.product_v2
     import capo_securityhub.types.provider_configuration
+    import capo_securityhub.types.provider_deployment_summary
+    import capo_securityhub.types.provider_parameter_list
+    import capo_securityhub.types.provider_tenant_summary
     import capo_securityhub.types.provider_update_configuration
+    import capo_securityhub.types.provisioning_status
+    import capo_securityhub.types.put_provider_parameters_request
+    import capo_securityhub.types.put_provider_parameters_response
     import capo_securityhub.types.ratio_scale
     import capo_securityhub.types.recommendation_step
     import capo_securityhub.types.record_state
@@ -373,12 +409,15 @@ if TYPE_CHECKING:
     import capo_securityhub.types.start_configuration_policy_disassociation_response
     import capo_securityhub.types.start_export_job_v2_request
     import capo_securityhub.types.start_export_job_v2_response
+    import capo_securityhub.types.start_provider_deployment_request
+    import capo_securityhub.types.start_provider_deployment_response
     import capo_securityhub.types.string_list
     import capo_securityhub.types.tag_key_list
     import capo_securityhub.types.tag_map
     import capo_securityhub.types.tag_resource_request
     import capo_securityhub.types.tag_resource_response
     import capo_securityhub.types.target
+    import capo_securityhub.types.tenant_data_list
     import capo_securityhub.types.ticket_creation_mode
     import capo_securityhub.types.timestamp
     import capo_securityhub.types.trends_metrics_result
@@ -406,6 +445,10 @@ if TYPE_CHECKING:
     import capo_securityhub.types.update_insight_response
     import capo_securityhub.types.update_organization_configuration_request
     import capo_securityhub.types.update_organization_configuration_response
+    import capo_securityhub.types.update_provider_deployment_request
+    import capo_securityhub.types.update_provider_deployment_response
+    import capo_securityhub.types.update_provider_tenant_request
+    import capo_securityhub.types.update_provider_tenant_response
     import capo_securityhub.types.update_security_control_request
     import capo_securityhub.types.update_security_control_response
     import capo_securityhub.types.update_security_hub_configuration_request
@@ -2194,6 +2237,232 @@ class SecurityHubClient:
         response.response.close()
         return response.output
 
+    def create_provider_deployment(
+        self,
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        tenant_id: Optional[
+            "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId"
+        ] = None,
+        capability_id: Optional[
+            "capo_securityhub.types.capability_id.CapabilityId"
+        ] = None,
+        deployment_targets: Optional[
+            "capo_securityhub.types.deployment_targets.DeploymentTargets"
+        ] = None,
+        target_regions: Optional[
+            "capo_securityhub.types.auto_deployment_region_list.AutoDeploymentRegionList"
+        ] = None,
+        deployment_parameters: Optional[
+            "capo_securityhub.types.deployment_parameter_list.DeploymentParameterList"
+        ] = None,
+        auto_deployment_mode: Optional[
+            "capo_securityhub.types.auto_deployment_mode.AutoDeploymentMode"
+        ] = None,
+        invoker_role_arn: Optional[
+            "capo_securityhub.types.iam_role_arn.IamRoleArn"
+        ] = None,
+        cross_account_role_arns: Optional[
+            "capo_securityhub.types.cross_account_role_arn_list.CrossAccountRoleArnList"
+        ] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+        tags: Optional["capo_securityhub.types.tag_map.TagMap"] = None,
+    ) -> "capo_securityhub.types.create_provider_deployment_response.CreateProviderDeploymentResponse":
+        """<p>Creates a provider deployment. A provider deployment is a configuration that you can deploy to the accounts in your organization. It deploys one capability of an Extended plan product.</p> <p>Only the Security Hub delegated administrator account can call this operation. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            tenant_id (str, optional): <p>The identifier of the provider tenant to create the deployment for. The tenant must be in your account.</p>
+            capability_id (str, optional): <p>The identifier of the capability to include in the provider deployment. The capability must belong to the product of the tenant that you specify in <code>TenantId</code>. For the capabilities of each product, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products">Supported products</a> in the <i>Security Hub User Guide</i>.</p>
+            deployment_targets (capo_securityhub.types.deployment_targets.DeploymentTargets, optional): <p>The organizational units (OUs) or the organization root to deploy to.</p>
+            target_regions (list[str], optional): <p>The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise, specify only the Region of the endpoint that you call.</p>
+            deployment_parameters (list[capo_securityhub.types.deployment_parameter.DeploymentParameter], optional): <p>Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates the parameters against the capability template. For the parameters of each capability, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>
+            auto_deployment_mode (capo_securityhub.types.auto_deployment_mode.AutoDeploymentMode, optional): <p>Specifies whether Security Hub starts the deployment automatically. If the value is <code>ENABLED</code>, Security Hub starts the deployment after the provider completes the provisioning. If the value is <code>DISABLED</code>, you start the deployment with <code>StartProviderDeployment</code>.</p>
+            invoker_role_arn (str, optional): <p>The ARN of the deployment invoker role. The principal that calls this operation must have <code>iam:PassRole</code> permission on this role. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html">Prerequisites for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.</p>
+            cross_account_role_arns (list[str], optional): <p>The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment invoker role. If the capability deploys from the management account, you must specify this parameter. Otherwise, don't specify it. For the account that each capability deploys from, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products">Supported products</a> in the <i>Security Hub User Guide</i>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the provider deployment.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a provider deployment
+            The following example creates a provider deployment for one capability. The deployment targets one organizational unit (OU) in one Region and uses a management account role.
+
+            >>> client.create_provider_deployment(tenant_id='a1b2c3d4e5f60718293a4b5c6d7e8f90', capability_id='BASE_NATIVE', deployment_targets={'TargetType': 'ORGANIZATIONAL_UNITS', 'OrganizationalUnitIds': ['ou-abcd-11111111']}, target_regions=['aa-example-1'], deployment_parameters=[{'Key': 'ScanFrequency', 'Value': 'DAILY'}], auto_deployment_mode='DISABLED', invoker_role_arn='arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole', cross_account_role_arns=['arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA'], client_token='create-deployment-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.create_provider_deployment_request.CreateProviderDeploymentRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.create_provider_deployment_response.CreateProviderDeploymentResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.create_provider_deployment
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.create_provider_deployment.create_provider_deployment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateProviderDeployment")
+        )
+        input_: capo_securityhub.types.create_provider_deployment_request.CreateProviderDeploymentRequest = {}
+        if tenant_id is not None:
+            input_["tenant_id"] = tenant_id
+        if capability_id is not None:
+            input_["capability_id"] = capability_id
+        if deployment_targets is not None:
+            input_["deployment_targets"] = deployment_targets
+        if target_regions is not None:
+            input_["target_regions"] = target_regions
+        if deployment_parameters is not None:
+            input_["deployment_parameters"] = deployment_parameters
+        if auto_deployment_mode is not None:
+            input_["auto_deployment_mode"] = auto_deployment_mode
+        if invoker_role_arn is not None:
+            input_["invoker_role_arn"] = invoker_role_arn
+        if cross_account_role_arns is not None:
+            input_["cross_account_role_arns"] = cross_account_role_arns
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_provider_tenant(
+        self,
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        product_id: Optional["capo_securityhub.types.product_id.ProductId"] = None,
+        tenant_data: Optional[
+            "capo_securityhub.types.tenant_data_list.TenantDataList"
+        ] = None,
+        kms_encryption_key_id: Optional[
+            "capo_securityhub.types.kms_encryption_key_id.KmsEncryptionKeyId"
+        ] = None,
+        encryption_key_type: Optional[
+            "capo_securityhub.types.encryption_key_type.EncryptionKeyType"
+        ] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+        tags: Optional["capo_securityhub.types.tag_map.TagMap"] = None,
+    ) -> "capo_securityhub.types.create_provider_tenant_response.CreateProviderTenantResponse":
+        """<p>Creates a provider tenant for an Extended plan product. A provider tenant registers your organization with the provider of the product. Security Hub sends the tenant data to the provider, and the provider provisions your tenant.</p> <p>Only the Security Hub delegated administrator account can call this operation. Your organization can have only one tenant for each product. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            product_id (str, optional): <p>The identifier of the Extended plan product. Your account must be subscribed to the product.</p>
+            tenant_data (list[capo_securityhub.types.tenant_data_item.TenantDataItem], optional): <p>The provider sign-up information, as a list of key-value pairs. The product sets the keys that it requires and the format of each value. You can specify up to 20 items. You can't change the tenant data after you create the tenant. For the keys that each product requires, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>
+            kms_encryption_key_id (str, optional): <p>The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the following:</p> <ul> <li> <p>The key ID, for example <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>The key ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>The alias name, for example <code>alias/ExampleAlias</code> </p> </li> <li> <p>The alias ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias</code> </p> </li> </ul> <p>The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key (<code>SYMMETRIC_DEFAULT</code>) with the key usage <code>ENCRYPT_DECRYPT</code>. If you specify this parameter, you must also specify <code>TenantData</code>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-requirements">Key requirements</a> in the <i>Security Hub User Guide</i>.</p>
+            encryption_key_type (capo_securityhub.types.encryption_key_type.EncryptionKeyType, optional): <p>The type of key that Security Hub uses to encrypt the tenant data. If you specify <code>CUSTOMER_MANAGED_KEY</code>, you must also specify <code>KmsEncryptionKeyId</code>. If you specify <code>AWS_OWNED_KEY</code>, don't specify <code>KmsEncryptionKeyId</code>.</p> <p>If you don't specify this parameter and you specify <code>KmsEncryptionKeyId</code>, Security Hub uses <code>CUSTOMER_MANAGED_KEY</code>. If you specify neither parameter, Security Hub uses <code>AWS_OWNED_KEY</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the provider tenant.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a provider tenant that uses a customer managed key
+            The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with the specified customer managed key.
+
+            >>> client.create_provider_tenant(product_id='prod-1234567890abc', tenant_data=[{'Key': 'CompanyName', 'Value': 'AnyCompany'}, {'Key': 'AdminEmail', 'Value': 'mary_major@example.com'}], kms_encryption_key_id='arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab', encryption_key_type='CUSTOMER_MANAGED_KEY', client_token='create-tenant-example-2')
+            To create a provider tenant that uses an AWS owned key
+            The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with an AWS owned key.
+
+            >>> client.create_provider_tenant(product_id='prod-1234567890abc', tenant_data=[{'Key': 'CompanyName', 'Value': 'AnyCompany'}, {'Key': 'AdminEmail', 'Value': 'mary_major@example.com'}], client_token='create-tenant-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.create_provider_tenant_request.CreateProviderTenantRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.create_provider_tenant_response.CreateProviderTenantResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.create_provider_tenant
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.create_provider_tenant.create_provider_tenant(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_securityhub.types.create_provider_tenant_request.CreateProviderTenantRequest",
+        ) -> dict[str, Any]:
+            import capo_securityhub.types.create_provider_tenant_request
+
+            return (
+                capo_securityhub.types.create_provider_tenant_request.redact_sensitive(
+                    input_
+                )
+            )
+
+        def _redact_output(
+            output: "capo_securityhub.types.create_provider_tenant_response.CreateProviderTenantResponse",
+        ) -> dict[str, Any]:
+            import capo_securityhub.types.create_provider_tenant_response
+
+            return (
+                capo_securityhub.types.create_provider_tenant_response.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateProviderTenant",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_securityhub.types.create_provider_tenant_request.CreateProviderTenantRequest = {}
+        if product_id is not None:
+            input_["product_id"] = product_id
+        if tenant_data is not None:
+            input_["tenant_data"] = tenant_data
+        if kms_encryption_key_id is not None:
+            input_["kms_encryption_key_id"] = kms_encryption_key_id
+        if encryption_key_type is not None:
+            input_["encryption_key_type"] = encryption_key_type
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_ticket_v2(
         self,
         *,
@@ -2859,6 +3128,132 @@ class SecurityHubClient:
         input_: capo_securityhub.types.delete_members_request.DeleteMembersRequest = {}
         if account_ids is not None:
             input_["account_ids"] = account_ids
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_provider_deployment(
+        self,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_securityhub.types.delete_provider_deployment_response.DeleteProviderDeploymentResponse":
+        """<p>Deletes a provider deployment and the resources that it deployed to the accounts in your organization. The deletion runs asynchronously. To check the progress, call <code>GetProviderDeployment</code>.</p> <p>Only the Security Hub delegated administrator account can call this operation. You can't delete a deployment if its status is <code>DEPLOYING</code> or <code>DELETING</code>. If you started the deployment before, you also can't delete it if its status is <code>CAPABILITY_PROVISIONING_IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment">Deleting a deployment</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            deployment_id (str): <p>The identifier of the provider deployment to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a provider deployment
+            The following example deletes a provider deployment. Security Hub deletes the CloudFormation stack of the deployment, and the status changes to DELETING.
+
+            >>> client.delete_provider_deployment(deployment_id='0f1e2d3c4b5a69788796a5b4c3d2e1f0', client_token='delete-deployment-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.delete_provider_deployment_request.DeleteProviderDeploymentRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.delete_provider_deployment_response.DeleteProviderDeploymentResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.delete_provider_deployment
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.delete_provider_deployment.delete_provider_deployment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteProviderDeployment")
+        )
+        input_: capo_securityhub.types.delete_provider_deployment_request.DeleteProviderDeploymentRequest = {
+            "deployment_id": deployment_id
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_provider_tenant(
+        self,
+        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_securityhub.types.delete_provider_tenant_response.DeleteProviderTenantResponse":
+        """<p>Deletes a provider tenant. Security Hub tells the provider to remove your sign-up. Delete all provider deployments of the tenant before you delete the tenant.</p> <p>Only the Security Hub delegated administrator account can call this operation. You can't delete a tenant if its status is <code>PROVIDER_PROVISIONING_IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant">Deleting a tenant</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            tenant_id (str): <p>The identifier of the provider tenant to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a provider tenant
+            The following example deletes a provider tenant that has no provider deployments.
+
+            >>> client.delete_provider_tenant(tenant_id='a1b2c3d4e5f60718293a4b5c6d7e8f90', client_token='delete-tenant-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.delete_provider_tenant_request.DeleteProviderTenantRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.delete_provider_tenant_response.DeleteProviderTenantResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.delete_provider_tenant
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.delete_provider_tenant.delete_provider_tenant(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteProviderTenant")
+        )
+        input_: capo_securityhub.types.delete_provider_tenant_request.DeleteProviderTenantRequest = {
+            "tenant_id": tenant_id
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -5506,6 +5901,129 @@ class SecurityHubClient:
         response.response.close()
         return response.output
 
+    def get_provider_deployment(
+        self,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+    ) -> "capo_securityhub.types.get_provider_deployment_response.GetProviderDeploymentResponse":
+        """<p>Returns the details of a provider deployment, including its status. Only the Security Hub delegated administrator account that owns the deployment can call this operation. For the meaning of each status, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            deployment_id (str): <p>The identifier of the provider deployment to retrieve.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get the details of a provider deployment
+            The following example retrieves a provider deployment that CloudFormation deployed to the target accounts.
+
+            >>> client.get_provider_deployment(deployment_id='0f1e2d3c4b5a69788796a5b4c3d2e1f0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.get_provider_deployment_request.GetProviderDeploymentRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.get_provider_deployment_response.GetProviderDeploymentResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.get_provider_deployment
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.get_provider_deployment.get_provider_deployment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetProviderDeployment")
+        )
+        input_: capo_securityhub.types.get_provider_deployment_request.GetProviderDeploymentRequest = {
+            "deployment_id": deployment_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_provider_tenant(
+        self,
+        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+    ) -> (
+        "capo_securityhub.types.get_provider_tenant_response.GetProviderTenantResponse"
+    ):
+        """<p>Returns the details of a provider tenant, including the tenant data.</p> <p>The Security Hub delegated administrator account that owns the tenant can call this operation. The provider of the product can also call it through the tenant access role. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html">Prerequisites for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.</p> <p>If the customer managed key that encrypts the tenant data is disabled, scheduled for deletion, or deleted, this operation returns a <code>ConflictException</code>. For how to restore access, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability">Key availability</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            tenant_id (str): <p>The identifier of the provider tenant to retrieve.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get the details of a provider tenant
+            The following example retrieves a provider tenant that the provider has provisioned.
+
+            >>> client.get_provider_tenant(tenant_id='a1b2c3d4e5f60718293a4b5c6d7e8f90')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.get_provider_tenant_request.GetProviderTenantRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.get_provider_tenant_response.GetProviderTenantResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.get_provider_tenant
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.get_provider_tenant.get_provider_tenant(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_securityhub.types.get_provider_tenant_response.GetProviderTenantResponse",
+        ) -> dict[str, Any]:
+            import capo_securityhub.types.get_provider_tenant_response
+
+            return capo_securityhub.types.get_provider_tenant_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetProviderTenant", redact_output=_redact_output),
+        )
+        input_: capo_securityhub.types.get_provider_tenant_request.GetProviderTenantRequest = {
+            "tenant_id": tenant_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_recommended_policy_v2(
         self,
         metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
@@ -7626,6 +8144,184 @@ class SecurityHubClient:
                 break
             _token = _next_token
 
+    def list_provider_deployments(
+        self,
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        tenant_id: Optional[
+            "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId"
+        ] = None,
+        max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
+    ) -> "capo_securityhub.types.list_provider_deployments_response.ListProviderDeploymentsResponse":
+        """<p>Returns a list of the provider deployments in your account. The results don't include deleted deployments. Only the Security Hub delegated administrator account can call this operation.</p>
+
+        Args:
+            tenant_id (str, optional): <p>Filters the results to deployments for the specified provider tenant.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1–100. The default value is 25.</p>
+            next_token (str, optional): <p>The token required for pagination. On your first call, set the value of this parameter to <code>NULL</code>. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. If you don't specify this parameter, the operation returns the first page of results.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the provider deployments of a provider tenant
+            The following example lists the provider deployments of one provider tenant.
+
+            >>> client.list_provider_deployments(tenant_id='a1b2c3d4e5f60718293a4b5c6d7e8f90', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.list_provider_deployments_request.ListProviderDeploymentsRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.list_provider_deployments_response.ListProviderDeploymentsResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.list_provider_deployments
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.list_provider_deployments.list_provider_deployments(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListProviderDeployments")
+        )
+        input_: capo_securityhub.types.list_provider_deployments_request.ListProviderDeploymentsRequest = {}
+        if tenant_id is not None:
+            input_["tenant_id"] = tenant_id
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_provider_deployments(
+        self,
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        tenant_id: Optional[
+            "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId"
+        ] = None,
+        max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_securityhub.types.provider_deployment_summary.ProviderDeploymentSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_provider_deployments(
+                config_overrides=config_overrides,
+                tenant_id=tenant_id,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("provider_deployments",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_provider_tenants(
+        self,
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        product_id: Optional["capo_securityhub.types.product_id.ProductId"] = None,
+        max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
+    ) -> "capo_securityhub.types.list_provider_tenants_response.ListProviderTenantsResponse":
+        """<p>Returns a list of the provider tenants in your account. The results don't include deleted tenants. Only the Security Hub delegated administrator account can call this operation.</p>
+
+        Args:
+            product_id (str, optional): <p>Filters the results to tenants for the specified product.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1–100. The default value is 25.</p>
+            next_token (str, optional): <p>The token required for pagination. On your first call, set the value of this parameter to <code>NULL</code>. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. If you don't specify this parameter, the operation returns the first page of results.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the provider tenants for a product
+            The following example lists the provider tenants in the account for one product.
+
+            >>> client.list_provider_tenants(product_id='prod-1234567890abc', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.list_provider_tenants_request.ListProviderTenantsRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.list_provider_tenants_response.ListProviderTenantsResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.list_provider_tenants
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.list_provider_tenants.list_provider_tenants(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListProviderTenants")
+        )
+        input_: capo_securityhub.types.list_provider_tenants_request.ListProviderTenantsRequest = {}
+        if product_id is not None:
+            input_["product_id"] = product_id
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_provider_tenants(
+        self,
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        product_id: Optional["capo_securityhub.types.product_id.ProductId"] = None,
+        max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
+    ) -> (
+        "Iterator[capo_securityhub.types.provider_tenant_summary.ProviderTenantSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.list_provider_tenants(
+                config_overrides=config_overrides,
+                product_id=product_id,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("provider_tenants",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
     def list_security_control_definitions(
         self,
         *,
@@ -7864,6 +8560,104 @@ class SecurityHubClient:
         input_: capo_securityhub.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
             "resource_arn": resource_arn
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def put_provider_parameters(
+        self,
+        message_id: "capo_securityhub.types.message_id.MessageId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        customer_account_id: Optional[
+            "capo_securityhub.types.customer_account_id.CustomerAccountId"
+        ] = None,
+        provisioning_status: Optional[
+            "capo_securityhub.types.provisioning_status.ProvisioningStatus"
+        ] = None,
+        failed_reason: Optional[
+            "capo_securityhub.types.failed_reason.FailedReason"
+        ] = None,
+        provider_parameters: Optional[
+            "capo_securityhub.types.provider_parameter_list.ProviderParameterList"
+        ] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_securityhub.types.put_provider_parameters_response.PutProviderParametersResponse":
+        """<p>Reports the status of a provisioning request to Security Hub, and sends the provider parameters. Security Hub sends a provisioning request to the provider for a provider tenant or a provider deployment. Call this operation to respond to it.</p> <p>Only the provider of an Extended plan product can call this operation, from its registered Amazon Web Services account.</p>
+
+        Args:
+            message_id (str): <p>The identifier of the provisioning request that Security Hub sent to the provider. Use the value from the provisioning request.</p>
+            customer_account_id (str, optional): <p>The Amazon Web Services account ID of the customer that the provisioning request is for. The value must match the account in the provisioning request.</p>
+            provisioning_status (capo_securityhub.types.provisioning_status.ProvisioningStatus, optional): <p>The status of the provisioning.</p> <p>Send <code>ACKNOWLEDGED</code> first, then <code>IN_PROGRESS</code> zero or more times, and then <code>COMPLETED</code> or <code>FAILED</code>. <code>COMPLETED</code> and <code>FAILED</code> are final, and you can't change one to the other. If you send any other status that doesn't follow the current status, Security Hub ignores the request and returns a successful response.</p>
+            failed_reason (str, optional): <p>The reason that the provisioning failed. Specify this parameter only if <code>ProvisioningStatus</code> is <code>FAILED</code>. Your customer can see this value. The value can be up to 1,024 characters. It can't contain control characters, for example, tabs or line breaks.</p>
+            provider_parameters (list[capo_securityhub.types.provider_parameter.ProviderParameter], optional): <p>The values of the provider parameters that the capability template declares, as key-value pairs. You can specify up to 100 parameters. Security Hub doesn't store a key that the template doesn't declare. If you specify such a key, the response includes <code>Error</code>, which names the key.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To report a completed provisioning
+            The following example is a call from a provider. It reports that the provisioning is complete and sends one provider parameter.
+
+            >>> client.put_provider_parameters(message_id='a1b2c3d4-5678-90ab-cdef-111122223333', customer_account_id='111122223333', provisioning_status='COMPLETED', provider_parameters=[{'Key': 'ProviderEndpoint', 'Value': 'https://api.example.com'}], client_token='put-parameters-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.put_provider_parameters_request.PutProviderParametersRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.put_provider_parameters_response.PutProviderParametersResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.put_provider_parameters
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.put_provider_parameters.put_provider_parameters(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_securityhub.types.put_provider_parameters_request.PutProviderParametersRequest",
+        ) -> dict[str, Any]:
+            import capo_securityhub.types.put_provider_parameters_request
+
+            return (
+                capo_securityhub.types.put_provider_parameters_request.redact_sensitive(
+                    input_
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutProviderParameters", redact_input=_redact_input),
+        )
+        input_: capo_securityhub.types.put_provider_parameters_request.PutProviderParametersRequest = {
+            "message_id": message_id
+        }
+        if customer_account_id is not None:
+            input_["customer_account_id"] = customer_account_id
+        if provisioning_status is not None:
+            input_["provisioning_status"] = provisioning_status
+        if failed_reason is not None:
+            input_["failed_reason"] = failed_reason
+        if provider_parameters is not None:
+            input_["provider_parameters"] = provider_parameters
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -8128,6 +8922,69 @@ class SecurityHubClient:
             input_["output_configuration"] = output_configuration
         if scopes is not None:
             input_["scopes"] = scopes
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_provider_deployment(
+        self,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_securityhub.types.start_provider_deployment_response.StartProviderDeploymentResponse":
+        """<p>Starts a provider deployment. Security Hub assumes the deployment invoker role, and then creates or updates an CloudFormation stack from the template of the provider. The deployment runs asynchronously. Use <code>GetProviderDeployment</code> to monitor the status.</p> <p>Only the Security Hub delegated administrator account can call this operation. You can start a deployment if its status is <code>PENDING_DEPLOYMENT</code>, <code>DEPLOYED</code>, or <code>DEPLOY_FAILED</code>. Start a deployment that is <code>DEPLOYED</code> to run it again with the current provider parameters. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html">Deploying Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            deployment_id (str): <p>The identifier of the provider deployment to start.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To start a provider deployment
+            The following example starts a provider deployment that is ready to deploy. The deployment runs asynchronously.
+
+            >>> client.start_provider_deployment(deployment_id='0f1e2d3c4b5a69788796a5b4c3d2e1f0', client_token='start-deployment-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.start_provider_deployment_request.StartProviderDeploymentRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.start_provider_deployment_response.StartProviderDeploymentResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.start_provider_deployment
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.start_provider_deployment.start_provider_deployment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartProviderDeployment")
+        )
+        input_: capo_securityhub.types.start_provider_deployment_request.StartProviderDeploymentRequest = {
+            "deployment_id": deployment_id
+        }
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -8933,6 +9790,192 @@ class SecurityHubClient:
             input_["auto_enable_standards"] = auto_enable_standards
         if organization_configuration is not None:
             input_["organization_configuration"] = organization_configuration
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_provider_deployment(
+        self,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        deployment_targets: Optional[
+            "capo_securityhub.types.deployment_targets.DeploymentTargets"
+        ] = None,
+        target_regions: Optional[
+            "capo_securityhub.types.auto_deployment_region_list.AutoDeploymentRegionList"
+        ] = None,
+        deployment_parameters: Optional[
+            "capo_securityhub.types.deployment_parameter_list.DeploymentParameterList"
+        ] = None,
+        auto_deployment_mode: Optional[
+            "capo_securityhub.types.auto_deployment_mode.AutoDeploymentMode"
+        ] = None,
+        invoker_role_arn: Optional[
+            "capo_securityhub.types.iam_role_arn.IamRoleArn"
+        ] = None,
+        cross_account_role_arns: Optional[
+            "capo_securityhub.types.cross_account_role_arn_list.CrossAccountRoleArnList"
+        ] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_securityhub.types.update_provider_deployment_response.UpdateProviderDeploymentResponse":
+        """<p>Updates a provider deployment. Specify only the parameters that you want to change. The update doesn't change the resources in your accounts. The changes apply the next time the deployment starts, when you call <code>StartProviderDeployment</code> or when Security Hub starts it automatically.</p> <p>Only the Security Hub delegated administrator account can call this operation. You can't update a deployment if its status is <code>CAPABILITY_PROVISIONING_IN_PROGRESS</code>, <code>DEPLOYING</code>, <code>DELETING</code>, or <code>DELETE_FAILED</code>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update">Updating a deployment</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            deployment_id (str): <p>The identifier of the provider deployment to update.</p>
+            deployment_targets (capo_securityhub.types.deployment_targets.DeploymentTargets, optional): <p>The organizational units (OUs) or the organization root to deploy to. This value replaces the current targets. If you don't specify this parameter, the current targets don't change.</p>
+            target_regions (list[str], optional): <p>The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise, specify only the Region of the endpoint that you call. This list replaces the current Regions. If you don't specify this parameter, the current Regions don't change.</p>
+            deployment_parameters (list[capo_securityhub.types.deployment_parameter.DeploymentParameter], optional): <p>Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates the parameters against the capability template version of the deployment. This list replaces all current deployment parameters. Include each parameter that you want to keep. If you don't specify this parameter, the current deployment parameters don't change. For the parameters of each capability, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>
+            auto_deployment_mode (capo_securityhub.types.auto_deployment_mode.AutoDeploymentMode, optional): <p>Specifies whether Security Hub starts the deployment automatically after the provider completes the provisioning. If you don't specify this parameter, the current mode doesn't change.</p>
+            invoker_role_arn (str, optional): <p>The ARN of the deployment invoker role. The principal that calls this operation must have <code>iam:PassRole</code> permission on this role. If you don't specify this parameter, the current role doesn't change. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html">Prerequisites for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.</p>
+            cross_account_role_arns (list[str], optional): <p>The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment invoker role. If you don't specify this parameter, the current role doesn't change. If you specify it and the capability deploys from the management account, the list must contain one ARN in the management account of your organization. If the capability doesn't deploy from the management account, don't specify an ARN. For the account that each capability deploys from, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products">Supported products</a> in the <i>Security Hub User Guide</i>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To change the target of a provider deployment
+            The following example changes a deployed provider deployment to target all accounts in the organization. Security Hub sends a new provisioning request to the provider, and the status changes to CAPABILITY_PROVISIONING_IN_PROGRESS.
+
+            >>> client.update_provider_deployment(deployment_id='0f1e2d3c4b5a69788796a5b4c3d2e1f0', deployment_targets={'TargetType': 'ALL_ACCOUNTS', 'OrganizationalUnitIds': ['r-abcd']}, client_token='update-deployment-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.update_provider_deployment_request.UpdateProviderDeploymentRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.update_provider_deployment_response.UpdateProviderDeploymentResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.update_provider_deployment
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.update_provider_deployment.update_provider_deployment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateProviderDeployment")
+        )
+        input_: capo_securityhub.types.update_provider_deployment_request.UpdateProviderDeploymentRequest = {
+            "deployment_id": deployment_id
+        }
+        if deployment_targets is not None:
+            input_["deployment_targets"] = deployment_targets
+        if target_regions is not None:
+            input_["target_regions"] = target_regions
+        if deployment_parameters is not None:
+            input_["deployment_parameters"] = deployment_parameters
+        if auto_deployment_mode is not None:
+            input_["auto_deployment_mode"] = auto_deployment_mode
+        if invoker_role_arn is not None:
+            input_["invoker_role_arn"] = invoker_role_arn
+        if cross_account_role_arns is not None:
+            input_["cross_account_role_arns"] = cross_account_role_arns
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_provider_tenant(
+        self,
+        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
+        *,
+        config_overrides: Optional[SecurityHubClientConfig] = None,
+        kms_encryption_key_id: Optional[
+            "capo_securityhub.types.kms_encryption_key_id.KmsEncryptionKeyId"
+        ] = None,
+        encryption_key_type: Optional[
+            "capo_securityhub.types.encryption_key_type.EncryptionKeyType"
+        ] = None,
+        client_token: Optional[
+            "capo_securityhub.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_securityhub.types.update_provider_tenant_response.UpdateProviderTenantResponse":
+        """<p>Updates a provider tenant. Use this operation to change the key that Security Hub uses to encrypt your tenant data, or to try again after the tenant status is <code>PROVIDER_PROVISIONING_FAILED</code>. You can't change the tenant data.</p> <p>Only the Security Hub delegated administrator account can call this operation. You can update a tenant only if its status is <code>PROVIDER_PROVISIONING_COMPLETED</code> or <code>PROVIDER_PROVISIONING_FAILED</code>. For more information, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html">Encryption at rest for Extended plan tenant data</a> in the <i>Security Hub User Guide</i>.</p> <p>If the customer managed key that currently encrypts the tenant data is disabled, scheduled for deletion, or deleted, this operation returns a <code>ConflictException</code>. For how to restore access, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability">Key availability</a> in the <i>Security Hub User Guide</i>.</p>
+
+        Args:
+            tenant_id (str): <p>The identifier of the provider tenant to update.</p>
+            kms_encryption_key_id (str, optional): <p>The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the following:</p> <ul> <li> <p>The key ID, for example <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>The key ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>The alias name, for example <code>alias/ExampleAlias</code> </p> </li> <li> <p>The alias ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias</code> </p> </li> </ul> <p>The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key (<code>SYMMETRIC_DEFAULT</code>) with the key usage <code>ENCRYPT_DECRYPT</code>. To change from an Amazon Web Services owned key to a customer managed key, you must also set <code>EncryptionKeyType</code> to <code>CUSTOMER_MANAGED_KEY</code>. If you specify neither this parameter nor <code>EncryptionKeyType</code>, the encryption settings don't change.</p>
+            encryption_key_type (capo_securityhub.types.encryption_key_type.EncryptionKeyType, optional): <p>The type of key that Security Hub uses to encrypt the tenant data. To change to an Amazon Web Services owned key, specify <code>AWS_OWNED_KEY</code> and don't specify <code>KmsEncryptionKeyId</code>. To change to a customer managed key, specify <code>CUSTOMER_MANAGED_KEY</code> and <code>KmsEncryptionKeyId</code>. If you specify neither this parameter nor <code>KmsEncryptionKeyId</code>, the encryption settings don't change.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>
+
+        Raises:
+            capo_securityhub.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform the action specified in the request.</p>
+            capo_securityhub.errors.conflict_exception.ConflictException: <p>The request causes conflict with the current state of the service resource.</p>
+            capo_securityhub.errors.internal_server_exception.InternalServerException: <p> The request has failed due to an internal failure of the service. </p>
+            capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request was rejected because we can't find the specified resource.</p>
+            capo_securityhub.errors.throttling_exception.ThrottlingException: <p> The limit on the number of requests per second was exceeded. </p>
+            capo_securityhub.errors.validation_exception.ValidationException: <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+            capo_securityhub.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To change a provider tenant to a customer managed key
+            The following example changes the encryption key of a provider tenant from an AWS owned key to a customer managed key. Security Hub sends the provisioning request to the provider again.
+
+            >>> client.update_provider_tenant(tenant_id='a1b2c3d4e5f60718293a4b5c6d7e8f90', kms_encryption_key_id='arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab', encryption_key_type='CUSTOMER_MANAGED_KEY', client_token='update-tenant-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_securityhub.types.update_provider_tenant_request.UpdateProviderTenantRequest]",
+        ) -> OperationResponse[
+            "capo_securityhub.types.update_provider_tenant_response.UpdateProviderTenantResponse"
+        ]:
+            import capo_securityhub._operations.security_hub_api_service.update_provider_tenant
+
+            output, http_response = (
+                capo_securityhub._operations.security_hub_api_service.update_provider_tenant.update_provider_tenant(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_securityhub.types.update_provider_tenant_response.UpdateProviderTenantResponse",
+        ) -> dict[str, Any]:
+            import capo_securityhub.types.update_provider_tenant_response
+
+            return (
+                capo_securityhub.types.update_provider_tenant_response.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateProviderTenant", redact_output=_redact_output),
+        )
+        input_: capo_securityhub.types.update_provider_tenant_request.UpdateProviderTenantRequest = {
+            "tenant_id": tenant_id
+        }
+        if kms_encryption_key_id is not None:
+            input_["kms_encryption_key_id"] = kms_encryption_key_id
+        if encryption_key_type is not None:
+            input_["encryption_key_type"] = encryption_key_type
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

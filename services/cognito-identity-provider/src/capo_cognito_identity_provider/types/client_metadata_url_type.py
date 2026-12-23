@@ -13,11 +13,11 @@ class ClientMetadataURLType(TypedDict, closed=True):
     url: "capo_cognito_identity_provider.types.metadata_url_type.MetadataURLType"
     """<p>The client metadata document URL.</p>"""
     cached_date: NotRequired["capo_cognito_identity_provider.types.date_type.DateType"]
-    """<p>The date and time when Amazon Cognito cached the client metadata document from this URL.</p>"""
+    """<p>The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"""
     expiration_date: NotRequired[
         "capo_cognito_identity_provider.types.date_type.DateType"
     ]
-    """<p>The date and time when the cached client metadata document expires.</p>"""
+    """<p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

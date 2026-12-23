@@ -34,7 +34,7 @@ class StartWebRTCContactRequest(TypedDict, closed=True):
     """<p>Information about the video sharing capabilities of the participants (customer, agent).</p>"""
     participant_details: "capo_connect.types.participant_details.ParticipantDetails"
     related_contact_id: NotRequired["capo_connect.types.contact_id.ContactId"]
-    """<p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>"""
+    """<p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>"""
     references: NotRequired["capo_connect.types.contact_references.ContactReferences"]
     """<p>A formatted URL that is shown to an agent in the Contact Control Panel (CCP). Tasks can have the following reference types at the time of creation: <code>URL</code> | <code>NUMBER</code> | <code>STRING</code> | <code>DATE</code> | <code>EMAIL</code>. <code>ATTACHMENT</code> is not a supported reference type during task creation.</p>"""
     description: NotRequired["capo_connect.types.description.Description"]

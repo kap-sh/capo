@@ -25,7 +25,7 @@ class AuthenticationProfileSummary(TypedDict, closed=True):
     ]
     """<p>The name of the authentication profile summary.</p>"""
     is_default: "capo_connect.types.boolean.Boolean"
-    """<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>"""
+    """<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>"""
     last_modified_time: NotRequired["capo_connect.types.timestamp.Timestamp"]
     """<p>The timestamp when the authentication profile summary was last modified.</p>"""
     last_modified_region: NotRequired["capo_connect.types.region_name.RegionName"]

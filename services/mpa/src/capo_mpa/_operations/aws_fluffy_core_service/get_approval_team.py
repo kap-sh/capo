@@ -20,6 +20,7 @@ import capo_mpa.errors.validation_exception
 import capo_mpa.types.approval_strategy_response
 import capo_mpa.types.approval_team_status
 import capo_mpa.types.approval_team_status_code
+import capo_mpa.types.deletion_failure_details_list
 import capo_mpa.types.get_approval_team_request
 import capo_mpa.types.get_approval_team_response
 import capo_mpa.types.get_approval_team_response_approvers

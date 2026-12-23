@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_lightsail.types.disk_snapshot_state
     import capo_lightsail.types.integer
     import capo_lightsail.types.iso_date
+    import capo_lightsail.types.long
     import capo_lightsail.types.non_empty_string
     import capo_lightsail.types.resource_location
     import capo_lightsail.types.resource_name
@@ -50,6 +51,8 @@ class DiskSnapshot(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the source instance from which the disk (system volume) snapshot was created.</p>"""
     is_from_auto_snapshot: NotRequired["capo_lightsail.types.boolean.boolean"]
     """<p>A Boolean value indicating whether the snapshot was created from an automatic snapshot.</p>"""
+    full_snapshot_size_in_bytes: NotRequired["capo_lightsail.types.long.long"]
+    """<p>The full size of the disk snapshot, in bytes. This is the total amount of data stored for the snapshot, including the data that it references from earlier snapshots of the same disk.</p> <important> <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p> </important> <p>This value is not returned while the snapshot is being created.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -105,6 +108,8 @@ def serialize_aws_json_1_1(value: DiskSnapshot) -> dict:
         out["fromInstanceArn"] = value["from_instance_arn"]
     if "is_from_auto_snapshot" in value:
         out["isFromAutoSnapshot"] = value["is_from_auto_snapshot"]
+    if "full_snapshot_size_in_bytes" in value:
+        out["fullSnapshotSizeInBytes"] = value["full_snapshot_size_in_bytes"]
     return out
 
 
@@ -166,4 +171,6 @@ def deserialize_aws_json_1_1(data: dict) -> DiskSnapshot:
         out["from_instance_arn"] = data["fromInstanceArn"]
     if data.get("isFromAutoSnapshot") is not None:
         out["is_from_auto_snapshot"] = data["isFromAutoSnapshot"]
+    if data.get("fullSnapshotSizeInBytes") is not None:
+        out["full_snapshot_size_in_bytes"] = data["fullSnapshotSizeInBytes"]
     return out

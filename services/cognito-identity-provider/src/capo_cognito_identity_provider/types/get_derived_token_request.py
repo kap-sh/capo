@@ -24,7 +24,7 @@ class GetDerivedTokenRequest(TypedDict, closed=True):
     ]
     """<p>The client secret of the requested app client, if the client has a secret.</p>"""
     subject_token: "capo_cognito_identity_provider.types.get_derived_token_token_model_type.GetDerivedTokenTokenModelType"
-    """<p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>"""
+    """<p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>"""
     subject_token_type: "capo_cognito_identity_provider.types.token_type_identifier_type.TokenTypeIdentifierType"
     """<p>The type of the <code>SubjectToken</code> that you want to exchange. Valid values:</p> <ul> <li> <p> <code>ACCESS_TOKEN</code> – The subject token is an access token.</p> </li> <li> <p> <code>ID_TOKEN</code> – The subject token is an ID token.</p> </li> <li> <p> <code>SAML2</code> – The subject token is a SAML 2.0 assertion.</p> </li> </ul>"""
     subject_token_provider_name: NotRequired[
@@ -34,7 +34,7 @@ class GetDerivedTokenRequest(TypedDict, closed=True):
     actor_token: NotRequired[
         "capo_cognito_identity_provider.types.get_derived_token_token_model_type.GetDerivedTokenTokenModelType"
     ]
-    """<p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>"""
+    """<p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>"""
     actor_token_type: NotRequired[
         "capo_cognito_identity_provider.types.token_type_identifier_type.TokenTypeIdentifierType"
     ]

@@ -23,7 +23,7 @@ class UpdateTermsRequest(TypedDict, closed=True):
     terms_name: NotRequired[
         "capo_cognito_identity_provider.types.terms_name_type.TermsNameType"
     ]
-    """<p>The new name that you want to apply to the requested terms documents.</p>"""
+    """<p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>"""
     terms_source: NotRequired[
         "capo_cognito_identity_provider.types.terms_source_type.TermsSourceType"
     ]

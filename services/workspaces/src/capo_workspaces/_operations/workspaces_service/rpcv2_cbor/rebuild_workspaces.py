@@ -10,6 +10,7 @@ from typing_extensions import Never
 import capo_workspaces._auth._signers
 import capo_workspaces._auth._sigv4
 import capo_workspaces._protocol.eventstream
+import capo_workspaces.errors.access_denied_exception
 import capo_workspaces.errors.operation_not_supported_exception
 import capo_workspaces.types.failed_rebuild_workspace_requests
 import capo_workspaces.types.rebuild_workspace_requests
@@ -28,6 +29,10 @@ from capo_workspaces.errors import UnknownServiceError
 def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
+        case "AccessDeniedException":
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_cbor(
+                data, message, response=response
+            )
         case "OperationNotSupportedException":
             raise capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException.from_cbor(
                 data, message, response=response

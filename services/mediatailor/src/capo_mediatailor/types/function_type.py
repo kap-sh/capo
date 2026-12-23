@@ -11,6 +11,7 @@ FunctionType: TypeAlias = Literal[
     "SEQUENTIAL_EXECUTOR",
     "VAST_REQUEST",
     "HLS_TAG_PROCESSOR",
+    "DASH_NODE_PROCESSOR",
 ]
 
 

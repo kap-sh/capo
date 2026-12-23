@@ -18,6 +18,7 @@ import capo_continuum.errors.resource_not_found_exception
 import capo_continuum.errors.throttling_exception
 import capo_continuum.errors.validation_exception
 import capo_continuum.types.affected_package_list
+import capo_continuum.types.code_source_repository
 import capo_continuum.types.cwe_id_list
 import capo_continuum.types.finding_discard_reason
 import capo_continuum.types.finding_ocsf_class

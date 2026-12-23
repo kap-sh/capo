@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_connectcampaignsv2.types.email_channel_subtype_config
     import capo_connectcampaignsv2.types.sms_channel_subtype_config
+    import capo_connectcampaignsv2.types.task_channel_subtype_config
     import capo_connectcampaignsv2.types.telephony_channel_subtype_config
     import capo_connectcampaignsv2.types.whats_app_channel_subtype_config
 
@@ -23,6 +24,9 @@ class ChannelSubtypeConfig(TypedDict, closed=True):
     ]
     whats_app: NotRequired[
         "capo_connectcampaignsv2.types.whats_app_channel_subtype_config.WhatsAppChannelSubtypeConfig"
+    ]
+    task: NotRequired[
+        "capo_connectcampaignsv2.types.task_channel_subtype_config.TaskChannelSubtypeConfig"
     ]
 
 
@@ -61,6 +65,14 @@ def serialize_json(value: ChannelSubtypeConfig) -> dict:
                 value["whats_app"]
             )
         )
+    if "task" in value:
+        import capo_connectcampaignsv2.types.task_channel_subtype_config
+
+        out["task"] = (
+            capo_connectcampaignsv2.types.task_channel_subtype_config.serialize_json(
+                value["task"]
+            )
+        )
     return out
 
 
@@ -96,6 +108,14 @@ def deserialize_json(data: dict) -> ChannelSubtypeConfig:
         out["whats_app"] = (
             capo_connectcampaignsv2.types.whats_app_channel_subtype_config.deserialize_json(
                 data["whatsApp"]
+            )
+        )
+    if data.get("task") is not None:
+        import capo_connectcampaignsv2.types.task_channel_subtype_config
+
+        out["task"] = (
+            capo_connectcampaignsv2.types.task_channel_subtype_config.deserialize_json(
+                data["task"]
             )
         )
     return out

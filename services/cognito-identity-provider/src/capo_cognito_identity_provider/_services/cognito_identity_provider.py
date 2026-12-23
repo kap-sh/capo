@@ -80,6 +80,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.admin_list_user_sessions_request
     import capo_cognito_identity_provider.types.admin_list_user_sessions_response
     import capo_cognito_identity_provider.types.admin_remove_user_from_group_request
+    import capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type
     import capo_cognito_identity_provider.types.admin_reset_user_password_request
     import capo_cognito_identity_provider.types.admin_reset_user_password_response
     import capo_cognito_identity_provider.types.admin_respond_to_auth_challenge_request
@@ -105,8 +106,12 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.analytics_metadata_type
     import capo_cognito_identity_provider.types.arn_type
     import capo_cognito_identity_provider.types.asset_list_type
+    import capo_cognito_identity_provider.types.associate_managed_login_branding_request
+    import capo_cognito_identity_provider.types.associate_managed_login_branding_response
     import capo_cognito_identity_provider.types.associate_software_token_request
     import capo_cognito_identity_provider.types.associate_software_token_response
+    import capo_cognito_identity_provider.types.associate_terms_request
+    import capo_cognito_identity_provider.types.associate_terms_response
     import capo_cognito_identity_provider.types.attribute_list_type
     import capo_cognito_identity_provider.types.attribute_mapping_type
     import capo_cognito_identity_provider.types.attribute_name_list_type
@@ -230,6 +235,10 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.device_name_type
     import capo_cognito_identity_provider.types.device_remembered_status_type
     import capo_cognito_identity_provider.types.device_secret_verifier_config_type
+    import capo_cognito_identity_provider.types.disassociate_managed_login_branding_request
+    import capo_cognito_identity_provider.types.disassociate_managed_login_branding_response
+    import capo_cognito_identity_provider.types.disassociate_terms_request
+    import capo_cognito_identity_provider.types.disassociate_terms_response
     import capo_cognito_identity_provider.types.document
     import capo_cognito_identity_provider.types.domain_type
     import capo_cognito_identity_provider.types.email_configuration_type
@@ -310,6 +319,11 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.list_groups_response
     import capo_cognito_identity_provider.types.list_identity_providers_request
     import capo_cognito_identity_provider.types.list_identity_providers_response
+    import capo_cognito_identity_provider.types.list_managed_login_branding_associations_request
+    import capo_cognito_identity_provider.types.list_managed_login_branding_associations_response
+    import capo_cognito_identity_provider.types.list_managed_login_brandings_request
+    import capo_cognito_identity_provider.types.list_managed_login_brandings_response
+    import capo_cognito_identity_provider.types.list_max_results_type
     import capo_cognito_identity_provider.types.list_point_in_time_recoveries_request
     import capo_cognito_identity_provider.types.list_point_in_time_recoveries_response
     import capo_cognito_identity_provider.types.list_providers_limit_type
@@ -318,6 +332,8 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.list_resource_servers_response
     import capo_cognito_identity_provider.types.list_tags_for_resource_request
     import capo_cognito_identity_provider.types.list_tags_for_resource_response
+    import capo_cognito_identity_provider.types.list_terms_associations_request
+    import capo_cognito_identity_provider.types.list_terms_associations_response
     import capo_cognito_identity_provider.types.list_terms_request
     import capo_cognito_identity_provider.types.list_terms_request_max_results_integer
     import capo_cognito_identity_provider.types.list_terms_response
@@ -342,10 +358,12 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.log_configuration_list_type
     import capo_cognito_identity_provider.types.logout_ur_ls_list_type
     import capo_cognito_identity_provider.types.managed_login_branding_id_type
+    import capo_cognito_identity_provider.types.managed_login_branding_name_type
     import capo_cognito_identity_provider.types.message_action_type
     import capo_cognito_identity_provider.types.metadata_url_type
     import capo_cognito_identity_provider.types.mfa_option_list_type
     import capo_cognito_identity_provider.types.o_auth_flows_type
+    import capo_cognito_identity_provider.types.optional_client_id_type
     import capo_cognito_identity_provider.types.pagination_key
     import capo_cognito_identity_provider.types.pagination_key_type
     import capo_cognito_identity_provider.types.password_hashing_algorithm_type
@@ -681,7 +699,7 @@ class CognitoIdentityProviderClient:
             "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType"
         ] = None,
     ) -> "capo_cognito_identity_provider.types.add_user_pool_client_secret_response.AddUserPoolClientSecretResponse":
-        """<p>Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.</p>
+        """<p>Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.</p> <p> <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> don't return secrets that you add with this operation.</p>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool that contains the app client.</p>
@@ -2349,6 +2367,9 @@ class CognitoIdentityProviderClient:
         client_metadata: Optional[
             "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
         ] = None,
+        message_action: Optional[
+            "capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.AdminResetUserPasswordMessageActionType"
+        ] = None,
     ) -> "capo_cognito_identity_provider.types.admin_reset_user_password_response.AdminResetUserPasswordResponse":
         """<p>Begins the password reset process. Sets the requested user’s account into a <code>RESET_REQUIRED</code> status, and sends them a password-reset code. Your user pool also sends the user a notification with a reset code and the information that their password has been reset. At sign-in, your application or the managed login session receives a challenge to complete the reset by confirming the code and setting a new password.</p> <p>To use this API operation, your user pool must have self-service account recovery configured.</p> <note> <p>This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with <a href="https://console.aws.amazon.com/pinpoint/home/">Amazon Pinpoint</a>. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in.</p> <p>If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In <i> <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html">sandbox mode</a> </i>, you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html"> SMS message settings for Amazon Cognito user pools</a> in the <i>Amazon Cognito Developer Guide</i>.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
@@ -2356,6 +2377,7 @@ class CognitoIdentityProviderClient:
             user_pool_id (str): <p>The ID of the user pool where you want to reset the user's password.</p>
             username (str): <p>The name of the user that you want to query or modify. The value of this parameter is typically your user's username, but it can be any of their alias attributes. If <code>username</code> isn't an alias attribute in your user pool, this value must be the <code>sub</code> of a local user or the username of a user from a third-party IdP.</p>
             client_metadata (dict[str, str], optional): <p>A map of custom key-value pairs that you can provide as input for any custom workflows that this action triggers. You create custom workflows by assigning Lambda functions to user pool triggers.</p> <p>When Amazon Cognito invokes any of these functions, it passes a JSON payload, which the function receives as input. This payload contains a <code>clientMetadata</code> attribute that provides the data that you assigned to the ClientMetadata parameter in your request. In your function code, you can process the <code>clientMetadata</code> value to enhance your workflow for your specific needs.</p> <p>To review the Lambda trigger types that Amazon Cognito invokes at runtime with API requests, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event"> Connecting API actions to Lambda triggers</a> in the <i>Amazon Cognito Developer Guide</i>.</p> <note> <p>When you use the <code>ClientMetadata</code> parameter, note that Amazon Cognito won't do the following:</p> <ul> <li> <p>Store the <code>ClientMetadata</code> value. This data is available only to Lambda triggers that are assigned to a user pool to support custom workflows. If your user pool configuration doesn't include triggers, the <code>ClientMetadata</code> parameter serves no purpose.</p> </li> <li> <p>Validate the <code>ClientMetadata</code> value.</p> </li> <li> <p>Encrypt the <code>ClientMetadata</code> value. Don't send sensitive information in this parameter.</p> </li> </ul> </note>
+            message_action (capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.AdminResetUserPasswordMessageActionType, optional): <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to <code>SEND</code>, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.</p>
 
         Raises:
             capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
@@ -2408,6 +2430,8 @@ class CognitoIdentityProviderClient:
         }
         if client_metadata is not None:
             input_["client_metadata"] = client_metadata
+        if message_action is not None:
+            input_["message_action"] = message_action
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3143,6 +3167,86 @@ class CognitoIdentityProviderClient:
         response.response.close()
         return response.output
 
+    def associate_managed_login_branding(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
+        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.associate_managed_login_branding_response.AssociateManagedLoginBrandingResponse":
+        """<p>Assigns an Amazon Cognito managed login branding style to an app client. The app client then displays that style in managed login. You can assign one style to multiple app clients and reuse a single style across your user pool.</p> <p>When the app client currently displays another style, this operation moves it to the requested style in one step, so that managed login is never without a style. The style that the app client left remains in your user pool, even when it has no other app clients. You can assign it to app clients again, or delete it.</p> <p>When the app client already displays the requested style, this operation changes nothing and returns the existing assignment.</p> <p>You can assign a style to a maximum of 100 app clients. For more information about quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas in Amazon Cognito</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool that contains the branding style and the app client.</p>
+            managed_login_branding_id (str): <p>The ID of the branding style that you want the app client to display.</p>
+            client_id (str): <p>The ID of the app client that you want to display the requested branding style. Must be an app client in the requested user pool.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.associate_managed_login_branding_request.AssociateManagedLoginBrandingRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.associate_managed_login_branding_response.AssociateManagedLoginBrandingResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.associate_managed_login_branding
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.associate_managed_login_branding.associate_managed_login_branding(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cognito_identity_provider.types.associate_managed_login_branding_request.AssociateManagedLoginBrandingRequest",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.associate_managed_login_branding_request
+
+            return capo_cognito_identity_provider.types.associate_managed_login_branding_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.associate_managed_login_branding_response.AssociateManagedLoginBrandingResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.associate_managed_login_branding_response
+
+            return capo_cognito_identity_provider.types.associate_managed_login_branding_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "AssociateManagedLoginBranding",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cognito_identity_provider.types.associate_managed_login_branding_request.AssociateManagedLoginBrandingRequest = {
+            "user_pool_id": user_pool_id,
+            "managed_login_branding_id": managed_login_branding_id,
+            "client_id": client_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def associate_software_token(
         self,
         *,
@@ -3217,6 +3321,86 @@ class CognitoIdentityProviderClient:
             input_["access_token"] = access_token
         if session is not None:
             input_["session"] = session
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def associate_terms(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
+        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.associate_terms_response.AssociateTermsResponse":
+        """<p>Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays links to those documents in the sign-up page of managed login. You can assign one set of terms documents to multiple app clients and reuse a single set across your user pool.</p> <p>An app client displays one set of terms documents for each <code>TermsName</code>, for example one <code>terms-of-use</code> document and one <code>privacy-policy</code> document. When the app client is already assigned another set with the same <code>TermsName</code>, this operation moves it to the requested set in one step. The set that the app client left remains in your user pool, even when it has no other app clients. You can assign it to app clients again, or delete it.</p> <p>When the <code>TermsName</code> differs, the app client keeps its existing assignment and gains an additional one.</p> <p>When the app client is already assigned the requested terms documents, this operation changes nothing and returns the existing assignment.</p> <p>You can assign a set of terms documents to a maximum of 100 app clients. For more information about quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas in Amazon Cognito</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool that contains the terms documents and the app client.</p>
+            terms_id (str): <p>The ID of the terms documents that you want the app client to display.</p>
+            client_id (str): <p>The ID of the app client that you want to display the requested terms documents. Must be an app client in the requested user pool.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.associate_terms_request.AssociateTermsRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.associate_terms_response.AssociateTermsResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.associate_terms
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.associate_terms.associate_terms(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cognito_identity_provider.types.associate_terms_request.AssociateTermsRequest",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.associate_terms_request
+
+            return capo_cognito_identity_provider.types.associate_terms_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.associate_terms_response.AssociateTermsResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.associate_terms_response
+
+            return capo_cognito_identity_provider.types.associate_terms_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "AssociateTerms",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cognito_identity_provider.types.associate_terms_request.AssociateTermsRequest = {
+            "user_pool_id": user_pool_id,
+            "terms_id": terms_id,
+            "client_id": client_id,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3756,14 +3940,14 @@ class CognitoIdentityProviderClient:
             "capo_cognito_identity_provider.types.cache_duration_type.CacheDurationType"
         ] = None,
     ) -> "capo_cognito_identity_provider.types.create_cimd_policy_response.CreateCIMDPolicyResponse":
-        """<p>Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy lets OAuth clients identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD policy, OAuth clients can identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool where you want to create the CIMD policy.</p>
             client_id (str): <p>The ID of the app client that you want to associate with the CIMD policy.</p>
             policy_name (str): <p>A friendly name for the CIMD policy.</p>
-            cache_duration (int, optional): <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
-            url_patterns (list[str]): <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+            cache_duration (int, optional): <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's <code>Cache-Control</code> header doesn't set a <code>max-age</code> between one day and one year. When the header sets a <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, the default is 86,400 seconds.</p>
+            url_patterns (list[str]): <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one <code>*</code> wildcard, which must replace a whole domain label or path segment. For example, <code>https://*.example.com/client.json</code> or <code>https://client.example.com/cimd/*</code>.</p>
 
         Raises:
             capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
@@ -3991,9 +4175,14 @@ class CognitoIdentityProviderClient:
     def create_managed_login_branding(
         self,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+        client_id: Optional[
+            "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
+        ] = None,
+        managed_login_branding_name: Optional[
+            "capo_cognito_identity_provider.types.managed_login_branding_name_type.ManagedLoginBrandingNameType"
+        ] = None,
         use_cognito_provided_values: Optional[
             "capo_cognito_identity_provider.types.boolean_type.BooleanType"
         ] = None,
@@ -4004,11 +4193,12 @@ class CognitoIdentityProviderClient:
             "capo_cognito_identity_provider.types.asset_list_type.AssetListType"
         ] = None,
     ) -> "capo_cognito_identity_provider.types.create_managed_login_branding_response.CreateManagedLoginBrandingResponse":
-        """<p>Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic option for the creation of a new style in the branding editor.</p> <p>Provides values for UI customization in a <code>Settings</code> JSON object and image files in an <code>Assets</code> array. To send the JSON object <code>Document</code> type parameter in <code>Settings</code>, you might need to update to the most recent version of your Amazon Web Services SDK. To create a new style with default settings, set <code>UseCognitoProvidedValues</code> to <code>true</code> and don't provide values for any other options.</p> <p> This operation has a 2-megabyte request-size limit and include the CSS settings and image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito doesn't require that you pass all parameters in one request and preserves existing style settings that you don't specify. If your request is larger than 2MB, separate it into multiple requests, each with a size smaller than the limit. </p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation programmatically creates a new style in the branding editor.</p> <p>To assign the new style to an app client immediately, provide a <code>ClientId</code>. To create a style that you want to assign to app clients later, omit <code>ClientId</code> and then assign the style with .</p> <p>Provides values for UI customization in a <code>Settings</code> JSON object and image files in an <code>Assets</code> array. To send the JSON object <code>Document</code> type parameter in <code>Settings</code>, you might need to update to the most recent version of your Amazon Web Services SDK. To create a new style with default settings, set <code>UseCognitoProvidedValues</code> to <code>true</code> and don't provide values for any other options.</p> <p> This operation has a 2-megabyte request-size limit and include the CSS settings and image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito doesn't require that you pass all parameters in one request and preserves existing style settings that you don't specify. If your request is larger than 2MB, separate it into multiple requests, each with a size smaller than the limit. </p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool where you want to create a new branding style.</p>
-            client_id (str): <p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>
+            client_id (str, optional): <p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p> <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>
+            managed_login_branding_name (str, optional): <p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>
             use_cognito_provided_values (bool, optional): <p>When true, applies the default branding style options. These default options are managed by Amazon Cognito. You can modify them later in the branding editor.</p> <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
             settings (object, optional): <p>A JSON file, encoded as a <code>Document</code> type, with the the settings that you want to apply to your style.</p> <p>The following components are not currently implemented and reserved for future use:</p> <ul> <li> <p> <code>signUp</code> </p> </li> <li> <p> <code>instructions</code> </p> </li> <li> <p> <code>sessionTimerDisplay</code> </p> </li> <li> <p> <code>languageSelector</code> (for localization, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">Managed login localization)</a> </p> </li> </ul>
             assets (list[capo_cognito_identity_provider.types.asset_type.AssetType], optional): <p>An array of image files that you want to apply to functions like backgrounds, logos, and icons. Each object must also indicate whether it is for dark mode, light mode, or browser-adaptive mode.</p>
@@ -4040,23 +4230,16 @@ class CognitoIdentityProviderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        def _redact_input(
-            input_: "capo_cognito_identity_provider.types.create_managed_login_branding_request.CreateManagedLoginBrandingRequest",
-        ) -> dict[str, Any]:
-            import capo_cognito_identity_provider.types.create_managed_login_branding_request
-
-            return capo_cognito_identity_provider.types.create_managed_login_branding_request.redact_sensitive(
-                input_
-            )
-
         interceptors_, options_ = self.operation_options(
-            config_overrides,
-            OperationLogging("CreateManagedLoginBranding", redact_input=_redact_input),
+            config_overrides, OperationLogging("CreateManagedLoginBranding")
         )
         input_: capo_cognito_identity_provider.types.create_managed_login_branding_request.CreateManagedLoginBrandingRequest = {
-            "user_pool_id": user_pool_id,
-            "client_id": client_id,
+            "user_pool_id": user_pool_id
         }
+        if client_id is not None:
+            input_["client_id"] = client_id
+        if managed_login_branding_name is not None:
+            input_["managed_login_branding_name"] = managed_login_branding_name
         if use_cognito_provided_values is not None:
             input_["use_cognito_provided_values"] = use_cognito_provided_values
         if settings is not None:
@@ -4138,23 +4321,25 @@ class CognitoIdentityProviderClient:
     def create_terms(
         self,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         terms_name: "capo_cognito_identity_provider.types.terms_name_type.TermsNameType",
         terms_source: "capo_cognito_identity_provider.types.terms_source_type.TermsSourceType",
         enforcement: "capo_cognito_identity_provider.types.terms_enforcement_type.TermsEnforcementType",
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+        client_id: Optional[
+            "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
+        ] = None,
         links: Optional[
             "capo_cognito_identity_provider.types.links_type.LinksType"
         ] = None,
     ) -> (
         "capo_cognito_identity_provider.types.create_terms_response.CreateTermsResponse"
     ):
-        """<p>Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client.</p> <p>You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed login localization</a>. Amazon Cognito directs users to the terms documents for their current language, with fallback to <code>default</code> if no document exists for the language.</p> <p>Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents are configured, an app client that is assigned them displays links to them in the sign-up page of managed login for the app client.</p> <p>To assign the new terms documents to an app client immediately, provide a <code>ClientId</code>. To create terms documents that you want to assign to app clients later, omit <code>ClientId</code> and then assign them with .</p> <p>You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed login localization</a>. Amazon Cognito directs users to the terms documents for their current language, with fallback to <code>default</code> if no document exists for the language.</p> <p>Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool where you want to create terms documents.</p>
-            client_id (str): <p>The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.</p>
+            client_id (str, optional): <p>The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.</p> <p>When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .</p>
             terms_name (str): <p>A friendly name for the document that you want to create in the current request. Must begin with <code>terms-of-use</code> or <code>privacy-policy</code> as identification of the document type. Provide URLs for both <code>terms-of-use</code> and <code>privacy-policy</code> in separate requests.</p>
             terms_source (capo_cognito_identity_provider.types.terms_source_type.TermsSourceType): <p>This parameter is reserved for future use and currently accepts only one value.</p>
             enforcement (capo_cognito_identity_provider.types.terms_enforcement_type.TermsEnforcementType): <p>This parameter is reserved for future use and currently accepts only one value.</p>
@@ -4187,37 +4372,17 @@ class CognitoIdentityProviderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        def _redact_input(
-            input_: "capo_cognito_identity_provider.types.create_terms_request.CreateTermsRequest",
-        ) -> dict[str, Any]:
-            import capo_cognito_identity_provider.types.create_terms_request
-
-            return capo_cognito_identity_provider.types.create_terms_request.redact_sensitive(
-                input_
-            )
-
-        def _redact_output(
-            output: "capo_cognito_identity_provider.types.create_terms_response.CreateTermsResponse",
-        ) -> dict[str, Any]:
-            import capo_cognito_identity_provider.types.create_terms_response
-
-            return capo_cognito_identity_provider.types.create_terms_response.redact_sensitive(
-                output
-            )
-
         interceptors_, options_ = self.operation_options(
-            config_overrides,
-            OperationLogging(
-                "CreateTerms", redact_input=_redact_input, redact_output=_redact_output
-            ),
+            config_overrides, OperationLogging("CreateTerms")
         )
         input_: capo_cognito_identity_provider.types.create_terms_request.CreateTermsRequest = {
             "user_pool_id": user_pool_id,
-            "client_id": client_id,
             "terms_name": terms_name,
             "terms_source": terms_source,
             "enforcement": enforcement,
         }
+        if client_id is not None:
+            input_["client_id"] = client_id
         if links is not None:
             input_["links"] = links
 
@@ -4604,7 +4769,7 @@ class CognitoIdentityProviderClient:
             id_token_validity (int, optional): <p>The ID token time limit. After this limit expires, your user can't use their ID token. To specify the time unit for <code>IdTokenValidity</code> as <code>seconds</code>, <code>minutes</code>, <code>hours</code>, or <code>days</code>, set a <code>TokenValidityUnits</code> value in your API request.</p> <p>For example, when you set <code>IdTokenValidity</code> as <code>10</code> and <code>TokenValidityUnits</code> as <code>hours</code>, your user can authenticate their session with their ID token for 10 hours.</p> <p>The default time unit for <code>IdTokenValidity</code> in an API request is hours. <i>Valid range</i> is displayed below in seconds.</p> <p>If you don't specify otherwise in the configuration of your app client, your ID tokens are valid for one hour.</p>
             token_validity_units (capo_cognito_identity_provider.types.token_validity_units_type.TokenValidityUnitsType, optional): <p>The units that validity times are represented in. The default unit for refresh tokens is days, and the default for ID and access tokens are hours.</p>
             read_attributes (list[str], optional): <p>The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list.</p> <p>When you don't specify the <code>ReadAttributes</code> for your app client, your app can read the values of <code>email_verified</code>, <code>phone_number_verified</code>, and the standard attributes of your user pool. When your user pool app client has read access to these default attributes, <code>ReadAttributes</code> doesn't return any information. Amazon Cognito only populates <code>ReadAttributes</code> in the API response if you have specified your own custom set of read attributes.</p>
-            write_attributes (list[str], optional): <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p> <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p> <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
+            write_attributes (list[str], optional): <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p> <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p> <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p> <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
             explicit_auth_flows (list[capo_cognito_identity_provider.types.explicit_auth_flows_type.ExplicitAuthFlowsType], optional): <p>The <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html">authentication flows</a> that you want your user pool client to support. For each app client in your user pool, you can sign in your users with any combination of one or more flows, including with a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that you define with Lambda functions.</p> <note> <p>If you don't specify a value for <code>ExplicitAuthFlows</code>, your app client supports <code>ALLOW_REFRESH_TOKEN_AUTH</code>, <code>ALLOW_USER_SRP_AUTH</code>, and <code>ALLOW_CUSTOM_AUTH</code>. </p> </note> <p>The values for authentication flow options include the following.</p> <ul> <li> <p> <code>ALLOW_USER_AUTH</code>: Enable selection-based sign-in with <code>USER_AUTH</code>. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other <code>ExplicitAuthFlows</code> permitting them. For example users can complete an SRP challenge through <code>USER_AUTH</code> without the flow <code>USER_SRP_AUTH</code> being active for the app client. This flow doesn't include <code>CUSTOM_AUTH</code>. </p> <p>To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html"> Essentials tier</a> or higher.</p> </li> <li> <p> <code>ALLOW_ADMIN_USER_PASSWORD_AUTH</code>: Enable admin based user password authentication flow <code>ADMIN_USER_PASSWORD_AUTH</code>. This setting replaces the <code>ADMIN_NO_SRP_AUTH</code> setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure Remote Password (SRP) protocol to securely transmit the password.</p> </li> <li> <p> <code>ALLOW_CUSTOM_AUTH</code>: Enable Lambda trigger based authentication.</p> </li> <li> <p> <code>ALLOW_USER_PASSWORD_AUTH</code>: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.</p> </li> <li> <p> <code>ALLOW_USER_SRP_AUTH</code>: Enable SRP-based authentication.</p> </li> <li> <p> <code>ALLOW_REFRESH_TOKEN_AUTH</code>: Enable authflow to refresh tokens.</p> </li> <li> <p> <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code> – Use this flow to request <code>GetDerivedToken</code> token exchanges without an <code>ActorToken</code>. The issued token represents the subject user directly.</p> </li> <li> <p> <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> – Use this flow to request <code>GetDerivedToken</code> token exchanges that include an <code>ActorToken</code>. The issued token carries an <code>act</code> claim that identifies the intermediary acting on the behalf of the subject.</p> </li> </ul> <p>In some environments, you will see the values <code>ADMIN_NO_SRP_AUTH</code>, <code>CUSTOM_AUTH_FLOW_ONLY</code>, or <code>USER_PASSWORD_AUTH</code>. You can't assign these legacy <code>ExplicitAuthFlows</code> values to user pool clients at the same time as values that begin with <code>ALLOW_</code>, like <code>ALLOW_USER_SRP_AUTH</code>.</p>
             supported_identity_providers (list[str], optional): <p>A list of provider names for the identity providers (IdPs) that are supported on this client. The following are supported: <code>COGNITO</code>, <code>Facebook</code>, <code>Google</code>, <code>SignInWithApple</code>, and <code>LoginWithAmazon</code>. You can also specify the names that you configured for the SAML and OIDC IdPs in your user pool, for example <code>MySAMLIdP</code> or <code>MyOIDCIdP</code>.</p> <p>This parameter sets the IdPs that <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html">managed login</a> will display on the login page for your app client. The removal of <code>COGNITO</code> from this list doesn't prevent authentication operations for local users with the user pools API in an Amazon Web Services SDK. The only way to prevent SDK-based authentication is to block access with a <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html">WAF rule</a>. </p>
             callback_ur_ls (list[str], optional): <p>A list of allowed redirect, or callback, URLs for managed login authentication. These URLs are the paths where you want to send your users' browsers after they complete authentication with managed login or a third-party IdP. Typically, callback URLs are the home of an application that uses OAuth or OIDC libraries to process authentication outcomes.</p> <p>A redirect URI must meet the following requirements:</p> <ul> <li> <p>Be an absolute URI.</p> </li> <li> <p>Be registered with the authorization server. Amazon Cognito doesn't accept authorization requests with <code>redirect_uri</code> values that aren't in the list of <code>CallbackURLs</code> that you provide in this parameter.</p> </li> <li> <p>Not include a fragment component.</p> </li> </ul> <p>See <a href="https://tools.ietf.org/html/rfc6749#section-3.1.2">OAuth 2.0 - Redirection Endpoint</a>.</p> <p>Amazon Cognito requires HTTPS over HTTP except for callback URLs to <code>http://localhost</code>, <code>http://127.0.0.1</code> and <code>http://[::1]</code>. These callback URLs are for testing purposes only. You can specify custom TCP ports for your callback URLs.</p> <p>App callback URLs such as <code>myapp://example</code> are also supported.</p>
@@ -5051,7 +5216,7 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> None:
-        """<p>Deletes a managed login branding style. When you delete a style, you delete the branding association for an app client. When an app client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or switch the domain branding version.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Deletes a managed login branding style. When you delete a style, you delete the branding association for an app client. When an app client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or switch the domain branding version.</p> <note> <p>You can't delete a style that more than one app client displays. Remove the additional assignments with before you delete the style.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             managed_login_branding_id (str): <p>The ID of the managed login branding style that you want to delete.</p>
@@ -5154,7 +5319,7 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> None:
-        """<p>Deletes the terms documents with the requested ID from your app client.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Deletes the terms documents with the requested ID from your app client.</p> <note> <p>You can't delete terms documents that more than one app client displays. Remove the additional assignments with before you delete the documents.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             terms_id (str): <p>The ID of the terms documents that you want to delete.</p>
@@ -5383,7 +5548,7 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> None:
-        """<p>Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.</p>
+        """<p>Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.</p> <note> <p>Deleting an app client doesn't delete the managed login branding style or the terms documents that the app client displayed. Those resources remain in your user pool, and you can assign them to other app clients or delete them.</p> </note>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool where you want to delete the client.</p>
@@ -5446,7 +5611,7 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_user_pool_client_secret_response.DeleteUserPoolClientSecretResponse":
-        """<p>Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.</p>
+        """<p>Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.</p> <p>When you delete the secret that the app client had when you created it, <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> no longer return <code>ClientSecret</code> for the app client.</p>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool that contains the app client.</p>
@@ -6149,18 +6314,8 @@ class CognitoIdentityProviderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        def _redact_output(
-            output: "capo_cognito_identity_provider.types.describe_terms_response.DescribeTermsResponse",
-        ) -> dict[str, Any]:
-            import capo_cognito_identity_provider.types.describe_terms_response
-
-            return capo_cognito_identity_provider.types.describe_terms_response.redact_sensitive(
-                output
-            )
-
         interceptors_, options_ = self.operation_options(
-            config_overrides,
-            OperationLogging("DescribeTerms", redact_output=_redact_output),
+            config_overrides, OperationLogging("DescribeTerms")
         )
         input_: capo_cognito_identity_provider.types.describe_terms_request.DescribeTermsRequest = {
             "terms_id": terms_id,
@@ -6223,22 +6378,9 @@ class CognitoIdentityProviderClient:
                 input_
             )
 
-        def _redact_output(
-            output: "capo_cognito_identity_provider.types.describe_terms_by_client_response.DescribeTermsByClientResponse",
-        ) -> dict[str, Any]:
-            import capo_cognito_identity_provider.types.describe_terms_by_client_response
-
-            return capo_cognito_identity_provider.types.describe_terms_by_client_response.redact_sensitive(
-                output
-            )
-
         interceptors_, options_ = self.operation_options(
             config_overrides,
-            OperationLogging(
-                "DescribeTermsByClient",
-                redact_input=_redact_input,
-                redact_output=_redact_output,
-            ),
+            OperationLogging("DescribeTermsByClient", redact_input=_redact_input),
         )
         input_: capo_cognito_identity_provider.types.describe_terms_by_client_request.DescribeTermsByClientRequest = {
             "client_id": client_id,
@@ -6365,7 +6507,7 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_user_pool_client_response.DescribeUserPoolClientResponse":
-        """<p>Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App clients</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App clients</a>.</p> <p>The response includes <code>ClientSecret</code> only when Amazon Cognito generated the app client's original secret and you haven't deleted it. The response doesn't include custom secrets that you provided, or secrets that you added with <code>AddUserPoolClientSecret</code>. After you delete the original secret with <code>DeleteUserPoolClientSecret</code>, the response doesn't include <code>ClientSecret</code>. To get the IDs and creation dates of all of an app client's secrets without their values, use <code>ListUserPoolClientSecrets</code>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool that contains the app client you want to describe.</p>
@@ -6473,6 +6615,142 @@ class CognitoIdentityProviderClient:
         )
         input_: capo_cognito_identity_provider.types.describe_user_pool_domain_request.DescribeUserPoolDomainRequest = {
             "domain": domain
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def disassociate_managed_login_branding(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
+        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.disassociate_managed_login_branding_response.DisassociateManagedLoginBrandingResponse":
+        """<p>Removes the assignment of a managed login branding style from an app client. The app client then displays the default Amazon Cognito style in managed login.</p> <p>The branding style remains in your user pool, even when the requested app client was its last one. You can assign it to app clients again, or delete it with .</p> <p>When the requested app client doesn't display the requested style, this operation changes nothing and succeeds. When the requested style doesn't exist, this operation returns a <code>ResourceNotFoundException</code> error.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool that contains the branding style and the app client.</p>
+            managed_login_branding_id (str): <p>The ID of the branding style that you want the app client to stop displaying.</p>
+            client_id (str): <p>The ID of the app client that you want to stop displaying the requested branding style.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.disassociate_managed_login_branding_request.DisassociateManagedLoginBrandingRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.disassociate_managed_login_branding_response.DisassociateManagedLoginBrandingResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.disassociate_managed_login_branding
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.disassociate_managed_login_branding.disassociate_managed_login_branding(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cognito_identity_provider.types.disassociate_managed_login_branding_request.DisassociateManagedLoginBrandingRequest",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.disassociate_managed_login_branding_request
+
+            return capo_cognito_identity_provider.types.disassociate_managed_login_branding_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "DisassociateManagedLoginBranding", redact_input=_redact_input
+            ),
+        )
+        input_: capo_cognito_identity_provider.types.disassociate_managed_login_branding_request.DisassociateManagedLoginBrandingRequest = {
+            "user_pool_id": user_pool_id,
+            "managed_login_branding_id": managed_login_branding_id,
+            "client_id": client_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def disassociate_terms(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
+        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.disassociate_terms_response.DisassociateTermsResponse":
+        """<p>Removes the assignment of a set of terms documents from an app client. The sign-up page of managed login for the app client stops displaying links to those documents.</p> <p>The terms documents remain in your user pool, even when the requested app client was their last one. You can assign them to app clients again, or delete them with .</p> <p>When the requested app client isn't assigned the requested terms documents, this operation changes nothing and succeeds. When the requested terms documents don't exist, this operation returns a <code>ResourceNotFoundException</code> error.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool that contains the terms documents and the app client.</p>
+            terms_id (str): <p>The ID of the terms documents that you want the app client to stop displaying.</p>
+            client_id (str): <p>The ID of the app client that you want to stop displaying the requested terms documents.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.disassociate_terms_request.DisassociateTermsRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.disassociate_terms_response.DisassociateTermsResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.disassociate_terms
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.disassociate_terms.disassociate_terms(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cognito_identity_provider.types.disassociate_terms_request.DisassociateTermsRequest",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.disassociate_terms_request
+
+            return capo_cognito_identity_provider.types.disassociate_terms_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DisassociateTerms", redact_input=_redact_input),
+        )
+        input_: capo_cognito_identity_provider.types.disassociate_terms_request.DisassociateTermsRequest = {
+            "user_pool_id": user_pool_id,
+            "terms_id": terms_id,
+            "client_id": client_id,
         }
 
         response = execute_pipeline(
@@ -6834,10 +7112,10 @@ class CognitoIdentityProviderClient:
         Args:
             client_id (str): <p>The ID of the app client that requests the token exchange.</p>
             client_secret (str, optional): <p>The client secret of the requested app client, if the client has a secret.</p>
-            subject_token (str): <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.</p>
+            subject_token (str): <p>The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.</p>
             subject_token_type (capo_cognito_identity_provider.types.token_type_identifier_type.TokenTypeIdentifierType): <p>The type of the <code>SubjectToken</code> that you want to exchange. Valid values:</p> <ul> <li> <p> <code>ACCESS_TOKEN</code> – The subject token is an access token.</p> </li> <li> <p> <code>ID_TOKEN</code> – The subject token is an ID token.</p> </li> <li> <p> <code>SAML2</code> – The subject token is a SAML 2.0 assertion.</p> </li> </ul>
             subject_token_provider_name (str, optional): <p>The name of the third-party identity provider that issued the <code>SubjectToken</code>, if the subject token isn't a Amazon Cognito token. Provide this value when your <code>SubjectToken</code> came from a SAML or OIDC provider that you registered with your user pool, so that Amazon Cognito can validate it against that provider's configuration. Omit this parameter for a Amazon Cognito ID or access token.</p>
-            actor_token (str, optional): <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.</p>
+            actor_token (str, optional): <p>A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an <code>ActorToken</code>, the token that Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as <code>SubjectToken</code>.</p>
             actor_token_type (capo_cognito_identity_provider.types.token_type_identifier_type.TokenTypeIdentifierType, optional): <p>The type of the <code>ActorToken</code> that you provide. Required when you provide an <code>ActorToken</code>. Valid values:</p> <ul> <li> <p> <code>ACCESS_TOKEN</code> – The actor token is an access token.</p> </li> <li> <p> <code>ID_TOKEN</code> – The actor token is an ID token.</p> </li> <li> <p> <code>SAML2</code> – The actor token is a SAML 2.0 assertion.</p> </li> </ul>
             actor_token_provider_name (str, optional): <p>The name of the third-party identity provider that issued the <code>ActorToken</code>, if the actor token isn't a Amazon Cognito token.</p>
             scopes (list[str], optional): <p>The scopes that you want the new token to have. Amazon Cognito issues a token with the intersection of these requested scopes, the scopes of your <code>SubjectToken</code>, and the scopes that are allowed for the requesting app client. If you don't specify any scopes, Amazon Cognito issues a token with the same scopes as your <code>SubjectToken</code>.</p>
@@ -8586,6 +8864,145 @@ class CognitoIdentityProviderClient:
                 break
             _token = _next_token
 
+    def list_managed_login_branding_associations(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.list_max_results_type.ListMaxResultsType"
+        ] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.string_type.StringType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.list_managed_login_branding_associations_response.ListManagedLoginBrandingAssociationsResponse":
+        """<p>Returns the app clients that display a managed login branding style. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters.</p> <p>A pagination token is bound to the user pool and the branding style that you requested it with. To list the app clients of another style, start a new request without a pagination token.</p> <p>When the requested style doesn't exist in the requested user pool, this operation returns a <code>ResourceNotFoundException</code> error.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool that contains the branding style.</p>
+            managed_login_branding_id (str): <p>The ID of the branding style whose app clients you want to list.</p>
+            max_results (int, optional): <p>The maximum number of app clients that you want Amazon Cognito to return in the response. When you don't provide a value, Amazon Cognito returns up to 60 app clients.</p>
+            next_token (str, optional): <p>This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.list_managed_login_branding_associations_request.ListManagedLoginBrandingAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.list_managed_login_branding_associations_response.ListManagedLoginBrandingAssociationsResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_managed_login_branding_associations
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_managed_login_branding_associations.list_managed_login_branding_associations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.list_managed_login_branding_associations_response.ListManagedLoginBrandingAssociationsResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.list_managed_login_branding_associations_response
+
+            return capo_cognito_identity_provider.types.list_managed_login_branding_associations_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "ListManagedLoginBrandingAssociations", redact_output=_redact_output
+            ),
+        )
+        input_: capo_cognito_identity_provider.types.list_managed_login_branding_associations_request.ListManagedLoginBrandingAssociationsRequest = {
+            "user_pool_id": user_pool_id,
+            "managed_login_branding_id": managed_login_branding_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_managed_login_brandings(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.list_max_results_type.ListMaxResultsType"
+        ] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.string_type.StringType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.list_managed_login_brandings_response.ListManagedLoginBrandingsResponse":
+        """<p>Returns the managed login branding styles in a user pool, with a summary of each. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool where you want to list branding styles.</p>
+            max_results (int, optional): <p>The maximum number of branding styles that you want Amazon Cognito to return in the response. When you don't provide a value, Amazon Cognito returns up to 60 branding styles.</p>
+            next_token (str, optional): <p>This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.list_managed_login_brandings_request.ListManagedLoginBrandingsRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.list_managed_login_brandings_response.ListManagedLoginBrandingsResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_managed_login_brandings
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_managed_login_brandings.list_managed_login_brandings(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListManagedLoginBrandings")
+        )
+        input_: capo_cognito_identity_provider.types.list_managed_login_brandings_request.ListManagedLoginBrandingsRequest = {
+            "user_pool_id": user_pool_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def list_point_in_time_recoveries(
         self,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
@@ -8837,6 +9254,81 @@ class CognitoIdentityProviderClient:
         )
         input_: capo_cognito_identity_provider.types.list_terms_request.ListTermsRequest = {
             "user_pool_id": user_pool_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_terms_associations(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
+        *,
+        config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.list_max_results_type.ListMaxResultsType"
+        ] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.string_type.StringType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.list_terms_associations_response.ListTermsAssociationsResponse":
+        """<p>Returns the app clients that display a set of terms documents. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters.</p> <p>A pagination token is bound to the user pool and the terms documents that you requested it with. To list the app clients of another set of terms documents, start a new request without a pagination token.</p> <p>When the requested terms documents don't exist in the requested user pool, this operation returns a <code>ResourceNotFoundException</code> error.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id (str): <p>The ID of the user pool that contains the terms documents.</p>
+            terms_id (str): <p>The ID of the terms documents whose app clients you want to list.</p>
+            max_results (int, optional): <p>The maximum number of app clients that you want Amazon Cognito to return in the response. When you don't provide a value, Amazon Cognito returns up to 60 app clients.</p>
+            next_token (str, optional): <p>This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_cognito_identity_provider.types.list_terms_associations_request.ListTermsAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_cognito_identity_provider.types.list_terms_associations_response.ListTermsAssociationsResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_terms_associations
+
+            output, http_response = (
+                capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_terms_associations.list_terms_associations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.list_terms_associations_response.ListTermsAssociationsResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.list_terms_associations_response
+
+            return capo_cognito_identity_provider.types.list_terms_associations_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListTermsAssociations", redact_output=_redact_output),
+        )
+        input_: capo_cognito_identity_provider.types.list_terms_associations_request.ListTermsAssociationsRequest = {
+            "user_pool_id": user_pool_id,
+            "terms_id": terms_id,
         }
         if max_results is not None:
             input_["max_results"] = max_results
@@ -11211,9 +11703,9 @@ class CognitoIdentityProviderClient:
             user_pool_id (str): <p>The ID of the user pool that contains the CIMD policy.</p>
             cimd_policy_id (str): <p>The ID of the CIMD policy that you want to update.</p>
             client_id (str): <p>The ID of the app client that you want to associate with the CIMD policy.</p>
-            policy_name (str, optional): <p>A friendly name for the CIMD policy.</p>
-            cache_duration (int, optional): <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
-            url_patterns (list[str]): <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+            policy_name (str, optional): <p>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps the current name.</p>
+            cache_duration (int, optional): <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's <code>Cache-Control</code> header doesn't set a <code>max-age</code> between one day and one year. When the header sets a <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps the current cache duration.</p>
+            url_patterns (list[str]): <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one <code>*</code> wildcard, which must replace a whole domain label or path segment. For example, <code>https://*.example.com/client.json</code> or <code>https://client.example.com/cimd/*</code>.</p>
 
         Raises:
             capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
@@ -11296,13 +11788,13 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.update_client_metadata_url_state_response.UpdateClientMetadataURLStateResponse":
-        """<p>Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             user_pool_id (str): <p>The ID of the user pool that contains the CIMD policy.</p>
             cimd_policy_id (str): <p>The ID of the CIMD policy that the URL belongs to.</p>
             url (str): <p>The client metadata document URL whose cache state you want to change.</p>
-            action (capo_cognito_identity_provider.types.cimd_cache_action_type.CIMDCacheActionType): <p>The action to take on the cached client metadata document. <code>REFRESH</code> retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached document.</p>
+            action (capo_cognito_identity_provider.types.cimd_cache_action_type.CIMDCacheActionType): <p>The action to take on the cached client metadata document. Valid values are as follows:</p> <ul> <li> <p> <code>REFRESH</code>: Retrieve the document from the URL again.</p> </li> <li> <p> <code>INVALIDATE</code>: Remove the cached document.</p> </li> </ul>
 
         Raises:
             capo_cognito_identity_provider.errors.cached_cimdurl_does_not_exist_exception.CachedCIMDURLDoesNotExistException: <p>This exception is thrown when Amazon Cognito doesn't have a cached client metadata document for the URL in the request.</p>
@@ -11583,6 +12075,9 @@ class CognitoIdentityProviderClient:
         managed_login_branding_id: Optional[
             "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType"
         ] = None,
+        managed_login_branding_name: Optional[
+            "capo_cognito_identity_provider.types.managed_login_branding_name_type.ManagedLoginBrandingNameType"
+        ] = None,
         use_cognito_provided_values: Optional[
             "capo_cognito_identity_provider.types.boolean_type.BooleanType"
         ] = None,
@@ -11598,6 +12093,7 @@ class CognitoIdentityProviderClient:
         Args:
             user_pool_id (str, optional): <p>The ID of the user pool that contains the managed login branding style that you want to update.</p>
             managed_login_branding_id (str, optional): <p>The ID of the managed login branding style that you want to update.</p>
+            managed_login_branding_name (str, optional): <p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>
             use_cognito_provided_values (bool, optional): <p>When <code>true</code>, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.</p> <p>When you specify <code>true</code> for this option, you must also omit values for <code>Settings</code> and <code>Assets</code> in the request.</p>
             settings (object, optional): <p>A JSON file, encoded as a <code>Document</code> type, with the the settings that you want to apply to your style.</p> <p>The following components are not currently implemented and reserved for future use:</p> <ul> <li> <p> <code>signUp</code> </p> </li> <li> <p> <code>instructions</code> </p> </li> <li> <p> <code>sessionTimerDisplay</code> </p> </li> <li> <p> <code>languageSelector</code> (for localization, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">Managed login localization)</a> </p> </li> </ul>
             assets (list[capo_cognito_identity_provider.types.asset_type.AssetType], optional): <p>An array of image files that you want to apply to roles like backgrounds, logos, and icons. Each object must also indicate whether it is for dark mode, light mode, or browser-adaptive mode.</p>
@@ -11635,6 +12131,8 @@ class CognitoIdentityProviderClient:
             input_["user_pool_id"] = user_pool_id
         if managed_login_branding_id is not None:
             input_["managed_login_branding_id"] = managed_login_branding_id
+        if managed_login_branding_name is not None:
+            input_["managed_login_branding_name"] = managed_login_branding_name
         if use_cognito_provided_values is not None:
             input_["use_cognito_provided_values"] = use_cognito_provided_values
         if settings is not None:
@@ -11657,7 +12155,7 @@ class CognitoIdentityProviderClient:
         *,
         config_overrides: Optional[CognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.update_provisioned_limit_response.UpdateProvisionedLimitResponse":
-        """<p>Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas.</p> <p>Managed login user pools don't support adjustments to the <code>UserAuthentication</code> or <code>UserFederation</code> categories. To increase these limits, submit a Service Quotas increase request.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas.</p> <p>If you use managed login user pools, submit an Amazon Web Services Support case and receive Amazon Cognito approval before you adjust the <code>UserAuthentication</code> or <code>UserFederation</code> categories. Without approval, adjustments succeed but don't apply to managed login.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             limit_definition (capo_cognito_identity_provider.types.limit_definition_type.LimitDefinitionType): <p>The limit to update. Specify the limit class and the attributes that identify the limit.</p>
@@ -11792,12 +12290,12 @@ class CognitoIdentityProviderClient:
     ) -> (
         "capo_cognito_identity_provider.types.update_terms_response.UpdateTermsResponse"
     ):
-        """<p>Modifies existing terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client.</p> <p>You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed login localization</a>. Amazon Cognito directs users to the terms documents for their current language, with fallback to <code>default</code> if no document exists for the language.</p> <p>Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Modifies existing terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client.</p> <p>You can provide URLs for terms documents in the languages that are supported by <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed login localization</a>. Amazon Cognito directs users to the terms documents for their current language, with fallback to <code>default</code> if no document exists for the language.</p> <p>Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>You can't rename terms documents that more than one app client displays. To give an app client terms documents with a different name, assign it another set of documents with . To change where the current documents point, update <code>Links</code>.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             terms_id (str): <p>The ID of the terms document that you want to update.</p>
             user_pool_id (str): <p>The ID of the user pool that contains the terms that you want to update.</p>
-            terms_name (str, optional): <p>The new name that you want to apply to the requested terms documents.</p>
+            terms_name (str, optional): <p>The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.</p>
             terms_source (capo_cognito_identity_provider.types.terms_source_type.TermsSourceType, optional): <p>This parameter is reserved for future use and currently accepts only one value.</p>
             enforcement (capo_cognito_identity_provider.types.terms_enforcement_type.TermsEnforcementType, optional): <p>This parameter is reserved for future use and currently accepts only one value.</p>
             links (dict[str, str], optional): <p>A map of URLs to languages. For each localized language that will view the requested <code>TermsName</code>, assign a URL. A selection of <code>cognito:default</code> displays for all languages that don't have a language-specific URL.</p> <p>For example, <code>"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"</code>.</p>
@@ -11828,18 +12326,8 @@ class CognitoIdentityProviderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        def _redact_output(
-            output: "capo_cognito_identity_provider.types.update_terms_response.UpdateTermsResponse",
-        ) -> dict[str, Any]:
-            import capo_cognito_identity_provider.types.update_terms_response
-
-            return capo_cognito_identity_provider.types.update_terms_response.redact_sensitive(
-                output
-            )
-
         interceptors_, options_ = self.operation_options(
-            config_overrides,
-            OperationLogging("UpdateTerms", redact_output=_redact_output),
+            config_overrides, OperationLogging("UpdateTerms")
         )
         input_: capo_cognito_identity_provider.types.update_terms_request.UpdateTermsRequest = {
             "terms_id": terms_id,
@@ -12231,7 +12719,7 @@ class CognitoIdentityProviderClient:
             id_token_validity (int, optional): <p>The ID token time limit. After this limit expires, your user can't use their ID token. To specify the time unit for <code>IdTokenValidity</code> as <code>seconds</code>, <code>minutes</code>, <code>hours</code>, or <code>days</code>, set a <code>TokenValidityUnits</code> value in your API request.</p> <p>For example, when you set <code>IdTokenValidity</code> as <code>10</code> and <code>TokenValidityUnits</code> as <code>hours</code>, your user can authenticate their session with their ID token for 10 hours.</p> <p>The default time unit for <code>IdTokenValidity</code> in an API request is hours. <i>Valid range</i> is displayed below in seconds.</p> <p>If you don't specify otherwise in the configuration of your app client, your ID tokens are valid for one hour.</p>
             token_validity_units (capo_cognito_identity_provider.types.token_validity_units_type.TokenValidityUnitsType, optional): <p>The units that validity times are represented in. The default unit for refresh tokens is days, and the default for ID and access tokens are hours.</p>
             read_attributes (list[str], optional): <p>The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list.</p> <p>When you don't specify the <code>ReadAttributes</code> for your app client, your app can read the values of <code>email_verified</code>, <code>phone_number_verified</code>, and the standard attributes of your user pool. When your user pool app client has read access to these default attributes, <code>ReadAttributes</code> doesn't return any information. Amazon Cognito only populates <code>ReadAttributes</code> in the API response if you have specified your own custom set of read attributes.</p>
-            write_attributes (list[str], optional): <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p> <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p> <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
+            write_attributes (list[str], optional): <p>The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.</p> <p>When you don't specify the <code>WriteAttributes</code> for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, <code>WriteAttributes</code> doesn't return any information. Amazon Cognito only populates <code>WriteAttributes</code> in the API response if you have specified your own custom set of write attributes.</p> <p>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the <code>WriteAttributes</code> of every app client in your user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using attributes for access control</a>.</p> <p>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying IdP Attribute Mappings for Your user pool</a>.</p>
             explicit_auth_flows (list[capo_cognito_identity_provider.types.explicit_auth_flows_type.ExplicitAuthFlowsType], optional): <p>The <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html">authentication flows</a> that you want your user pool client to support. For each app client in your user pool, you can sign in your users with any combination of one or more flows, including with a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that you define with Lambda functions.</p> <note> <p>If you don't specify a value for <code>ExplicitAuthFlows</code>, your app client supports <code>ALLOW_REFRESH_TOKEN_AUTH</code>, <code>ALLOW_USER_SRP_AUTH</code>, and <code>ALLOW_CUSTOM_AUTH</code>. </p> </note> <p>The values for authentication flow options include the following.</p> <ul> <li> <p> <code>ALLOW_USER_AUTH</code>: Enable selection-based sign-in with <code>USER_AUTH</code>. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other <code>ExplicitAuthFlows</code> permitting them. For example users can complete an SRP challenge through <code>USER_AUTH</code> without the flow <code>USER_SRP_AUTH</code> being active for the app client. This flow doesn't include <code>CUSTOM_AUTH</code>. </p> <p>To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html"> Essentials tier</a> or higher.</p> </li> <li> <p> <code>ALLOW_ADMIN_USER_PASSWORD_AUTH</code>: Enable admin based user password authentication flow <code>ADMIN_USER_PASSWORD_AUTH</code>. This setting replaces the <code>ADMIN_NO_SRP_AUTH</code> setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure Remote Password (SRP) protocol to securely transmit the password.</p> </li> <li> <p> <code>ALLOW_CUSTOM_AUTH</code>: Enable Lambda trigger based authentication.</p> </li> <li> <p> <code>ALLOW_USER_PASSWORD_AUTH</code>: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.</p> </li> <li> <p> <code>ALLOW_USER_SRP_AUTH</code>: Enable SRP-based authentication.</p> </li> <li> <p> <code>ALLOW_REFRESH_TOKEN_AUTH</code>: Enable authflow to refresh tokens.</p> </li> <li> <p> <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code> – Use this flow to request <code>GetDerivedToken</code> token exchanges without an <code>ActorToken</code>. The issued token represents the subject user directly.</p> </li> <li> <p> <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> – Use this flow to request <code>GetDerivedToken</code> token exchanges that include an <code>ActorToken</code>. The issued token carries an <code>act</code> claim that identifies the intermediary acting on the behalf of the subject.</p> </li> </ul> <p>In some environments, you will see the values <code>ADMIN_NO_SRP_AUTH</code>, <code>CUSTOM_AUTH_FLOW_ONLY</code>, or <code>USER_PASSWORD_AUTH</code>. You can't assign these legacy <code>ExplicitAuthFlows</code> values to user pool clients at the same time as values that begin with <code>ALLOW_</code>, like <code>ALLOW_USER_SRP_AUTH</code>.</p>
             supported_identity_providers (list[str], optional): <p>A list of provider names for the identity providers (IdPs) that are supported on this client. The following are supported: <code>COGNITO</code>, <code>Facebook</code>, <code>Google</code>, <code>SignInWithApple</code>, and <code>LoginWithAmazon</code>. You can also specify the names that you configured for the SAML and OIDC IdPs in your user pool, for example <code>MySAMLIdP</code> or <code>MyOIDCIdP</code>.</p> <p>This parameter sets the IdPs that <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html">managed login</a> will display on the login page for your app client. The removal of <code>COGNITO</code> from this list doesn't prevent authentication operations for local users with the user pools API in an Amazon Web Services SDK. The only way to prevent SDK-based authentication is to block access with a <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html">WAF rule</a>. </p>
             callback_ur_ls (list[str], optional): <p>A list of allowed redirect, or callback, URLs for managed login authentication. These URLs are the paths where you want to send your users' browsers after they complete authentication with managed login or a third-party IdP. Typically, callback URLs are the home of an application that uses OAuth or OIDC libraries to process authentication outcomes.</p> <p>A redirect URI must meet the following requirements:</p> <ul> <li> <p>Be an absolute URI.</p> </li> <li> <p>Be registered with the authorization server. Amazon Cognito doesn't accept authorization requests with <code>redirect_uri</code> values that aren't in the list of <code>CallbackURLs</code> that you provide in this parameter.</p> </li> <li> <p>Not include a fragment component.</p> </li> </ul> <p>See <a href="https://tools.ietf.org/html/rfc6749#section-3.1.2">OAuth 2.0 - Redirection Endpoint</a>.</p> <p>Amazon Cognito requires HTTPS over HTTP except for http://localhost for testing purposes only.</p> <p>App callback URLs such as <code>myapp://example</code> are also supported.</p>

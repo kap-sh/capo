@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_lightsail.types.instance_snapshot_state
     import capo_lightsail.types.integer
     import capo_lightsail.types.iso_date
+    import capo_lightsail.types.long
     import capo_lightsail.types.non_empty_string
     import capo_lightsail.types.resource_location
     import capo_lightsail.types.resource_name
@@ -55,6 +56,8 @@ class InstanceSnapshot(TypedDict, closed=True):
     """<p>A Boolean value indicating whether the snapshot was created from an automatic snapshot.</p>"""
     size_in_gb: NotRequired["capo_lightsail.types.integer.integer"]
     """<p>The size in GB of the SSD.</p>"""
+    full_snapshot_size_in_bytes: NotRequired["capo_lightsail.types.long.long"]
+    """<p>The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.</p> <important> <p>This is <b>not</b> the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.</p> </important> <p>This value is not returned while the snapshot is being created.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -120,6 +123,8 @@ def serialize_aws_json_1_1(value: InstanceSnapshot) -> dict:
         out["isFromAutoSnapshot"] = value["is_from_auto_snapshot"]
     if "size_in_gb" in value:
         out["sizeInGb"] = value["size_in_gb"]
+    if "full_snapshot_size_in_bytes" in value:
+        out["fullSnapshotSizeInBytes"] = value["full_snapshot_size_in_bytes"]
     return out
 
 
@@ -189,4 +194,6 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceSnapshot:
         out["is_from_auto_snapshot"] = data["isFromAutoSnapshot"]
     if data.get("sizeInGb") is not None:
         out["size_in_gb"] = data["sizeInGb"]
+    if data.get("fullSnapshotSizeInBytes") is not None:
+        out["full_snapshot_size_in_bytes"] = data["fullSnapshotSizeInBytes"]
     return out

@@ -39,15 +39,15 @@ class FirewallDomainListMetadata(TypedDict, closed=True):
     firewall_rule_group_id: NotRequired[
         "capo_route53resolver.types.resource_id.ResourceId"
     ]
-    """<p>For an AutoAllowlist domain list, the ID of the firewall rule group that contains the auto-allowlist rule that owns this domain list. Use it to navigate to the rule group and its VPC associations. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
+    """<p>For an AutoAllowlist domain list, the ID of the firewall rule group that contains the AutoAllowlist rule that owns this domain list. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
     firewall_threat_protection_id: NotRequired[
         "capo_route53resolver.types.resource_id.ResourceId"
     ]
-    """<p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
+    """<p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
     status: NotRequired[
         "capo_route53resolver.types.firewall_domain_list_status.FirewallDomainListStatus"
     ]
-    """<p>For an AutoAllowlist domain list, the status of the list: <code>IMPORTING</code> while domains are being copied from the source domain list specified at rule creation, <code>COMPLETE_IMPORT_FAILED</code> if that copy failed, <code>UPDATING</code> while a change made with <a>UpdateFirewallDomains</a> is being applied, <code>COMPLETE</code> otherwise, and <code>DELETING</code> while the owning rule is being deleted. The first change that you make after a failed copy replaces <code>COMPLETE_IMPORT_FAILED</code> with <code>UPDATING</code> and then <code>COMPLETE</code>. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>. Use <a>GetFirewallDomainList</a> for the status of other domain lists.</p>"""
+    """<p>For an AutoAllowlist domain list, the status of the list: <code>IMPORTING</code> while domains are being copied from the source domain list specified at rule creation, <code>COMPLETE_IMPORT_FAILED</code> if that copy failed, <code>UPDATING</code> while a change made with <a>UpdateFirewallDomains</a> is being applied, <code>COMPLETE</code> otherwise, and <code>DELETING</code> while the owning rule is being deleted. You can't change the list's domains while its status is <code>IMPORTING</code>. The first change that you make after a failed copy replaces <code>COMPLETE_IMPORT_FAILED</code> with <code>UPDATING</code> and then <code>COMPLETE</code>. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>. Use <a>GetFirewallDomainList</a> for the status of other domain lists.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

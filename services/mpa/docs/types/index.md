@@ -23,6 +23,8 @@
 - [DeleteIdentitySourceRequest](delete_identity_source_request.md)
 - [DeleteInactiveApprovalTeamVersionRequest](delete_inactive_approval_team_version_request.md)
 - [DeleteInactiveApprovalTeamVersionResponse](delete_inactive_approval_team_version_response.md)
+- [DeletionFailureDetail](deletion_failure_detail.md)
+- [DeletionFailureDetailsList](deletion_failure_details_list.md)
 - [Description](description.md)
 - [Filter](filter.md)
 - [FilterField](filter_field.md)

@@ -38,7 +38,7 @@ class AuthenticationProfile(TypedDict, closed=True):
     blocked_ips: NotRequired["capo_connect.types.ip_cidr_list.IpCidrList"]
     """<p>A list of IP address range strings that are blocked from accessing the Connect Customer instance. For more information about how to configure IP addresses, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-ip-based-ac">Configure IP address based access control</a> in the <i>Connect Customer Administrator Guide</i>.</p>"""
     is_default: "capo_connect.types.boolean.Boolean"
-    """<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>"""
+    """<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>"""
     created_time: NotRequired["capo_connect.types.timestamp.Timestamp"]
     """<p>The timestamp when the authentication profile was created.</p>"""
     last_modified_time: NotRequired["capo_connect.types.timestamp.Timestamp"]

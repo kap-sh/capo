@@ -1,14 +1,15 @@
 """Generated from Smithy shape ``com.amazonaws.cognitoidentityprovider#CreateManagedLoginBrandingRequest``."""
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.asset_list_type
     import capo_cognito_identity_provider.types.boolean_type
-    import capo_cognito_identity_provider.types.client_id_type
     import capo_cognito_identity_provider.types.document
+    import capo_cognito_identity_provider.types.managed_login_branding_name_type
+    import capo_cognito_identity_provider.types.optional_client_id_type
     import capo_cognito_identity_provider.types.user_pool_id_type
 
 
@@ -17,8 +18,14 @@ class CreateManagedLoginBrandingRequest(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType"
     )
     """<p>The ID of the user pool where you want to create a new branding style.</p>"""
-    client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
-    """<p>The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.</p>"""
+    client_id: NotRequired[
+        "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
+    ]
+    """<p>The app client that you want to display the new branding style. Must be an app client in the requested user pool.</p> <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .</p>"""
+    managed_login_branding_name: NotRequired[
+        "capo_cognito_identity_provider.types.managed_login_branding_name_type.ManagedLoginBrandingNameType"
+    ]
+    """<p>A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.</p>"""
     use_cognito_provided_values: NotRequired[
         "capo_cognito_identity_provider.types.boolean_type.BooleanType"
     ]
@@ -35,7 +42,10 @@ class CreateManagedLoginBrandingRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: CreateManagedLoginBrandingRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
-    out["ClientId"] = value["client_id"]
+    if "client_id" in value:
+        out["ClientId"] = value["client_id"]
+    if "managed_login_branding_name" in value:
+        out["ManagedLoginBrandingName"] = value["managed_login_branding_name"]
     if "use_cognito_provided_values" in value:
         out["UseCognitoProvidedValues"] = value["use_cognito_provided_values"]
     if "settings" in value:
@@ -59,8 +69,8 @@ def deserialize_aws_json_1_1(data: dict) -> CreateManagedLoginBrandingRequest:
         out["user_pool_id"] = ""
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
+    if data.get("ManagedLoginBrandingName") is not None:
+        out["managed_login_branding_name"] = data["ManagedLoginBrandingName"]
     if data.get("UseCognitoProvidedValues") is not None:
         out["use_cognito_provided_values"] = data["UseCognitoProvidedValues"]
     if data.get("Settings") is not None:
@@ -73,11 +83,4 @@ def deserialize_aws_json_1_1(data: dict) -> CreateManagedLoginBrandingRequest:
                 data["Assets"]
             )
         )
-    return out
-
-
-def redact_sensitive(value: CreateManagedLoginBrandingRequest) -> dict[str, Any]:
-    out: dict[str, Any] = dict(value)
-    if "client_id" in value:
-        out["client_id"] = "*** Sensitive Data Redacted ***"
     return out

@@ -34,7 +34,7 @@ class UpdateClusterInput(TypedDict, closed=True):
     recovery_period_in_days: NotRequired[
         "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
     ]
-    """<p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>"""
+    """<p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p> <p>You can't specify a value greater than 0 for an ephemeral cluster.</p>"""
     metric_groups: NotRequired[
         "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
     ]

@@ -119,6 +119,12 @@ TransformInstanceType: TypeAlias = Literal[
     "ml.g6e.16xlarge",
     "ml.g6e.24xlarge",
     "ml.g6e.48xlarge",
+    "ml.g7.2xlarge",
+    "ml.g7.4xlarge",
+    "ml.g7.8xlarge",
+    "ml.g7.12xlarge",
+    "ml.g7.24xlarge",
+    "ml.g7.48xlarge",
 ]
 
 

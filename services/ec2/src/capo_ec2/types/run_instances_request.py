@@ -51,7 +51,7 @@ class RunInstancesRequest(TypedDict, closed=True):
     ]
     """<p>The block device mapping, which defines the EBS volumes and instance store volumes to attach to the instance at launch. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html">Block device mappings</a> in the <i>Amazon EC2 User Guide</i>.</p>"""
     image_id: NotRequired["capo_ec2.types.image_id.ImageId"]
-    """<p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p>"""
+    """<p>The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.</p> <p>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.</p>"""
     instance_type: NotRequired["capo_ec2.types.instance_type.InstanceType"]
     """<p>The instance type. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html">Amazon EC2 Instance Types Guide</a>.</p>"""
     ipv6_address_count: NotRequired["capo_ec2.types.integer.Integer"]
@@ -101,7 +101,7 @@ class RunInstancesRequest(TypedDict, closed=True):
     tag_specifications: NotRequired[
         "capo_ec2.types.tag_specification_list.TagSpecificationList"
     ]
-    """<p>The tags to apply to the resources that are created during instance launch.</p> <p>You can specify tags for the following resources only:</p> <ul> <li> <p>Instances</p> </li> <li> <p>Volumes</p> </li> <li> <p>Spot Instance requests</p> </li> <li> <p>Network interfaces</p> </li> </ul> <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>"""
+    """<p>The tags to apply to the resources that are created during instance launch.</p> <p>You can specify tags for the following resources only:</p> <ul> <li> <p>Instances</p> </li> <li> <p>Volumes</p> </li> <li> <p>Spot Instance requests</p> </li> <li> <p>Network interfaces</p> </li> <li> <p>Secondary interfaces</p> </li> </ul> <p>To tag a resource after it has been created, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>"""
     launch_template: NotRequired[
         "capo_ec2.types.launch_template_specification.LaunchTemplateSpecification"
     ]

@@ -1,0 +1,8 @@
+---
+title: DisassociateTermsResponse
+---
+
+::: capo_cognito_identity_provider.types.disassociate_terms_response.DisassociateTermsResponse
+    options:
+      show_source: true
+      merge_init_into_class: false

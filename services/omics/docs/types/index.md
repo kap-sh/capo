@@ -397,6 +397,7 @@
 - [RunResourceDigest](run_resource_digest.md)
 - [RunResourceDigestKey](run_resource_digest_key.md)
 - [RunResourceDigests](run_resource_digests.md)
+- [RunResourceDigestsPresignedUrl](run_resource_digests_presigned_url.md)
 - [RunRetentionMode](run_retention_mode.md)
 - [RunRoleArn](run_role_arn.md)
 - [RunSettingId](run_setting_id.md)

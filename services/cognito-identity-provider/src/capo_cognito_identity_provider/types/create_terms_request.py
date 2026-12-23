@@ -1,12 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.cognitoidentityprovider#CreateTermsRequest``."""
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_cognito_identity_provider.types.client_id_type
     import capo_cognito_identity_provider.types.links_type
+    import capo_cognito_identity_provider.types.optional_client_id_type
     import capo_cognito_identity_provider.types.terms_enforcement_type
     import capo_cognito_identity_provider.types.terms_name_type
     import capo_cognito_identity_provider.types.terms_source_type
@@ -18,8 +18,10 @@ class CreateTermsRequest(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType"
     )
     """<p>The ID of the user pool where you want to create terms documents.</p>"""
-    client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
-    """<p>The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.</p>"""
+    client_id: NotRequired[
+        "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
+    ]
+    """<p>The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.</p> <p>When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .</p>"""
     terms_name: "capo_cognito_identity_provider.types.terms_name_type.TermsNameType"
     """<p>A friendly name for the document that you want to create in the current request. Must begin with <code>terms-of-use</code> or <code>privacy-policy</code> as identification of the document type. Provide URLs for both <code>terms-of-use</code> and <code>privacy-policy</code> in separate requests.</p>"""
     terms_source: (
@@ -36,7 +38,8 @@ class CreateTermsRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: CreateTermsRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
-    out["ClientId"] = value["client_id"]
+    if "client_id" in value:
+        out["ClientId"] = value["client_id"]
     out["TermsName"] = value["terms_name"]
     import capo_cognito_identity_provider.types.terms_source_type
 
@@ -71,8 +74,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateTermsRequest:
         out["user_pool_id"] = ""
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
     if data.get("TermsName") is not None:
         out["terms_name"] = data["TermsName"]
     else:
@@ -114,11 +115,4 @@ def deserialize_aws_json_1_1(data: dict) -> CreateTermsRequest:
                 data["Links"]
             )
         )
-    return out
-
-
-def redact_sensitive(value: CreateTermsRequest) -> dict[str, Any]:
-    out: dict[str, Any] = dict(value)
-    if "client_id" in value:
-        out["client_id"] = "*** Sensitive Data Redacted ***"
     return out

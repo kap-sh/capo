@@ -40,7 +40,7 @@ class VpnTunnelOptionsSpecification(TypedDict, closed=True):
     replay_window_size: NotRequired["capo_ec2.types.integer.Integer"]
     """<p>The number of packets in an IKE replay window.</p> <p>Constraints: A value between 64 and 2048.</p> <p>Default: <code>1024</code> </p>"""
     dpd_timeout_seconds: NotRequired["capo_ec2.types.integer.Integer"]
-    """<p>The number of seconds after which a DPD timeout occurs.</p> <p>Constraints: A value greater than or equal to 30.</p> <p>Default: <code>30</code> </p>"""
+    """<p>The number of seconds after which a DPD timeout occurs.</p> <p>Constraints: A value greater than or equal to 30.</p> <p>Default: <code>40</code> </p>"""
     dpd_timeout_action: NotRequired["capo_ec2.types.string.String"]
     """<p>The action to take after DPD timeout occurs. Specify <code>restart</code> to restart the IKE initiation. Specify <code>clear</code> to end the IKE session.</p> <p>Valid Values: <code>clear</code> | <code>none</code> | <code>restart</code> </p> <p>Default: <code>clear</code> </p>"""
     phase1_encryption_algorithms: NotRequired[

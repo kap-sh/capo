@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import datetime
 
+    import capo_continuum.types.code_source_repository
     import capo_continuum.types.issue_arn
     import capo_continuum.types.issue_confidence
     import capo_continuum.types.issue_id
@@ -19,6 +20,10 @@ if TYPE_CHECKING:
 
 
 class IssueSummary(TypedDict, closed=True):
+    source_repository: NotRequired[
+        "capo_continuum.types.code_source_repository.CodeSourceRepository"
+    ]
+    """The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance."""
     issue_id: "capo_continuum.types.issue_id.IssueId"
     """<p>The identifier of the issue.</p>"""
     issue_arn: "capo_continuum.types.issue_arn.IssueArn"
@@ -52,6 +57,14 @@ class IssueSummary(TypedDict, closed=True):
 # --- restJson1 ser/de ---
 def serialize_json(value: IssueSummary) -> dict:
     out: dict = {}
+    if "source_repository" in value:
+        import capo_continuum.types.code_source_repository
+
+        out["sourceRepository"] = (
+            capo_continuum.types.code_source_repository.serialize_json(
+                value["source_repository"]
+            )
+        )
     out["issueId"] = value["issue_id"]
     out["issueArn"] = value["issue_arn"]
     out["name"] = value["name"]
@@ -99,6 +112,14 @@ def serialize_json(value: IssueSummary) -> dict:
 
 def deserialize_json(data: dict) -> IssueSummary:
     out: IssueSummary = {}  # type: ignore[typeddict-item]
+    if data.get("sourceRepository") is not None:
+        import capo_continuum.types.code_source_repository
+
+        out["source_repository"] = (
+            capo_continuum.types.code_source_repository.deserialize_json(
+                data["sourceRepository"]
+            )
+        )
     if data.get("issueId") is not None:
         out["issue_id"] = data["issueId"]
     else:

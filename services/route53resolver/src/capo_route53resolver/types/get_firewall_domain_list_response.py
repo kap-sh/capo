@@ -21,7 +21,7 @@ class GetFirewallDomainListResponse(TypedDict, closed=True):
     firewall_threat_protection_id: NotRequired[
         "capo_route53resolver.types.resource_id.ResourceId"
     ]
-    """<p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
+    """<p>For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist rule that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

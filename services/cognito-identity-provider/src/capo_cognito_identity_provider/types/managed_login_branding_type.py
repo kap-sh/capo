@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.date_type
     import capo_cognito_identity_provider.types.document
     import capo_cognito_identity_provider.types.managed_login_branding_id_type
+    import capo_cognito_identity_provider.types.managed_login_branding_name_type
     import capo_cognito_identity_provider.types.user_pool_id_type
 
 
@@ -18,6 +19,10 @@ class ManagedLoginBrandingType(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType"
     ]
     """<p>The ID of the managed login branding style.</p>"""
+    managed_login_branding_name: NotRequired[
+        "capo_cognito_identity_provider.types.managed_login_branding_name_type.ManagedLoginBrandingNameType"
+    ]
+    """<p>The friendly name of the branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.</p>"""
     user_pool_id: NotRequired[
         "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType"
     ]
@@ -47,6 +52,8 @@ def serialize_aws_json_1_1(value: ManagedLoginBrandingType) -> dict:
     out: dict = {}
     if "managed_login_branding_id" in value:
         out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
+    if "managed_login_branding_name" in value:
+        out["ManagedLoginBrandingName"] = value["managed_login_branding_name"]
     if "user_pool_id" in value:
         out["UserPoolId"] = value["user_pool_id"]
     out["UseCognitoProvidedValues"] = value.get("use_cognito_provided_values", False)
@@ -83,6 +90,8 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
     out: ManagedLoginBrandingType = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginBrandingId") is not None:
         out["managed_login_branding_id"] = data["ManagedLoginBrandingId"]
+    if data.get("ManagedLoginBrandingName") is not None:
+        out["managed_login_branding_name"] = data["ManagedLoginBrandingName"]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
     if data.get("UseCognitoProvidedValues") is not None:

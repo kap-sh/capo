@@ -13,7 +13,7 @@ class LimitDefinitionType(TypedDict, closed=True):
     limit_class: "capo_cognito_identity_provider.types.limit_class.LimitClass"
     """<p>The class of the limit. For API rate limits, this is <code>API_CATEGORY</code>.</p>"""
     attributes: "capo_cognito_identity_provider.types.string_to_string_map_type.StringToStringMapType"
-    """<p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code> or <code>UserCreation</code>.</p>"""
+    """<p>The attributes that identify the specific limit. For API rate limits, specify the <code>Category</code> key with a value like <code>UserAuthentication</code>, <code>UserFederation</code>, or <code>UserCreation</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

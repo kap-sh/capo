@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.omics#GetRunResponse``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     import capo_omics.types.run_parameters
     import capo_omics.types.run_parameters_uri_or_presigned_url
     import capo_omics.types.run_resource_digests
+    import capo_omics.types.run_resource_digests_presigned_url
     import capo_omics.types.run_retention_mode
     import capo_omics.types.run_role_arn
     import capo_omics.types.run_started_by
@@ -90,7 +91,7 @@ class GetRunResponse(TypedDict, closed=True):
     resource_digests: NotRequired[
         "capo_omics.types.run_resource_digests.RunResourceDigests"
     ]
-    """<p>The run's resource digests.</p>"""
+    """<p>The run's resource digests.</p> <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p> <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>"""
     started_by: NotRequired["capo_omics.types.run_started_by.RunStartedBy"]
     """<p>Who started the run.</p>"""
     creation_time: NotRequired["capo_omics.types.run_timestamp.RunTimestamp"]
@@ -151,6 +152,10 @@ class GetRunResponse(TypedDict, closed=True):
         "capo_omics.types.run_parameters_uri_or_presigned_url.RunParametersUriOrPresignedUrl"
     ]
     """<p>For a run that you started with <code>parametersUri</code>, the service returns the location of the run parameters in this field instead of <code>parameters</code>. The value is one of the following values:</p> <ul> <li> <p>A presigned HTTPS URL for the copy of the parameters file that Amazon Web Services HealthOmics stores for the run</p> </li> <li> <p>The S3 URI that you submitted, if Amazon Web Services HealthOmics has not stored a copy of the file yet or the run failed validation</p> </li> </ul> <p>A presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential and do not share it. If the run failed because the parameters were not valid, check <code>failureReason</code> and <code>statusMessage</code>.</p>"""
+    resource_digests_uri: NotRequired[
+        "capo_omics.types.run_resource_digests_presigned_url.RunResourceDigestsPresignedUrl"
+    ]
+    """<p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p> <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p> <ul> <li> <p>You did not start the run with <code>parametersUri</code>.</p> </li> <li> <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p> </li> <li> <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p> </li> <li> <p>The run started before this field was available.</p> </li> <li> <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p> </li> </ul> <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p> <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -278,6 +283,8 @@ def serialize_json(value: GetRunResponse) -> dict:
         out["requesterPaysEnabled"] = value["requester_pays_enabled"]
     if "parameters_uri" in value:
         out["parametersUri"] = value["parameters_uri"]
+    if "resource_digests_uri" in value:
+        out["resourceDigestsUri"] = value["resource_digests_uri"]
     return out
 
 
@@ -407,4 +414,13 @@ def deserialize_json(data: dict) -> GetRunResponse:
         out["requester_pays_enabled"] = data["requesterPaysEnabled"]
     if data.get("parametersUri") is not None:
         out["parameters_uri"] = data["parametersUri"]
+    if data.get("resourceDigestsUri") is not None:
+        out["resource_digests_uri"] = data["resourceDigestsUri"]
+    return out
+
+
+def redact_sensitive(value: GetRunResponse) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "resource_digests_uri" in value:
+        out["resource_digests_uri"] = "*** Sensitive Data Redacted ***"
     return out

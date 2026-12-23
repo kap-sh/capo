@@ -6,6 +6,7 @@ MessageType: TypeAlias = Literal[
     "RAW",
     "DIGEST",
     "EXTERNAL_MU",
+    "PRE_HASH",
 ]
 
 

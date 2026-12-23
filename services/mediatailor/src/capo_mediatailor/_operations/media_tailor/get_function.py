@@ -16,6 +16,7 @@ import capo_mediatailor.types.__map_of__string
 import capo_mediatailor.types.aws_service_request_configuration
 import capo_mediatailor.types.concurrent_executor_configuration
 import capo_mediatailor.types.custom_output_configuration
+import capo_mediatailor.types.dash_node_processor_configuration
 import capo_mediatailor.types.function_type
 import capo_mediatailor.types.get_function_request
 import capo_mediatailor.types.get_function_response

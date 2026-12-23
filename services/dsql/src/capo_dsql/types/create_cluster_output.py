@@ -11,11 +11,14 @@ if TYPE_CHECKING:
     import capo_dsql.types.cluster_source_details
     import capo_dsql.types.cluster_status
     import capo_dsql.types.deletion_protection_enabled
+    import capo_dsql.types.early_access_feature_list
     import capo_dsql.types.encryption_details
     import capo_dsql.types.endpoint
+    import capo_dsql.types.ephemeral_details
     import capo_dsql.types.metric_group_response_list
     import capo_dsql.types.multi_region_properties
     import capo_dsql.types.recovery_details
+    import capo_dsql.types.version_entry_response_list
 
 
 class CreateClusterOutput(TypedDict, closed=True):
@@ -49,6 +52,16 @@ class CreateClusterOutput(TypedDict, closed=True):
         "capo_dsql.types.metric_group_response_list.MetricGroupResponseList"
     ]
     """<p>The metric groups that you enabled for advanced monitoring on the created cluster.</p>"""
+    versions: NotRequired[
+        "capo_dsql.types.version_entry_response_list.VersionEntryResponseList"
+    ]
+    """<p>The major versions of the created cluster, with the action and status of each.</p>"""
+    ephemeral: NotRequired["capo_dsql.types.ephemeral_details.EphemeralDetails"]
+    """<p>When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.</p>"""
+    early_access: NotRequired[
+        "capo_dsql.types.early_access_feature_list.EarlyAccessFeatureList"
+    ]
+    """<p>The early-access features that you requested for the created cluster.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -98,6 +111,24 @@ def serialize_json(value: CreateClusterOutput) -> dict:
 
         out["metricGroups"] = capo_dsql.types.metric_group_response_list.serialize_json(
             value["metric_groups"]
+        )
+    if "versions" in value:
+        import capo_dsql.types.version_entry_response_list
+
+        out["versions"] = capo_dsql.types.version_entry_response_list.serialize_json(
+            value["versions"]
+        )
+    if "ephemeral" in value:
+        import capo_dsql.types.ephemeral_details
+
+        out["ephemeral"] = capo_dsql.types.ephemeral_details.serialize_json(
+            value["ephemeral"]
+        )
+    if "early_access" in value:
+        import capo_dsql.types.early_access_feature_list
+
+        out["earlyAccess"] = capo_dsql.types.early_access_feature_list.serialize_json(
+            value["early_access"]
         )
     return out
 
@@ -170,6 +201,26 @@ def deserialize_json(data: dict) -> CreateClusterOutput:
         out["metric_groups"] = (
             capo_dsql.types.metric_group_response_list.deserialize_json(
                 data["metricGroups"]
+            )
+        )
+    if data.get("versions") is not None:
+        import capo_dsql.types.version_entry_response_list
+
+        out["versions"] = capo_dsql.types.version_entry_response_list.deserialize_json(
+            data["versions"]
+        )
+    if data.get("ephemeral") is not None:
+        import capo_dsql.types.ephemeral_details
+
+        out["ephemeral"] = capo_dsql.types.ephemeral_details.deserialize_json(
+            data["ephemeral"]
+        )
+    if data.get("earlyAccess") is not None:
+        import capo_dsql.types.early_access_feature_list
+
+        out["early_access"] = (
+            capo_dsql.types.early_access_feature_list.deserialize_json(
+                data["earlyAccess"]
             )
         )
     return out

@@ -1,0 +1,50 @@
+"""Generated from Smithy shape ``com.amazonaws.connect#AnalyticsTagFilterCondition``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import capo_connect.types.analytics_tag_filter_value_list
+    import capo_connect.types.string
+
+
+class AnalyticsTagFilterCondition(TypedDict, closed=True):
+    resource_type: "capo_connect.types.string.String"
+    """<p>The resource type that the tags belong to.</p>"""
+    values: NotRequired[
+        "capo_connect.types.analytics_tag_filter_value_list.AnalyticsTagFilterValueList"
+    ]
+    """<p>The tags to match.</p>"""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: AnalyticsTagFilterCondition) -> dict:
+    out: dict = {}
+    out["ResourceType"] = value["resource_type"]
+    if "values" in value:
+        import capo_connect.types.analytics_tag_filter_value_list
+
+        out["Values"] = (
+            capo_connect.types.analytics_tag_filter_value_list.serialize_json(
+                value["values"]
+            )
+        )
+    return out
+
+
+def deserialize_json(data: dict) -> AnalyticsTagFilterCondition:
+    out: AnalyticsTagFilterCondition = {}  # type: ignore[typeddict-item]
+    if data.get("ResourceType") is not None:
+        out["resource_type"] = data["ResourceType"]
+    else:
+        out["resource_type"] = ""
+    if data.get("Values") is not None:
+        import capo_connect.types.analytics_tag_filter_value_list
+
+        out["values"] = (
+            capo_connect.types.analytics_tag_filter_value_list.deserialize_json(
+                data["Values"]
+            )
+        )
+    return out
