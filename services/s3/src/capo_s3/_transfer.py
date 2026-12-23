@@ -4,15 +4,36 @@ from __future__ import annotations
 
 import datetime
 import os
+import queue
 import re
 import secrets
 import stat as stat_mode
-from binascii import crc32
-from collections.abc import AsyncIterator, Callable, Iterator
-from contextlib import AbstractAsyncContextManager, asynccontextmanager
+import sys
+import threading
+from collections import deque
+from collections.abc import (
+    AsyncGenerator,
+    AsyncIterator,
+    Callable,
+    Generator,
+    Iterable,
+    Iterator,
+)
+from concurrent.futures import Future, wait
+from contextlib import (
+    AbstractAsyncContextManager,
+    aclosing,
+    asynccontextmanager,
+    closing,
+    contextmanager,
+    nullcontext,
+)
 from dataclasses import dataclass, field
+from functools import partial
+from itertools import count, takewhile
 from pathlib import Path
-from typing import TYPE_CHECKING, BinaryIO, Literal, Optional, TypeVar
+from types import TracebackType
+from typing import TYPE_CHECKING, Any, BinaryIO, Literal, Optional, TypeVar
 from urllib.parse import quote, urlencode
 
 import anyio
@@ -21,6 +42,9 @@ from typing_extensions import Required, TypedDict
 from capo_s3.errors import SourceFileChangedError, TransferError
 
 if TYPE_CHECKING:
+    from anyio.abc import TaskGroup
+    from anyio.streams.memory import MemoryObjectReceiveStream, MemoryObjectSendStream
+
     import capo_s3.types.account_id
     import capo_s3.types.bucket_key_enabled
     import capo_s3.types.bucket_name
@@ -104,11 +128,12 @@ class Downloaded:
 
 
 class TransferConfig(TypedDict, total=False, closed=True):
-    """Settings that replace the manager's for one call, as ``transfer_config_overrides``: each key means what the transfer manager's argument of the same name does."""
+    """Settings that replace the manager's for one call, as ``transfer_config_overrides``: each key means what the transfer manager's argument of the same name does. ``max_concurrency`` caps how many of the manager's requests the call may use at once, and can't raise the manager's total."""
 
     target_part_size_bytes: int
     multipart_upload_threshold_bytes: int
     multipart_download_type: Literal["part", "range"]
+    max_concurrency: int
 
 
 class UploadCheckpointRequest(TypedDict, total=False, closed=True):
@@ -234,7 +259,8 @@ class DownloadCheckpoint(TypedDict, total=False, closed=True):
     Pass an empty one to ``download``: it records the download's arguments and
     file, then its parts as they arrive. File downloads keep a temporary
     sibling of the destination while there are completed parts to reuse.
-    Resume verifies the saved prefix if the file grew after the last save.
+    Resume trusts what that file holds of the completed parts, and starts over if
+    another file took its place or it is too short for them.
     An iterator checkpoint has no file and resumes with ``resume_download_iter``.
     If S3 rejects the saved ETag, the object changed: delete ``temporary_file``
     and start over with an empty checkpoint. Both managers accept the same JSON
@@ -245,17 +271,15 @@ class DownloadCheckpoint(TypedDict, total=False, closed=True):
     request: DownloadCheckpointRequest
     destination: str  # set by download, not by download_iter
     temporary_file: str
-    file_device: int
     file_inode: int
-    file_size: int
-    file_modified_ns: int
     file_mode: int  # final mode, while the temporary stays private
-    prefix_crc32: int  # completed bytes only, independent of any uncommitted tail
     e_tag: str
     total_bytes: int
     download_type: Literal["part", "range"]
     part_size: int
-    # part numbers, or in range mode the byte ranges of part_size, counted from 1
+    parts_count: int  # in part mode, if S3 sent it
+    # part numbers, or in range mode the byte ranges of part_size, counted from 1,
+    # in no particular order
     completed_parts: list[int]
     transferred_bytes: int  # the bytes of completed_parts
 
@@ -419,12 +443,15 @@ async def _async_files(
             continue
         if await child.is_dir():
             if max_depth is None or max_depth > 1:
-                async for path in _async_files(
-                    child,
-                    follow_symbolic_links,
-                    None if max_depth is None else max_depth - 1,
-                ):
-                    yield path
+                async with _async_closing(
+                    _async_files(
+                        child,
+                        follow_symbolic_links,
+                        None if max_depth is None else max_depth - 1,
+                    )
+                ) as paths:
+                    async for path in paths:
+                        yield path
         elif await child.is_file():
             yield Path(child)
 
@@ -451,14 +478,23 @@ def _is_invalid_range(error: Exception) -> bool:
 
 def _download_bounds(
     content_range: str | None, content_length: int | None
-) -> tuple[int, int]:
-    """Where a response starts in the object, and the size of the object."""
+) -> tuple[int, int, int]:
+    """Where a response starts in the object, its length, and the size of the object."""
     if content_range is None:
         # the whole object in one response
         assert content_length is not None
-        return 0, content_length
+        return 0, content_length, content_length
     bounds, total = content_range.removeprefix("bytes ").split("/")
-    return int(bounds.split("-")[0]), int(total)
+    first, last = bounds.split("-")
+    return int(first), int(last) + 1 - int(first), int(total)
+
+
+@dataclass(frozen=True, slots=True)
+class _PartEnd:
+    """What the job of a part hands over after the part's last chunk."""
+
+    number: int
+    length: int
 
 
 def _directory_parent(root: Path, destination: Path) -> tuple[Path, int | None]:
@@ -516,19 +552,6 @@ def _partial_path(state: DownloadCheckpoint) -> Path:
     return candidate
 
 
-def _prefix_crc32(fd: int, length: int) -> int:
-    """Read only the confirmed prefix, in bounded chunks on a worker thread."""
-    os.lseek(fd, 0, os.SEEK_SET)
-    result = 0
-    while length:
-        chunk = os.read(fd, min(length, 1024 * 1024))
-        if not chunk:
-            raise TransferError("Short read while verifying a partial download")
-        result = crc32(chunk, result)
-        length -= len(chunk)
-    return result
-
-
 def _destination_fd(path: Path) -> int | None:
     """Recognize explicitly requested POSIX streams before resolving links."""
     if os.name != "posix":
@@ -574,11 +597,7 @@ class _StagedFile:
         self.snapshot = info = os.fstat(self.fd)
         if self.checkpoint is not None:
             self.checkpoint.update(
-                temporary_file=str(self.temporary),
-                file_device=info.st_dev,
-                file_inode=info.st_ino,
-                file_size=info.st_size,
-                file_modified_ns=info.st_mtime_ns,
+                temporary_file=str(self.temporary), file_inode=info.st_ino
             )
 
     def _resume(self, state: DownloadCheckpoint) -> bool:
@@ -601,32 +620,10 @@ class _StagedFile:
         if not os.path.samestat(info, opened) or opened.st_nlink != 1:
             raise TransferError("Temporary file changed while resuming")
         self.temporary = candidate
-        confirmed = state.get("transferred_bytes", 0)
-        if confirmed < 0 or confirmed > state.get("total_bytes", opened.st_size):
-            raise ValueError("Invalid completed byte count in checkpoint")
-        same_device = opened.st_dev == state.get("file_device")
-        unchanged = (
-            same_device
-            and opened.st_size == state.get("file_size")
-            and opened.st_mtime_ns == state.get("file_modified_ns")
-        )
-        valid = opened.st_size >= confirmed
-        if valid and not unchanged:
-            # A periodic JSON save may lag the disk. Only completed bytes
-            # count. A longer file alone cannot prove those bytes are intact.
-            valid = _prefix_crc32(self.fd, confirmed) == state["prefix_crc32"]
-        if not same_device and (not valid or not confirmed):
-            # A changed device number alone is inconclusive after a remount.
-            # Do not truncate a file whose prior contents we could not verify.
-            fd, self.fd = self.fd, None
-            os.close(fd)
-            return False
         if self.final_mode is None:
             self.final_mode = state.get("file_mode", 0o600) & 0o777
-        keep = confirmed if valid else 0
-        if opened.st_size != keep:
-            os.ftruncate(self.fd, keep)
-        return valid
+        # Parts are listed once they were written, so a shorter file has lost some of them.
+        return opened.st_size >= state.get("transferred_bytes", 0)
 
     def _open_sink(self, info: os.stat_result, descriptor: int | None = None) -> None:
         """Only explicit descriptors and special files may bypass staging."""
@@ -715,7 +712,6 @@ class _StagedFile:
                 # Preserve the remote ETag when restarting locally.
                 state["completed_parts"] = []
                 state["transferred_bytes"] = 0
-                state["prefix_crc32"] = 0
             if self.fd is None:
                 self._create()
             else:
@@ -816,14 +812,206 @@ class _StagedFile:
                     self._discard()
                     if self.checkpoint is not None:
                         self.checkpoint.pop("temporary_file", None)
-                        self.checkpoint.pop("file_device", None)
                         self.checkpoint.pop("file_inode", None)
-                        self.checkpoint.pop("file_size", None)
-                        self.checkpoint.pop("file_modified_ns", None)
                         self.checkpoint.pop("file_mode", None)
-                        self.checkpoint.pop("prefix_crc32", None)
             finally:
                 self._close()
+
+
+_T = TypeVar("_T")
+
+
+@dataclass(frozen=True, slots=True)
+class _JobEnd:
+    """What a job hands over last, with the error if it failed."""
+
+    error: BaseException | None
+
+
+@contextmanager
+def _closing(items: Iterator[_T]) -> Iterator[Iterator[_T]]:
+    """Closes ``items`` as the block is left, if it is a generator."""
+    try:
+        yield items
+    finally:
+        close = getattr(items, "close", None)
+        if close is not None:
+            close()
+
+
+@asynccontextmanager
+async def _async_closing(items: AsyncIterator[_T]) -> AsyncIterator[AsyncIterator[_T]]:
+    """Closes ``items`` as the block is left, if it is a generator."""
+    try:
+        yield items
+    finally:
+        close = getattr(items, "aclose", None)
+        if close is not None:
+            await close()
+
+
+class _Pool:
+    """At most ``limit`` daemon threads, each of which ends when no work is left."""
+
+    def __init__(self, limit: int):
+        self._limit = limit
+        self._lock = threading.Lock()
+        self._work: deque[tuple[Future[None], Callable[[], None]]] = deque()
+        self._threads = 0
+
+    def submit(self, fn: Callable[[], None]) -> Future[None]:
+        future: Future[None] = Future()
+        with self._lock:
+            if self._threads < self._limit:
+                threading.Thread(target=self._run, daemon=True).start()
+                self._threads += 1
+            self._work.append((future, fn))
+        return future
+
+    def _run(self) -> None:
+        while True:
+            with self._lock:
+                if not self._work:
+                    self._threads -= 1
+                    return
+                future, fn = self._work.popleft()
+            if not future.set_running_or_notify_cancel():
+                continue
+            try:
+                fn()
+            except BaseException as exc:
+                future.set_exception(exc)
+            else:
+                future.set_result(None)
+
+
+class _Budget:
+    """The S3 requests a manager may have in flight at once, and its threads."""
+
+    def __init__(self, limit: int):
+        self.limit = limit
+        self._slots = threading.BoundedSemaphore(limit)
+        # The first runs the parts, the second the files of a directory, which wait for the parts.
+        self.pool, self.files = _Pool(limit), _Pool(limit)
+
+    def slot(self) -> threading.BoundedSemaphore:
+        """Hold it, with ``with``, for as long as one request runs."""
+        return self._slots
+
+
+class _Workers:
+    """Runs up to ``limit`` jobs at once, on the pool's threads. Leaving the block waits for them.
+
+    With ``wait_for_room`` a job keeps its thread until the caller is ready for its event, so that
+    events that carry data don't pile up. Without it the events of the running jobs may all wait.
+    """
+
+    def __init__(self, limit: int, pool: _Pool, *, wait_for_room: bool = True):
+        self._limit = limit
+        self._pool = pool
+        self._wait_for_room = wait_for_room
+        self._running = 0
+        self._events: Generator[Any, None, None] | None = None
+        self._handed: queue.SimpleQueue[Any] = queue.SimpleQueue()
+        # Room for one event in the queue. The end of a job needs none, so it never blocks a thread.
+        self._room = threading.Semaphore(1)
+        self._lock = threading.Lock()
+        self._stopped = threading.Event()
+        self._failures: list[BaseException] = []
+        self._futures: list[Future[None]] = []
+
+    def __enter__(self) -> _Workers:
+        return self
+
+    @property
+    def stopped(self) -> bool:
+        """Whether a job failed or the block was left."""
+        return self._stopped.is_set()
+
+    def run(
+        self, jobs: Iterator[Callable[[], Iterator[_T]]]
+    ) -> Generator[_T, None, None]:
+        """The events of the jobs, in the order they come. Call it once."""
+        events = self._events = self._iterate(jobs)
+        return events
+
+    def _iterate(
+        self, jobs: Iterator[Callable[[], Iterator[_T]]]
+    ) -> Generator[_T, None, None]:
+        if self._limit <= 1:
+            for job in jobs:
+                if self.stopped:
+                    break
+                yield from job()
+            return
+        while True:
+            while (
+                not self.stopped
+                and self._running < self._limit
+                and (job := next(jobs, None)) is not None
+            ):
+                with self._lock:
+                    self._futures = [
+                        future for future in self._futures if not future.done()
+                    ]
+                    self._futures.append(self._pool.submit(partial(self._work, job)))
+                self._running += 1
+            if not self._running:
+                break
+            item = self._handed.get()
+            if isinstance(item, _JobEnd):
+                self._running -= 1
+                if item.error is not None:
+                    raise item.error
+            else:
+                self._room.release()
+                yield item
+
+    def _work(self, job: Callable[[], Iterator[_T]]) -> None:
+        try:
+            if not self.stopped:
+                events = job()
+                try:
+                    for event in events:
+                        if self._wait_for_room:
+                            self._room.acquire()
+                        if self.stopped:
+                            break
+                        self._handed.put(event)
+                finally:
+                    close = getattr(events, "close", None)
+                    if close is not None:
+                        close()
+        except BaseException as exc:
+            # In this order: what the other jobs fail with once stopped comes later.
+            self._failures.append(exc)
+            self._stopped.set()
+        self._handed.put(_JobEnd(self._failures[0] if self._failures else None))
+
+    def __exit__(self, *_: object) -> None:
+        # At interpreter exit the threads are frozen, and there is nothing to wait for.
+        if not sys.is_finalizing():
+            self._stopped.set()
+            # Each job waits for room at most once more.
+            self._room.release(max(self._limit, 1))
+            with self._lock:
+                futures = self._futures
+            started: list[Future[None]] = []
+            for future in futures:
+                if future.cancel():
+                    # A step in another thread counts the jobs that end.
+                    self._handed.put(_JobEnd(None))
+                else:
+                    started.append(future)
+            # A thread can't be interrupted: wait for the jobs that have started.
+            wait(started)
+        if self._events is not None:
+            try:
+                self._events.close()
+            except ValueError as error:
+                # A step still runs in another thread, and ends by itself.
+                if str(error) != "generator already executing":
+                    raise
 
 
 def _abort_incomplete(
@@ -937,7 +1125,12 @@ class Upload:
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checkpoint: Optional[UploadCheckpoint] = None,
+        budget: _Budget,
+        concurrency: int,
     ):
+        self._budget = budget
+        self._concurrency = concurrency
+        self._workers: _Workers  # new ones on each enter
         self._source_stat: os.stat_result
         self._active = False
         self._requested_part_size = part_size
@@ -1115,14 +1308,15 @@ class Upload:
                 # the file changed since its parts were sent, so they are of no use;
                 # the saved request stays, for the restart to be resumed or aborted
                 try:
-                    self._client.abort_multipart_upload(
-                        bucket=self._bucket,
-                        key=self._key,
-                        upload_id=self.upload_id,
-                        config_overrides=self._config_overrides,
-                        request_payer=self._request_payer,
-                        expected_bucket_owner=self._expected_bucket_owner,
-                    )
+                    with self._budget.slot():
+                        self._client.abort_multipart_upload(
+                            bucket=self._bucket,
+                            key=self._key,
+                            upload_id=self.upload_id,
+                            config_overrides=self._config_overrides,
+                            request_payer=self._request_payer,
+                            expected_bucket_owner=self._expected_bucket_owner,
+                        )
                 except Exception:
                     # As in Java: the old upload may be gone already.
                     pass
@@ -1151,42 +1345,43 @@ class Upload:
             )
         ):
             self._part_size = _multipart_size(self.total_bytes, self._part_size)
-            created = self._client.create_multipart_upload(
-                bucket=self._bucket,
-                key=self._key,
-                config_overrides=self._config_overrides,
-                acl=self._acl,
-                cache_control=self._cache_control,
-                content_disposition=self._content_disposition,
-                content_encoding=self._content_encoding,
-                content_language=self._content_language,
-                content_type=self._content_type,
-                checksum_algorithm=self._checksum_algorithm,
-                expires=self._expires,
-                grant_full_control=self._grant_full_control,
-                grant_read=self._grant_read,
-                grant_read_acp=self._grant_read_acp,
-                grant_write_acp=self._grant_write_acp,
-                metadata=self._metadata,
-                server_side_encryption=self._server_side_encryption,
-                storage_class=self._storage_class,
-                website_redirect_location=self._website_redirect_location,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                ssekms_key_id=self._ssekms_key_id,
-                ssekms_encryption_context=self._ssekms_encryption_context,
-                bucket_key_enabled=self._bucket_key_enabled,
-                request_payer=self._request_payer,
-                tagging=self._tagging,
-                object_lock_mode=self._object_lock_mode,
-                object_lock_retain_until_date=self._object_lock_retain_until_date,
-                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-                object_lock_event_hold=self._object_lock_event_hold,
-                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-                expected_bucket_owner=self._expected_bucket_owner,
-            )
+            with self._budget.slot():
+                created = self._client.create_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    checksum_algorithm=self._checksum_algorithm,
+                    expires=self._expires,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    metadata=self._metadata,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
             assert "upload_id" in created
             self.upload_id = created["upload_id"]
             checkpoint.update(
@@ -1199,6 +1394,10 @@ class Upload:
                     "parts": self._parts,
                 }
             )
+        # Last, so that a transfer that could not be entered leaves no workers behind.
+        self._workers = _Workers(
+            self._concurrency, self._budget.pool, wait_for_room=False
+        ).__enter__()
         self._active = True
         return self
 
@@ -1212,50 +1411,51 @@ class Upload:
         self._file = f = self._path.open("rb")
         self._check_source(os.fstat(f.fileno()))
         if self.upload_id is None:
-            body = f.read(self.total_bytes)
-            if len(body) != self.total_bytes:
-                raise SourceFileChangedError(f"Short read from {self._path}")
-            self._check_source(self._path.stat())
-            self.output = self._client.put_object(
-                bucket=self._bucket,
-                key=self._key,
-                body=body,
-                content_length=self.total_bytes,
-                config_overrides=self._config_overrides,
-                acl=self._acl,
-                cache_control=self._cache_control,
-                content_disposition=self._content_disposition,
-                content_encoding=self._content_encoding,
-                content_language=self._content_language,
-                content_type=self._content_type,
-                checksum_algorithm=self._checksum_algorithm,
-                expires=self._expires,
-                if_match=self._if_match,
-                if_none_match=self._if_none_match,
-                grant_full_control=self._grant_full_control,
-                grant_read=self._grant_read,
-                grant_read_acp=self._grant_read_acp,
-                grant_write_acp=self._grant_write_acp,
-                metadata=self._metadata,
-                server_side_encryption=self._server_side_encryption,
-                storage_class=self._storage_class,
-                website_redirect_location=self._website_redirect_location,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                ssekms_key_id=self._ssekms_key_id,
-                ssekms_encryption_context=self._ssekms_encryption_context,
-                bucket_key_enabled=self._bucket_key_enabled,
-                request_payer=self._request_payer,
-                tagging=self._tagging,
-                object_lock_mode=self._object_lock_mode,
-                object_lock_retain_until_date=self._object_lock_retain_until_date,
-                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-                object_lock_event_hold=self._object_lock_event_hold,
-                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-                expected_bucket_owner=self._expected_bucket_owner,
-            )
+            with self._budget.slot():
+                body = f.read(self.total_bytes)
+                if len(body) != self.total_bytes:
+                    raise SourceFileChangedError(f"Short read from {self._path}")
+                self._check_source(self._path.stat())
+                self.output = self._client.put_object(
+                    bucket=self._bucket,
+                    key=self._key,
+                    body=body,
+                    content_length=self.total_bytes,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    checksum_algorithm=self._checksum_algorithm,
+                    expires=self._expires,
+                    if_match=self._if_match,
+                    if_none_match=self._if_none_match,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    metadata=self._metadata,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
             self._checkpoint.clear()
             yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
             return
@@ -1268,13 +1468,30 @@ class Upload:
             for n in numbers
             if n in sent
         )
-        for number in numbers:
-            if number in sent:
-                continue
-            offset = (number - 1) * self._part_size
-            expected = min(self._part_size, self.total_bytes - offset)
-            f.seek(offset)
-            chunk = f.read(expected)
+        # The parts share one open file, and so one position in it.
+        reading = threading.Lock()
+        jobs = (
+            partial(self._send_part, f, reading, n) for n in numbers if n not in sent
+        )
+        for length in self._workers.run(jobs):
+            transferred += length
+            yield Transferred(length, transferred, self.total_bytes)
+        # The workers end early once they are stopped, and a suspended iterator from an
+        # earlier attempt cannot finish a later one.
+        if self._file is f and transferred == self.total_bytes:
+            self._all_parts_sent = True
+
+    def _send_part(
+        self, f: BinaryIO, reading: threading.Lock, number: int
+    ) -> Iterator[int]:
+        """Send one part and yield its length."""
+        assert self.upload_id is not None
+        offset = (number - 1) * self._part_size
+        expected = min(self._part_size, self.total_bytes - offset)
+        with self._budget.slot():
+            with reading:
+                f.seek(offset)
+                chunk = f.read(expected)
             if len(chunk) != expected:
                 raise SourceFileChangedError(
                     f"Short read from {self._path} at {offset}"
@@ -1322,45 +1539,47 @@ class Upload:
                 if "checksum_xxhash128" in out:
                     part["checksum_xxhash128"] = out["checksum_xxhash128"]
             self._parts.append(part)
-            transferred += len(chunk)
-            yield Transferred(len(chunk), transferred, self.total_bytes)
-        # A suspended iterator from an earlier attempt cannot finish a later one.
-        if self._file is f:
-            self._all_parts_sent = True
+            del chunk  # the event may wait for the caller long after the slot is free
+        yield expected
 
     def __exit__(
         self,
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
-        *_: object,
+        traceback: TracebackType | None,
     ) -> None:
         completed = False
         try:
-            if self._file is not None:
-                self._file.close()
+            # First, so that no part is still read or sent below.
+            try:
+                self._workers.__exit__(exc_type, exc, traceback)
+            finally:
+                if self._file is not None:
+                    self._file.close()
             if self.upload_id is None:
                 return
             if exc_type is None and self._all_parts_sent:
                 self._check_source(self._path.stat())
-                self.output = self._client.complete_multipart_upload(
-                    bucket=self._bucket,
-                    key=self._key,
-                    upload_id=self.upload_id,
-                    mpu_object_size=self.total_bytes,
-                    multipart_upload={
-                        "parts": sorted(
-                            self._parts, key=lambda part: part.get("part_number", 0)
-                        )
-                    },
-                    config_overrides=self._config_overrides,
-                    if_match=self._if_match,
-                    if_none_match=self._if_none_match,
-                    sse_customer_algorithm=self._sse_customer_algorithm,
-                    sse_customer_key=self._sse_customer_key,
-                    sse_customer_key_md5=self._sse_customer_key_md5,
-                    request_payer=self._request_payer,
-                    expected_bucket_owner=self._expected_bucket_owner,
-                )
+                with self._budget.slot():
+                    self.output = self._client.complete_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        mpu_object_size=self.total_bytes,
+                        multipart_upload={
+                            "parts": sorted(
+                                self._parts, key=lambda part: part.get("part_number", 0)
+                            )
+                        },
+                        config_overrides=self._config_overrides,
+                        if_match=self._if_match,
+                        if_none_match=self._if_none_match,
+                        sse_customer_algorithm=self._sse_customer_algorithm,
+                        sse_customer_key=self._sse_customer_key,
+                        sse_customer_key_md5=self._sse_customer_key_md5,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
                 self._checkpoint.clear()
                 completed = True
         except BaseException as error:
@@ -1504,7 +1723,14 @@ class Copy:
         expected_source_bucket_owner: Optional[
             capo_s3.types.account_id.AccountId
         ] = None,
+        budget: _Budget,
+        concurrency: int,
     ):
+        self._budget = budget
+        self._concurrency = concurrency
+        self._workers: _Workers  # new ones on each enter
+        self._active = False
+        self._iterating: _Workers | None = None  # the workers of the iteration
         self._client = client
         self._source_bucket = source_bucket
         self._source_key = source_key
@@ -1575,159 +1801,187 @@ class Copy:
         ) = None
 
     def __enter__(self) -> Copy:
+        if self._active:
+            raise RuntimeError("This copy is already open")
         # A copy entered again starts over: the parts it has belong to the last attempt.
         self._parts = []
         self._all_parts_sent = False
         self.upload_id = None
         self.output = None
-        head = self._client.head_object(
-            bucket=self._source_bucket,
-            key=self._source_key,
-            version_id=self._source_version_id,
-            config_overrides=self._config_overrides,
-            if_match=self._copy_source_if_match,
-            if_modified_since=self._copy_source_if_modified_since,
-            if_none_match=self._copy_source_if_none_match,
-            if_unmodified_since=self._copy_source_if_unmodified_since,
-            sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
-            sse_customer_key=self._copy_source_sse_customer_key,
-            sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
-            request_payer=self._request_payer,
-            expected_bucket_owner=self._expected_source_bucket_owner,
-        )
-        assert "content_length" in head
-        self.total_bytes = head["content_length"]
-        self._e_tag = head.get("e_tag")
-        # As in Java, an object that fits in one part is not worth a multipart upload.
-        if self.total_bytes <= max(self._part_size, _MIN_PART_SIZE) or (
-            self.total_bytes < self._multipart_threshold
-            and self.total_bytes <= _MAX_COPY_OBJECT_BYTES
-        ):
-            return self
-        self._part_size = _multipart_size(self.total_bytes, self._part_size)
-
-        # CopyObject copies these by itself, a multipart upload starts without them
-        if self._metadata_directive != "REPLACE":
-            self._cache_control = head.get("cache_control")
-            self._content_disposition = head.get("content_disposition")
-            self._content_encoding = head.get("content_encoding")
-            self._content_language = head.get("content_language")
-            self._content_type = head.get("content_type")
-            self._expires = head.get("expires")
-            self._metadata = head.get("metadata")
-        # CopyObject defaults to COPY. Directory buckets have no object tags.
-        copy_tags = self._tagging_directive != "REPLACE"
-        if copy_tags and self._source_bucket.endswith("--x-s3"):
-            self._tagging = None
-        elif copy_tags:
-            tags = self._client.get_object_tagging(
+        with self._budget.slot():
+            head = self._client.head_object(
                 bucket=self._source_bucket,
                 key=self._source_key,
                 version_id=self._source_version_id,
                 config_overrides=self._config_overrides,
+                if_match=self._copy_source_if_match,
+                if_modified_since=self._copy_source_if_modified_since,
+                if_none_match=self._copy_source_if_none_match,
+                if_unmodified_since=self._copy_source_if_unmodified_since,
+                sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                sse_customer_key=self._copy_source_sse_customer_key,
+                sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
                 request_payer=self._request_payer,
                 expected_bucket_owner=self._expected_source_bucket_owner,
             )
-            pairs = [(tag["key"], tag["value"]) for tag in tags["tag_set"]]
-            self._tagging = urlencode(pairs, quote_via=quote) or None
-        created = self._client.create_multipart_upload(
-            bucket=self._bucket,
-            key=self._key,
-            config_overrides=self._config_overrides,
-            acl=self._acl,
-            cache_control=self._cache_control,
-            checksum_algorithm=self._checksum_algorithm,
-            content_disposition=self._content_disposition,
-            content_encoding=self._content_encoding,
-            content_language=self._content_language,
-            content_type=self._content_type,
-            expires=self._expires,
-            grant_full_control=self._grant_full_control,
-            grant_read=self._grant_read,
-            grant_read_acp=self._grant_read_acp,
-            grant_write_acp=self._grant_write_acp,
-            metadata=self._metadata,
-            server_side_encryption=self._server_side_encryption,
-            storage_class=self._storage_class,
-            website_redirect_location=self._website_redirect_location,
-            sse_customer_algorithm=self._sse_customer_algorithm,
-            sse_customer_key=self._sse_customer_key,
-            sse_customer_key_md5=self._sse_customer_key_md5,
-            ssekms_key_id=self._ssekms_key_id,
-            ssekms_encryption_context=self._ssekms_encryption_context,
-            bucket_key_enabled=self._bucket_key_enabled,
-            request_payer=self._request_payer,
-            tagging=self._tagging,
-            object_lock_mode=self._object_lock_mode,
-            object_lock_retain_until_date=self._object_lock_retain_until_date,
-            object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-            object_lock_event_hold=self._object_lock_event_hold,
-            object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-            object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-            expected_bucket_owner=self._expected_bucket_owner,
-        )
-        assert "upload_id" in created
-        self.upload_id = created["upload_id"]
+        assert "content_length" in head
+        self.total_bytes = head["content_length"]
+        self._e_tag = head.get("e_tag")
+        # As in Java, an object that fits in one part is not worth a multipart upload.
+        if self.total_bytes > max(self._part_size, _MIN_PART_SIZE) and (
+            self.total_bytes >= self._multipart_threshold
+            or self.total_bytes > _MAX_COPY_OBJECT_BYTES
+        ):
+            self._part_size = _multipart_size(self.total_bytes, self._part_size)
+
+            # CopyObject copies these by itself, a multipart upload starts without them
+            if self._metadata_directive != "REPLACE":
+                self._cache_control = head.get("cache_control")
+                self._content_disposition = head.get("content_disposition")
+                self._content_encoding = head.get("content_encoding")
+                self._content_language = head.get("content_language")
+                self._content_type = head.get("content_type")
+                self._expires = head.get("expires")
+                self._metadata = head.get("metadata")
+            # CopyObject defaults to COPY. Directory buckets have no object tags.
+            copy_tags = self._tagging_directive != "REPLACE"
+            if copy_tags and self._source_bucket.endswith("--x-s3"):
+                self._tagging = None
+            elif copy_tags:
+                with self._budget.slot():
+                    tags = self._client.get_object_tagging(
+                        bucket=self._source_bucket,
+                        key=self._source_key,
+                        version_id=self._source_version_id,
+                        config_overrides=self._config_overrides,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_source_bucket_owner,
+                    )
+                pairs = [(tag["key"], tag["value"]) for tag in tags["tag_set"]]
+                self._tagging = urlencode(pairs, quote_via=quote) or None
+            with self._budget.slot():
+                created = self._client.create_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    checksum_algorithm=self._checksum_algorithm,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    expires=self._expires,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    metadata=self._metadata,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+            assert "upload_id" in created
+            self.upload_id = created["upload_id"]
+        # Last, so that a transfer that could not be entered leaves no workers behind.
+        self._workers = _Workers(
+            self._concurrency, self._budget.pool, wait_for_room=False
+        ).__enter__()
+        self._active = True
         return self
 
     def __iter__(self) -> Iterator[Transferred]:
+        if not self._active:
+            raise RuntimeError("Enter the copy first")
+        if self._iterating is not None:
+            raise RuntimeError("This copy is already being iterated")
+        self._iterating = workers = self._workers
         if self.upload_id is None:
-            self.output = self._client.copy_object(
-                bucket=self._bucket,
-                copy_source=self._copy_source,
-                key=self._key,
-                config_overrides=self._config_overrides,
-                acl=self._acl,
-                cache_control=self._cache_control,
-                checksum_algorithm=self._checksum_algorithm,
-                content_disposition=self._content_disposition,
-                content_encoding=self._content_encoding,
-                content_language=self._content_language,
-                content_type=self._content_type,
-                copy_source_if_match=self._copy_source_if_match,
-                copy_source_if_modified_since=self._copy_source_if_modified_since,
-                copy_source_if_none_match=self._copy_source_if_none_match,
-                copy_source_if_unmodified_since=self._copy_source_if_unmodified_since,
-                expires=self._expires,
-                grant_full_control=self._grant_full_control,
-                grant_read=self._grant_read,
-                grant_read_acp=self._grant_read_acp,
-                grant_write_acp=self._grant_write_acp,
-                if_match=self._if_match,
-                if_none_match=self._if_none_match,
-                metadata=self._metadata,
-                metadata_directive=self._metadata_directive,
-                tagging_directive=self._tagging_directive,
-                server_side_encryption=self._server_side_encryption,
-                storage_class=self._storage_class,
-                website_redirect_location=self._website_redirect_location,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                ssekms_key_id=self._ssekms_key_id,
-                ssekms_encryption_context=self._ssekms_encryption_context,
-                bucket_key_enabled=self._bucket_key_enabled,
-                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
-                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
-                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
-                request_payer=self._request_payer,
-                tagging=self._tagging,
-                object_lock_mode=self._object_lock_mode,
-                object_lock_retain_until_date=self._object_lock_retain_until_date,
-                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-                object_lock_event_hold=self._object_lock_event_hold,
-                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-                expected_bucket_owner=self._expected_bucket_owner,
-                expected_source_bucket_owner=self._expected_source_bucket_owner,
-            )
+            with self._budget.slot():
+                self.output = self._client.copy_object(
+                    bucket=self._bucket,
+                    copy_source=self._copy_source,
+                    key=self._key,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    checksum_algorithm=self._checksum_algorithm,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    copy_source_if_match=self._copy_source_if_match,
+                    copy_source_if_modified_since=self._copy_source_if_modified_since,
+                    copy_source_if_none_match=self._copy_source_if_none_match,
+                    copy_source_if_unmodified_since=self._copy_source_if_unmodified_since,
+                    expires=self._expires,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    if_match=self._if_match,
+                    if_none_match=self._if_none_match,
+                    metadata=self._metadata,
+                    metadata_directive=self._metadata_directive,
+                    tagging_directive=self._tagging_directive,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                    copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                    copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                    expected_source_bucket_owner=self._expected_source_bucket_owner,
+                )
             yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
             return
 
+        numbers = range(1, -(-self.total_bytes // self._part_size) + 1)
         transferred = 0
-        for number in range(1, -(-self.total_bytes // self._part_size) + 1):
-            start = transferred
-            end = min(start + self._part_size, self.total_bytes) - 1
+        jobs = (partial(self._copy_part, n) for n in numbers)
+        for length in workers.run(jobs):
+            transferred += length
+            yield Transferred(length, transferred, self.total_bytes)
+        # The workers end early once they are stopped, and a suspended iterator from an
+        # earlier attempt cannot finish a later one.
+        if self._iterating is workers and transferred == self.total_bytes:
+            self._all_parts_sent = True
+
+    def _copy_part(self, number: int) -> Iterator[int]:
+        """Copy one part and yield its length."""
+        assert self.upload_id is not None
+        start = (number - 1) * self._part_size
+        end = min(start + self._part_size, self.total_bytes) - 1
+        with self._budget.slot():
             out = self._client.upload_part_copy(
                 bucket=self._bucket,
                 copy_source=self._copy_source,
@@ -1777,42 +2031,49 @@ class Copy:
                 if "checksum_xxhash128" in copied:
                     part["checksum_xxhash128"] = copied["checksum_xxhash128"]
             self._parts.append(part)
-            transferred = end + 1
-            yield Transferred(end + 1 - start, transferred, self.total_bytes)
-        self._all_parts_sent = True
+        yield end + 1 - start
 
     def __exit__(
         self,
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
-        *_: object,
+        traceback: TracebackType | None,
     ) -> None:
-        if self.upload_id is None:
-            return
         completed = False
         try:
+            # First, so that no part is still copied below.
+            self._workers.__exit__(exc_type, exc, traceback)
+            if self.upload_id is None:
+                return
             if exc_type is None and self._all_parts_sent:
-                self.output = self._client.complete_multipart_upload(
-                    bucket=self._bucket,
-                    key=self._key,
-                    upload_id=self.upload_id,
-                    mpu_object_size=self.total_bytes,
-                    multipart_upload={"parts": self._parts},
-                    config_overrides=self._config_overrides,
-                    if_match=self._if_match,
-                    if_none_match=self._if_none_match,
-                    sse_customer_algorithm=self._sse_customer_algorithm,
-                    sse_customer_key=self._sse_customer_key,
-                    sse_customer_key_md5=self._sse_customer_key_md5,
-                    request_payer=self._request_payer,
-                    expected_bucket_owner=self._expected_bucket_owner,
-                )
+                with self._budget.slot():
+                    self.output = self._client.complete_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        mpu_object_size=self.total_bytes,
+                        multipart_upload={
+                            "parts": sorted(
+                                self._parts, key=lambda part: part.get("part_number", 0)
+                            )
+                        },
+                        config_overrides=self._config_overrides,
+                        if_match=self._if_match,
+                        if_none_match=self._if_none_match,
+                        sse_customer_algorithm=self._sse_customer_algorithm,
+                        sse_customer_key=self._sse_customer_key,
+                        sse_customer_key_md5=self._sse_customer_key_md5,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
                 completed = True
         except BaseException as error:
             exc = error
             raise
         finally:
-            if not completed:
+            self._iterating = None
+            self._active = False
+            if self.upload_id is not None and not completed:
                 _abort_incomplete(
                     self._client,
                     self._bucket,
@@ -1825,12 +2086,80 @@ class Copy:
                 )
 
 
-class Download:
+class DownloadEvents(Iterator[Downloaded]):
+    """The chunks of a download, as an iterator that can also be entered.
+
+    Iterated as it is, it fetches one part at a time and gives the chunks in order.
+    Entered with ``with``, it fetches the parts in parallel and gives the chunks in any
+    order: ``offset`` says where each belongs. Leaving the block stops what still runs.
+    Inside the block, a loop over the chunks must not use the same client: the parts
+    may hold every connection it has, and wait for the loop.
+    """
+
+    def __init__(
+        self,
+        start: Callable[[_Workers | None], Generator[Downloaded, None, None]],
+        concurrency: int,
+        budget: _Budget,
+    ):
+        self._start = start
+        self._concurrency = concurrency
+        self._budget = budget
+        self._workers: _Workers  # set on enter
+        self._events = start(None)  # runs nothing before the first step
+        self._used = False
+        self._interrupted = False
+
+    def __next__(self) -> Downloaded:
+        # A generator that raised just stops on the next step, which would pass for the
+        # end of the object.
+        if self._interrupted:
+            raise TransferError("The download was interrupted")
+        self._used = True
+        try:
+            return next(self._events)
+        except StopIteration:
+            raise
+        except BaseException:
+            self._interrupted = True
+            raise
+
+    def close(self) -> None:
+        """End the download. An iterator that was entered is closed by its block."""
+        self._used = True
+        self._events.close()
+
+    def __enter__(self) -> DownloadEvents:
+        if self._used:
+            raise RuntimeError("Enter a download once, before its first event is taken")
+        self._used = True
+        self._workers = _Workers(self._concurrency, self._budget.pool).__enter__()
+        self._events = self._start(self._workers)
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        try:
+            self._workers.__exit__(exc_type, exc, traceback)
+        finally:
+            try:
+                self._events.close()
+            except ValueError as error:
+                # A step still runs in another thread, and ends by itself.
+                if str(error) != "generator already executing":
+                    raise
+
+
+class Download(Iterator[Downloaded]):
     """Publish a regular file only after successful iteration and exit."""
 
     def __init__(
         self,
-        events: Iterator[Downloaded],
+        events: DownloadEvents,
         request: DownloadRequest,
         root: Path | None,
         *,
@@ -1841,6 +2170,7 @@ class Download:
         self._root = root
         self._checkpoint = checkpoint
         self._file: _StagedFile | None = None
+        self._writing = False  # stays set by a write that failed
         self._complete = False
         self._total = 0
 
@@ -1852,27 +2182,47 @@ class Download:
             Path(self.request["destination"]), self._root, self._checkpoint
         )
         self._file.open()
+        if self._file.direct:
+            # It can't seek, so it needs the chunks in order.
+            self._events._concurrency = 1
+        try:
+            self._events.__enter__()
+        except BaseException:
+            self._file.finish(False, 0)
+            raise
         return self
 
-    def __iter__(self) -> Iterator[Downloaded]:
+    def __next__(self) -> Downloaded:
         if self._file is None:
             raise RuntimeError("Enter the download first")
-        for event in self._events:
-            self._file.write(event)
-            self._total = event.total_bytes
-            yield event
-        if self._checkpoint is not None:
-            # A retry after a failed rename may require no additional GETs.
-            self._total = self._checkpoint.get("total_bytes", self._total)
-        self._complete = True
+        # Taking another event would record the part whose chunk was not written.
+        if self._writing:
+            raise TransferError("The download was interrupted")
+        try:
+            event = next(self._events)
+        except StopIteration:
+            if self._checkpoint is not None:
+                # A retry after a failed rename may require no additional GETs.
+                self._total = self._checkpoint.get("total_bytes", self._total)
+            self._complete = True
+            raise
+        self._writing = True
+        self._file.write(event)
+        self._writing = False
+        self._total = event.total_bytes
+        return event
 
-    def __exit__(self, exc_type: type[BaseException] | None, *_: object) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
         assert self._file is not None
         commit = False
         try:
-            close = getattr(self._events, "close", None)
-            if close is not None:
-                close()
+            # First, so that no part is still fetched below.
+            self._events.__exit__(exc_type, exc, traceback)
             commit = self._complete and exc_type is None
         finally:
             self._file.finish(commit, self._total)
@@ -1886,20 +2236,24 @@ class TransferManager:
         target_part_size_bytes: Positive target of at most 5 GiB. Multipart uploads and copies raise it to at least 5 MiB and enough to stay within 10,000 parts. Range downloads use the exact target.
         multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies that fit in one part always use CopyObject. Single PUTs buffer the file in memory.
         multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
+        max_concurrency: How many S3 requests this manager has in flight at once, over all its transfers, at least 1. The abort that cleans up after a failed transfer, a ``download_iter`` that is only iterated and the listing of ``download_directory`` come on top. 1 transfers one part at a time, in order. A client opens at most 10 connections to a host by default, so more than 10 also needs an ``http_handler`` that allows more.
     """
 
     def __init__(
         self,
         client: S3Client,
         *,
-        target_part_size_bytes: int,
-        multipart_upload_threshold_bytes: int,
-        multipart_download_type: Literal["part", "range"],
+        target_part_size_bytes: int = 8 * 1024**2,
+        multipart_upload_threshold_bytes: int = 8 * 1024**2,
+        multipart_download_type: Literal["part", "range"] = "part",
+        max_concurrency: int = 10,
     ):
         self.client = client
         self.target_part_size_bytes = target_part_size_bytes
         self.multipart_upload_threshold_bytes = multipart_upload_threshold_bytes
         self.multipart_download_type: Literal["part", "range"] = multipart_download_type
+        self.max_concurrency = max_concurrency
+        self._budget = _Budget(max_concurrency)
 
     def upload_iter(
         self,
@@ -2028,6 +2382,8 @@ class TransferManager:
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
             checkpoint=checkpoint,
+            budget=self._budget,
+            concurrency=overrides.get("max_concurrency", self.max_concurrency),
         )
 
     def upload(
@@ -2297,8 +2653,97 @@ class TransferManager:
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
         checkpoint: Optional[DownloadCheckpoint] = None,
-    ) -> Iterator[Downloaded]:
-        """Stream chunks. Wrap the iterator in contextlib.closing if stopping early."""
+    ) -> DownloadEvents:
+        """Stream the chunks of an object, one part at a time and in order.
+
+        Enter the result, with ``with``, to fetch its parts in parallel: the chunks then come
+        in any order, and ``offset`` says where each belongs. Don't use the same client inside that
+        loop: it could wait forever. Without entering it, wrap it in
+        ``contextlib.closing`` if you may stop early.
+
+        After a step that raised, a timeout too, the next one raises ``TransferError``. A
+        ``checkpoint`` lets ``resume_download_iter`` fetch the rest.
+        """
+        overrides: TransferConfig = transfer_config_overrides or {}
+        start = partial(
+            self._download_events,
+            bucket=bucket,
+            key=key,
+            config_overrides=config_overrides,
+            transfer_config_overrides=transfer_config_overrides,
+            if_match=if_match,
+            if_modified_since=if_modified_since,
+            if_none_match=if_none_match,
+            if_unmodified_since=if_unmodified_since,
+            response_cache_control=response_cache_control,
+            response_content_disposition=response_content_disposition,
+            response_content_encoding=response_content_encoding,
+            response_content_language=response_content_language,
+            response_content_type=response_content_type,
+            response_expires=response_expires,
+            version_id=version_id,
+            sse_customer_algorithm=sse_customer_algorithm,
+            sse_customer_key=sse_customer_key,
+            sse_customer_key_md5=sse_customer_key_md5,
+            request_payer=request_payer,
+            expected_bucket_owner=expected_bucket_owner,
+            checksum_mode=checksum_mode,
+            checkpoint=checkpoint,
+        )
+        return DownloadEvents(
+            start, overrides.get("max_concurrency", self.max_concurrency), self._budget
+        )
+
+    def _download_events(
+        self,
+        workers: _Workers | None,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        *,
+        config_overrides: Optional[S3ClientConfig] = None,
+        transfer_config_overrides: Optional[TransferConfig] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_modified_since: Optional[
+            capo_s3.types.if_modified_since.IfModifiedSince
+        ] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        if_unmodified_since: Optional[
+            capo_s3.types.if_unmodified_since.IfUnmodifiedSince
+        ] = None,
+        response_cache_control: Optional[
+            capo_s3.types.response_cache_control.ResponseCacheControl
+        ] = None,
+        response_content_disposition: Optional[
+            capo_s3.types.response_content_disposition.ResponseContentDisposition
+        ] = None,
+        response_content_encoding: Optional[
+            capo_s3.types.response_content_encoding.ResponseContentEncoding
+        ] = None,
+        response_content_language: Optional[
+            capo_s3.types.response_content_language.ResponseContentLanguage
+        ] = None,
+        response_content_type: Optional[
+            capo_s3.types.response_content_type.ResponseContentType
+        ] = None,
+        response_expires: Optional[
+            capo_s3.types.response_expires.ResponseExpires
+        ] = None,
+        version_id: Optional[capo_s3.types.object_version_id.ObjectVersionId] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
+        checkpoint: Optional[DownloadCheckpoint] = None,
+    ) -> Generator[Downloaded, None, None]:
+        """What ``download_iter`` gives, with ``workers`` for its parts if it was entered."""
         overrides: TransferConfig = transfer_config_overrides or {}
         state: DownloadCheckpoint = {} if checkpoint is None else checkpoint
         # a resumed download keeps the settings its parts were counted in
@@ -2338,130 +2783,164 @@ class TransferManager:
                 "completed_parts": completed,
             }
         )
-        skipped = set(completed)
-        total = state.get("total_bytes")
-        e_tag = state.get("e_tag", if_match)
         transferred = state.get("transferred_bytes", 0)
-        staged = "temporary_file" in state
-        prefix_crc = state.get("prefix_crc32", 0)
-        number = 0
-        while total is None or transferred < total:
-            number += 1
-            if number in skipped:
-                continue
-            if download_type == "part":
-                response = self.client.get_object(
-                    bucket=bucket,
-                    key=key,
-                    part_number=number,
-                    if_match=e_tag,
-                    config_overrides=config_overrides,
-                    if_modified_since=if_modified_since,
-                    if_none_match=if_none_match,
-                    if_unmodified_since=if_unmodified_since,
-                    response_cache_control=response_cache_control,
-                    response_content_disposition=response_content_disposition,
-                    response_content_encoding=response_content_encoding,
-                    response_content_language=response_content_language,
-                    response_content_type=response_content_type,
-                    response_expires=response_expires,
-                    version_id=version_id,
-                    sse_customer_algorithm=sse_customer_algorithm,
-                    sse_customer_key=sse_customer_key,
-                    sse_customer_key_md5=sse_customer_key_md5,
-                    request_payer=request_payer,
-                    expected_bucket_owner=expected_bucket_owner,
-                    checksum_mode=checksum_mode,
-                )
-            else:
-                start = (number - 1) * part_size
-                response = self.client.get_object(
-                    bucket=bucket,
-                    key=key,
-                    range=f"bytes={start}-{start + part_size - 1}",
-                    if_match=e_tag,
-                    config_overrides=config_overrides,
-                    if_modified_since=if_modified_since,
-                    if_none_match=if_none_match,
-                    if_unmodified_since=if_unmodified_since,
-                    response_cache_control=response_cache_control,
-                    response_content_disposition=response_content_disposition,
-                    response_content_encoding=response_content_encoding,
-                    response_content_language=response_content_language,
-                    response_content_type=response_content_type,
-                    response_expires=response_expires,
-                    version_id=version_id,
-                    sse_customer_algorithm=sse_customer_algorithm,
-                    sse_customer_key=sse_customer_key,
-                    sse_customer_key_md5=sse_customer_key_md5,
-                    request_payer=request_payer,
-                    expected_bucket_owner=expected_bucket_owner,
-                    checksum_mode=checksum_mode,
-                )
-            opened = False
-            try:
+        # Without workers this is one request in the caller, whose loop may use the manager
+        # for something else: a slot held meanwhile could make that wait forever.
+        slot = nullcontext if workers is None else self._budget.slot
+
+        def fetch(number: int) -> Generator[tuple[int, bytes] | _PartEnd, None, None]:
+            """The chunks of one part, each with its offset in the object."""
+            e_tag = state.get("e_tag", if_match)
+            with slot():
+                if download_type == "part":
+                    response = self.client.get_object(
+                        bucket=bucket,
+                        key=key,
+                        part_number=number,
+                        if_match=e_tag,
+                        config_overrides=config_overrides,
+                        if_modified_since=if_modified_since,
+                        if_none_match=if_none_match,
+                        if_unmodified_since=if_unmodified_since,
+                        response_cache_control=response_cache_control,
+                        response_content_disposition=response_content_disposition,
+                        response_content_encoding=response_content_encoding,
+                        response_content_language=response_content_language,
+                        response_content_type=response_content_type,
+                        response_expires=response_expires,
+                        version_id=version_id,
+                        sse_customer_algorithm=sse_customer_algorithm,
+                        sse_customer_key=sse_customer_key,
+                        sse_customer_key_md5=sse_customer_key_md5,
+                        request_payer=request_payer,
+                        expected_bucket_owner=expected_bucket_owner,
+                        checksum_mode=checksum_mode,
+                    )
+                else:
+                    start = (number - 1) * part_size
+                    response = self.client.get_object(
+                        bucket=bucket,
+                        key=key,
+                        range=f"bytes={start}-{start + part_size - 1}",
+                        if_match=e_tag,
+                        config_overrides=config_overrides,
+                        if_modified_since=if_modified_since,
+                        if_none_match=if_none_match,
+                        if_unmodified_since=if_unmodified_since,
+                        response_cache_control=response_cache_control,
+                        response_content_disposition=response_content_disposition,
+                        response_content_encoding=response_content_encoding,
+                        response_content_language=response_content_language,
+                        response_content_type=response_content_type,
+                        response_expires=response_expires,
+                        version_id=version_id,
+                        sse_customer_algorithm=sse_customer_algorithm,
+                        sse_customer_key=sse_customer_key,
+                        sse_customer_key_md5=sse_customer_key_md5,
+                        request_payer=request_payer,
+                        expected_bucket_owner=expected_bucket_owner,
+                        checksum_mode=checksum_mode,
+                    )
                 with response as out:
-                    opened = True
-                    offset, reported = _download_bounds(
+                    offset, expected, total = _download_bounds(
                         out.get("content_range"), out.get("content_length")
                     )
-                    if total is None:
-                        total = state["total_bytes"] = reported
+                    if "total_bytes" not in state:
+                        # the first request, which runs alone and in the caller
+                        state["total_bytes"] = total
+                        if "parts_count" in out:
+                            state["parts_count"] = out["parts_count"]
                         if "e_tag" in out:
-                            e_tag = state["e_tag"] = out["e_tag"]
+                            state["e_tag"] = out["e_tag"]
                     elif e_tag is not None and out.get("e_tag", e_tag) != e_tag:
                         raise TransferError("S3 object changed during download")
+                    length = 0
                     for chunk in out["body"]:
-                        transferred += len(chunk)
-                        yield Downloaded(chunk, offset, transferred, total)
-                        if staged:
-                            prefix_crc = crc32(chunk, prefix_crc)
-                        offset += len(chunk)
+                        yield offset + length, chunk
+                        length += len(chunk)
+                    # Never recorded, so that a resume fetches it again.
+                    if length != expected:
+                        raise TransferError(f"The body of part {number} ended early")
+            yield _PartEnd(number, length)
+
+        def received(item: tuple[int, bytes] | _PartEnd) -> Downloaded | None:
+            nonlocal transferred
+            if isinstance(item, _PartEnd):
+                # The caller is done with every chunk of the part: a file has them written.
+                completed.append(item.number)
+                state["transferred_bytes"] = (
+                    state.get("transferred_bytes", 0) + item.length
+                )
+                return None
+            offset, chunk = item
+            transferred += len(chunk)
+            return Downloaded(chunk, offset, transferred, state["total_bytes"])
+
+        if "total_bytes" not in state:
+            try:
+                with closing(fetch(1)) as items:
+                    for item in items:
+                        if (event := received(item)) is not None:
+                            yield event
             except Exception as error:
                 # Only opening the first range can signal an empty object.
                 # Never retry a failed read, write or close as an empty GET.
                 if (
-                    opened
+                    "total_bytes" in state
                     or download_type != "range"
-                    or number != 1
-                    or total is not None
                     or not _is_invalid_range(error)
                 ):
                     raise
-                head = self.client.head_object(
-                    bucket=bucket,
-                    key=key,
-                    if_match=e_tag,
-                    config_overrides=config_overrides,
-                    if_modified_since=if_modified_since,
-                    if_none_match=if_none_match,
-                    if_unmodified_since=if_unmodified_since,
-                    response_cache_control=response_cache_control,
-                    response_content_disposition=response_content_disposition,
-                    response_content_encoding=response_content_encoding,
-                    response_content_language=response_content_language,
-                    response_content_type=response_content_type,
-                    response_expires=response_expires,
-                    version_id=version_id,
-                    sse_customer_algorithm=sse_customer_algorithm,
-                    sse_customer_key=sse_customer_key,
-                    sse_customer_key_md5=sse_customer_key_md5,
-                    request_payer=request_payer,
-                    expected_bucket_owner=expected_bucket_owner,
-                    checksum_mode=checksum_mode,
-                )
+                with slot():
+                    head = self.client.head_object(
+                        bucket=bucket,
+                        key=key,
+                        if_match=if_match,
+                        config_overrides=config_overrides,
+                        if_modified_since=if_modified_since,
+                        if_none_match=if_none_match,
+                        if_unmodified_since=if_unmodified_since,
+                        response_cache_control=response_cache_control,
+                        response_content_disposition=response_content_disposition,
+                        response_content_encoding=response_content_encoding,
+                        response_content_language=response_content_language,
+                        response_content_type=response_content_type,
+                        response_expires=response_expires,
+                        version_id=version_id,
+                        sse_customer_algorithm=sse_customer_algorithm,
+                        sse_customer_key=sse_customer_key,
+                        sse_customer_key_md5=sse_customer_key_md5,
+                        request_payer=request_payer,
+                        expected_bucket_owner=expected_bucket_owner,
+                        checksum_mode=checksum_mode,
+                    )
                 if head.get("content_length") != 0:
                     raise
                 state["total_bytes"] = 0
                 if "e_tag" in head:
                     state["e_tag"] = head["e_tag"]
-                break
-            # Publish the checksum only after the entire part was written
-            # and its response closed. A saved checkpoint can lag the file.
-            if staged:
-                state["prefix_crc32"] = prefix_crc
-            completed.append(number)
-            state["transferred_bytes"] = transferred
+        numbers: Iterable[int]
+        if download_type == "range":
+            numbers = range(1, -(-state["total_bytes"] // part_size) + 1)
+        elif "parts_count" in state:
+            numbers = range(1, state["parts_count"] + 1)
+        else:
+            # S3 sends no count for an object uploaded in one request, and some compatible stores
+            # never do: ask for one part after another until every byte is there.
+            workers = None
+            numbers = takewhile(lambda _: transferred < state["total_bytes"], count(1))
+        done = set(completed)
+        jobs = (partial(fetch, n) for n in numbers if n not in done)
+        if workers is None:
+            # one part at a time, in the caller, so there is nothing to enter
+            workers = _Workers(1, self._budget.pool)
+        with closing(workers.run(jobs)) as items:
+            for item in items:
+                if (event := received(item)) is not None:
+                    yield event
+        # The workers end early once they are stopped.
+        if state.get("transferred_bytes", 0) < state["total_bytes"]:
+            raise TransferError("The download was interrupted")
         # File downloads clear their checkpoint only after the atomic rename.
         if "temporary_file" not in state:
             state.clear()
@@ -2565,9 +3044,10 @@ class TransferManager:
         sse_customer_key: Optional[
             capo_s3.types.sse_customer_key.SSECustomerKey
         ] = None,
-    ) -> Iterator[Downloaded]:
+    ) -> DownloadEvents:
         """The download ``checkpoint`` records, with the arguments it was started with, as
-        ``download_iter`` yields it: only the parts that had not arrived.
+        ``download_iter`` gives it: only the parts that had not arrived, in order, or in parallel
+        and in any order once entered.
         """
         request = checkpoint["request"]
         return self.download_iter(
@@ -2603,7 +3083,7 @@ class TransferManager:
             capo_s3.types.sse_customer_key.SSECustomerKey
         ] = None,
     ) -> None:
-        """Resume verified completed parts and fetch any unsaved tail again."""
+        """Finish the download ``checkpoint`` records: fetch the parts it does not list, and publish the file."""
         request = checkpoint["request"]
         self.download(
             request["bucket"],
@@ -2807,6 +3287,8 @@ class TransferManager:
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
             expected_source_bucket_owner=expected_source_bucket_owner,
+            budget=self._budget,
+            concurrency=overrides.get("max_concurrency", self.max_concurrency),
         )
 
     def copy(
@@ -3010,16 +3492,17 @@ class TransferManager:
         root = Path(source)
         if prefix and not prefix.endswith(delimiter):
             prefix += delimiter
-        for path in _files(Path(source), follow_symbolic_links, max_depth):
-            key = prefix + delimiter.join(path.relative_to(root).parts)
-            request: UploadRequest = {"source": path, "bucket": bucket, "key": key}
-            if transform is not None:
-                request = transform(request)
-            yield self.upload_iter(
-                **request,
-                config_overrides=config_overrides,
-                transfer_config_overrides=transfer_config_overrides,
-            )
+        with _closing(_files(Path(source), follow_symbolic_links, max_depth)) as paths:
+            for path in paths:
+                key = prefix + delimiter.join(path.relative_to(root).parts)
+                request: UploadRequest = {"source": path, "bucket": bucket, "key": key}
+                if transform is not None:
+                    request = transform(request)
+                yield self.upload_iter(
+                    **request,
+                    config_overrides=config_overrides,
+                    transfer_config_overrides=transfer_config_overrides,
+                )
 
     def upload_directory(
         self,
@@ -3043,40 +3526,63 @@ class TransferManager:
 
         Of the files that end up with the same bucket and key, only the first is uploaded: the others fail.
 
-        Carries on past one that fails, as Java does, and returns those.
+        Carries on past one that fails, as Java does, and returns those, in the order they failed.
         """
         failed: list[FileUploadFailed] = []
         # As in Java: only a delimiter that a file name can hold gives two files one key.
         sources: dict[tuple[str, str], Path] | None = (
             None if delimiter in ("/", os.sep) else {}
         )
-        for upload in self.upload_directory_iter(
-            source,
-            bucket,
-            prefix=prefix,
-            delimiter=delimiter,
-            follow_symbolic_links=follow_symbolic_links,
-            max_depth=max_depth,
-            transform=transform,
-            config_overrides=config_overrides,
-            transfer_config_overrides=transfer_config_overrides,
-        ):
+
+        def run(upload: Upload) -> Iterator[FileUploadFailed]:
             try:
-                if sources is not None:
-                    request = upload.request
-                    path = request["source"]
-                    earlier = sources.setdefault(
-                        (request["bucket"], request["key"]), path
-                    )
-                    if earlier is not path:
-                        raise TransferError(
-                            f"{path} has the key of {earlier}: {request['key']}"
-                        )
                 with upload:
                     for _ in upload:
-                        pass
+                        # The method is being left with an error: don't move the rest of the file.
+                        if workers.stopped:
+                            break
             except Exception as error:
-                failed.append(FileUploadFailed(upload.request, error))
+                yield FileUploadFailed(upload.request, error)
+
+        def jobs() -> Generator[Callable[[], Iterator[FileUploadFailed]], None, None]:
+            with _closing(
+                self.upload_directory_iter(
+                    source,
+                    bucket,
+                    prefix=prefix,
+                    delimiter=delimiter,
+                    follow_symbolic_links=follow_symbolic_links,
+                    max_depth=max_depth,
+                    transform=transform,
+                    config_overrides=config_overrides,
+                    transfer_config_overrides=transfer_config_overrides,
+                )
+            ) as uploads:
+                for upload in uploads:
+                    try:
+                        if sources is not None:
+                            request = upload.request
+                            path = request["source"]
+                            earlier = sources.setdefault(
+                                (request["bucket"], request["key"]), path
+                            )
+                            if earlier is not path:
+                                raise TransferError(
+                                    f"{path} has the key of {earlier}: {request['key']}"
+                                )
+                    except Exception as error:
+                        failed.append(FileUploadFailed(upload.request, error))
+                    else:
+                        yield partial(run, upload)
+
+        with (
+            closing(jobs()) as uploads,
+            _Workers(
+                self._budget.limit, self._budget.files, wait_for_room=False
+            ) as workers,
+        ):
+            for failure in workers.run(uploads):
+                failed.append(failure)
         return failed
 
     def download_directory_iter(
@@ -3096,61 +3602,77 @@ class TransferManager:
         An object's path is its key after ``prefix``, split at ``delimiter``. A key ending in
         ``delimiter`` marks a folder and is skipped, and a path outside ``destination`` fails.
         ``filter`` picks the objects, ``transform`` changes the arguments of one.
+
+        Each fetches one part at a time, in order, unless ``transfer_config_overrides`` sets
+        ``max_concurrency``. Above 1 its events come in any order, and the loop over them must not
+        use the same client: it could wait forever.
         """
+        # So that the loop over a download may call the manager: parallel parts could hold every slot.
+        transfer_config_overrides = {
+            "max_concurrency": 1,
+            **(transfer_config_overrides or {}),
+        }
         root = Path(os.path.abspath(destination))
-        for page in self.client.iter_list_objects_v2(
-            bucket=bucket, prefix=prefix or None, config_overrides=config_overrides
-        ):
-            for listed in page.get("contents", []):
-                assert "key" in listed
-                key = listed["key"]
-                if key.endswith(delimiter) or (
-                    filter is not None and not filter(listed)
-                ):
-                    continue
-                relative = key.removeprefix(prefix).removeprefix(delimiter)
-                path = root.joinpath(*relative.split(delimiter))
-                request: DownloadRequest = {
-                    "bucket": bucket,
-                    "key": key,
-                    "destination": path,
-                }
-                if transform is not None:
-                    request = transform(request)
-                # nothing is requested before the download is entered
-                yield Download(
-                    self.download_iter(
-                        request["bucket"],
-                        request["key"],
-                        config_overrides=config_overrides,
-                        transfer_config_overrides=transfer_config_overrides,
-                        if_match=request.get("if_match"),
-                        if_modified_since=request.get("if_modified_since"),
-                        if_none_match=request.get("if_none_match"),
-                        if_unmodified_since=request.get("if_unmodified_since"),
-                        response_cache_control=request.get("response_cache_control"),
-                        response_content_disposition=request.get(
-                            "response_content_disposition"
+        with _closing(
+            self.client.iter_list_objects_v2(
+                bucket=bucket, prefix=prefix or None, config_overrides=config_overrides
+            )
+        ) as pages:
+            for page in pages:
+                for listed in page.get("contents", []):
+                    assert "key" in listed
+                    key = listed["key"]
+                    if key.endswith(delimiter) or (
+                        filter is not None and not filter(listed)
+                    ):
+                        continue
+                    relative = key.removeprefix(prefix).removeprefix(delimiter)
+                    path = root.joinpath(*relative.split(delimiter))
+                    request: DownloadRequest = {
+                        "bucket": bucket,
+                        "key": key,
+                        "destination": path,
+                    }
+                    if transform is not None:
+                        request = transform(request)
+                    # nothing is requested before the download is entered
+                    yield Download(
+                        self.download_iter(
+                            request["bucket"],
+                            request["key"],
+                            config_overrides=config_overrides,
+                            transfer_config_overrides=transfer_config_overrides,
+                            if_match=request.get("if_match"),
+                            if_modified_since=request.get("if_modified_since"),
+                            if_none_match=request.get("if_none_match"),
+                            if_unmodified_since=request.get("if_unmodified_since"),
+                            response_cache_control=request.get(
+                                "response_cache_control"
+                            ),
+                            response_content_disposition=request.get(
+                                "response_content_disposition"
+                            ),
+                            response_content_encoding=request.get(
+                                "response_content_encoding"
+                            ),
+                            response_content_language=request.get(
+                                "response_content_language"
+                            ),
+                            response_content_type=request.get("response_content_type"),
+                            response_expires=request.get("response_expires"),
+                            version_id=request.get("version_id"),
+                            sse_customer_algorithm=request.get(
+                                "sse_customer_algorithm"
+                            ),
+                            sse_customer_key=request.get("sse_customer_key"),
+                            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+                            request_payer=request.get("request_payer"),
+                            expected_bucket_owner=request.get("expected_bucket_owner"),
+                            checksum_mode=request.get("checksum_mode"),
                         ),
-                        response_content_encoding=request.get(
-                            "response_content_encoding"
-                        ),
-                        response_content_language=request.get(
-                            "response_content_language"
-                        ),
-                        response_content_type=request.get("response_content_type"),
-                        response_expires=request.get("response_expires"),
-                        version_id=request.get("version_id"),
-                        sse_customer_algorithm=request.get("sse_customer_algorithm"),
-                        sse_customer_key=request.get("sse_customer_key"),
-                        sse_customer_key_md5=request.get("sse_customer_key_md5"),
-                        request_payer=request.get("request_payer"),
-                        expected_bucket_owner=request.get("expected_bucket_owner"),
-                        checksum_mode=request.get("checksum_mode"),
-                    ),
-                    request,
-                    root,
-                )
+                        request,
+                        root,
+                    )
 
     def download_directory(
         self,
@@ -3170,29 +3692,232 @@ class TransferManager:
         ``delimiter`` marks a folder and is skipped, and a path outside ``destination`` fails.
         ``filter`` picks the objects, ``transform`` changes the arguments of one.
 
-        Carries on past one that fails, as Java does, and returns those.
+        Of the objects that end up at the same path, the last to finish wins.
+
+        Carries on past one that fails, as Java does, and returns those, in the order they failed.
         """
         failed: list[FileDownloadFailed] = []
-        for download in self.download_directory_iter(
-            bucket,
-            destination,
-            prefix=prefix,
-            delimiter=delimiter,
-            filter=filter,
-            transform=transform,
-            config_overrides=config_overrides,
-            transfer_config_overrides=transfer_config_overrides,
-        ):
+        transfer_config_overrides = {
+            "max_concurrency": self.max_concurrency,
+            **(transfer_config_overrides or {}),
+        }
+
+        def run(download: Download) -> Iterator[FileDownloadFailed]:
             try:
                 with download:
                     for _ in download:
-                        pass
+                        # The method is being left with an error: don't move the rest of the file.
+                        if workers.stopped:
+                            break
             except Exception as error:
-                failed.append(FileDownloadFailed(download.request, error))
+                yield FileDownloadFailed(download.request, error)
+
+        def jobs() -> Generator[Callable[[], Iterator[FileDownloadFailed]], None, None]:
+            with _closing(
+                self.download_directory_iter(
+                    bucket,
+                    destination,
+                    prefix=prefix,
+                    delimiter=delimiter,
+                    filter=filter,
+                    transform=transform,
+                    config_overrides=config_overrides,
+                    transfer_config_overrides=transfer_config_overrides,
+                )
+            ) as downloads:
+                for download in downloads:
+                    yield partial(run, download)
+
+        with (
+            closing(jobs()) as downloads,
+            _Workers(
+                self._budget.limit, self._budget.files, wait_for_room=False
+            ) as workers,
+        ):
+            for failure in workers.run(downloads):
+                failed.append(failure)
         return failed
 
 
-_T = TypeVar("_T")
+class _AsyncBudget:
+    """The S3 requests a manager may have in flight at once."""
+
+    def __init__(self, limit: int):
+        self.limit = limit
+        self._slots: anyio.CapacityLimiter | None = None
+
+    def slot(self) -> anyio.CapacityLimiter:
+        """Hold it, with ``async with``, for as long as one request runs."""
+        # anyio 3 can't create a limiter outside a running event loop.
+        if self._slots is None:
+            self._slots = anyio.CapacityLimiter(self.limit)
+        return self._slots
+
+    @asynccontextmanager
+    async def open_slot(self) -> AsyncIterator[None]:
+        """A slot for a request that stays open across a ``yield``.
+
+        It belongs to no task: the task that opened the request may take another slot
+        meanwhile, and another task may close the request.
+        """
+        slots, borrower = self.slot(), object()
+        await slots.acquire_on_behalf_of(borrower)
+        try:
+            yield
+        finally:
+            slots.release_on_behalf_of(borrower)
+
+
+class _AsyncWorkers:
+    """Runs up to ``limit`` jobs at once, as tasks that end with the block.
+
+    Leaving cancels the jobs. With ``finish_requests`` it lets the requests in flight end first,
+    as one that was cancelled may still reach S3, and no job starts another. A cancellation
+    from outside, also one that comes during that wait, cancels them at once.
+
+    The block is a cancel scope: enter and leave it inside the same scopes, not in a shield
+    that covers only one of the two.
+    """
+
+    def __init__(self, limit: int, *, finish_requests: bool = False):
+        self._limit = limit
+        self._finish_requests = finish_requests
+        self.stopped = False  # a job that has not sent its request must not send it
+        self._requests = 0
+        self._requests_ended: anyio.Event | None = None
+        self._running = 0
+        self._events: AsyncGenerator[Any, None] | None = None
+        self._group: TaskGroup | None = None
+        self._send: MemoryObjectSendStream[Any]
+        self._receive: MemoryObjectReceiveStream[Any]
+
+    async def __aenter__(self) -> _AsyncWorkers:
+        if self._limit > 1:
+            self._send, self._receive = anyio.create_memory_object_stream(0)
+            self._group = await anyio.create_task_group().__aenter__()
+        return self
+
+    def run(
+        self, jobs: AsyncIterator[Callable[[], AsyncIterator[_T]]]
+    ) -> AsyncGenerator[_T, None]:
+        """The events of the jobs, in the order they come. Call it once."""
+        events = self._events = self._iterate(jobs)
+        return events
+
+    @contextmanager
+    def request(self) -> Iterator[None]:
+        """For a job to make its request in, so that ``finish_requests`` knows of it."""
+        self._requests += 1
+        try:
+            yield
+        finally:
+            self._requests -= 1
+            if self._requests_ended is not None and not self._requests:
+                self._requests_ended.set()
+
+    async def _iterate(
+        self, jobs: AsyncIterator[Callable[[], AsyncIterator[_T]]]
+    ) -> AsyncGenerator[_T, None]:
+        if self._group is None:
+            async for job in jobs:
+                if self.stopped:
+                    break
+                events = job()
+                try:
+                    async for event in events:
+                        yield event
+                finally:
+                    close = getattr(events, "aclose", None)
+                    if close is not None:
+                        await close()
+            return
+        while True:
+            while (
+                not self.stopped
+                and self._running < self._limit
+                and (job := await anext(jobs, None)) is not None
+            ):
+                self._group.start_soon(self._work, job)
+                self._running += 1
+            if not self._running:
+                break
+            item = await self._receive.receive()
+            if isinstance(item, _JobEnd):
+                self._running -= 1
+                if item.error is not None:
+                    raise item.error
+            else:
+                yield item
+
+    async def _work(self, job: Callable[[], AsyncIterator[_T]]) -> None:
+        failure: Exception | None = None
+        try:
+            events = job()
+            try:
+                async for event in events:
+                    await self._send.send(event)
+            finally:
+                close = getattr(events, "aclose", None)
+                if close is not None:
+                    await close()
+        except Exception as exc:
+            failure = exc
+            self.stopped = True
+        await self._send.send(_JobEnd(failure))
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.stopped = True
+        try:
+            if self._group is not None:
+                async with self._send, self._receive:
+                    try:
+                        if (
+                            self._finish_requests
+                            and self._requests
+                            and not isinstance(exc, anyio.get_cancelled_exc_class())
+                        ):
+                            self._requests_ended = anyio.Event()
+                            await self._requests_ended.wait()
+                    except BaseException as error:
+                        exc = error
+                        raise
+                    finally:
+                        self._group.cancel_scope.cancel()
+                        if isinstance(exc, anyio.get_cancelled_exc_class()):
+                            await self._group.__aexit__(
+                                type(exc), exc, exc.__traceback__
+                            )
+                        else:
+                            # anyio 4 would wrap any other exception in an ExceptionGroup.
+                            await self._group.__aexit__(None, None, None)
+        finally:
+            if self._events is not None:
+                try:
+                    await self._events.aclose()
+                except RuntimeError as error:
+                    # A step still runs in another task, and ends by itself.
+                    if (
+                        str(error)
+                        != "aclose(): asynchronous generator is already running"
+                    ):
+                        raise
+
+
+class _AsAsync(AsyncIterator[_T]):
+    """Hands out ``items`` to an ``async for``."""
+
+    def __init__(self, items: Iterator[_T]):
+        self._items = items
+
+    async def __anext__(self) -> _T:
+        for item in self._items:
+            return item
+        raise StopAsyncIteration
 
 
 @asynccontextmanager
@@ -3324,7 +4049,12 @@ class AsyncUpload:
         ] = None,
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checkpoint: Optional[UploadCheckpoint] = None,
+        budget: _AsyncBudget,
+        concurrency: int,
     ):
+        self._budget = budget
+        self._concurrency = concurrency
+        self._workers: _AsyncWorkers  # new ones on each enter
         self._source_stat: os.stat_result
         self._active = False
         self._requested_part_size = part_size
@@ -3502,14 +4232,15 @@ class AsyncUpload:
                 # the file changed since its parts were sent, so they are of no use;
                 # the saved request stays, for the restart to be resumed or aborted
                 try:
-                    await self._client.abort_multipart_upload(
-                        bucket=self._bucket,
-                        key=self._key,
-                        upload_id=self.upload_id,
-                        config_overrides=self._config_overrides,
-                        request_payer=self._request_payer,
-                        expected_bucket_owner=self._expected_bucket_owner,
-                    )
+                    async with self._budget.slot():
+                        await self._client.abort_multipart_upload(
+                            bucket=self._bucket,
+                            key=self._key,
+                            upload_id=self.upload_id,
+                            config_overrides=self._config_overrides,
+                            request_payer=self._request_payer,
+                            expected_bucket_owner=self._expected_bucket_owner,
+                        )
                 except Exception:
                     # As in Java: the old upload may be gone already.
                     pass
@@ -3538,42 +4269,43 @@ class AsyncUpload:
             )
         ):
             self._part_size = _multipart_size(self.total_bytes, self._part_size)
-            created = await self._client.create_multipart_upload(
-                bucket=self._bucket,
-                key=self._key,
-                config_overrides=self._config_overrides,
-                acl=self._acl,
-                cache_control=self._cache_control,
-                content_disposition=self._content_disposition,
-                content_encoding=self._content_encoding,
-                content_language=self._content_language,
-                content_type=self._content_type,
-                checksum_algorithm=self._checksum_algorithm,
-                expires=self._expires,
-                grant_full_control=self._grant_full_control,
-                grant_read=self._grant_read,
-                grant_read_acp=self._grant_read_acp,
-                grant_write_acp=self._grant_write_acp,
-                metadata=self._metadata,
-                server_side_encryption=self._server_side_encryption,
-                storage_class=self._storage_class,
-                website_redirect_location=self._website_redirect_location,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                ssekms_key_id=self._ssekms_key_id,
-                ssekms_encryption_context=self._ssekms_encryption_context,
-                bucket_key_enabled=self._bucket_key_enabled,
-                request_payer=self._request_payer,
-                tagging=self._tagging,
-                object_lock_mode=self._object_lock_mode,
-                object_lock_retain_until_date=self._object_lock_retain_until_date,
-                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-                object_lock_event_hold=self._object_lock_event_hold,
-                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-                expected_bucket_owner=self._expected_bucket_owner,
-            )
+            async with self._budget.slot():
+                created = await self._client.create_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    checksum_algorithm=self._checksum_algorithm,
+                    expires=self._expires,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    metadata=self._metadata,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
             assert "upload_id" in created
             self.upload_id = created["upload_id"]
             checkpoint.update(
@@ -3586,6 +4318,10 @@ class AsyncUpload:
                     "parts": self._parts,
                 }
             )
+        # Last, so that a transfer that could not be entered leaves no workers behind.
+        self._workers = await _AsyncWorkers(
+            self._concurrency, finish_requests=True
+        ).__aenter__()
         self._active = True
         return self
 
@@ -3599,50 +4335,51 @@ class AsyncUpload:
         self._file = f = await self._path.open("rb")
         self._check_source(await anyio.to_thread.run_sync(os.fstat, f.wrapped.fileno()))
         if self.upload_id is None:
-            body = await f.read(self.total_bytes)
-            if len(body) != self.total_bytes:
-                raise SourceFileChangedError(f"Short read from {self._path}")
-            self._check_source(await self._path.stat())
-            self.output = await self._client.put_object(
-                bucket=self._bucket,
-                key=self._key,
-                body=body,
-                content_length=self.total_bytes,
-                config_overrides=self._config_overrides,
-                acl=self._acl,
-                cache_control=self._cache_control,
-                content_disposition=self._content_disposition,
-                content_encoding=self._content_encoding,
-                content_language=self._content_language,
-                content_type=self._content_type,
-                checksum_algorithm=self._checksum_algorithm,
-                expires=self._expires,
-                if_match=self._if_match,
-                if_none_match=self._if_none_match,
-                grant_full_control=self._grant_full_control,
-                grant_read=self._grant_read,
-                grant_read_acp=self._grant_read_acp,
-                grant_write_acp=self._grant_write_acp,
-                metadata=self._metadata,
-                server_side_encryption=self._server_side_encryption,
-                storage_class=self._storage_class,
-                website_redirect_location=self._website_redirect_location,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                ssekms_key_id=self._ssekms_key_id,
-                ssekms_encryption_context=self._ssekms_encryption_context,
-                bucket_key_enabled=self._bucket_key_enabled,
-                request_payer=self._request_payer,
-                tagging=self._tagging,
-                object_lock_mode=self._object_lock_mode,
-                object_lock_retain_until_date=self._object_lock_retain_until_date,
-                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-                object_lock_event_hold=self._object_lock_event_hold,
-                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-                expected_bucket_owner=self._expected_bucket_owner,
-            )
+            async with self._budget.slot():
+                body = await f.read(self.total_bytes)
+                if len(body) != self.total_bytes:
+                    raise SourceFileChangedError(f"Short read from {self._path}")
+                self._check_source(await self._path.stat())
+                self.output = await self._client.put_object(
+                    bucket=self._bucket,
+                    key=self._key,
+                    body=body,
+                    content_length=self.total_bytes,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    checksum_algorithm=self._checksum_algorithm,
+                    expires=self._expires,
+                    if_match=self._if_match,
+                    if_none_match=self._if_none_match,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    metadata=self._metadata,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
             self._checkpoint.clear()
             yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
             return
@@ -3655,32 +4392,52 @@ class AsyncUpload:
             for n in numbers
             if n in sent
         )
-        for number in numbers:
-            if number in sent:
-                continue
-            offset = (number - 1) * self._part_size
-            expected = min(self._part_size, self.total_bytes - offset)
-            await f.seek(offset)
-            chunk = await f.read(expected)
+        # The parts share one open file, and so one position in it.
+        reading = anyio.Lock()
+        jobs = (
+            partial(self._send_part, f, reading, n) for n in numbers if n not in sent
+        )
+        async for length in self._workers.run(_AsAsync(jobs)):
+            transferred += length
+            yield Transferred(length, transferred, self.total_bytes)
+        # The workers end early once they are stopped, and a suspended iterator from an
+        # earlier attempt cannot finish a later one.
+        if self._file is f and transferred == self.total_bytes:
+            self._all_parts_sent = True
+
+    async def _send_part(
+        self, f: anyio.AsyncFile[bytes], reading: anyio.Lock, number: int
+    ) -> AsyncIterator[int]:
+        """Send one part and yield its length."""
+        assert self.upload_id is not None
+        offset = (number - 1) * self._part_size
+        expected = min(self._part_size, self.total_bytes - offset)
+        async with self._budget.slot():
+            async with reading:
+                await f.seek(offset)
+                chunk = await f.read(expected)
             if len(chunk) != expected:
                 raise SourceFileChangedError(
                     f"Short read from {self._path} at {offset}"
                 )
-            out = await self._client.upload_part(
-                bucket=self._bucket,
-                key=self._key,
-                part_number=number,
-                upload_id=self.upload_id,
-                body=chunk,
-                content_length=len(chunk),
-                config_overrides=self._config_overrides,
-                checksum_algorithm=self._checksum_algorithm,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                request_payer=self._request_payer,
-                expected_bucket_owner=self._expected_bucket_owner,
-            )
+            if self._workers.stopped:
+                return
+            with self._workers.request():
+                out = await self._client.upload_part(
+                    bucket=self._bucket,
+                    key=self._key,
+                    part_number=number,
+                    upload_id=self.upload_id,
+                    body=chunk,
+                    content_length=len(chunk),
+                    config_overrides=self._config_overrides,
+                    checksum_algorithm=self._checksum_algorithm,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
             assert "e_tag" in out
             part: capo_s3.types.completed_part.CompletedPart = {
                 "part_number": number,
@@ -3709,46 +4466,48 @@ class AsyncUpload:
                 if "checksum_xxhash128" in out:
                     part["checksum_xxhash128"] = out["checksum_xxhash128"]
             self._parts.append(part)
-            transferred += len(chunk)
-            yield Transferred(len(chunk), transferred, self.total_bytes)
-        # A suspended iterator from an earlier attempt cannot finish a later one.
-        if self._file is f:
-            self._all_parts_sent = True
+            del chunk  # the event may wait for the caller long after the slot is free
+        yield expected
 
     async def __aexit__(
         self,
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
-        *_: object,
+        traceback: TracebackType | None,
     ) -> None:
         completed = False
         try:
-            if self._file is not None:
-                with anyio.CancelScope(shield=True):
-                    await self._file.aclose()
+            # First, so that no part is still read or sent below.
+            try:
+                await self._workers.__aexit__(exc_type, exc, traceback)
+            finally:
+                if self._file is not None:
+                    with anyio.CancelScope(shield=True):
+                        await self._file.aclose()
             if self.upload_id is None:
                 return
             if exc_type is None and self._all_parts_sent:
                 self._check_source(await self._path.stat())
-                self.output = await self._client.complete_multipart_upload(
-                    bucket=self._bucket,
-                    key=self._key,
-                    upload_id=self.upload_id,
-                    mpu_object_size=self.total_bytes,
-                    multipart_upload={
-                        "parts": sorted(
-                            self._parts, key=lambda part: part.get("part_number", 0)
-                        )
-                    },
-                    config_overrides=self._config_overrides,
-                    if_match=self._if_match,
-                    if_none_match=self._if_none_match,
-                    sse_customer_algorithm=self._sse_customer_algorithm,
-                    sse_customer_key=self._sse_customer_key,
-                    sse_customer_key_md5=self._sse_customer_key_md5,
-                    request_payer=self._request_payer,
-                    expected_bucket_owner=self._expected_bucket_owner,
-                )
+                async with self._budget.slot():
+                    self.output = await self._client.complete_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        mpu_object_size=self.total_bytes,
+                        multipart_upload={
+                            "parts": sorted(
+                                self._parts, key=lambda part: part.get("part_number", 0)
+                            )
+                        },
+                        config_overrides=self._config_overrides,
+                        if_match=self._if_match,
+                        if_none_match=self._if_none_match,
+                        sse_customer_algorithm=self._sse_customer_algorithm,
+                        sse_customer_key=self._sse_customer_key,
+                        sse_customer_key_md5=self._sse_customer_key_md5,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
                 self._checkpoint.clear()
                 completed = True
         except BaseException as error:
@@ -3892,7 +4651,14 @@ class AsyncCopy:
         expected_source_bucket_owner: Optional[
             capo_s3.types.account_id.AccountId
         ] = None,
+        budget: _AsyncBudget,
+        concurrency: int,
     ):
+        self._budget = budget
+        self._concurrency = concurrency
+        self._workers: _AsyncWorkers  # new ones on each enter
+        self._active = False
+        self._iterating: _AsyncWorkers | None = None  # the workers of the iteration
         self._client = client
         self._source_bucket = source_bucket
         self._source_key = source_key
@@ -3963,178 +4729,209 @@ class AsyncCopy:
         ) = None
 
     async def __aenter__(self) -> AsyncCopy:
+        if self._active:
+            raise RuntimeError("This copy is already open")
         # A copy entered again starts over: the parts it has belong to the last attempt.
         self._parts = []
         self._all_parts_sent = False
         self.upload_id = None
         self.output = None
-        head = await self._client.head_object(
-            bucket=self._source_bucket,
-            key=self._source_key,
-            version_id=self._source_version_id,
-            config_overrides=self._config_overrides,
-            if_match=self._copy_source_if_match,
-            if_modified_since=self._copy_source_if_modified_since,
-            if_none_match=self._copy_source_if_none_match,
-            if_unmodified_since=self._copy_source_if_unmodified_since,
-            sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
-            sse_customer_key=self._copy_source_sse_customer_key,
-            sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
-            request_payer=self._request_payer,
-            expected_bucket_owner=self._expected_source_bucket_owner,
-        )
-        assert "content_length" in head
-        self.total_bytes = head["content_length"]
-        self._e_tag = head.get("e_tag")
-        # As in Java, an object that fits in one part is not worth a multipart upload.
-        if self.total_bytes <= max(self._part_size, _MIN_PART_SIZE) or (
-            self.total_bytes < self._multipart_threshold
-            and self.total_bytes <= _MAX_COPY_OBJECT_BYTES
-        ):
-            return self
-        self._part_size = _multipart_size(self.total_bytes, self._part_size)
-
-        # CopyObject copies these by itself, a multipart upload starts without them
-        if self._metadata_directive != "REPLACE":
-            self._cache_control = head.get("cache_control")
-            self._content_disposition = head.get("content_disposition")
-            self._content_encoding = head.get("content_encoding")
-            self._content_language = head.get("content_language")
-            self._content_type = head.get("content_type")
-            self._expires = head.get("expires")
-            self._metadata = head.get("metadata")
-        # CopyObject defaults to COPY. Directory buckets have no object tags.
-        copy_tags = self._tagging_directive != "REPLACE"
-        if copy_tags and self._source_bucket.endswith("--x-s3"):
-            self._tagging = None
-        elif copy_tags:
-            tags = await self._client.get_object_tagging(
+        async with self._budget.slot():
+            head = await self._client.head_object(
                 bucket=self._source_bucket,
                 key=self._source_key,
                 version_id=self._source_version_id,
                 config_overrides=self._config_overrides,
+                if_match=self._copy_source_if_match,
+                if_modified_since=self._copy_source_if_modified_since,
+                if_none_match=self._copy_source_if_none_match,
+                if_unmodified_since=self._copy_source_if_unmodified_since,
+                sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                sse_customer_key=self._copy_source_sse_customer_key,
+                sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
                 request_payer=self._request_payer,
                 expected_bucket_owner=self._expected_source_bucket_owner,
             )
-            pairs = [(tag["key"], tag["value"]) for tag in tags["tag_set"]]
-            self._tagging = urlencode(pairs, quote_via=quote) or None
-        created = await self._client.create_multipart_upload(
-            bucket=self._bucket,
-            key=self._key,
-            config_overrides=self._config_overrides,
-            acl=self._acl,
-            cache_control=self._cache_control,
-            checksum_algorithm=self._checksum_algorithm,
-            content_disposition=self._content_disposition,
-            content_encoding=self._content_encoding,
-            content_language=self._content_language,
-            content_type=self._content_type,
-            expires=self._expires,
-            grant_full_control=self._grant_full_control,
-            grant_read=self._grant_read,
-            grant_read_acp=self._grant_read_acp,
-            grant_write_acp=self._grant_write_acp,
-            metadata=self._metadata,
-            server_side_encryption=self._server_side_encryption,
-            storage_class=self._storage_class,
-            website_redirect_location=self._website_redirect_location,
-            sse_customer_algorithm=self._sse_customer_algorithm,
-            sse_customer_key=self._sse_customer_key,
-            sse_customer_key_md5=self._sse_customer_key_md5,
-            ssekms_key_id=self._ssekms_key_id,
-            ssekms_encryption_context=self._ssekms_encryption_context,
-            bucket_key_enabled=self._bucket_key_enabled,
-            request_payer=self._request_payer,
-            tagging=self._tagging,
-            object_lock_mode=self._object_lock_mode,
-            object_lock_retain_until_date=self._object_lock_retain_until_date,
-            object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-            object_lock_event_hold=self._object_lock_event_hold,
-            object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-            object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-            expected_bucket_owner=self._expected_bucket_owner,
-        )
-        assert "upload_id" in created
-        self.upload_id = created["upload_id"]
+        assert "content_length" in head
+        self.total_bytes = head["content_length"]
+        self._e_tag = head.get("e_tag")
+        # As in Java, an object that fits in one part is not worth a multipart upload.
+        if self.total_bytes > max(self._part_size, _MIN_PART_SIZE) and (
+            self.total_bytes >= self._multipart_threshold
+            or self.total_bytes > _MAX_COPY_OBJECT_BYTES
+        ):
+            self._part_size = _multipart_size(self.total_bytes, self._part_size)
+
+            # CopyObject copies these by itself, a multipart upload starts without them
+            if self._metadata_directive != "REPLACE":
+                self._cache_control = head.get("cache_control")
+                self._content_disposition = head.get("content_disposition")
+                self._content_encoding = head.get("content_encoding")
+                self._content_language = head.get("content_language")
+                self._content_type = head.get("content_type")
+                self._expires = head.get("expires")
+                self._metadata = head.get("metadata")
+            # CopyObject defaults to COPY. Directory buckets have no object tags.
+            copy_tags = self._tagging_directive != "REPLACE"
+            if copy_tags and self._source_bucket.endswith("--x-s3"):
+                self._tagging = None
+            elif copy_tags:
+                async with self._budget.slot():
+                    tags = await self._client.get_object_tagging(
+                        bucket=self._source_bucket,
+                        key=self._source_key,
+                        version_id=self._source_version_id,
+                        config_overrides=self._config_overrides,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_source_bucket_owner,
+                    )
+                pairs = [(tag["key"], tag["value"]) for tag in tags["tag_set"]]
+                self._tagging = urlencode(pairs, quote_via=quote) or None
+            async with self._budget.slot():
+                created = await self._client.create_multipart_upload(
+                    bucket=self._bucket,
+                    key=self._key,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    checksum_algorithm=self._checksum_algorithm,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    expires=self._expires,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    metadata=self._metadata,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                )
+            assert "upload_id" in created
+            self.upload_id = created["upload_id"]
+        # Last, so that a transfer that could not be entered leaves no workers behind.
+        self._workers = await _AsyncWorkers(
+            self._concurrency, finish_requests=True
+        ).__aenter__()
+        self._active = True
         return self
 
     async def __aiter__(self) -> AsyncIterator[Transferred]:
+        if not self._active:
+            raise RuntimeError("Enter the copy first")
+        if self._iterating is not None:
+            raise RuntimeError("This copy is already being iterated")
+        self._iterating = workers = self._workers
         if self.upload_id is None:
-            self.output = await self._client.copy_object(
-                bucket=self._bucket,
-                copy_source=self._copy_source,
-                key=self._key,
-                config_overrides=self._config_overrides,
-                acl=self._acl,
-                cache_control=self._cache_control,
-                checksum_algorithm=self._checksum_algorithm,
-                content_disposition=self._content_disposition,
-                content_encoding=self._content_encoding,
-                content_language=self._content_language,
-                content_type=self._content_type,
-                copy_source_if_match=self._copy_source_if_match,
-                copy_source_if_modified_since=self._copy_source_if_modified_since,
-                copy_source_if_none_match=self._copy_source_if_none_match,
-                copy_source_if_unmodified_since=self._copy_source_if_unmodified_since,
-                expires=self._expires,
-                grant_full_control=self._grant_full_control,
-                grant_read=self._grant_read,
-                grant_read_acp=self._grant_read_acp,
-                grant_write_acp=self._grant_write_acp,
-                if_match=self._if_match,
-                if_none_match=self._if_none_match,
-                metadata=self._metadata,
-                metadata_directive=self._metadata_directive,
-                tagging_directive=self._tagging_directive,
-                server_side_encryption=self._server_side_encryption,
-                storage_class=self._storage_class,
-                website_redirect_location=self._website_redirect_location,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                ssekms_key_id=self._ssekms_key_id,
-                ssekms_encryption_context=self._ssekms_encryption_context,
-                bucket_key_enabled=self._bucket_key_enabled,
-                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
-                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
-                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
-                request_payer=self._request_payer,
-                tagging=self._tagging,
-                object_lock_mode=self._object_lock_mode,
-                object_lock_retain_until_date=self._object_lock_retain_until_date,
-                object_lock_legal_hold_status=self._object_lock_legal_hold_status,
-                object_lock_event_hold=self._object_lock_event_hold,
-                object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
-                object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
-                expected_bucket_owner=self._expected_bucket_owner,
-                expected_source_bucket_owner=self._expected_source_bucket_owner,
-            )
+            async with self._budget.slot():
+                self.output = await self._client.copy_object(
+                    bucket=self._bucket,
+                    copy_source=self._copy_source,
+                    key=self._key,
+                    config_overrides=self._config_overrides,
+                    acl=self._acl,
+                    cache_control=self._cache_control,
+                    checksum_algorithm=self._checksum_algorithm,
+                    content_disposition=self._content_disposition,
+                    content_encoding=self._content_encoding,
+                    content_language=self._content_language,
+                    content_type=self._content_type,
+                    copy_source_if_match=self._copy_source_if_match,
+                    copy_source_if_modified_since=self._copy_source_if_modified_since,
+                    copy_source_if_none_match=self._copy_source_if_none_match,
+                    copy_source_if_unmodified_since=self._copy_source_if_unmodified_since,
+                    expires=self._expires,
+                    grant_full_control=self._grant_full_control,
+                    grant_read=self._grant_read,
+                    grant_read_acp=self._grant_read_acp,
+                    grant_write_acp=self._grant_write_acp,
+                    if_match=self._if_match,
+                    if_none_match=self._if_none_match,
+                    metadata=self._metadata,
+                    metadata_directive=self._metadata_directive,
+                    tagging_directive=self._tagging_directive,
+                    server_side_encryption=self._server_side_encryption,
+                    storage_class=self._storage_class,
+                    website_redirect_location=self._website_redirect_location,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    ssekms_key_id=self._ssekms_key_id,
+                    ssekms_encryption_context=self._ssekms_encryption_context,
+                    bucket_key_enabled=self._bucket_key_enabled,
+                    copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                    copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                    copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    tagging=self._tagging,
+                    object_lock_mode=self._object_lock_mode,
+                    object_lock_retain_until_date=self._object_lock_retain_until_date,
+                    object_lock_legal_hold_status=self._object_lock_legal_hold_status,
+                    object_lock_event_hold=self._object_lock_event_hold,
+                    object_lock_event_hold_duration_days=self._object_lock_event_hold_duration_days,
+                    object_lock_event_hold_duration_years=self._object_lock_event_hold_duration_years,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                    expected_source_bucket_owner=self._expected_source_bucket_owner,
+                )
             yield Transferred(self.total_bytes, self.total_bytes, self.total_bytes)
             return
 
+        numbers = range(1, -(-self.total_bytes // self._part_size) + 1)
         transferred = 0
-        for number in range(1, -(-self.total_bytes // self._part_size) + 1):
-            start = transferred
-            end = min(start + self._part_size, self.total_bytes) - 1
-            out = await self._client.upload_part_copy(
-                bucket=self._bucket,
-                copy_source=self._copy_source,
-                key=self._key,
-                part_number=number,
-                upload_id=self.upload_id,
-                copy_source_if_match=self._e_tag,
-                copy_source_range=f"bytes={start}-{end}",
-                config_overrides=self._config_overrides,
-                sse_customer_algorithm=self._sse_customer_algorithm,
-                sse_customer_key=self._sse_customer_key,
-                sse_customer_key_md5=self._sse_customer_key_md5,
-                copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
-                copy_source_sse_customer_key=self._copy_source_sse_customer_key,
-                copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
-                request_payer=self._request_payer,
-                expected_bucket_owner=self._expected_bucket_owner,
-                expected_source_bucket_owner=self._expected_source_bucket_owner,
-            )
+        jobs = (partial(self._copy_part, n) for n in numbers)
+        async for length in workers.run(_AsAsync(jobs)):
+            transferred += length
+            yield Transferred(length, transferred, self.total_bytes)
+        # The workers end early once they are stopped, and a suspended iterator from an
+        # earlier attempt cannot finish a later one.
+        if self._iterating is workers and transferred == self.total_bytes:
+            self._all_parts_sent = True
+
+    async def _copy_part(self, number: int) -> AsyncIterator[int]:
+        """Copy one part and yield its length."""
+        assert self.upload_id is not None
+        start = (number - 1) * self._part_size
+        end = min(start + self._part_size, self.total_bytes) - 1
+        async with self._budget.slot():
+            if self._workers.stopped:
+                return
+            with self._workers.request():
+                out = await self._client.upload_part_copy(
+                    bucket=self._bucket,
+                    copy_source=self._copy_source,
+                    key=self._key,
+                    part_number=number,
+                    upload_id=self.upload_id,
+                    copy_source_if_match=self._e_tag,
+                    copy_source_range=f"bytes={start}-{end}",
+                    config_overrides=self._config_overrides,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    copy_source_sse_customer_algorithm=self._copy_source_sse_customer_algorithm,
+                    copy_source_sse_customer_key=self._copy_source_sse_customer_key,
+                    copy_source_sse_customer_key_md5=self._copy_source_sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                    expected_source_bucket_owner=self._expected_source_bucket_owner,
+                )
             assert "copy_part_result" in out
             copied = out["copy_part_result"]
             assert "e_tag" in copied
@@ -4165,42 +4962,49 @@ class AsyncCopy:
                 if "checksum_xxhash128" in copied:
                     part["checksum_xxhash128"] = copied["checksum_xxhash128"]
             self._parts.append(part)
-            transferred = end + 1
-            yield Transferred(end + 1 - start, transferred, self.total_bytes)
-        self._all_parts_sent = True
+        yield end + 1 - start
 
     async def __aexit__(
         self,
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
-        *_: object,
+        traceback: TracebackType | None,
     ) -> None:
-        if self.upload_id is None:
-            return
         completed = False
         try:
+            # First, so that no part is still copied below.
+            await self._workers.__aexit__(exc_type, exc, traceback)
+            if self.upload_id is None:
+                return
             if exc_type is None and self._all_parts_sent:
-                self.output = await self._client.complete_multipart_upload(
-                    bucket=self._bucket,
-                    key=self._key,
-                    upload_id=self.upload_id,
-                    mpu_object_size=self.total_bytes,
-                    multipart_upload={"parts": self._parts},
-                    config_overrides=self._config_overrides,
-                    if_match=self._if_match,
-                    if_none_match=self._if_none_match,
-                    sse_customer_algorithm=self._sse_customer_algorithm,
-                    sse_customer_key=self._sse_customer_key,
-                    sse_customer_key_md5=self._sse_customer_key_md5,
-                    request_payer=self._request_payer,
-                    expected_bucket_owner=self._expected_bucket_owner,
-                )
+                async with self._budget.slot():
+                    self.output = await self._client.complete_multipart_upload(
+                        bucket=self._bucket,
+                        key=self._key,
+                        upload_id=self.upload_id,
+                        mpu_object_size=self.total_bytes,
+                        multipart_upload={
+                            "parts": sorted(
+                                self._parts, key=lambda part: part.get("part_number", 0)
+                            )
+                        },
+                        config_overrides=self._config_overrides,
+                        if_match=self._if_match,
+                        if_none_match=self._if_none_match,
+                        sse_customer_algorithm=self._sse_customer_algorithm,
+                        sse_customer_key=self._sse_customer_key,
+                        sse_customer_key_md5=self._sse_customer_key_md5,
+                        request_payer=self._request_payer,
+                        expected_bucket_owner=self._expected_bucket_owner,
+                    )
                 completed = True
         except BaseException as error:
             exc = error
             raise
         finally:
-            if not completed:
+            self._iterating = None
+            self._active = False
+            if self.upload_id is not None and not completed:
                 await _async_abort_incomplete(
                     self._client,
                     self._bucket,
@@ -4213,12 +5017,80 @@ class AsyncCopy:
                 )
 
 
-class AsyncDownload:
+class AsyncDownloadEvents(AsyncIterator[Downloaded]):
+    """The chunks of a download, as an iterator that can also be entered.
+
+    Iterated as it is, it fetches one part at a time and gives the chunks in order.
+    Entered with ``async with``, it fetches the parts in parallel and gives the chunks in any
+    order: ``offset`` says where each belongs. Leaving the block stops what still runs.
+    Inside the block, a loop over the chunks must not use the same client: the parts
+    may hold every connection it has, and wait for the loop.
+    """
+
+    def __init__(
+        self,
+        start: Callable[[_AsyncWorkers | None], AsyncGenerator[Downloaded, None]],
+        concurrency: int,
+        budget: _AsyncBudget,
+    ):
+        self._start = start
+        self._concurrency = concurrency
+        self._budget = budget
+        self._workers: _AsyncWorkers  # set on enter
+        self._events = start(None)  # runs nothing before the first step
+        self._used = False
+        self._interrupted = False
+
+    async def __anext__(self) -> Downloaded:
+        # A generator that raised just stops on the next step, which would pass for the
+        # end of the object.
+        if self._interrupted:
+            raise TransferError("The download was interrupted")
+        self._used = True
+        try:
+            return await anext(self._events)
+        except StopAsyncIteration:
+            raise
+        except BaseException:
+            self._interrupted = True
+            raise
+
+    async def aclose(self) -> None:
+        """End the download. An iterator that was entered is closed by its block."""
+        self._used = True
+        await self._events.aclose()
+
+    async def __aenter__(self) -> AsyncDownloadEvents:
+        if self._used:
+            raise RuntimeError("Enter a download once, before its first event is taken")
+        self._used = True
+        self._workers = await _AsyncWorkers(self._concurrency).__aenter__()
+        self._events = self._start(self._workers)
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        try:
+            await self._workers.__aexit__(exc_type, exc, traceback)
+        finally:
+            try:
+                await self._events.aclose()
+            except RuntimeError as error:
+                # A step still runs in another task, and ends by itself.
+                if str(error) != "aclose(): asynchronous generator is already running":
+                    raise
+
+
+class AsyncDownload(AsyncIterator[Downloaded]):
     """Publish a regular file only after successful iteration and exit."""
 
     def __init__(
         self,
-        events: AsyncIterator[Downloaded],
+        events: AsyncDownloadEvents,
         request: DownloadRequest,
         root: Path | None,
         *,
@@ -4229,6 +5101,7 @@ class AsyncDownload:
         self._root = root
         self._checkpoint = checkpoint
         self._file: _StagedFile | None = None
+        self._writing = False  # stays set by a write that failed
         self._complete = False
         self._total = 0
 
@@ -4240,30 +5113,51 @@ class AsyncDownload:
             Path(self.request["destination"]), self._root, self._checkpoint
         )
         await anyio.to_thread.run_sync(self._file.open)
+        if self._file.direct:
+            # It can't seek, so it needs the chunks in order.
+            self._events._concurrency = 1
+        try:
+            await self._events.__aenter__()
+        except BaseException:
+            with anyio.CancelScope(shield=True):
+                await anyio.to_thread.run_sync(self._file.finish, False, 0)
+            raise
         return self
 
-    async def __aiter__(self) -> AsyncIterator[Downloaded]:
+    async def __anext__(self) -> Downloaded:
         if self._file is None:
             raise RuntimeError("Enter the download first")
-        async for event in self._events:
-            await anyio.to_thread.run_sync(self._file.write, event)
-            self._total = event.total_bytes
-            yield event
-        if self._checkpoint is not None:
-            # A retry after a failed rename may require no additional GETs.
-            self._total = self._checkpoint.get("total_bytes", self._total)
-        self._complete = True
+        # Taking another event would record the part whose chunk was not written.
+        if self._writing:
+            raise TransferError("The download was interrupted")
+        try:
+            event = await anext(self._events)
+        except StopAsyncIteration:
+            if self._checkpoint is not None:
+                # A retry after a failed rename may require no additional GETs.
+                self._total = self._checkpoint.get("total_bytes", self._total)
+            self._complete = True
+            raise
+        self._writing = True
+        await anyio.to_thread.run_sync(self._file.write, event)
+        self._writing = False
+        self._total = event.total_bytes
+        return event
 
-    async def __aexit__(self, exc_type: type[BaseException] | None, *_: object) -> None:
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
         assert self._file is not None
-        with anyio.CancelScope(shield=True):
-            commit = False
-            try:
-                close = getattr(self._events, "aclose", None)
-                if close is not None:
-                    await close()
-                commit = self._complete and exc_type is None
-            finally:
+        commit = False
+        try:
+            # First, so that no part is still fetched below.
+            await self._events.__aexit__(exc_type, exc, traceback)
+            commit = self._complete and exc_type is None
+        finally:
+            with anyio.CancelScope(shield=True):
                 await anyio.to_thread.run_sync(self._file.finish, commit, self._total)
 
 
@@ -4275,20 +5169,24 @@ class AsyncTransferManager:
         target_part_size_bytes: Positive target of at most 5 GiB. Multipart uploads and copies raise it to at least 5 MiB and enough to stay within 10,000 parts. Range downloads use the exact target.
         multipart_upload_threshold_bytes: Nonnegative size at which to switch to multipart. Empty files always use PutObject. Files above 5 GiB always use multipart. Copies that fit in one part always use CopyObject. Single PUTs buffer the file in memory.
         multipart_download_type: ``"part"`` downloads an object in the parts it was uploaded in, one ``get_object`` with a ``part_number`` each, and an object uploaded in a single request in a single request. ``"range"`` downloads byte ranges of ``target_part_size_bytes``, whatever the object was uploaded in.
+        max_concurrency: How many S3 requests this manager has in flight at once, over all its transfers, at least 1. The abort that cleans up after a failed transfer, a ``download_iter`` that is only iterated and the listing of ``download_directory`` come on top. 1 transfers one part at a time, in order. A client opens at most 10 connections to a host by default, so more than 10 also needs an ``http_handler`` that allows more.
     """
 
     def __init__(
         self,
         client: AsyncS3Client,
         *,
-        target_part_size_bytes: int,
-        multipart_upload_threshold_bytes: int,
-        multipart_download_type: Literal["part", "range"],
+        target_part_size_bytes: int = 8 * 1024**2,
+        multipart_upload_threshold_bytes: int = 8 * 1024**2,
+        multipart_download_type: Literal["part", "range"] = "part",
+        max_concurrency: int = 10,
     ):
         self.client = client
         self.target_part_size_bytes = target_part_size_bytes
         self.multipart_upload_threshold_bytes = multipart_upload_threshold_bytes
         self.multipart_download_type: Literal["part", "range"] = multipart_download_type
+        self.max_concurrency = max_concurrency
+        self._budget = _AsyncBudget(max_concurrency)
 
     def upload_iter(
         self,
@@ -4417,6 +5315,8 @@ class AsyncTransferManager:
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
             checkpoint=checkpoint,
+            budget=self._budget,
+            concurrency=overrides.get("max_concurrency", self.max_concurrency),
         )
 
     async def upload(
@@ -4639,7 +5539,7 @@ class AsyncTransferManager:
         assert upload.output is not None
         return upload.output
 
-    async def download_iter(
+    def download_iter(
         self,
         bucket: capo_s3.types.bucket_name.BucketName,
         key: capo_s3.types.object_key.ObjectKey,
@@ -4686,8 +5586,97 @@ class AsyncTransferManager:
         expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
         checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
         checkpoint: Optional[DownloadCheckpoint] = None,
-    ) -> AsyncIterator[Downloaded]:
-        """Stream chunks. Wrap the iterator in contextlib.aclosing if stopping early."""
+    ) -> AsyncDownloadEvents:
+        """Stream the chunks of an object, one part at a time and in order.
+
+        Enter the result, with ``async with``, to fetch its parts in parallel: the chunks then come
+        in any order, and ``offset`` says where each belongs. Don't use the same client inside that
+        loop: it could wait forever. Without entering it, wrap it in
+        ``contextlib.aclosing`` if you may stop early.
+
+        After a step that raised, a timeout too, the next one raises ``TransferError``. A
+        ``checkpoint`` lets ``resume_download_iter`` fetch the rest.
+        """
+        overrides: TransferConfig = transfer_config_overrides or {}
+        start = partial(
+            self._download_events,
+            bucket=bucket,
+            key=key,
+            config_overrides=config_overrides,
+            transfer_config_overrides=transfer_config_overrides,
+            if_match=if_match,
+            if_modified_since=if_modified_since,
+            if_none_match=if_none_match,
+            if_unmodified_since=if_unmodified_since,
+            response_cache_control=response_cache_control,
+            response_content_disposition=response_content_disposition,
+            response_content_encoding=response_content_encoding,
+            response_content_language=response_content_language,
+            response_content_type=response_content_type,
+            response_expires=response_expires,
+            version_id=version_id,
+            sse_customer_algorithm=sse_customer_algorithm,
+            sse_customer_key=sse_customer_key,
+            sse_customer_key_md5=sse_customer_key_md5,
+            request_payer=request_payer,
+            expected_bucket_owner=expected_bucket_owner,
+            checksum_mode=checksum_mode,
+            checkpoint=checkpoint,
+        )
+        return AsyncDownloadEvents(
+            start, overrides.get("max_concurrency", self.max_concurrency), self._budget
+        )
+
+    async def _download_events(
+        self,
+        workers: _AsyncWorkers | None,
+        bucket: capo_s3.types.bucket_name.BucketName,
+        key: capo_s3.types.object_key.ObjectKey,
+        *,
+        config_overrides: Optional[AsyncS3ClientConfig] = None,
+        transfer_config_overrides: Optional[TransferConfig] = None,
+        if_match: Optional[capo_s3.types.if_match.IfMatch] = None,
+        if_modified_since: Optional[
+            capo_s3.types.if_modified_since.IfModifiedSince
+        ] = None,
+        if_none_match: Optional[capo_s3.types.if_none_match.IfNoneMatch] = None,
+        if_unmodified_since: Optional[
+            capo_s3.types.if_unmodified_since.IfUnmodifiedSince
+        ] = None,
+        response_cache_control: Optional[
+            capo_s3.types.response_cache_control.ResponseCacheControl
+        ] = None,
+        response_content_disposition: Optional[
+            capo_s3.types.response_content_disposition.ResponseContentDisposition
+        ] = None,
+        response_content_encoding: Optional[
+            capo_s3.types.response_content_encoding.ResponseContentEncoding
+        ] = None,
+        response_content_language: Optional[
+            capo_s3.types.response_content_language.ResponseContentLanguage
+        ] = None,
+        response_content_type: Optional[
+            capo_s3.types.response_content_type.ResponseContentType
+        ] = None,
+        response_expires: Optional[
+            capo_s3.types.response_expires.ResponseExpires
+        ] = None,
+        version_id: Optional[capo_s3.types.object_version_id.ObjectVersionId] = None,
+        sse_customer_algorithm: Optional[
+            capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm
+        ] = None,
+        sse_customer_key: Optional[
+            capo_s3.types.sse_customer_key.SSECustomerKey
+        ] = None,
+        sse_customer_key_md5: Optional[
+            capo_s3.types.sse_customer_key_md5.SSECustomerKeyMD5
+        ] = None,
+        request_payer: Optional[capo_s3.types.request_payer.RequestPayer] = None,
+        expected_bucket_owner: Optional[capo_s3.types.account_id.AccountId] = None,
+        checksum_mode: Optional[capo_s3.types.checksum_mode.ChecksumMode] = None,
+        checkpoint: Optional[DownloadCheckpoint] = None,
+    ) -> AsyncGenerator[Downloaded, None]:
+        """What ``download_iter`` gives, with ``workers`` for its parts if it was entered."""
         overrides: TransferConfig = transfer_config_overrides or {}
         state: DownloadCheckpoint = {} if checkpoint is None else checkpoint
         # a resumed download keeps the settings its parts were counted in
@@ -4727,130 +5716,166 @@ class AsyncTransferManager:
                 "completed_parts": completed,
             }
         )
-        skipped = set(completed)
-        total = state.get("total_bytes")
-        e_tag = state.get("e_tag", if_match)
         transferred = state.get("transferred_bytes", 0)
-        staged = "temporary_file" in state
-        prefix_crc = state.get("prefix_crc32", 0)
-        number = 0
-        while total is None or transferred < total:
-            number += 1
-            if number in skipped:
-                continue
-            if download_type == "part":
-                response = self.client.get_object(
-                    bucket=bucket,
-                    key=key,
-                    part_number=number,
-                    if_match=e_tag,
-                    config_overrides=config_overrides,
-                    if_modified_since=if_modified_since,
-                    if_none_match=if_none_match,
-                    if_unmodified_since=if_unmodified_since,
-                    response_cache_control=response_cache_control,
-                    response_content_disposition=response_content_disposition,
-                    response_content_encoding=response_content_encoding,
-                    response_content_language=response_content_language,
-                    response_content_type=response_content_type,
-                    response_expires=response_expires,
-                    version_id=version_id,
-                    sse_customer_algorithm=sse_customer_algorithm,
-                    sse_customer_key=sse_customer_key,
-                    sse_customer_key_md5=sse_customer_key_md5,
-                    request_payer=request_payer,
-                    expected_bucket_owner=expected_bucket_owner,
-                    checksum_mode=checksum_mode,
-                )
-            else:
-                start = (number - 1) * part_size
-                response = self.client.get_object(
-                    bucket=bucket,
-                    key=key,
-                    range=f"bytes={start}-{start + part_size - 1}",
-                    if_match=e_tag,
-                    config_overrides=config_overrides,
-                    if_modified_since=if_modified_since,
-                    if_none_match=if_none_match,
-                    if_unmodified_since=if_unmodified_since,
-                    response_cache_control=response_cache_control,
-                    response_content_disposition=response_content_disposition,
-                    response_content_encoding=response_content_encoding,
-                    response_content_language=response_content_language,
-                    response_content_type=response_content_type,
-                    response_expires=response_expires,
-                    version_id=version_id,
-                    sse_customer_algorithm=sse_customer_algorithm,
-                    sse_customer_key=sse_customer_key,
-                    sse_customer_key_md5=sse_customer_key_md5,
-                    request_payer=request_payer,
-                    expected_bucket_owner=expected_bucket_owner,
-                    checksum_mode=checksum_mode,
-                )
-            opened = False
-            try:
+        # Without workers this is one request in the caller, whose loop may use the manager
+        # for something else: a slot held meanwhile could make that wait forever.
+        slot = nullcontext if workers is None else self._budget.open_slot
+
+        async def fetch(
+            number: int,
+        ) -> AsyncGenerator[tuple[int, bytes] | _PartEnd, None]:
+            """The chunks of one part, each with its offset in the object."""
+            e_tag = state.get("e_tag", if_match)
+            async with slot():
+                if download_type == "part":
+                    response = self.client.get_object(
+                        bucket=bucket,
+                        key=key,
+                        part_number=number,
+                        if_match=e_tag,
+                        config_overrides=config_overrides,
+                        if_modified_since=if_modified_since,
+                        if_none_match=if_none_match,
+                        if_unmodified_since=if_unmodified_since,
+                        response_cache_control=response_cache_control,
+                        response_content_disposition=response_content_disposition,
+                        response_content_encoding=response_content_encoding,
+                        response_content_language=response_content_language,
+                        response_content_type=response_content_type,
+                        response_expires=response_expires,
+                        version_id=version_id,
+                        sse_customer_algorithm=sse_customer_algorithm,
+                        sse_customer_key=sse_customer_key,
+                        sse_customer_key_md5=sse_customer_key_md5,
+                        request_payer=request_payer,
+                        expected_bucket_owner=expected_bucket_owner,
+                        checksum_mode=checksum_mode,
+                    )
+                else:
+                    start = (number - 1) * part_size
+                    response = self.client.get_object(
+                        bucket=bucket,
+                        key=key,
+                        range=f"bytes={start}-{start + part_size - 1}",
+                        if_match=e_tag,
+                        config_overrides=config_overrides,
+                        if_modified_since=if_modified_since,
+                        if_none_match=if_none_match,
+                        if_unmodified_since=if_unmodified_since,
+                        response_cache_control=response_cache_control,
+                        response_content_disposition=response_content_disposition,
+                        response_content_encoding=response_content_encoding,
+                        response_content_language=response_content_language,
+                        response_content_type=response_content_type,
+                        response_expires=response_expires,
+                        version_id=version_id,
+                        sse_customer_algorithm=sse_customer_algorithm,
+                        sse_customer_key=sse_customer_key,
+                        sse_customer_key_md5=sse_customer_key_md5,
+                        request_payer=request_payer,
+                        expected_bucket_owner=expected_bucket_owner,
+                        checksum_mode=checksum_mode,
+                    )
                 async with _shielded_response(response) as out:
-                    opened = True
-                    offset, reported = _download_bounds(
+                    offset, expected, total = _download_bounds(
                         out.get("content_range"), out.get("content_length")
                     )
-                    if total is None:
-                        total = state["total_bytes"] = reported
+                    if "total_bytes" not in state:
+                        # the first request, which runs alone and in the caller
+                        state["total_bytes"] = total
+                        if "parts_count" in out:
+                            state["parts_count"] = out["parts_count"]
                         if "e_tag" in out:
-                            e_tag = state["e_tag"] = out["e_tag"]
+                            state["e_tag"] = out["e_tag"]
                     elif e_tag is not None and out.get("e_tag", e_tag) != e_tag:
                         raise TransferError("S3 object changed during download")
+                    length = 0
                     async for chunk in out["body"]:
-                        transferred += len(chunk)
-                        yield Downloaded(chunk, offset, transferred, total)
-                        if staged:
-                            prefix_crc = crc32(chunk, prefix_crc)
-                        offset += len(chunk)
+                        yield offset + length, chunk
+                        length += len(chunk)
+                    # Never recorded, so that a resume fetches it again.
+                    if length != expected:
+                        raise TransferError(f"The body of part {number} ended early")
+            yield _PartEnd(number, length)
+
+        def received(item: tuple[int, bytes] | _PartEnd) -> Downloaded | None:
+            nonlocal transferred
+            if isinstance(item, _PartEnd):
+                # The caller is done with every chunk of the part: a file has them written.
+                completed.append(item.number)
+                state["transferred_bytes"] = (
+                    state.get("transferred_bytes", 0) + item.length
+                )
+                return None
+            offset, chunk = item
+            transferred += len(chunk)
+            return Downloaded(chunk, offset, transferred, state["total_bytes"])
+
+        if "total_bytes" not in state:
+            try:
+                async with aclosing(fetch(1)) as items:
+                    async for item in items:
+                        if (event := received(item)) is not None:
+                            yield event
             except Exception as error:
                 # Only opening the first range can signal an empty object.
                 # Never retry a failed read, write or close as an empty GET.
                 if (
-                    opened
+                    "total_bytes" in state
                     or download_type != "range"
-                    or number != 1
-                    or total is not None
                     or not _is_invalid_range(error)
                 ):
                     raise
-                head = await self.client.head_object(
-                    bucket=bucket,
-                    key=key,
-                    if_match=e_tag,
-                    config_overrides=config_overrides,
-                    if_modified_since=if_modified_since,
-                    if_none_match=if_none_match,
-                    if_unmodified_since=if_unmodified_since,
-                    response_cache_control=response_cache_control,
-                    response_content_disposition=response_content_disposition,
-                    response_content_encoding=response_content_encoding,
-                    response_content_language=response_content_language,
-                    response_content_type=response_content_type,
-                    response_expires=response_expires,
-                    version_id=version_id,
-                    sse_customer_algorithm=sse_customer_algorithm,
-                    sse_customer_key=sse_customer_key,
-                    sse_customer_key_md5=sse_customer_key_md5,
-                    request_payer=request_payer,
-                    expected_bucket_owner=expected_bucket_owner,
-                    checksum_mode=checksum_mode,
-                )
+                async with slot():
+                    head = await self.client.head_object(
+                        bucket=bucket,
+                        key=key,
+                        if_match=if_match,
+                        config_overrides=config_overrides,
+                        if_modified_since=if_modified_since,
+                        if_none_match=if_none_match,
+                        if_unmodified_since=if_unmodified_since,
+                        response_cache_control=response_cache_control,
+                        response_content_disposition=response_content_disposition,
+                        response_content_encoding=response_content_encoding,
+                        response_content_language=response_content_language,
+                        response_content_type=response_content_type,
+                        response_expires=response_expires,
+                        version_id=version_id,
+                        sse_customer_algorithm=sse_customer_algorithm,
+                        sse_customer_key=sse_customer_key,
+                        sse_customer_key_md5=sse_customer_key_md5,
+                        request_payer=request_payer,
+                        expected_bucket_owner=expected_bucket_owner,
+                        checksum_mode=checksum_mode,
+                    )
                 if head.get("content_length") != 0:
                     raise
                 state["total_bytes"] = 0
                 if "e_tag" in head:
                     state["e_tag"] = head["e_tag"]
-                break
-            # Publish the checksum only after the entire part was written
-            # and its response closed. A saved checkpoint can lag the file.
-            if staged:
-                state["prefix_crc32"] = prefix_crc
-            completed.append(number)
-            state["transferred_bytes"] = transferred
+        numbers: Iterable[int]
+        if download_type == "range":
+            numbers = range(1, -(-state["total_bytes"] // part_size) + 1)
+        elif "parts_count" in state:
+            numbers = range(1, state["parts_count"] + 1)
+        else:
+            # S3 sends no count for an object uploaded in one request, and some compatible stores
+            # never do: ask for one part after another until every byte is there.
+            workers = None
+            numbers = takewhile(lambda _: transferred < state["total_bytes"], count(1))
+        done = set(completed)
+        jobs = (partial(fetch, n) for n in numbers if n not in done)
+        if workers is None:
+            # one part at a time, in the caller, so there is nothing to enter
+            workers = _AsyncWorkers(1)
+        async with aclosing(workers.run(_AsAsync(jobs))) as items:
+            async for item in items:
+                if (event := received(item)) is not None:
+                    yield event
+        # The workers end early once they are stopped.
+        if state.get("transferred_bytes", 0) < state["total_bytes"]:
+            raise TransferError("The download was interrupted")
         # File downloads clear their checkpoint only after the atomic rename.
         if "temporary_file" not in state:
             state.clear()
@@ -4954,9 +5979,10 @@ class AsyncTransferManager:
         sse_customer_key: Optional[
             capo_s3.types.sse_customer_key.SSECustomerKey
         ] = None,
-    ) -> AsyncIterator[Downloaded]:
+    ) -> AsyncDownloadEvents:
         """The download ``checkpoint`` records, with the arguments it was started with, as
-        ``download_iter`` yields it: only the parts that had not arrived.
+        ``download_iter`` gives it: only the parts that had not arrived, in order, or in parallel
+        and in any order once entered.
         """
         request = checkpoint["request"]
         return self.download_iter(
@@ -4992,7 +6018,7 @@ class AsyncTransferManager:
             capo_s3.types.sse_customer_key.SSECustomerKey
         ] = None,
     ) -> None:
-        """Resume verified completed parts and fetch any unsaved tail again."""
+        """Finish the download ``checkpoint`` records: fetch the parts it does not list, and publish the file."""
         request = checkpoint["request"]
         await self.download(
             request["bucket"],
@@ -5196,6 +6222,8 @@ class AsyncTransferManager:
             object_lock_event_hold_duration_years=object_lock_event_hold_duration_years,
             expected_bucket_owner=expected_bucket_owner,
             expected_source_bucket_owner=expected_source_bucket_owner,
+            budget=self._budget,
+            concurrency=overrides.get("max_concurrency", self.max_concurrency),
         )
 
     async def copy(
@@ -5399,18 +6427,19 @@ class AsyncTransferManager:
         root = Path(source)
         if prefix and not prefix.endswith(delimiter):
             prefix += delimiter
-        async for path in _async_files(
-            anyio.Path(source), follow_symbolic_links, max_depth
-        ):
-            key = prefix + delimiter.join(path.relative_to(root).parts)
-            request: UploadRequest = {"source": path, "bucket": bucket, "key": key}
-            if transform is not None:
-                request = transform(request)
-            yield self.upload_iter(
-                **request,
-                config_overrides=config_overrides,
-                transfer_config_overrides=transfer_config_overrides,
-            )
+        async with _async_closing(
+            _async_files(anyio.Path(source), follow_symbolic_links, max_depth)
+        ) as paths:
+            async for path in paths:
+                key = prefix + delimiter.join(path.relative_to(root).parts)
+                request: UploadRequest = {"source": path, "bucket": bucket, "key": key}
+                if transform is not None:
+                    request = transform(request)
+                yield self.upload_iter(
+                    **request,
+                    config_overrides=config_overrides,
+                    transfer_config_overrides=transfer_config_overrides,
+                )
 
     async def upload_directory(
         self,
@@ -5434,40 +6463,61 @@ class AsyncTransferManager:
 
         Of the files that end up with the same bucket and key, only the first is uploaded: the others fail.
 
-        Carries on past one that fails, as Java does, and returns those.
+        Carries on past one that fails, as Java does, and returns those, in the order they failed.
         """
         failed: list[FileUploadFailed] = []
         # As in Java: only a delimiter that a file name can hold gives two files one key.
         sources: dict[tuple[str, str], Path] | None = (
             None if delimiter in ("/", os.sep) else {}
         )
-        async for upload in self.upload_directory_iter(
-            source,
-            bucket,
-            prefix=prefix,
-            delimiter=delimiter,
-            follow_symbolic_links=follow_symbolic_links,
-            max_depth=max_depth,
-            transform=transform,
-            config_overrides=config_overrides,
-            transfer_config_overrides=transfer_config_overrides,
-        ):
+
+        async def run(upload: AsyncUpload) -> AsyncIterator[FileUploadFailed]:
             try:
-                if sources is not None:
-                    request = upload.request
-                    path = request["source"]
-                    earlier = sources.setdefault(
-                        (request["bucket"], request["key"]), path
-                    )
-                    if earlier is not path:
-                        raise TransferError(
-                            f"{path} has the key of {earlier}: {request['key']}"
-                        )
                 async with upload:
                     async for _ in upload:
                         pass
             except Exception as error:
-                failed.append(FileUploadFailed(upload.request, error))
+                yield FileUploadFailed(upload.request, error)
+
+        async def jobs() -> AsyncGenerator[
+            Callable[[], AsyncIterator[FileUploadFailed]], None
+        ]:
+            async with _async_closing(
+                self.upload_directory_iter(
+                    source,
+                    bucket,
+                    prefix=prefix,
+                    delimiter=delimiter,
+                    follow_symbolic_links=follow_symbolic_links,
+                    max_depth=max_depth,
+                    transform=transform,
+                    config_overrides=config_overrides,
+                    transfer_config_overrides=transfer_config_overrides,
+                )
+            ) as uploads:
+                async for upload in uploads:
+                    try:
+                        if sources is not None:
+                            request = upload.request
+                            path = request["source"]
+                            earlier = sources.setdefault(
+                                (request["bucket"], request["key"]), path
+                            )
+                            if earlier is not path:
+                                raise TransferError(
+                                    f"{path} has the key of {earlier}: {request['key']}"
+                                )
+                    except Exception as error:
+                        failed.append(FileUploadFailed(upload.request, error))
+                    else:
+                        yield partial(run, upload)
+
+        async with (
+            aclosing(jobs()) as uploads,
+            _AsyncWorkers(self._budget.limit) as workers,
+        ):
+            async for failure in workers.run(uploads):
+                failed.append(failure)
         return failed
 
     async def download_directory_iter(
@@ -5487,61 +6537,77 @@ class AsyncTransferManager:
         An object's path is its key after ``prefix``, split at ``delimiter``. A key ending in
         ``delimiter`` marks a folder and is skipped, and a path outside ``destination`` fails.
         ``filter`` picks the objects, ``transform`` changes the arguments of one.
+
+        Each fetches one part at a time, in order, unless ``transfer_config_overrides`` sets
+        ``max_concurrency``. Above 1 its events come in any order, and the loop over them must not
+        use the same client: it could wait forever.
         """
+        # So that the loop over a download may call the manager: parallel parts could hold every slot.
+        transfer_config_overrides = {
+            "max_concurrency": 1,
+            **(transfer_config_overrides or {}),
+        }
         root = Path(os.path.abspath(destination))
-        async for page in self.client.iter_list_objects_v2(
-            bucket=bucket, prefix=prefix or None, config_overrides=config_overrides
-        ):
-            for listed in page.get("contents", []):
-                assert "key" in listed
-                key = listed["key"]
-                if key.endswith(delimiter) or (
-                    filter is not None and not filter(listed)
-                ):
-                    continue
-                relative = key.removeprefix(prefix).removeprefix(delimiter)
-                path = root.joinpath(*relative.split(delimiter))
-                request: DownloadRequest = {
-                    "bucket": bucket,
-                    "key": key,
-                    "destination": path,
-                }
-                if transform is not None:
-                    request = transform(request)
-                # nothing is requested before the download is entered
-                yield AsyncDownload(
-                    self.download_iter(
-                        request["bucket"],
-                        request["key"],
-                        config_overrides=config_overrides,
-                        transfer_config_overrides=transfer_config_overrides,
-                        if_match=request.get("if_match"),
-                        if_modified_since=request.get("if_modified_since"),
-                        if_none_match=request.get("if_none_match"),
-                        if_unmodified_since=request.get("if_unmodified_since"),
-                        response_cache_control=request.get("response_cache_control"),
-                        response_content_disposition=request.get(
-                            "response_content_disposition"
+        async with _async_closing(
+            self.client.iter_list_objects_v2(
+                bucket=bucket, prefix=prefix or None, config_overrides=config_overrides
+            )
+        ) as pages:
+            async for page in pages:
+                for listed in page.get("contents", []):
+                    assert "key" in listed
+                    key = listed["key"]
+                    if key.endswith(delimiter) or (
+                        filter is not None and not filter(listed)
+                    ):
+                        continue
+                    relative = key.removeprefix(prefix).removeprefix(delimiter)
+                    path = root.joinpath(*relative.split(delimiter))
+                    request: DownloadRequest = {
+                        "bucket": bucket,
+                        "key": key,
+                        "destination": path,
+                    }
+                    if transform is not None:
+                        request = transform(request)
+                    # nothing is requested before the download is entered
+                    yield AsyncDownload(
+                        self.download_iter(
+                            request["bucket"],
+                            request["key"],
+                            config_overrides=config_overrides,
+                            transfer_config_overrides=transfer_config_overrides,
+                            if_match=request.get("if_match"),
+                            if_modified_since=request.get("if_modified_since"),
+                            if_none_match=request.get("if_none_match"),
+                            if_unmodified_since=request.get("if_unmodified_since"),
+                            response_cache_control=request.get(
+                                "response_cache_control"
+                            ),
+                            response_content_disposition=request.get(
+                                "response_content_disposition"
+                            ),
+                            response_content_encoding=request.get(
+                                "response_content_encoding"
+                            ),
+                            response_content_language=request.get(
+                                "response_content_language"
+                            ),
+                            response_content_type=request.get("response_content_type"),
+                            response_expires=request.get("response_expires"),
+                            version_id=request.get("version_id"),
+                            sse_customer_algorithm=request.get(
+                                "sse_customer_algorithm"
+                            ),
+                            sse_customer_key=request.get("sse_customer_key"),
+                            sse_customer_key_md5=request.get("sse_customer_key_md5"),
+                            request_payer=request.get("request_payer"),
+                            expected_bucket_owner=request.get("expected_bucket_owner"),
+                            checksum_mode=request.get("checksum_mode"),
                         ),
-                        response_content_encoding=request.get(
-                            "response_content_encoding"
-                        ),
-                        response_content_language=request.get(
-                            "response_content_language"
-                        ),
-                        response_content_type=request.get("response_content_type"),
-                        response_expires=request.get("response_expires"),
-                        version_id=request.get("version_id"),
-                        sse_customer_algorithm=request.get("sse_customer_algorithm"),
-                        sse_customer_key=request.get("sse_customer_key"),
-                        sse_customer_key_md5=request.get("sse_customer_key_md5"),
-                        request_payer=request.get("request_payer"),
-                        expected_bucket_owner=request.get("expected_bucket_owner"),
-                        checksum_mode=request.get("checksum_mode"),
-                    ),
-                    request,
-                    root,
-                )
+                        request,
+                        root,
+                    )
 
     async def download_directory(
         self,
@@ -5561,23 +6627,46 @@ class AsyncTransferManager:
         ``delimiter`` marks a folder and is skipped, and a path outside ``destination`` fails.
         ``filter`` picks the objects, ``transform`` changes the arguments of one.
 
-        Carries on past one that fails, as Java does, and returns those.
+        Of the objects that end up at the same path, the last to finish wins.
+
+        Carries on past one that fails, as Java does, and returns those, in the order they failed.
         """
         failed: list[FileDownloadFailed] = []
-        async for download in self.download_directory_iter(
-            bucket,
-            destination,
-            prefix=prefix,
-            delimiter=delimiter,
-            filter=filter,
-            transform=transform,
-            config_overrides=config_overrides,
-            transfer_config_overrides=transfer_config_overrides,
-        ):
+        transfer_config_overrides = {
+            "max_concurrency": self.max_concurrency,
+            **(transfer_config_overrides or {}),
+        }
+
+        async def run(download: AsyncDownload) -> AsyncIterator[FileDownloadFailed]:
             try:
                 async with download:
                     async for _ in download:
                         pass
             except Exception as error:
-                failed.append(FileDownloadFailed(download.request, error))
+                yield FileDownloadFailed(download.request, error)
+
+        async def jobs() -> AsyncGenerator[
+            Callable[[], AsyncIterator[FileDownloadFailed]], None
+        ]:
+            async with _async_closing(
+                self.download_directory_iter(
+                    bucket,
+                    destination,
+                    prefix=prefix,
+                    delimiter=delimiter,
+                    filter=filter,
+                    transform=transform,
+                    config_overrides=config_overrides,
+                    transfer_config_overrides=transfer_config_overrides,
+                )
+            ) as downloads:
+                async for download in downloads:
+                    yield partial(run, download)
+
+        async with (
+            aclosing(jobs()) as downloads,
+            _AsyncWorkers(self._budget.limit) as workers,
+        ):
+            async for failure in workers.run(downloads):
+                failed.append(failure)
         return failed

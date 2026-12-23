@@ -122,17 +122,11 @@ from capo_s3 import AsyncS3Client, AsyncTransferManager
 
 async def main():
     async with AsyncS3Client() as s3:
-        manager = AsyncTransferManager(
-            s3,
-            # A file of 16 MiB or more goes up as a multipart upload, in parts of 8 MiB.
-            # S3 needs every part but the last to be at least 5 MiB, so a smaller target
-            # is raised to that
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            # Download the parts the object was uploaded in; "range" downloads
-            # byte ranges of target_part_size_bytes instead
-            multipart_download_type="part",
-        )
+        # A file of 8 MiB or more goes up as a multipart upload, in parts of 8 MiB. The
+        # manager has up to 10 requests in flight at once, over all its transfers:
+        # max_concurrency changes that. More than 10 also needs an http_handler for the
+        # client that allows more connections
+        manager = AsyncTransferManager(s3)
 
         # Upload a file
         await manager.upload("video.mp4", "my-bucket", "video.mp4")
@@ -147,12 +141,7 @@ from capo_s3 import AsyncS3Client, AsyncTransferManager
 
 async def main():
     async with AsyncS3Client() as s3:
-        manager = AsyncTransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = AsyncTransferManager(s3)
 
         # upload takes the keywords of put_object
         await manager.upload(
@@ -174,7 +163,8 @@ async def main():
             transfer_config_overrides={"target_part_size_bytes": 64 * 1024 * 1024},
         )
 
-        # Byte ranges, for this download only
+        # A download fetches the parts the object was uploaded in. Byte ranges instead,
+        # for this download only
         await manager.download(
             "my-bucket",
             "video.mp4",
@@ -189,12 +179,7 @@ from capo_s3 import AsyncS3Client, AsyncTransferManager
 
 async def main():
     async with AsyncS3Client() as s3:
-        manager = AsyncTransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = AsyncTransferManager(s3)
 
         # Upload with progress. Leaving the block before everything is sent,
         # or with an error, aborts the multipart upload
@@ -213,6 +198,14 @@ async def main():
         async for event in manager.download_iter("my-bucket", "video.mp4"):
             data[event.offset : event.offset + len(event.data)] = event.data
             print(f"{event.transferred_bytes} of {event.total_bytes} bytes received")
+
+        # Entered, it fetches the parts in parallel, and the chunks come in any order: the
+        # offset says where each belongs. Don't use the same client inside this loop
+        with open("copy.mp4", "wb") as f:
+            async with manager.download_iter("my-bucket", "video.mp4") as events:
+                async for event in events:
+                    f.seek(event.offset)
+                    f.write(event.data)
 ```
 
 ```python
@@ -222,12 +215,7 @@ import json
 
 async def main():
     async with AsyncS3Client() as s3:
-        manager = AsyncTransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = AsyncTransferManager(s3)
 
         # A checkpoint records an upload's arguments and the parts that made it. With
         # one, an upload that fails or is left early keeps its multipart upload open
@@ -267,12 +255,7 @@ from capo_s3 import AsyncS3Client, AsyncTransferManager
 
 async def main():
     async with AsyncS3Client() as s3:
-        manager = AsyncTransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = AsyncTransferManager(s3)
 
         # Copy an object inside S3, also one over the 5 GiB that copy_object stops at:
         # a large object is copied in parts
@@ -296,15 +279,11 @@ from capo_s3 import AsyncS3Client, AsyncTransferManager, UploadRequest
 
 async def main():
     async with AsyncS3Client() as s3:
-        manager = AsyncTransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = AsyncTransferManager(s3)
 
-        # Every file under photos/ goes to a key under backup/, as in Java's transfer
-        # manager: a file that fails does not stop the others, and comes back in the list
+        # Every file under photos/ goes to a key under backup/, several at once. As in
+        # Java's transfer manager, a file that fails does not stop the others, and comes
+        # back in the list
         failed = await manager.upload_directory("photos", "my-bucket", prefix="backup")
         for failure in failed:
             print(f"{failure.request['source']} failed: {failure.error}")
@@ -338,12 +317,7 @@ from capo_s3 import S3Client, TransferManager
 def main():
     with S3Client() as s3:
         # TransferManager does the same for the sync client
-        manager = TransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = TransferManager(s3)
 
         manager.upload("video.mp4", "my-bucket", "video.mp4")
         manager.download("my-bucket", "video.mp4", "copy.mp4")

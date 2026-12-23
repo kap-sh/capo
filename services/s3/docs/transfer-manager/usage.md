@@ -13,8 +13,8 @@ A small file goes up in a single `put_object`. A large one becomes a
 [multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html):
 the manager creates it, sends the file in parts, and completes it, or aborts it if
 something goes wrong so that S3 does not keep the parts. Downloads and copies are split
-into parts the same way. A part is read from disk or written to it as it goes, so a large
-file is never held in memory.
+into parts the same way. Several parts move at once, and so do the files of a directory. A
+part is read from disk or written to it as it goes, so a large file is never held in memory.
 
 On top of that it reports progress, transfers whole directories, and can resume a transfer
 that failed halfway, even from another process.
@@ -34,12 +34,7 @@ with its credentials, region, endpoint and retries. It does not open or close th
     from capo_s3 import AsyncS3Client, AsyncTransferManager
 
     async with AsyncS3Client(region="us-east-1") as s3:
-        manager = AsyncTransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = AsyncTransferManager(s3)
     ```
 
 === "Sync"
@@ -48,16 +43,11 @@ with its credentials, region, endpoint and retries. It does not open or close th
     from capo_s3 import S3Client, TransferManager
 
     with S3Client(region="us-east-1") as s3:
-        manager = TransferManager(
-            s3,
-            target_part_size_bytes=8 * 1024 * 1024,
-            multipart_upload_threshold_bytes=16 * 1024 * 1024,
-            multipart_download_type="part",
-        )
+        manager = TransferManager(s3)
     ```
 
-Its settings control how transfers are split into parts; the
-[API reference](api/transfer-manager.md) describes each one.
+Its settings control how transfers are split into parts and how many requests run at once.
+All of them have defaults; the [API reference](api/transfer-manager.md) describes each one.
 
 The examples below use this `manager`.
 
@@ -100,6 +90,14 @@ multipart upload too.
 If an upload fails, the error is raised as it came from the client, and a multipart upload
 is aborted first. Nothing is left in the bucket, and nothing is billed for. To be able to
 pick it up later instead, see [Resume a failed transfer](#resume-a-failed-transfer).
+
+The parts that are being sent when an upload or a copy fails run to their end before the
+abort. A cancellation, such as a timeout around an `AsyncTransferManager` call, does not
+wait for them, and neither does an error in `transform` or in the file walk of an async
+`upload_directory`. S3 may then still receive a part after the abort, and bill for it. If you
+cancel transfers, add a
+[lifecycle rule](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
+that aborts incomplete multipart uploads after a few days.
 
 S3 takes parts of at least 5 MiB, and at most 10,000 of them, so the manager raises
 `target_part_size_bytes` where it is too small for the file. An empty file always goes up
@@ -190,12 +188,87 @@ parts. Annotations are not copied.
     )
     ```
 
+## Limit the requests in flight
+
+`max_concurrency` is how many S3 requests the manager has in flight at once, over all its
+transfers. The default is 10, and it has to be at least 1. Use one manager for all your
+transfers, and they share that limit.
+
+=== "Async"
+
+    ```python
+    manager = AsyncTransferManager(s3, max_concurrency=4)
+    ```
+
+=== "Sync"
+
+    ```python
+    manager = TransferManager(s3, max_concurrency=4)
+    ```
+
+With 1, a transfer moves one part at a time, in order. An upload reads a part only when it
+may send it, so parts take at most `max_concurrency` times the part size in memory.
+
+A client opens at most 10 connections to a host by default, and a request waits until one is
+free. So for one bucket, a `max_concurrency` above 10 does nothing on its own: no more
+requests run at once, and the uploads that wait still hold their part in memory. To go higher,
+give the client an HTTP handler that allows a few more connections than `max_concurrency`:
+
+=== "Async"
+
+    ```python
+    from zapros import AsyncStdNetworkHandler
+
+    handler = AsyncStdNetworkHandler(
+        http1={
+            "max_connections_per_host": 36,
+            # How many stay open for reuse, 10 by default
+            "max_idle_connections_per_host": 36,
+        }
+    )
+    async with AsyncS3Client(region="us-east-1", http_handler=handler) as s3:
+        manager = AsyncTransferManager(s3, max_concurrency=32)
+    ```
+
+=== "Sync"
+
+    ```python
+    from zapros import StdNetworkHandler
+
+    handler = StdNetworkHandler(
+        http1={
+            "max_connections_per_host": 36,
+            # How many stay open for reuse, 10 by default
+            "max_idle_connections_per_host": 36,
+        }
+    )
+    with S3Client(region="us-east-1", http_handler=handler) as s3:
+        manager = TransferManager(s3, max_concurrency=32)
+    ```
+
+Three kinds of requests come on top of the limit: the abort that cleans up after a failed
+transfer, a [`download_iter`](#download-in-chunks) that is only iterated, and the listing of
+`download_directory`.
+
+By default an object is downloaded in the parts it was uploaded in, so one that was uploaded
+in a single request comes back in a single request. Some S3-compatible stores, such as
+RustFS, don't say how many parts an object has, and then its parts are downloaded one at a
+time. With `multipart_download_type="range"` the manager asks for byte ranges instead, which
+run in parallel in both cases.
+
+When one part fails, the others are stopped. In an upload or a copy the parts in flight run to
+their end first, and the error arrives after that. The parts of a download stop at once with
+`AsyncTransferManager`. `TransferManager` can't interrupt a request that is already running, so
+there the error arrives once they are done.
+
 ## Change the settings for one transfer
 
 The transfer methods take `transfer_config_overrides`, which replaces the manager's
 settings for that call only, and `config_overrides`, which does the same for the client's
-settings, such as retries. A resume takes no `transfer_config_overrides`: it keeps the
-settings its parts were counted in.
+settings, such as retries. `max_concurrency` works differently there: it caps how many of
+the manager's requests the call may use, and can't raise the manager's limit. For a directory
+it caps each file. A resume takes no `transfer_config_overrides`: it keeps the settings its
+parts were counted in.
 
 === "Async"
 
@@ -244,8 +317,8 @@ let you watch it instead.
 
 `upload_iter` and `copy_iter` return a transfer to use as a context manager. Entering it
 starts the transfer, iterating it sends the bytes and yields a `Transferred` event after
-each part (one event for a transfer done in a single request), and leaving the block
-completes it. Once the block is left, `output` holds what
+each part (one event for a transfer done in a single request), in the order the parts finish.
+Leaving the block completes it. Once the block is left, `output` holds what
 `upload` would have returned.
 
 === "Async"
@@ -269,6 +342,8 @@ completes it. Once the block is left, `output` holds what
 Leaving the block early, with `break` or an error, aborts the multipart upload, the same as
 a failed `upload`, unless the transfer has a [checkpoint](#resume-a-failed-transfer).
 
+### Download in chunks
+
 `download_iter` does not write a file. It yields a `Downloaded` event for every chunk that
 arrives, with the bytes and their offset in the object, and you put them where you want:
 into memory, another file, or a stream.
@@ -291,8 +366,45 @@ into memory, another file, or a stream.
         print(f"{event.transferred_bytes} of {event.total_bytes} bytes received")
     ```
 
-If you stop before the last event, close the iterator, with `contextlib.aclosing` or
+Iterated like this, it fetches one part at a time and gives the chunks in order. If you stop
+before the last event, close the iterator, with `contextlib.aclosing` or
 `contextlib.closing`, so that the response it is reading is closed too.
+
+To fetch the parts in parallel, enter it. **The chunks then come in any order**, so put each
+one at its `event.offset`:
+
+=== "Async"
+
+    ```python
+    with open("video.mp4", "wb") as f:
+        async with manager.download_iter("my-bucket", "videos/video.mp4") as events:
+            async for event in events:
+                f.seek(event.offset)
+                f.write(event.data)
+    ```
+
+=== "Sync"
+
+    ```python
+    with open("video.mp4", "wb") as f:
+        with manager.download_iter("my-bucket", "videos/video.mp4") as events:
+            for event in events:
+                f.seek(event.offset)
+                f.write(event.data)
+    ```
+
+Leaving the block stops the parts that are still running, so it needs no `aclosing`.
+
+!!! warning "Don't use the same client inside the block's loop"
+    The parts may hold every connection of the client while they wait for the loop to take
+    their next chunk. A request the loop makes with the same client, through this manager,
+    another one or none, could then wait forever. Use another client there, or do that work
+    after the block. A slow loop can make everything else that uses the client wait too.
+    Without entering it, the loop may use the client.
+
+If one step raises, for example because you put a timeout around it, the download is over: the
+next step raises `TransferError`. With a [checkpoint](#resume-a-failed-transfer) you can resume
+it.
 
 ## Upload and download a directory
 
@@ -316,8 +428,10 @@ directory, after `prefix`: with `prefix="backup"`, `photos/2026/cat.jpg` goes up
         print(f"{failure.request['source']} failed: {failure.error}")
     ```
 
-A file that fails does not stop the others. It comes back in the returned list, with the
-arguments it was uploaded with and the error, and an empty list means every file made it.
+Up to `max_concurrency` files are transferred at once, and they share the manager's limit with
+their parts. A file that fails does not stop the others. It comes back in the returned list,
+with the arguments it was uploaded with and the error, and an empty list means every file
+made it.
 
 With a `delimiter` other than `/`, two files can end up with the same key: with
 `delimiter="-"`, both `a/b` and `a-b` go up as `a-b`. Only the first is uploaded, and the
@@ -327,7 +441,8 @@ others come back as failed.
 destination, at its key after the prefix. A key ending in `/` is the marker of a folder and
 is skipped. A key that would land outside the destination, such as one with `../` in it
 or one that leads through a symbolic link, fails instead of writing there, and a download
-that fails leaves no file behind.
+that fails leaves no file behind. Two keys can lead to the same file, such as `a/b` and
+`a//b`: the one that finishes last wins.
 
 === "Async"
 
@@ -399,6 +514,13 @@ Here an error is yours to handle: it is raised, not collected.
             for event in upload:
                 print(upload.request["key"], event.transferred_bytes, event.total_bytes)
     ```
+
+They hand out one file after the other, and the parts of an upload you entered run in parallel.
+A download from `download_directory_iter` writes its file itself. It fetches one part at a time,
+in order, and the loop over its events may use the client. That part counts towards the
+manager's limit, so with a manager whose `max_concurrency` is 1, call only the client there. If
+you set a `max_concurrency` above 1 in `transfer_config_overrides`, the parts run in parallel, and
+the loop must not use the same client, as with an entered `download_iter`.
 
 ## Resume a failed transfer
 
@@ -486,10 +608,10 @@ resume once more. The checkpoint is emptied once the transfer completes.
     that aborts incomplete multipart uploads after a few days.
 
 A download resumes the same way. With a checkpoint, a download that fails keeps the
-hidden file with the parts that arrived. `resume_download` checks that file against the
-checkpoint, fetches only the missing parts, and moves it into place. A checkpoint from
-`download_iter` has no file, so resume it with `resume_download_iter`, which yields the
-missing parts as `download_iter` would.
+hidden file with the parts that arrived. `resume_download` fetches only the missing parts and
+moves the file into place. A checkpoint from `download_iter` has no file, so resume it with
+`resume_download_iter`. It yields the missing parts as `download_iter` would: in order when you
+iterate it, in parallel and in any order when you enter it.
 
 === "Async"
 
@@ -515,9 +637,14 @@ missing parts as `download_iter` would.
         manager.resume_download(checkpoint)
     ```
 
+A resume trusts the hidden file. It checks only that it is still the same file and not too
+short for the parts in the checkpoint, and starts the download over otherwise. Damage inside
+the file, for example after a power loss, is not noticed. If you suspect it, delete
+the file and start over with an empty checkpoint.
+
 To give a download up instead, delete the hidden file, which the checkpoint names as
-`temporary_file`. Do that too before you start over with an empty checkpoint, if the object
-changed and S3 refuses the resume with `PreconditionFailed`.
+`temporary_file`. Do that too before you start over with an empty checkpoint, such as when the
+object changed and S3 refuses the resume with `PreconditionFailed`.
 
 === "Async"
 

@@ -130,13 +130,19 @@ class TestAsyncTransferManager:  # unasync: generate
     ):
         tracemalloc.start()
         try:
-            out = await async_transfer_manager.upload(large_file, bucket, "large.bin")
+            # one part at a time, as every part in flight is in memory
+            out = await async_transfer_manager.upload(
+                large_file,
+                bucket,
+                "large.bin",
+                transfer_config_overrides={"max_concurrency": 1},
+            )
             for download_type in DOWNLOAD_TYPES:
                 await async_transfer_manager.download(
                     bucket,
                     "large.bin",
                     tmp_path / download_type,
-                    transfer_config_overrides={"multipart_download_type": download_type},
+                    transfer_config_overrides={"multipart_download_type": download_type, "max_concurrency": 1},
                 )
             peak = tracemalloc.get_traced_memory()[1]
         finally:
@@ -166,7 +172,14 @@ class TestAsyncTransferManager:  # unasync: generate
         parts: list[int] | None,
     ):
         source = random_file(tmp_path / "source", size)
-        async with async_transfer_manager.upload_iter(source, bucket, "boundary.bin") as upload:
+        # one part at a time, as the order of the events is checked
+        overrides: TransferConfig = {"max_concurrency": 1}
+        async with async_transfer_manager.upload_iter(
+            source,
+            bucket,
+            "boundary.bin",
+            transfer_config_overrides=overrides,
+        ) as upload:
             events = [event async for event in upload]
 
         assert upload.output is not None
@@ -322,11 +335,22 @@ class TestAsyncTransferManager:  # unasync: generate
 
     @needs_threads
     async def test_failed_upload_resumes_from_its_checkpoint_alone(
-        self, async_s3: AsyncS3Client, async_transfer_manager: AsyncTransferManager, bucket: str, tmp_path: Path
+        self,
+        async_s3: AsyncS3Client,
+        bucket: str,
+        tmp_path: Path,
     ):
+        # one part at a time, as the test checks which parts the resume sends
+        manager = AsyncTransferManager(
+            async_s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type="range",
+            max_concurrency=1,
+        )
         source = random_file(tmp_path / "source", 2 * PART + 1)
         checkpoint: UploadCheckpoint = {}
-        upload = async_transfer_manager.upload_iter(
+        upload = manager.upload_iter(
             source, bucket, "resumed.bin", content_type="video/mp4", metadata={"owner": "kar"}, checkpoint=checkpoint
         )
         with pytest.raises(RuntimeError, match="lost"):
@@ -339,7 +363,7 @@ class TestAsyncTransferManager:  # unasync: generate
         resumed: UploadCheckpoint = json.loads(json.dumps(checkpoint))
 
         # nothing but the checkpoint
-        async with async_transfer_manager.resume_upload_iter(resumed) as upload:
+        async with manager.resume_upload_iter(resumed) as upload:
             sent = [event.transferred_bytes async for event in upload]
         assert upload.output is not None
 
@@ -350,7 +374,7 @@ class TestAsyncTransferManager:  # unasync: generate
         assert (await async_s3.list_multipart_uploads(bucket)).get("uploads", []) == []
         head = await async_s3.head_object(bucket, "resumed.bin")
         assert (head.get("content_type"), head.get("metadata")) == ("video/mp4", {"owner": "kar"})
-        await async_transfer_manager.download(bucket, "resumed.bin", tmp_path / "destination")
+        await manager.download(bucket, "resumed.bin", tmp_path / "destination")
         assert sha256_of(tmp_path / "destination") == sha256_of(source)
 
     @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
@@ -392,17 +416,24 @@ class TestAsyncTransferManager:  # unasync: generate
     async def test_upload_failing_again_on_resume_resumes_again(
         self,
         async_s3: AsyncS3Client,
-        async_transfer_manager: AsyncTransferManager,
         bucket: str,
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
     ):
+        # one part at a time, here and below, as the test picks the parts that fail
+        manager = AsyncTransferManager(
+            async_s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type="range",
+            max_concurrency=1,
+        )
         monkeypatch.chdir(tmp_path)
         source = random_file(Path("source"), 3 * PART + 1)  # relative: the checkpoint keeps it absolute
         sent = flaky(monkeypatch, async_s3, "upload_part", fail_on={2, 4})
         checkpoint: UploadCheckpoint = {}
         with pytest.raises(ConnectionError):
-            await async_transfer_manager.upload(
+            await manager.upload(
                 source,
                 bucket,
                 "twice.bin",
@@ -411,7 +442,7 @@ class TestAsyncTransferManager:  # unasync: generate
             )
         resumed: UploadCheckpoint = json.loads(json.dumps(checkpoint))
         with pytest.raises(ConnectionError):
-            await async_transfer_manager.resume_upload(resumed)
+            await manager.resume_upload(resumed)
 
         # another process, in another directory and set up with other sizes: the checkpoint decides
         resumed = json.loads(json.dumps(resumed))
@@ -422,6 +453,7 @@ class TestAsyncTransferManager:  # unasync: generate
             target_part_size_bytes=2 * PART,
             multipart_upload_threshold_bytes=8 * PART,
             multipart_download_type="part",
+            max_concurrency=1,
         )
         out = await other.resume_upload(resumed)
 
@@ -612,12 +644,13 @@ class TestAsyncTransferManager:  # unasync: generate
         fetched = flaky(monkeypatch, async_s3, "get_object", fail_on={fail_on})
         monkeypatch.chdir(tmp_path)
         checkpoint: DownloadCheckpoint = {}
+        # one part at a time, here and below, as the order of the requests is checked
         with pytest.raises(ConnectionError):
             await async_transfer_manager.download(
                 bucket,
                 "flaky.bin",
                 "destination",  # relative: the checkpoint keeps it absolute
-                transfer_config_overrides={"multipart_download_type": download_type},
+                transfer_config_overrides={"multipart_download_type": download_type, "max_concurrency": 1},
                 checkpoint=checkpoint,
             )
         assert len(fetched) == fail_on - 1
@@ -631,6 +664,7 @@ class TestAsyncTransferManager:  # unasync: generate
             target_part_size_bytes=2 * PART,
             multipart_upload_threshold_bytes=PART,
             multipart_download_type="part" if download_type == "range" else "range",
+            max_concurrency=1,
         )
         await other.resume_download(resumed)
 
@@ -726,7 +760,13 @@ class TestAsyncTransferManager:  # unasync: generate
         random_file(source / "small.bin", 10)
 
         sent: dict[str, list[int]] = {}
-        async for upload in async_transfer_manager.upload_directory_iter(source, bucket):
+        # one part at a time, as the order of the events is checked
+        overrides: TransferConfig = {"max_concurrency": 1}
+        async for upload in async_transfer_manager.upload_directory_iter(
+            source,
+            bucket,
+            transfer_config_overrides=overrides,
+        ):
             async with upload:
                 sent[upload.request["key"]] = [event.transferred_bytes async for event in upload]
         received: dict[str, int] = {}
@@ -738,6 +778,87 @@ class TestAsyncTransferManager:  # unasync: generate
         assert received == {"big.bin": PART + 1, "small.bin": 10}
         assert digests(tmp_path / "out") == digests(source)
 
+    @pytest.mark.parametrize("max_concurrency", [1, 4])
+    @needs_threads
+    async def test_multipart_object_round_trips_at_any_concurrency(
+        self,
+        async_s3: AsyncS3Client,
+        bucket: str,
+        tmp_path: Path,
+        max_concurrency: int,
+    ):
+        manager = AsyncTransferManager(
+            async_s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            max_concurrency=max_concurrency,
+        )
+        source = random_file(tmp_path / "source", 3 * PART + 17)
+        out = await manager.upload(source, bucket, "parts.bin")
+        assert out["e_tag"].endswith('-4"'), "not a 4-part multipart upload"
+
+        # in part mode RustFS doesn't say how many parts there are, unlike AWS
+        for download_type in DOWNLOAD_TYPES:
+            await manager.download(
+                bucket,
+                "parts.bin",
+                tmp_path / download_type,
+                transfer_config_overrides={"multipart_download_type": download_type},
+            )
+            assert sha256_of(tmp_path / download_type) == sha256_of(source)
+
+    @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
+    @needs_threads
+    async def test_entered_download_iter_gives_every_chunk_with_its_offset(
+        self,
+        async_s3: AsyncS3Client,
+        bucket: str,
+        tmp_path: Path,
+        download_type: Literal["range", "part"],
+    ):
+        manager = AsyncTransferManager(
+            async_s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type=download_type,
+            max_concurrency=4,
+        )
+        source = random_file(tmp_path / "source", 3 * PART + 17)
+        await manager.upload(source, bucket, "entered.bin")
+
+        received: dict[int, bytes] = {}
+        async with manager.download_iter(bucket, "entered.bin") as events:
+            async for event in events:
+                assert event.offset not in received
+                received[event.offset] = event.data
+                assert event.transferred_bytes == sum(len(data) for data in received.values())
+
+        # the chunks come in any order
+        assert b"".join(received[offset] for offset in sorted(received)) == source.read_bytes()
+
+    @needs_threads
+    async def test_directory_of_more_multipart_files_than_requests_at_once_round_trips(
+        self,
+        async_s3: AsyncS3Client,
+        bucket: str,
+        tmp_path: Path,
+    ):
+        manager = AsyncTransferManager(
+            async_s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type="range",
+            max_concurrency=2,
+        )
+        source = tmp_path / "source"
+        source.mkdir()
+        for i in range(5):
+            random_file(source / f"{i}.bin", PART + 1 + i)
+
+        assert await manager.upload_directory(source, bucket) == []
+        assert await manager.download_directory(bucket, tmp_path / "restored") == []
+        assert digests(tmp_path / "restored") == digests(source)
+
 
 class TestTransferManager:  # unasync: generated
     @needs_threads
@@ -746,13 +867,19 @@ class TestTransferManager:  # unasync: generated
     ):
         tracemalloc.start()
         try:
-            out = transfer_manager.upload(large_file, bucket, "large.bin")
+            # one part at a time, as every part in flight is in memory
+            out = transfer_manager.upload(
+                large_file,
+                bucket,
+                "large.bin",
+                transfer_config_overrides={"max_concurrency": 1},
+            )
             for download_type in DOWNLOAD_TYPES:
                 transfer_manager.download(
                     bucket,
                     "large.bin",
                     tmp_path / download_type,
-                    transfer_config_overrides={"multipart_download_type": download_type},
+                    transfer_config_overrides={"multipart_download_type": download_type, "max_concurrency": 1},
                 )
             peak = tracemalloc.get_traced_memory()[1]
         finally:
@@ -782,7 +909,14 @@ class TestTransferManager:  # unasync: generated
         parts: list[int] | None,
     ):
         source = random_file(tmp_path / "source", size)
-        with transfer_manager.upload_iter(source, bucket, "boundary.bin") as upload:
+        # one part at a time, as the order of the events is checked
+        overrides: TransferConfig = {"max_concurrency": 1}
+        with transfer_manager.upload_iter(
+            source,
+            bucket,
+            "boundary.bin",
+            transfer_config_overrides=overrides,
+        ) as upload:
             events = [event for event in upload]
 
         assert upload.output is not None
@@ -938,11 +1072,22 @@ class TestTransferManager:  # unasync: generated
 
     @needs_threads
     def test_failed_upload_resumes_from_its_checkpoint_alone(
-        self, s3: S3Client, transfer_manager: TransferManager, bucket: str, tmp_path: Path
+        self,
+        s3: S3Client,
+        bucket: str,
+        tmp_path: Path,
     ):
+        # one part at a time, as the test checks which parts the resume sends
+        manager = TransferManager(
+            s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type="range",
+            max_concurrency=1,
+        )
         source = random_file(tmp_path / "source", 2 * PART + 1)
         checkpoint: UploadCheckpoint = {}
-        upload = transfer_manager.upload_iter(
+        upload = manager.upload_iter(
             source, bucket, "resumed.bin", content_type="video/mp4", metadata={"owner": "kar"}, checkpoint=checkpoint
         )
         with pytest.raises(RuntimeError, match="lost"):
@@ -955,7 +1100,7 @@ class TestTransferManager:  # unasync: generated
         resumed: UploadCheckpoint = json.loads(json.dumps(checkpoint))
 
         # nothing but the checkpoint
-        with transfer_manager.resume_upload_iter(resumed) as upload:
+        with manager.resume_upload_iter(resumed) as upload:
             sent = [event.transferred_bytes for event in upload]
         assert upload.output is not None
 
@@ -966,7 +1111,7 @@ class TestTransferManager:  # unasync: generated
         assert (s3.list_multipart_uploads(bucket)).get("uploads", []) == []
         head = s3.head_object(bucket, "resumed.bin")
         assert (head.get("content_type"), head.get("metadata")) == ("video/mp4", {"owner": "kar"})
-        transfer_manager.download(bucket, "resumed.bin", tmp_path / "destination")
+        manager.download(bucket, "resumed.bin", tmp_path / "destination")
         assert sha256_of(tmp_path / "destination") == sha256_of(source)
 
     @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
@@ -1008,17 +1153,24 @@ class TestTransferManager:  # unasync: generated
     def test_upload_failing_again_on_resume_resumes_again(
         self,
         s3: S3Client,
-        transfer_manager: TransferManager,
         bucket: str,
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
     ):
+        # one part at a time, here and below, as the test picks the parts that fail
+        manager = TransferManager(
+            s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type="range",
+            max_concurrency=1,
+        )
         monkeypatch.chdir(tmp_path)
         source = random_file(Path("source"), 3 * PART + 1)  # relative: the checkpoint keeps it absolute
         sent = flaky(monkeypatch, s3, "upload_part", fail_on={2, 4})
         checkpoint: UploadCheckpoint = {}
         with pytest.raises(ConnectionError):
-            transfer_manager.upload(
+            manager.upload(
                 source,
                 bucket,
                 "twice.bin",
@@ -1027,7 +1179,7 @@ class TestTransferManager:  # unasync: generated
             )
         resumed: UploadCheckpoint = json.loads(json.dumps(checkpoint))
         with pytest.raises(ConnectionError):
-            transfer_manager.resume_upload(resumed)
+            manager.resume_upload(resumed)
 
         # another process, in another directory and set up with other sizes: the checkpoint decides
         resumed = json.loads(json.dumps(resumed))
@@ -1038,6 +1190,7 @@ class TestTransferManager:  # unasync: generated
             target_part_size_bytes=2 * PART,
             multipart_upload_threshold_bytes=8 * PART,
             multipart_download_type="part",
+            max_concurrency=1,
         )
         out = other.resume_upload(resumed)
 
@@ -1228,12 +1381,13 @@ class TestTransferManager:  # unasync: generated
         fetched = flaky(monkeypatch, s3, "get_object", fail_on={fail_on})
         monkeypatch.chdir(tmp_path)
         checkpoint: DownloadCheckpoint = {}
+        # one part at a time, here and below, as the order of the requests is checked
         with pytest.raises(ConnectionError):
             transfer_manager.download(
                 bucket,
                 "flaky.bin",
                 "destination",  # relative: the checkpoint keeps it absolute
-                transfer_config_overrides={"multipart_download_type": download_type},
+                transfer_config_overrides={"multipart_download_type": download_type, "max_concurrency": 1},
                 checkpoint=checkpoint,
             )
         assert len(fetched) == fail_on - 1
@@ -1247,6 +1401,7 @@ class TestTransferManager:  # unasync: generated
             target_part_size_bytes=2 * PART,
             multipart_upload_threshold_bytes=PART,
             multipart_download_type="part" if download_type == "range" else "range",
+            max_concurrency=1,
         )
         other.resume_download(resumed)
 
@@ -1342,7 +1497,13 @@ class TestTransferManager:  # unasync: generated
         random_file(source / "small.bin", 10)
 
         sent: dict[str, list[int]] = {}
-        for upload in transfer_manager.upload_directory_iter(source, bucket):
+        # one part at a time, as the order of the events is checked
+        overrides: TransferConfig = {"max_concurrency": 1}
+        for upload in transfer_manager.upload_directory_iter(
+            source,
+            bucket,
+            transfer_config_overrides=overrides,
+        ):
             with upload:
                 sent[upload.request["key"]] = [event.transferred_bytes for event in upload]
         received: dict[str, int] = {}
@@ -1353,3 +1514,84 @@ class TestTransferManager:  # unasync: generated
         assert sent == {"big.bin": [PART, PART + 1], "small.bin": [10]}
         assert received == {"big.bin": PART + 1, "small.bin": 10}
         assert digests(tmp_path / "out") == digests(source)
+
+    @pytest.mark.parametrize("max_concurrency", [1, 4])
+    @needs_threads
+    def test_multipart_object_round_trips_at_any_concurrency(
+        self,
+        s3: S3Client,
+        bucket: str,
+        tmp_path: Path,
+        max_concurrency: int,
+    ):
+        manager = TransferManager(
+            s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            max_concurrency=max_concurrency,
+        )
+        source = random_file(tmp_path / "source", 3 * PART + 17)
+        out = manager.upload(source, bucket, "parts.bin")
+        assert out["e_tag"].endswith('-4"'), "not a 4-part multipart upload"
+
+        # in part mode RustFS doesn't say how many parts there are, unlike AWS
+        for download_type in DOWNLOAD_TYPES:
+            manager.download(
+                bucket,
+                "parts.bin",
+                tmp_path / download_type,
+                transfer_config_overrides={"multipart_download_type": download_type},
+            )
+            assert sha256_of(tmp_path / download_type) == sha256_of(source)
+
+    @pytest.mark.parametrize("download_type", DOWNLOAD_TYPES)
+    @needs_threads
+    def test_entered_download_iter_gives_every_chunk_with_its_offset(
+        self,
+        s3: S3Client,
+        bucket: str,
+        tmp_path: Path,
+        download_type: Literal["range", "part"],
+    ):
+        manager = TransferManager(
+            s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type=download_type,
+            max_concurrency=4,
+        )
+        source = random_file(tmp_path / "source", 3 * PART + 17)
+        manager.upload(source, bucket, "entered.bin")
+
+        received: dict[int, bytes] = {}
+        with manager.download_iter(bucket, "entered.bin") as events:
+            for event in events:
+                assert event.offset not in received
+                received[event.offset] = event.data
+                assert event.transferred_bytes == sum(len(data) for data in received.values())
+
+        # the chunks come in any order
+        assert b"".join(received[offset] for offset in sorted(received)) == source.read_bytes()
+
+    @needs_threads
+    def test_directory_of_more_multipart_files_than_requests_at_once_round_trips(
+        self,
+        s3: S3Client,
+        bucket: str,
+        tmp_path: Path,
+    ):
+        manager = TransferManager(
+            s3,
+            target_part_size_bytes=PART,
+            multipart_upload_threshold_bytes=PART,
+            multipart_download_type="range",
+            max_concurrency=2,
+        )
+        source = tmp_path / "source"
+        source.mkdir()
+        for i in range(5):
+            random_file(source / f"{i}.bin", PART + 1 + i)
+
+        assert manager.upload_directory(source, bucket) == []
+        assert manager.download_directory(bucket, tmp_path / "restored") == []
+        assert digests(tmp_path / "restored") == digests(source)
