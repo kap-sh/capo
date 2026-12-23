@@ -393,6 +393,10 @@ one at its `event.offset`:
                 f.write(event.data)
     ```
 
+Always leave the block. `TransferManager` uses threads, and Python waits for them when the
+program ends: if you enter the download inside a generator of your own, close that generator,
+or the program may never exit.
+
 Leaving the block stops the parts that are still running, so it needs no `aclosing`.
 
 !!! warning "Don't use the same client inside the block's loop"

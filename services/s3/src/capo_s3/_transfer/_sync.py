@@ -4,16 +4,14 @@ from __future__ import annotations
 
 import os
 import queue
-import sys
 import threading
-from collections import deque
 from collections.abc import (
     Callable,
     Generator,
     Iterable,
     Iterator,
 )
-from concurrent.futures import Future, wait
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from contextlib import (
     closing,
     contextmanager,
@@ -146,50 +144,6 @@ def _closing(items: Iterator[_T]) -> Iterator[Iterator[_T]]:
             close()
 
 
-_IDLE_SECONDS = 10  # how long a thread waits for more work
-
-
-class _Pool:
-    """At most ``limit`` daemon threads, each of which ends once it had no work for a while.
-
-    Work runs in a copy of the context it was submitted in, as a task does."""
-
-    def __init__(self, limit: int):
-        self._limit = limit
-        self._ready = threading.Condition()
-        self._work: deque[tuple[Future[None], Callable[[], None]]] = deque()
-        self._threads = self._idle = 0
-
-    def submit(self, fn: Callable[[], None]) -> Future[None]:
-        future: Future[None] = Future()
-        with self._ready:
-            if self._idle <= len(self._work) and self._threads < self._limit:
-                threading.Thread(target=self._run, daemon=True).start()
-                self._threads += 1
-            self._work.append((future, partial(copy_context().run, fn)))
-            self._ready.notify()
-        return future
-
-    def _run(self) -> None:
-        while True:
-            with self._ready:
-                self._idle += 1
-                self._ready.wait_for(lambda: self._work, _IDLE_SECONDS)
-                self._idle -= 1
-                if not self._work:
-                    self._threads -= 1
-                    return
-                future, fn = self._work.popleft()
-            if future.set_running_or_notify_cancel():
-                try:
-                    fn()
-                except BaseException as exc:
-                    future.set_exception(exc)
-                else:
-                    future.set_result(None)
-            del future, fn  # an idle thread must not keep the client and a body alive
-
-
 class _Budget:
     """The S3 requests a manager may have in flight at once, and its threads."""
 
@@ -197,7 +151,7 @@ class _Budget:
         self.limit = limit
         self._slots = threading.BoundedSemaphore(limit)
         # The first runs the parts, the second the files of a directory, which wait for the parts.
-        self.pool, self.files = _Pool(limit), _Pool(limit)
+        self.pool, self.files = ThreadPoolExecutor(limit), ThreadPoolExecutor(limit)
 
     def slot(self) -> threading.BoundedSemaphore:
         """Hold it, with ``with``, for as long as one request runs."""
@@ -211,7 +165,9 @@ class _Workers:
     events that carry data don't pile up. Without it the events of the running jobs may all wait.
     """
 
-    def __init__(self, limit: int, pool: _Pool, *, wait_for_room: bool = True):
+    def __init__(
+        self, limit: int, pool: ThreadPoolExecutor, *, wait_for_room: bool = True
+    ):
         self._limit = limit
         self._pool = pool
         self._wait_for_room = wait_for_room
@@ -223,7 +179,7 @@ class _Workers:
         self._lock = threading.Lock()
         self._stopped = threading.Event()
         self._failures: list[BaseException] = []
-        self._futures: list[Future[None]] = []
+        self._futures: list[Future[Any]] = []
 
     def __enter__(self) -> _Workers:
         return self
@@ -259,7 +215,9 @@ class _Workers:
                     self._futures = [
                         future for future in self._futures if not future.done()
                     ]
-                    self._futures.append(self._pool.submit(partial(self._work, job)))
+                    # In a copy of the caller's context, as a task runs.
+                    future = self._pool.submit(copy_context().run, self._work, job)
+                    self._futures.append(future)
                 self._running += 1
             if not self._running:
                 break
@@ -294,22 +252,20 @@ class _Workers:
         self._handed.put(_JobEnd(self._failures[0] if self._failures else None))
 
     def __exit__(self, *_: object) -> None:
-        # At interpreter exit the threads are frozen, and there is nothing to wait for.
-        if not sys.is_finalizing():
-            self._stopped.set()
-            # Each job waits for room at most once more.
-            self._room.release(max(self._limit, 1))
-            with self._lock:
-                futures = self._futures
-            started: list[Future[None]] = []
-            for future in futures:
-                if future.cancel():
-                    # A step in another thread counts the jobs that end.
-                    self._handed.put(_JobEnd(None))
-                else:
-                    started.append(future)
-            # A thread can't be interrupted: wait for the jobs that have started.
-            wait(started)
+        self._stopped.set()
+        # Each job waits for room at most once more.
+        self._room.release(max(self._limit, 1))
+        with self._lock:
+            futures = self._futures
+        started: list[Future[Any]] = []
+        for future in futures:
+            if future.cancel():
+                # A step in another thread counts the jobs that end.
+                self._handed.put(_JobEnd(None))
+            else:
+                started.append(future)
+        # A thread can't be interrupted: wait for the jobs that have started.
+        wait(started)
         if self._events is not None:
             try:
                 self._events.close()
