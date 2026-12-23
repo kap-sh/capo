@@ -1,6 +1,6 @@
 [project]
 name = "capo-efs"
-version = "0.18.0"
+version = "0.19.0"
 description = "Typed, async Python SDK for AWS EFS."
 readme = "README.md"
 requires-python = ">=3.11"

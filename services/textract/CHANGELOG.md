@@ -1,5 +1,13 @@
 # aws-sdk-textract
 
+## 0.20.0
+
+### Minor Changes
+
+- 508c071: fix: free the connection of a cancelled async request
+
+  Cancelling an async request, with a timeout for example, could keep its connection slot taken. After 10 of those, every later request to the same host waited forever, most easily under trio. The clients now require `zapros` 0.30.0, which fixes this. Sync clients were not affected.
+
 ## 0.19.0
 
 ### Minor Changes
