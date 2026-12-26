@@ -498,7 +498,11 @@ def build_request(
         else get_signer(options, auth_schemes=endpoint.properties.get("authSchemes"))
     )
     context: zapros.RequestContext = {"signer": signer}
-    if input_.get("checksum_mode") == "ENABLED":
+    check_by_default = (
+        "checksum_mode" not in input_
+        and options.response_checksum_validation != "when_required"
+    )
+    if check_by_default or input_.get("checksum_mode") == "ENABLED":
         context["checksum_algorithms"] = (
             "CRC64NVME",
             "CRC32",
@@ -511,6 +515,8 @@ def build_request(
             "XXHASH3",
             "XXHASH128",
         )
+    if check_by_default:
+        context["checksum_mode_header"] = "x-amz-checksum-mode"
     normalized_url = zapros.URL(url)
     for k, v in params:
         normalized_url.search_params.append(k, v)

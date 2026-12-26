@@ -432,6 +432,7 @@ class AsyncS3ClientConfig(TypedDict, total=False, closed=True):
     use_global_endpoint: bool | None
     credentials_provider: IdentityProvider[Credentials] | None
     anonymous: bool | None
+    response_checksum_validation: Literal["when_supported", "when_required"] | None
     force_path_style: bool | None
     use_arn_region: bool | None
     disable_multi_region_access_points: bool | None
@@ -455,6 +456,7 @@ class AsyncS3Client:
         credentials: AWS credentials for request signing.
         credentials_provider: Provider that resolves AWS credentials. Takes precedence over ``credentials``.
         anonymous: Send requests unsigned, without resolving credentials, even for operations that require authentication.
+        response_checksum_validation: Whether to check what the service sends against its checksum. ``"when_supported"`` (the default) does so wherever that doesn't slow the call down: CRC32C needs the ``crc32c`` extra, and CRC64NVME is left out. ``"when_required"`` checks only the calls that ask for it, and those with any algorithm.
         force_path_style: Forces this client to use path-style addressing for buckets.
         use_arn_region: Enables this client to use an ARN's region when constructing an endpoint instead of the client's configured region.
         disable_multi_region_access_points: Disables this client's usage of Multi-Region Access Points.
@@ -476,6 +478,8 @@ class AsyncS3Client:
         credentials: Credentials | None = None,
         credentials_provider: CredentialsProvider | None = None,
         anonymous: bool | None = None,
+        response_checksum_validation: Literal["when_supported", "when_required"]
+        | None = None,
         force_path_style: bool | None = None,
         use_arn_region: bool | None = None,
         disable_multi_region_access_points: bool | None = None,
@@ -519,6 +523,7 @@ class AsyncS3Client:
                 "use_global_endpoint": use_global_endpoint,
                 "credentials_provider": resolved_credentials_provider,
                 "anonymous": anonymous,
+                "response_checksum_validation": response_checksum_validation,
                 "force_path_style": force_path_style,
                 "use_arn_region": use_arn_region,
                 "disable_multi_region_access_points": disable_multi_region_access_points,
@@ -564,6 +569,10 @@ class AsyncS3Client:
                 "credentials_provider", self._config.get("credentials_provider")
             ),
             anonymous=overrides.get("anonymous", self._config.get("anonymous")),
+            response_checksum_validation=overrides.get(
+                "response_checksum_validation",
+                self._config.get("response_checksum_validation"),
+            ),
             force_path_style=overrides.get(
                 "force_path_style", self._config.get("force_path_style")
             ),

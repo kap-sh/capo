@@ -13,6 +13,7 @@ from typing import (
     Awaitable,
     Callable,
     Generic,
+    Literal,
     TypeVar,
     cast,
 )
@@ -232,6 +233,9 @@ class OperationOptions:
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
     anonymous: bool | None = None
+    response_checksum_validation: Literal["when_supported", "when_required"] | None = (
+        None
+    )
 
 
 @dataclass
@@ -260,6 +264,9 @@ class AsyncOperationOptions:
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
     anonymous: bool | None = None
+    response_checksum_validation: Literal["when_supported", "when_required"] | None = (
+        None
+    )
 
 
 @dataclass

@@ -26,6 +26,7 @@ def clean_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
         "AWS_USE_DUALSTACK_ENDPOINT",
         "AWS_MAX_ATTEMPTS",
         "AWS_RETRY_MODE",
+        "AWS_RESPONSE_CHECKSUM_VALIDATION",
     ):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("AWS_CONFIG_FILE", str(tmp_path / "no_such_config"))
@@ -278,3 +279,28 @@ def test_load_profile_missing_file_returns_empty() -> None:
     merged, services = _load_profile()
     assert merged == {}
     assert services == {}
+
+
+def test_response_checksum_validation_default() -> None:
+    assert load_aws_settings().response_checksum_validation == "when_supported"
+
+
+def test_response_checksum_validation_env_beats_profile(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    write_config(tmp_path, "[default]\nresponse_checksum_validation = when_supported\n")
+    monkeypatch.setenv("AWS_RESPONSE_CHECKSUM_VALIDATION", "WHEN_REQUIRED")
+    assert load_aws_settings().response_checksum_validation == "when_required"
+
+
+def test_response_checksum_validation_from_profile(tmp_path: Path) -> None:
+    write_config(tmp_path, "[default]\nresponse_checksum_validation = when_required\n")
+    assert load_aws_settings().response_checksum_validation == "when_required"
+
+
+def test_response_checksum_validation_invalid_raises(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("AWS_RESPONSE_CHECKSUM_VALIDATION", "never")
+    with pytest.raises(ValueError, match="never"):
+        load_aws_settings()

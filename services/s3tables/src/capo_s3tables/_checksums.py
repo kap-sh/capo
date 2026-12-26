@@ -149,6 +149,8 @@ class Algorithm:
     name: ChecksumAlgorithm
     available: bool
     factory: Callable[[], Hasher]
+    fast: bool = True
+    """Whether it keeps up with a download. A CRC in pure Python manages some 20 MB/s."""
 
     @property
     def header(self) -> str:
@@ -170,8 +172,8 @@ def _xx_factory(attr: str, name: str) -> Callable[[], Hasher]:
 ALGORITHMS: dict[ChecksumAlgorithm, Algorithm] = {
     spec.name: spec
     for spec in (
-        Algorithm("CRC64NVME", True, Crc64NvmeHasher),
-        Algorithm("CRC32C", True, Crc32cHasher),
+        Algorithm("CRC64NVME", True, Crc64NvmeHasher, fast=False),
+        Algorithm("CRC32C", True, Crc32cHasher, fast=google_crc32c is not None),
         Algorithm("CRC32", True, Crc32Hasher),
         Algorithm("XXHASH3", xxhash is not None, _xx_factory("xxh3_64", "XXHASH3")),
         Algorithm(
@@ -382,16 +384,18 @@ def is_composite(value: str) -> bool:
 def _expected_checksum(
     response_algorithms: Sequence[ChecksumAlgorithm],
     headers: Mapping[str, str],
+    *,
+    only_fast: bool = False,
 ) -> tuple[ChecksumAlgorithm, str] | None:
     """The algorithm to validate with and the value the service sent, or None.
 
-    None means nothing here is verifiable -- unrecognised, not installed, or
-    composite -- which is skipped rather than failed.
+    None means nothing here is verifiable -- unrecognised, not installed,
+    composite, or slow when ``only_fast`` -- which is skipped rather than failed.
     """
     allowed = {name.upper() for name in response_algorithms}
     present = {key.lower(): value for key, value in headers.items()}
     for name, spec in ALGORITHMS.items():
-        if name not in allowed or not spec.available:
+        if name not in allowed or not spec.available or (only_fast and not spec.fast):
             continue
         value = present.get(spec.header)
         if value is not None and not is_composite(value):
@@ -451,6 +455,11 @@ class ChecksumMiddleware(BaseMiddleware, AsyncBaseMiddleware):
     """Validate response bodies against the checksum header the service sent.
 
     The operation's responseAlgorithms arrive in ``context["checksum_algorithms"]``.
+    ``context["checksum_mode_header"]`` is there when the caller didn't ask for the
+    check and it is done by default. The header that makes the service send a checksum
+    is then added here, not where the request is built: a presigned URL is built there
+    too, and whoever opens it would have to send the header as well. And a check by
+    default must not slow the download down, so it leaves out the slow algorithms.
     """
 
     def __init__(self, next_handler: BaseHandler | AsyncBaseHandler) -> None:
@@ -458,10 +467,18 @@ class ChecksumMiddleware(BaseMiddleware, AsyncBaseMiddleware):
         self.async_next = cast(AsyncBaseHandler, next_handler)
 
     def handle(self, request: Request) -> Response:
-        return _validating(request, self.next.handle(request))
+        return _validating(request, self.next.handle(_asking(request)))
 
     async def ahandle(self, request: Request) -> Response:
-        return _validating(request, await self.async_next.ahandle(request))
+        return _validating(request, await self.async_next.ahandle(_asking(request)))
+
+
+def _asking(request: Request) -> Request:
+    """``request``, with the header that asks for the checksum if it is checked by default."""
+    header = request.context.get("checksum_mode_header")
+    if header is not None:
+        request.headers[cast(str, header)] = "ENABLED"
+    return request
 
 
 def _validating(request: Request, response: Response) -> Response:
@@ -473,7 +490,8 @@ def _validating(request: Request, response: Response) -> Response:
     algorithms = cast(
         "Sequence[ChecksumAlgorithm]", request.context.get("checksum_algorithms", ())
     )
-    found = _expected_checksum(algorithms, response.headers)
+    by_default = "checksum_mode_header" in request.context
+    found = _expected_checksum(algorithms, response.headers, only_fast=by_default)
     if found is None:
         return response
     algorithm, expected = found

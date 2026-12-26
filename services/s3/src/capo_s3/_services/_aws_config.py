@@ -5,7 +5,7 @@ import functools
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TypeVar
+from typing import Literal, TypeVar
 
 from capo_s3._services._pipeline import (
     AsyncInterceptor,
@@ -32,6 +32,7 @@ class AwsSettings:
     use_dual_stack: bool
     max_attempts: int
     retry_mode: str
+    response_checksum_validation: Literal["when_supported", "when_required"]
 
 
 def _env_bool(name: str) -> bool | None:
@@ -119,6 +120,20 @@ def load_aws_settings() -> AwsSettings:
         raise ValueError(
             f"invalid retry_mode {retry_mode!r}: expected 'legacy', 'standard' or 'adaptive'"
         )
+    response_checksum_validation = (
+        (
+            os.environ.get("AWS_RESPONSE_CHECKSUM_VALIDATION")
+            or profile.get("response_checksum_validation")
+            or "when_supported"
+        )
+        .strip()
+        .lower()
+    )
+    if response_checksum_validation not in ("when_supported", "when_required"):
+        raise ValueError(
+            f"invalid response_checksum_validation {response_checksum_validation!r}: "
+            "expected 'when_supported' or 'when_required'"
+        )
     return AwsSettings(
         region=region,
         endpoint=endpoint,
@@ -126,6 +141,7 @@ def load_aws_settings() -> AwsSettings:
         use_dual_stack=use_dual_stack,
         max_attempts=max_attempts,
         retry_mode=retry_mode,
+        response_checksum_validation=response_checksum_validation,
     )
 
 
@@ -147,6 +163,8 @@ def aws_config() -> Interceptor[TInput, TOutput]:
             options.retry_max_attempts = settings.max_attempts
         if options.retry_mode is None:
             options.retry_mode = settings.retry_mode
+        if options.response_checksum_validation is None:
+            options.response_checksum_validation = settings.response_checksum_validation
         return next(request)
 
     return interceptor
@@ -170,6 +188,8 @@ def aaws_config() -> AsyncInterceptor[TInput, TOutput]:
             options.retry_max_attempts = settings.max_attempts
         if options.retry_mode is None:
             options.retry_mode = settings.retry_mode
+        if options.response_checksum_validation is None:
+            options.response_checksum_validation = settings.response_checksum_validation
         return await next(request)
 
     return interceptor
