@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_finspace_data import AsyncfinspacedataClient
-from capo_finspace_data.error import AccessDeniedException
+from capo_finspace_data.errors import AccessDeniedException
 
 
 async def main():

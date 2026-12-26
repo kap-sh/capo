@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iot_jobs_data_plane import AsyncIoTJobsDataPlaneClient
-from capo_iot_jobs_data_plane.error import CertificateValidationException
+from capo_iot_jobs_data_plane.errors import CertificateValidationException
 
 
 async def main():

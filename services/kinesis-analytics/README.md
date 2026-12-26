@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis_analytics import AsyncKinesisAnalyticsClient
-from capo_kinesis_analytics.error import ConcurrentModificationException
+from capo_kinesis_analytics.errors import ConcurrentModificationException
 
 
 async def main():

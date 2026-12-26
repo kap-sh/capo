@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_api_gateway import AsyncAPIGatewayClient
-from capo_api_gateway.error import BadRequestException
+from capo_api_gateway.errors import BadRequestException
 
 
 async def main():

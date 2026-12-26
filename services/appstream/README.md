@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_appstream import AsyncAppStreamClient
-from capo_appstream.error import ConcurrentModificationException
+from capo_appstream.errors import ConcurrentModificationException
 
 
 async def main():

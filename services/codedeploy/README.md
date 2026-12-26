@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codedeploy import AsyncCodeDeployClient
-from capo_codedeploy.error import InstanceLimitExceededException
+from capo_codedeploy.errors import InstanceLimitExceededException
 
 
 async def main():

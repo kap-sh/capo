@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_license_manager_linux_subscriptions import AsyncLicenseManagerLinuxSubscriptionsClient
-from capo_license_manager_linux_subscriptions.error import InternalServerException
+from capo_license_manager_linux_subscriptions.errors import InternalServerException
 
 
 async def main():

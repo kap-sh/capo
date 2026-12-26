@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_savingsplans import AsyncsavingsplansClient
-from capo_savingsplans.error import InternalServerException
+from capo_savingsplans.errors import InternalServerException
 
 
 async def main():

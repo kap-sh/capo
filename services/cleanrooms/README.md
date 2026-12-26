@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cleanrooms import AsyncCleanRoomsClient
-from capo_cleanrooms.error import ResourceNotFoundException
+from capo_cleanrooms.errors import ResourceNotFoundException
 
 
 async def main():

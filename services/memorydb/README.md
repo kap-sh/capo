@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_memorydb import AsyncMemoryDBClient
-from capo_memorydb.error import InvalidParameterValueException
+from capo_memorydb.errors import InvalidParameterValueException
 
 
 async def main():

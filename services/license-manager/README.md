@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_license_manager import AsyncLicenseManagerClient
-from capo_license_manager.error import AccessDeniedException
+from capo_license_manager.errors import AccessDeniedException
 
 
 async def main():

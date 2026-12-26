@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_transcribe_streaming import AsyncTranscribeStreamingClient
-from capo_transcribe_streaming.error import BadRequestException
+from capo_transcribe_streaming.errors import BadRequestException
 
 
 async def main():

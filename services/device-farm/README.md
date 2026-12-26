@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_device_farm import AsyncDeviceFarmClient
-from capo_device_farm.error import ArgumentException
+from capo_device_farm.errors import ArgumentException
 
 
 async def main():

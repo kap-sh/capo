@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_personalize_events import AsyncPersonalizeEventsClient
-from capo_personalize_events.error import InvalidInputException
+from capo_personalize_events.errors import InvalidInputException
 
 
 async def main():

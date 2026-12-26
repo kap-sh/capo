@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudfront_keyvaluestore import AsyncCloudFrontKeyValueStoreClient
-from capo_cloudfront_keyvaluestore.error import AccessDeniedException
+from capo_cloudfront_keyvaluestore.errors import AccessDeniedException
 
 
 async def main():

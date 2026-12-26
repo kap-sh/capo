@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mq import AsyncmqClient
-from capo_mq.error import BadRequestException
+from capo_mq.errors import BadRequestException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pinpoint_sms_voice_v2 import AsyncPinpointSMSVoiceV2Client
-from capo_pinpoint_sms_voice_v2.error import AccessDeniedException
+from capo_pinpoint_sms_voice_v2.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_marketplace_agreement import AsyncMarketplaceAgreementClient
-from capo_marketplace_agreement.error import AccessDeniedException
+from capo_marketplace_agreement.errors import AccessDeniedException
 
 
 async def main():

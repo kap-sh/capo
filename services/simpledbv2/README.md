@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_simpledbv2 import AsyncSimpleDBv2Client
-from capo_simpledbv2.error import InvalidParameterValueException
+from capo_simpledbv2.errors import InvalidParameterValueException
 
 
 async def main():

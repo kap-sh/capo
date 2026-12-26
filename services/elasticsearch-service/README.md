@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_elasticsearch_service import AsyncElasticsearchServiceClient
-from capo_elasticsearch_service.error import DisabledOperationException
+from capo_elasticsearch_service.errors import DisabledOperationException
 
 
 async def main():

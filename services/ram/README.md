@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ram import AsyncRAMClient
-from capo_ram.error import IdempotentParameterMismatchException
+from capo_ram.errors import IdempotentParameterMismatchException
 
 
 async def main():

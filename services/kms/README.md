@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kms import AsyncKMSClient
-from capo_kms.error import DependencyTimeoutException
+from capo_kms.errors import DependencyTimeoutException
 
 
 async def main():

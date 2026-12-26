@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_eventbridgev2 import AsyncEventBridgeV2Client
-from capo_eventbridgev2.error import AccessDeniedException
+from capo_eventbridgev2.errors import AccessDeniedException
 
 
 async def main():

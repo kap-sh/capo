@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_serverlessapplicationrepository import AsyncServerlessApplicationRepositoryClient
-from capo_serverlessapplicationrepository.error import BadRequestException
+from capo_serverlessapplicationrepository.errors import BadRequestException
 
 
 async def main():

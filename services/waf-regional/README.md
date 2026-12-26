@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_waf_regional import AsyncWAFRegionalClient
-from capo_waf_regional.error import WAFInternalErrorException
+from capo_waf_regional.errors import WAFInternalErrorException
 
 
 async def main():

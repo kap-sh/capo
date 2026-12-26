@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pinpoint import AsyncPinpointClient
-from capo_pinpoint.error import BadRequestException
+from capo_pinpoint.errors import BadRequestException
 
 
 async def main():

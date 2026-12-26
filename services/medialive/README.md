@@ -74,7 +74,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_medialive import AsyncMediaLiveClient
-from capo_medialive.error import BadGatewayException
+from capo_medialive.errors import BadGatewayException
 
 
 async def main():

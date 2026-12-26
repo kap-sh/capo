@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_comprehend import AsyncComprehendClient
-from capo_comprehend.error import BatchSizeLimitExceededException
+from capo_comprehend.errors import BatchSizeLimitExceededException
 
 
 async def main():

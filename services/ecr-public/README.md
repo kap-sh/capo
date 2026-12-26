@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ecr_public import AsyncECRPUBLICClient
-from capo_ecr_public.error import AssociationAlreadyExistsException
+from capo_ecr_public.errors import AssociationAlreadyExistsException
 
 
 async def main():

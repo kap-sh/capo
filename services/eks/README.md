@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_eks import AsyncEKSClient
-from capo_eks.error import InvalidParameterException
+from capo_eks.errors import InvalidParameterException
 
 
 async def main():

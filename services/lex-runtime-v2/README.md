@@ -74,7 +74,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lex_runtime_v2 import AsyncLexRuntimeV2Client
-from capo_lex_runtime_v2.error import AccessDeniedException
+from capo_lex_runtime_v2.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudhsm_v2 import AsyncCloudHSMV2Client
-from capo_cloudhsm_v2.error import CloudHsmAccessDeniedException
+from capo_cloudhsm_v2.errors import CloudHsmAccessDeniedException
 
 
 async def main():

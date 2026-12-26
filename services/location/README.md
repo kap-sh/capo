@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_location import AsyncLocationClient
-from capo_location.error import AccessDeniedException
+from capo_location.errors import AccessDeniedException
 
 
 async def main():

@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudtrail_data import AsyncCloudTrailDataClient
-from capo_cloudtrail_data.error import ChannelInsufficientPermission
+from capo_cloudtrail_data.errors import ChannelInsufficientPermission
 
 
 async def main():

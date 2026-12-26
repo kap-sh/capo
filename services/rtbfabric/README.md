@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_rtbfabric import AsyncRTBFabricClient
-from capo_rtbfabric.error import AccessDeniedException
+from capo_rtbfabric.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_appmonetization import AsyncAppMonetizationClient
-from capo_appmonetization.error import AccessDeniedException
+from capo_appmonetization.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_backupsearch import AsyncBackupSearchClient
-from capo_backupsearch.error import AccessDeniedException
+from capo_backupsearch.errors import AccessDeniedException
 
 
 async def main():

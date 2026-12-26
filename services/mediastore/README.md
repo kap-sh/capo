@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediastore import AsyncMediaStoreClient
-from capo_mediastore.error import ContainerInUseException
+from capo_mediastore.errors import ContainerInUseException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lex_model_building_service import AsyncLexModelBuildingServiceClient
-from capo_lex_model_building_service.error import BadRequestException
+from capo_lex_model_building_service.errors import BadRequestException
 
 
 async def main():

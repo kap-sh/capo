@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediapackage_vod import AsyncMediaPackageVodClient
-from capo_mediapackage_vod.error import ForbiddenException
+from capo_mediapackage_vod.errors import ForbiddenException
 
 
 async def main():

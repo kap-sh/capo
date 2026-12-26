@@ -60,7 +60,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis_video_archived_media import AsyncKinesisVideoArchivedMediaClient
-from capo_kinesis_video_archived_media.error import ClientLimitExceededException
+from capo_kinesis_video_archived_media.errors import ClientLimitExceededException
 
 
 async def main():

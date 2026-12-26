@@ -89,7 +89,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ebs import AsyncEBSClient
-from capo_ebs.error import AccessDeniedException
+from capo_ebs.errors import AccessDeniedException
 
 
 async def main():

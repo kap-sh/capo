@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_textract import AsyncTextractClient
-from capo_textract.error import AccessDeniedException
+from capo_textract.errors import AccessDeniedException
 
 
 async def main():

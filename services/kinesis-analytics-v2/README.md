@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis_analytics_v2 import AsyncKinesisAnalyticsV2Client
-from capo_kinesis_analytics_v2.error import ConcurrentModificationException
+from capo_kinesis_analytics_v2.errors import ConcurrentModificationException
 
 
 async def main():

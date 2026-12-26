@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_bedrock_agent_runtime import AsyncBedrockAgentRuntimeClient
-from capo_bedrock_agent_runtime.error import AccessDeniedException
+from capo_bedrock_agent_runtime.errors import AccessDeniedException
 
 
 async def main():

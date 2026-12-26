@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_endusermessaging import AsyncEndUserMessagingClient
-from capo_endusermessaging.error import AccessDeniedException
+from capo_endusermessaging.errors import AccessDeniedException
 
 
 async def main():

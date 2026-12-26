@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_healthlake import AsyncHealthLakeClient
-from capo_healthlake.error import AccessDeniedException
+from capo_healthlake.errors import AccessDeniedException
 
 
 async def main():

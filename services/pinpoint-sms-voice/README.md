@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pinpoint_sms_voice import AsyncPinpointSMSVoiceClient
-from capo_pinpoint_sms_voice.error import AlreadyExistsException
+from capo_pinpoint_sms_voice.errors import AlreadyExistsException
 
 
 async def main():

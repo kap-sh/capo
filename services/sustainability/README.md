@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sustainability import AsyncSustainabilityClient
-from capo_sustainability.error import AccessDeniedException
+from capo_sustainability.errors import AccessDeniedException
 
 
 async def main():

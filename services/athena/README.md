@@ -60,7 +60,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_athena import AsyncAthenaClient
-from capo_athena.error import InternalServerException
+from capo_athena.errors import InternalServerException
 
 
 async def main():

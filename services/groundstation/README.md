@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_groundstation import AsyncGroundStationClient
-from capo_groundstation.error import DependencyException
+from capo_groundstation.errors import DependencyException
 
 
 async def main():

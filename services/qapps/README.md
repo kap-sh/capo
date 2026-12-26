@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_qapps import AsyncQAppsClient
-from capo_qapps.error import AccessDeniedException
+from capo_qapps.errors import AccessDeniedException
 
 
 async def main():

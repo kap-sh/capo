@@ -73,7 +73,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_qbusiness import AsyncQBusinessClient
-from capo_qbusiness.error import AccessDeniedException
+from capo_qbusiness.errors import AccessDeniedException
 
 
 async def main():

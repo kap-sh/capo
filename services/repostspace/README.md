@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_repostspace import AsyncrepostspaceClient
-from capo_repostspace.error import AccessDeniedException
+from capo_repostspace.errors import AccessDeniedException
 
 
 async def main():

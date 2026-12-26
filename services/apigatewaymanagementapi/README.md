@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_apigatewaymanagementapi import AsyncApiGatewayManagementApiClient
-from capo_apigatewaymanagementapi.error import ForbiddenException
+from capo_apigatewaymanagementapi.errors import ForbiddenException
 
 
 async def main():

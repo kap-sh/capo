@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lex_models_v2 import AsyncLexModelsV2Client
-from capo_lex_models_v2.error import InternalServerException
+from capo_lex_models_v2.errors import InternalServerException
 
 
 async def main():

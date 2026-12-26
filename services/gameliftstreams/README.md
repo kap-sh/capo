@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_gameliftstreams import AsyncGameLiftStreamsClient
-from capo_gameliftstreams.error import AccessDeniedException
+from capo_gameliftstreams.errors import AccessDeniedException
 
 
 async def main():

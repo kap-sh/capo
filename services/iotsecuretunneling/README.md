@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iotsecuretunneling import AsyncIoTSecureTunnelingClient
-from capo_iotsecuretunneling.error import ResourceNotFoundException
+from capo_iotsecuretunneling.errors import ResourceNotFoundException
 
 
 async def main():

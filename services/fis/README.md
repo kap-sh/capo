@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_fis import AsyncfisClient
-from capo_fis.error import ConflictException
+from capo_fis.errors import ConflictException
 
 
 async def main():

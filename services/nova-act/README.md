@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_nova_act import AsyncNovaActClient
-from capo_nova_act.error import AccessDeniedException
+from capo_nova_act.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_s3outposts import AsyncS3OutpostsClient
-from capo_s3outposts.error import AccessDeniedException
+from capo_s3outposts.errors import AccessDeniedException
 
 
 async def main():

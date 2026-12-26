@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_batch import AsyncBatchClient
-from capo_batch.error import ClientException
+from capo_batch.errors import ClientException
 
 
 async def main():

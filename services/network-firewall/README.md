@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_network_firewall import AsyncNetworkFirewallClient
-from capo_network_firewall.error import InternalServerError
+from capo_network_firewall.errors import InternalServerError
 
 
 async def main():

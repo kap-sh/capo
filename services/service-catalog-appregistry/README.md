@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_service_catalog_appregistry import AsyncServiceCatalogAppRegistryClient
-from capo_service_catalog_appregistry.error import ConflictException
+from capo_service_catalog_appregistry.errors import ConflictException
 
 
 async def main():

@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudformation import AsyncCloudFormationClient
-from capo_cloudformation.error import InvalidOperationException
+from capo_cloudformation.errors import InvalidOperationException
 
 
 async def main():

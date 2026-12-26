@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_servicediscovery import AsyncServiceDiscoveryClient
-from capo_servicediscovery.error import DuplicateRequest
+from capo_servicediscovery.errors import DuplicateRequest
 
 
 async def main():

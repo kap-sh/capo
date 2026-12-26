@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sso import AsyncSSOClient
-from capo_sso.error import InvalidRequestException
+from capo_sso.errors import InvalidRequestException
 
 
 async def main():

@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker_edge import AsyncSagemakerEdgeClient
-from capo_sagemaker_edge.error import InternalServiceException
+from capo_sagemaker_edge.errors import InternalServiceException
 
 
 async def main():

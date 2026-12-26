@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_geo_routes import AsyncGeoRoutesClient
-from capo_geo_routes.error import AccessDeniedException
+from capo_geo_routes.errors import AccessDeniedException
 
 
 async def main():

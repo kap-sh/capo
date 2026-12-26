@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codeguruprofiler import AsyncCodeGuruProfilerClient
-from capo_codeguruprofiler.error import InternalServerException
+from capo_codeguruprofiler.errors import InternalServerException
 
 
 async def main():

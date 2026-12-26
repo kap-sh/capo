@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_quicksight import AsyncQuickSightClient
-from capo_quicksight.error import AccessDeniedException
+from capo_quicksight.errors import AccessDeniedException
 
 
 async def main():

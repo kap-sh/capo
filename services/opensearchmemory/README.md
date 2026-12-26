@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_opensearchmemory import AsyncOpenSearchMemoryClient
-from capo_opensearchmemory.error import AccessDeniedException
+from capo_opensearchmemory.errors import AccessDeniedException
 
 
 async def main():

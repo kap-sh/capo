@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_rds_data import AsyncRDSDataClient
-from capo_rds_data.error import AccessDeniedException
+from capo_rds_data.errors import AccessDeniedException
 
 
 async def main():

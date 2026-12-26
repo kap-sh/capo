@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codepipeline import AsyncCodePipelineClient
-from capo_codepipeline.error import InvalidNonceException
+from capo_codepipeline.errors import InvalidNonceException
 
 
 async def main():

@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lambda_core import AsyncLambdaCoreClient
-from capo_lambda_core.error import InvalidParameterValueException
+from capo_lambda_core.errors import InvalidParameterValueException
 
 
 async def main():

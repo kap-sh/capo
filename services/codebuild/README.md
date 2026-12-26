@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codebuild import AsyncCodeBuildClient
-from capo_codebuild.error import InvalidInputException
+from capo_codebuild.errors import InvalidInputException
 
 
 async def main():

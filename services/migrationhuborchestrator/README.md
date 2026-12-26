@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_migrationhuborchestrator import AsyncMigrationHubOrchestratorClient
-from capo_migrationhuborchestrator.error import ResourceNotFoundException
+from capo_migrationhuborchestrator.errors import ResourceNotFoundException
 
 
 async def main():

@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_docdb import AsyncDocDBClient
-from capo_docdb.error import SourceNotFoundFault
+from capo_docdb.errors import SourceNotFoundFault
 
 
 async def main():

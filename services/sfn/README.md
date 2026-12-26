@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sfn import AsyncSFNClient
-from capo_sfn.error import ActivityAlreadyExists
+from capo_sfn.errors import ActivityAlreadyExists
 
 
 async def main():

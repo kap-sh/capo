@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_credentialbroker_control import AsyncCredentialBrokerControlClient
-from capo_credentialbroker_control.error import AccessDeniedException
+from capo_credentialbroker_control.errors import AccessDeniedException
 
 
 async def main():

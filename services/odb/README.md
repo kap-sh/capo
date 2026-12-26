@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_odb import AsyncodbClient
-from capo_odb.error import AccessDeniedException
+from capo_odb.errors import AccessDeniedException
 
 
 async def main():

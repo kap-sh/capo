@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_fsx import AsyncFSxClient
-from capo_fsx.error import BadRequest
+from capo_fsx.errors import BadRequest
 
 
 async def main():

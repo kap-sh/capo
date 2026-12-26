@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_emr_containers import AsyncEMRcontainersClient
-from capo_emr_containers.error import InternalServerException
+from capo_emr_containers.errors import InternalServerException
 
 
 async def main():

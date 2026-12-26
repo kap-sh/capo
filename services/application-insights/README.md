@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_application_insights import AsyncApplicationInsightsClient
-from capo_application_insights.error import InternalServerException
+from capo_application_insights.errors import InternalServerException
 
 
 async def main():

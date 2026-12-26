@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudwatch import AsyncCloudWatchClient
-from capo_cloudwatch.error import ConflictException
+from capo_cloudwatch.errors import ConflictException
 
 
 async def main():

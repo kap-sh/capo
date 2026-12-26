@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_agent_discovery import AsyncAgentDiscoveryClient
-from capo_agent_discovery.error import InternalServerException
+from capo_agent_discovery.errors import InternalServerException
 
 
 async def main():

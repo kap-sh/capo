@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_panorama import AsyncPanoramaClient
-from capo_panorama.error import AccessDeniedException
+from capo_panorama.errors import AccessDeniedException
 
 
 async def main():

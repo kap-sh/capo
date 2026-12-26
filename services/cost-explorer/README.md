@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cost_explorer import AsyncCostExplorerClient
-from capo_cost_explorer.error import LimitExceededException
+from capo_cost_explorer.errors import LimitExceededException
 
 
 async def main():

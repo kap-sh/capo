@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_marketplace_entitlement_service import AsyncMarketplaceEntitlementServiceClient
-from capo_marketplace_entitlement_service.error import InternalServiceErrorException
+from capo_marketplace_entitlement_service.errors import InternalServiceErrorException
 
 
 async def main():

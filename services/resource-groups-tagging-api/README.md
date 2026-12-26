@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_resource_groups_tagging_api import AsyncResourceGroupsTaggingAPIClient
-from capo_resource_groups_tagging_api.error import ConstraintViolationException
+from capo_resource_groups_tagging_api.errors import ConstraintViolationException
 
 
 async def main():

@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis_video_signaling import AsyncKinesisVideoSignalingClient
-from capo_kinesis_video_signaling.error import ClientLimitExceededException
+from capo_kinesis_video_signaling.errors import ClientLimitExceededException
 
 
 async def main():

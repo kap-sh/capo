@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_entityresolution import AsyncEntityResolutionClient
-from capo_entityresolution.error import AccessDeniedException
+from capo_entityresolution.errors import AccessDeniedException
 
 
 async def main():

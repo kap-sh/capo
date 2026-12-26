@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pinpoint_email import AsyncPinpointEmailClient
-from capo_pinpoint_email.error import AlreadyExistsException
+from capo_pinpoint_email.errors import AlreadyExistsException
 
 
 async def main():

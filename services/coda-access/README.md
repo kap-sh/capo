@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_coda_access import AsyncCODAAccessClient
-from capo_coda_access.error import AccessDeniedException
+from capo_coda_access.errors import AccessDeniedException
 
 
 async def main():

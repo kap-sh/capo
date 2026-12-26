@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_elastic_load_balancing_v2 import AsyncElasticLoadBalancingv2Client
-from capo_elastic_load_balancing_v2.error import CertificateNotFoundException
+from capo_elastic_load_balancing_v2.errors import CertificateNotFoundException
 
 
 async def main():

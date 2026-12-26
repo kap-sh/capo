@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_appconfigdata import AsyncAppConfigDataClient
-from capo_appconfigdata.error import BadRequestException
+from capo_appconfigdata.errors import BadRequestException
 
 
 async def main():

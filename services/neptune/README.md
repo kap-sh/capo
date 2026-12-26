@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_neptune import AsyncNeptuneClient
-from capo_neptune.error import DBClusterNotFoundFault
+from capo_neptune.errors import DBClusterNotFoundFault
 
 
 async def main():

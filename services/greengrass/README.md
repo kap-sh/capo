@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_greengrass import AsyncGreengrassClient
-from capo_greengrass.error import BadRequestException
+from capo_greengrass.errors import BadRequestException
 
 
 async def main():

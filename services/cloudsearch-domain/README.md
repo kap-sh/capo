@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudsearch_domain import AsyncCloudSearchDomainClient
-from capo_cloudsearch_domain.error import SearchException
+from capo_cloudsearch_domain.errors import SearchException
 
 
 async def main():

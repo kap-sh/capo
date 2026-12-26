@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudtrail import AsyncCloudTrailClient
-from capo_cloudtrail.error import ChannelARNInvalidException
+from capo_cloudtrail.errors import ChannelARNInvalidException
 
 
 async def main():

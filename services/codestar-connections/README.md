@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codestar_connections import AsyncCodeStarconnectionsClient
-from capo_codestar_connections.error import LimitExceededException
+from capo_codestar_connections.errors import LimitExceededException
 
 
 async def main():

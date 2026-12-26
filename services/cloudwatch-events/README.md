@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudwatch_events import AsyncCloudWatchEventsClient
-from capo_cloudwatch_events.error import ConcurrentModificationException
+from capo_cloudwatch_events.errors import ConcurrentModificationException
 
 
 async def main():

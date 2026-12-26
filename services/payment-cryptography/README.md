@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_payment_cryptography import AsyncPaymentCryptographyClient
-from capo_payment_cryptography.error import AccessDeniedException
+from capo_payment_cryptography.errors import AccessDeniedException
 
 
 async def main():

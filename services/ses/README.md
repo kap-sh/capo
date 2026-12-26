@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ses import AsyncSESClient
-from capo_ses.error import AlreadyExistsException
+from capo_ses.errors import AlreadyExistsException
 
 
 async def main():

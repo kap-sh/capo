@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_personalize import AsyncPersonalizeClient
-from capo_personalize.error import InvalidInputException
+from capo_personalize.errors import InvalidInputException
 
 
 async def main():

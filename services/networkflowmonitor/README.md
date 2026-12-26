@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_networkflowmonitor import AsyncNetworkFlowMonitorClient
-from capo_networkflowmonitor.error import AccessDeniedException
+from capo_networkflowmonitor.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_timestream_influxdb import AsyncTimestreamInfluxDBClient
-from capo_timestream_influxdb.error import ResourceNotFoundException
+from capo_timestream_influxdb.errors import ResourceNotFoundException
 
 
 async def main():

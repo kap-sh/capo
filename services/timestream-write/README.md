@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_timestream_write import AsyncTimestreamWriteClient
-from capo_timestream_write.error import AccessDeniedException
+from capo_timestream_write.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_backup import AsyncBackupClient
-from capo_backup.error import InvalidParameterValueException
+from capo_backup.errors import InvalidParameterValueException
 
 
 async def main():

@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cognito_sync import AsyncCognitoSyncClient
-from capo_cognito_sync.error import AlreadyStreamedException
+from capo_cognito_sync.errors import AlreadyStreamedException
 
 
 async def main():

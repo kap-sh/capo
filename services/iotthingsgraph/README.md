@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iotthingsgraph import AsyncIoTThingsGraphClient
-from capo_iotthingsgraph.error import InternalFailureException
+from capo_iotthingsgraph.errors import InternalFailureException
 
 
 async def main():

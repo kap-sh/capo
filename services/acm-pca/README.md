@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_acm_pca import AsyncACMPCAClient
-from capo_acm_pca.error import InvalidArgsException
+from capo_acm_pca.errors import InvalidArgsException
 
 
 async def main():

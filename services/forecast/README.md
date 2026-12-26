@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_forecast import AsyncforecastClient
-from capo_forecast.error import InvalidInputException
+from capo_forecast.errors import InvalidInputException
 
 
 async def main():

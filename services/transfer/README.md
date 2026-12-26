@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_transfer import AsyncTransferClient
-from capo_transfer.error import InternalServiceError
+from capo_transfer.errors import InternalServiceError
 
 
 async def main():

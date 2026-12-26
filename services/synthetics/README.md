@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_synthetics import AsyncsyntheticsClient
-from capo_synthetics.error import ConflictException
+from capo_synthetics.errors import ConflictException
 
 
 async def main():

@@ -45,7 +45,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_workmailmessageflow import AsyncWorkMailMessageFlowClient
-from capo_workmailmessageflow.error import ResourceNotFoundException
+from capo_workmailmessageflow.errors import ResourceNotFoundException
 
 
 async def main():

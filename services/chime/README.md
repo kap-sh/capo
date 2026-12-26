@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_chime import AsyncChimeClient
-from capo_chime.error import AccessDeniedException
+from capo_chime.errors import AccessDeniedException
 
 
 async def main():

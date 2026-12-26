@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_direct_connect import AsyncDirectConnectClient
-from capo_direct_connect.error import DirectConnectClientException
+from capo_direct_connect.errors import DirectConnectClientException
 
 
 async def main():

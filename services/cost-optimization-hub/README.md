@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cost_optimization_hub import AsyncCostOptimizationHubClient
-from capo_cost_optimization_hub.error import AccessDeniedException
+from capo_cost_optimization_hub.errors import AccessDeniedException
 
 
 async def main():

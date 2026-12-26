@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_resource_groups import AsyncResourceGroupsClient
-from capo_resource_groups.error import BadRequestException
+from capo_resource_groups.errors import BadRequestException
 
 
 async def main():

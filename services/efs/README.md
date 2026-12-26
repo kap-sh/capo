@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_efs import AsyncEFSClient
-from capo_efs.error import AccessPointAlreadyExists
+from capo_efs.errors import AccessPointAlreadyExists
 
 
 async def main():

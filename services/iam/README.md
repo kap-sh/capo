@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iam import AsyncIAMClient
-from capo_iam.error import ConcurrentModificationException
+from capo_iam.errors import ConcurrentModificationException
 
 
 async def main():

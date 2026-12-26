@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_snow_device_management import AsyncSnowDeviceManagementClient
-from capo_snow_device_management.error import InternalServerException
+from capo_snow_device_management.errors import InternalServerException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mailmanager import AsyncMailManagerClient
-from capo_mailmanager.error import AccessDeniedException
+from capo_mailmanager.errors import AccessDeniedException
 
 
 async def main():

@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_signer_data import AsyncSignerDataClient
-from capo_signer_data.error import AccessDeniedException
+from capo_signer_data.errors import AccessDeniedException
 
 
 async def main():

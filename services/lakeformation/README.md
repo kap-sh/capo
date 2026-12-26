@@ -60,7 +60,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lakeformation import AsyncLakeFormationClient
-from capo_lakeformation.error import AccessDeniedException
+from capo_lakeformation.errors import AccessDeniedException
 
 
 async def main():

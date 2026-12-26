@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_resource_explorer_2 import AsyncResourceExplorer2Client
-from capo_resource_explorer_2.error import AccessDeniedException
+from capo_resource_explorer_2.errors import AccessDeniedException
 
 
 async def main():

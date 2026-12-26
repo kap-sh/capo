@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_simspaceweaver import AsyncSimSpaceWeaverClient
-from capo_simspaceweaver.error import ResourceNotFoundException
+from capo_simspaceweaver.errors import ResourceNotFoundException
 
 
 async def main():

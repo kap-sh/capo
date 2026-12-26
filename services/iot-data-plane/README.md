@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iot_data_plane import AsyncIoTDataPlaneClient
-from capo_iot_data_plane.error import ForbiddenException
+from capo_iot_data_plane.errors import ForbiddenException
 
 
 async def main():

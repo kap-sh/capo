@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_bcm_recommended_actions import AsyncBCMRecommendedActionsClient
-from capo_bcm_recommended_actions.error import AccessDeniedException
+from capo_bcm_recommended_actions.errors import AccessDeniedException
 
 
 async def main():

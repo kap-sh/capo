@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_scheduler import AsyncSchedulerClient
-from capo_scheduler.error import InternalServerException
+from capo_scheduler.errors import InternalServerException
 
 
 async def main():

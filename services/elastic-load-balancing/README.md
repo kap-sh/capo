@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_elastic_load_balancing import AsyncElasticLoadBalancingClient
-from capo_elastic_load_balancing.error import AccessPointNotFoundException
+from capo_elastic_load_balancing.errors import AccessPointNotFoundException
 
 
 async def main():

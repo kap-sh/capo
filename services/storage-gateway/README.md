@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_storage_gateway import AsyncStorageGatewayClient
-from capo_storage_gateway.error import InternalServerError
+from capo_storage_gateway.errors import InternalServerError
 
 
 async def main():

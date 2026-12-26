@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_rbin import AsyncrbinClient
-from capo_rbin.error import InternalServerException
+from capo_rbin.errors import InternalServerException
 
 
 async def main():

@@ -103,7 +103,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_polly import AsyncPollyClient
-from capo_polly.error import AccessDeniedException
+from capo_polly.errors import AccessDeniedException
 
 
 async def main():

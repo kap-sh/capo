@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_connect_contact_lens import AsyncConnectContactLensClient
-from capo_connect_contact_lens.error import AccessDeniedException
+from capo_connect_contact_lens.errors import AccessDeniedException
 
 
 async def main():

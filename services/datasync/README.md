@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_datasync import AsyncDataSyncClient
-from capo_datasync.error import InternalException
+from capo_datasync.errors import InternalException
 
 
 async def main():

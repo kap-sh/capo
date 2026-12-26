@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis_video_webrtc_storage import AsyncKinesisVideoWebRTCStorageClient
-from capo_kinesis_video_webrtc_storage.error import AccessDeniedException
+from capo_kinesis_video_webrtc_storage.errors import AccessDeniedException
 
 
 async def main():

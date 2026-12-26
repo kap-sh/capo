@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_redshift_data import AsyncRedshiftDataClient
-from capo_redshift_data.error import ActiveSessionsExceededException
+from capo_redshift_data.errors import ActiveSessionsExceededException
 
 
 async def main():

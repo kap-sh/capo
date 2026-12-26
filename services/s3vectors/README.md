@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_s3vectors import AsyncS3VectorsClient
-from capo_s3vectors.error import AccessDeniedException
+from capo_s3vectors.errors import AccessDeniedException
 
 
 async def main():

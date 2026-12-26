@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_swf import AsyncSWFClient
-from capo_swf.error import OperationNotPermittedFault
+from capo_swf.errors import OperationNotPermittedFault
 
 
 async def main():

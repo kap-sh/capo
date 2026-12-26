@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_resiliencehub import AsyncresiliencehubClient
-from capo_resiliencehub.error import AccessDeniedException
+from capo_resiliencehub.errors import AccessDeniedException
 
 
 async def main():

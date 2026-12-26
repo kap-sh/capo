@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_s3_control import AsyncS3ControlClient
-from capo_s3_control.error import BucketAlreadyExists
+from capo_s3_control.errors import BucketAlreadyExists
 
 
 async def main():

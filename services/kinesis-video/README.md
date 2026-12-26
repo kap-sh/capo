@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis_video import AsyncKinesisVideoClient
-from capo_kinesis_video.error import AccessDeniedException
+from capo_kinesis_video.errors import AccessDeniedException
 
 
 async def main():

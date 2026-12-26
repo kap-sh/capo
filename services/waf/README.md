@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_waf import AsyncWAFClient
-from capo_waf.error import WAFDisallowedNameException
+from capo_waf.errors import WAFDisallowedNameException
 
 
 async def main():

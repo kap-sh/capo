@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sts import AsyncSTSClient
-from capo_sts.error import ExpiredTokenException
+from capo_sts.errors import ExpiredTokenException
 
 
 async def main():

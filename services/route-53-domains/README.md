@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_route_53_domains import AsyncRoute53DomainsClient
-from capo_route_53_domains.error import DomainLimitExceeded
+from capo_route_53_domains.errors import DomainLimitExceeded
 
 
 async def main():

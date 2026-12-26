@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_migration_hub_refactor_spaces import AsyncMigrationHubRefactorSpacesClient
-from capo_migration_hub_refactor_spaces.error import AccessDeniedException
+from capo_migration_hub_refactor_spaces.errors import AccessDeniedException
 
 
 async def main():

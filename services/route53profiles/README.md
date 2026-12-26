@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_route53profiles import AsyncRoute53ProfilesClient
-from capo_route53profiles.error import AccessDeniedException
+from capo_route53profiles.errors import AccessDeniedException
 
 
 async def main():

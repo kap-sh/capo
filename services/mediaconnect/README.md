@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediaconnect import AsyncMediaConnectClient
-from capo_mediaconnect.error import BadRequestException
+from capo_mediaconnect.errors import BadRequestException
 
 
 async def main():

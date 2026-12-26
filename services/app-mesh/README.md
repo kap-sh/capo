@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_app_mesh import AsyncAppMeshClient
-from capo_app_mesh.error import BadRequestException
+from capo_app_mesh.errors import BadRequestException
 
 
 async def main():

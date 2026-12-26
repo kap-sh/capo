@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_securitylake import AsyncSecurityLakeClient
-from capo_securitylake.error import AccessDeniedException
+from capo_securitylake.errors import AccessDeniedException
 
 
 async def main():

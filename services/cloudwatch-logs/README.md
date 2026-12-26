@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudwatch_logs import AsyncCloudWatchLogsClient
-from capo_cloudwatch_logs.error import InvalidParameterException
+from capo_cloudwatch_logs.errors import InvalidParameterException
 
 
 async def main():

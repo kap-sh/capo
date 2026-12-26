@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kafkaconnect import AsyncKafkaConnectClient
-from capo_kafkaconnect.error import BadRequestException
+from capo_kafkaconnect.errors import BadRequestException
 
 
 async def main():

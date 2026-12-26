@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_kinesis import AsyncKinesisClient
-from capo_kinesis.error import AccessDeniedException
+from capo_kinesis.errors import AccessDeniedException
 
 
 async def main():

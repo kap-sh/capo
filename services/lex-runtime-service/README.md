@@ -74,7 +74,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lex_runtime_service import AsyncLexRuntimeServiceClient
-from capo_lex_runtime_service.error import BadRequestException
+from capo_lex_runtime_service.errors import BadRequestException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_chime_sdk_media_pipelines import AsyncChimeSDKMediaPipelinesClient
-from capo_chime_sdk_media_pipelines.error import BadRequestException
+from capo_chime_sdk_media_pipelines.errors import BadRequestException
 
 
 async def main():

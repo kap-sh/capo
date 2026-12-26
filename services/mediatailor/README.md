@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediatailor import AsyncMediaTailorClient
-from capo_mediatailor.error import BadRequestException
+from capo_mediatailor.errors import BadRequestException
 
 
 async def main():

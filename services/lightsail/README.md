@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lightsail import AsyncLightsailClient
-from capo_lightsail.error import AccessDeniedException
+from capo_lightsail.errors import AccessDeniedException
 
 
 async def main():

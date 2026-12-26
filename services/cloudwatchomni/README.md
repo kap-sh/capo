@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudwatchomni import AsyncCloudWatchOmniClient
-from capo_cloudwatchomni.error import AccessDeniedException
+from capo_cloudwatchomni.errors import AccessDeniedException
 
 
 async def main():

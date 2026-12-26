@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pca_connector_scep import AsyncPcaConnectorScepClient
-from capo_pca_connector_scep.error import AccessDeniedException
+from capo_pca_connector_scep.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mwaa_serverless import AsyncMWAAServerlessClient
-from capo_mwaa_serverless.error import AccessDeniedException
+from capo_mwaa_serverless.errors import AccessDeniedException
 
 
 async def main():

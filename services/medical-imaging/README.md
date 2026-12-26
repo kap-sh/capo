@@ -60,7 +60,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_medical_imaging import AsyncMedicalImagingClient
-from capo_medical_imaging.error import AccessDeniedException
+from capo_medical_imaging.errors import AccessDeniedException
 
 
 async def main():

@@ -89,7 +89,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediastore_data import AsyncMediaStoreDataClient
-from capo_mediastore_data.error import ContainerNotFoundException
+from capo_mediastore_data.errors import ContainerNotFoundException
 
 
 async def main():

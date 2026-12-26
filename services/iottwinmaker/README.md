@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iottwinmaker import AsyncIoTTwinMakerClient
-from capo_iottwinmaker.error import InternalServerException
+from capo_iottwinmaker.errors import InternalServerException
 
 
 async def main():

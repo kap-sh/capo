@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_osis import AsyncOSISClient
-from capo_osis.error import AccessDeniedException
+from capo_osis.errors import AccessDeniedException
 
 
 async def main():

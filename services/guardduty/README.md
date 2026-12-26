@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_guardduty import AsyncGuardDutyClient
-from capo_guardduty.error import BadRequestException
+from capo_guardduty.errors import BadRequestException
 
 
 async def main():

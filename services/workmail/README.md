@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_workmail import AsyncWorkMailClient
-from capo_workmail.error import EntityNotFoundException
+from capo_workmail.errors import EntityNotFoundException
 
 
 async def main():

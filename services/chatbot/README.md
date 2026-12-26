@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_chatbot import AsyncchatbotClient
-from capo_chatbot.error import InternalServiceError
+from capo_chatbot.errors import InternalServiceError
 
 
 async def main():

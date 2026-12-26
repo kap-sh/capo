@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker_inference_router_runtime import AsyncSageMakerInferenceRouterRuntimeClient
-from capo_sagemaker_inference_router_runtime.error import AccessDeniedException
+from capo_sagemaker_inference_router_runtime.errors import AccessDeniedException
 
 
 async def main():

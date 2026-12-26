@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_redshift import AsyncRedshiftClient
-from capo_redshift.error import DependentServiceUnavailableFault
+from capo_redshift.errors import DependentServiceUnavailableFault
 
 
 async def main():

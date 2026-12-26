@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker import AsyncSageMakerClient
-from capo_sagemaker.error import ResourceLimitExceeded
+from capo_sagemaker.errors import ResourceLimitExceeded
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_lambda_microvms import AsyncLambdaMicrovmsClient
-from capo_lambda_microvms.error import AccessDeniedException
+from capo_lambda_microvms.errors import AccessDeniedException
 
 
 async def main():

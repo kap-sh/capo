@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pricing import AsyncPricingClient
-from capo_pricing.error import AccessDeniedException
+from capo_pricing.errors import AccessDeniedException
 
 
 async def main():

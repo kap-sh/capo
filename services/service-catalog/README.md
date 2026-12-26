@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_service_catalog import AsyncServiceCatalogClient
-from capo_service_catalog.error import InvalidParametersException
+from capo_service_catalog.errors import InvalidParametersException
 
 
 async def main():

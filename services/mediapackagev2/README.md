@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediapackagev2 import AsyncMediaPackageV2Client
-from capo_mediapackagev2.error import ValidationException
+from capo_mediapackagev2.errors import ValidationException
 
 
 async def main():

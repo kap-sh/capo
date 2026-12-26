@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloud9 import AsyncCloud9Client
-from capo_cloud9.error import BadRequestException
+from capo_cloud9.errors import BadRequestException
 
 
 async def main():

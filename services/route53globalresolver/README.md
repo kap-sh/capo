@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_route53globalresolver import AsyncRoute53GlobalResolverClient
-from capo_route53globalresolver.error import AccessDeniedException
+from capo_route53globalresolver.errors import AccessDeniedException
 
 
 async def main():

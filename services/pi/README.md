@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_pi import AsyncPIClient
-from capo_pi.error import InternalServiceError
+from capo_pi.errors import InternalServiceError
 
 
 async def main():

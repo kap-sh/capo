@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudfront import AsyncCloudFrontClient
-from capo_cloudfront.error import AccessDenied
+from capo_cloudfront.errors import AccessDenied
 
 
 async def main():

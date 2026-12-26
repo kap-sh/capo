@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_application_signals import AsyncApplicationSignalsClient
-from capo_application_signals.error import ThrottlingException
+from capo_application_signals.errors import ThrottlingException
 
 
 async def main():

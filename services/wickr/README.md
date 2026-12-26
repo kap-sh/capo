@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_wickr import AsyncWickrClient
-from capo_wickr.error import BadRequestError
+from capo_wickr.errors import BadRequestError
 
 
 async def main():

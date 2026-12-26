@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_wafv2 import AsyncWAFV2Client
-from capo_wafv2.error import WAFFeatureNotIncludedInPricingPlanException
+from capo_wafv2.errors import WAFFeatureNotIncludedInPricingPlanException
 
 
 async def main():

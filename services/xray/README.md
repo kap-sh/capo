@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_xray import AsyncXRayClient
-from capo_xray.error import InvalidRequestException
+from capo_xray.errors import InvalidRequestException
 
 
 async def main():

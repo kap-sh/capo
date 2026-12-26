@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_apiportal import AsyncAPIPortalClient
-from capo_apiportal.error import AccessDeniedException
+from capo_apiportal.errors import AccessDeniedException
 
 
 async def main():

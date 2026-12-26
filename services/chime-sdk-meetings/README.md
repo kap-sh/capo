@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_chime_sdk_meetings import AsyncChimeSDKMeetingsClient
-from capo_chime_sdk_meetings.error import BadRequestException
+from capo_chime_sdk_meetings.errors import BadRequestException
 
 
 async def main():

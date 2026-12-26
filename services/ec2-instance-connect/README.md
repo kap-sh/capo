@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ec2_instance_connect import AsyncEC2InstanceConnectClient
-from capo_ec2_instance_connect.error import AuthException
+from capo_ec2_instance_connect.errors import AuthException
 
 
 async def main():

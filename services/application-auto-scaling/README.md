@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_application_auto_scaling import AsyncApplicationAutoScalingClient
-from capo_application_auto_scaling.error import ConcurrentUpdateException
+from capo_application_auto_scaling.errors import ConcurrentUpdateException
 
 
 async def main():

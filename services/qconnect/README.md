@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_qconnect import AsyncQConnectClient
-from capo_qconnect.error import ResourceNotFoundException
+from capo_qconnect.errors import ResourceNotFoundException
 
 
 async def main():

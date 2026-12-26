@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_imagebuilder import AsyncimagebuilderClient
-from capo_imagebuilder.error import CallRateLimitExceededException
+from capo_imagebuilder.errors import CallRateLimitExceededException
 
 
 async def main():

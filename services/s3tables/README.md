@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_s3tables import AsyncS3TablesClient
-from capo_s3tables.error import BadRequestException
+from capo_s3tables.errors import BadRequestException
 
 
 async def main():

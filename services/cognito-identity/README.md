@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cognito_identity import AsyncCognitoIdentityClient
-from capo_cognito_identity.error import InternalErrorException
+from capo_cognito_identity.errors import InternalErrorException
 
 
 async def main():

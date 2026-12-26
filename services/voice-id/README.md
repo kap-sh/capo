@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_voice_id import AsyncVoiceIDClient
-from capo_voice_id.error import AccessDeniedException
+from capo_voice_id.errors import AccessDeniedException
 
 
 async def main():

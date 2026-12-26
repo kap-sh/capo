@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_route53_recovery_readiness import AsyncRoute53RecoveryReadinessClient
-from capo_route53_recovery_readiness.error import AccessDeniedException
+from capo_route53_recovery_readiness.errors import AccessDeniedException
 
 
 async def main():

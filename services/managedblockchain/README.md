@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_managedblockchain import AsyncManagedBlockchainClient
-from capo_managedblockchain.error import AccessDeniedException
+from capo_managedblockchain.errors import AccessDeniedException
 
 
 async def main():

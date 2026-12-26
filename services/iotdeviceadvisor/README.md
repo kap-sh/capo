@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iotdeviceadvisor import AsyncIotDeviceAdvisorClient
-from capo_iotdeviceadvisor.error import InternalServerException
+from capo_iotdeviceadvisor.errors import InternalServerException
 
 
 async def main():

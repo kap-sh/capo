@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_freetier import AsyncFreeTierClient
-from capo_freetier.error import InternalServerException
+from capo_freetier.errors import InternalServerException
 
 
 async def main():

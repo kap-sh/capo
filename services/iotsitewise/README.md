@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iotsitewise import AsyncIoTSiteWiseClient
-from capo_iotsitewise.error import ConflictingOperationException
+from capo_iotsitewise.errors import ConflictingOperationException
 
 
 async def main():

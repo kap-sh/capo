@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_health import AsyncHealthClient
-from capo_health.error import InvalidPaginationToken
+from capo_health.errors import InvalidPaginationToken
 
 
 async def main():

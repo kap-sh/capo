@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sso_oidc import AsyncSSOOIDCClient
-from capo_sso_oidc.error import AccessDeniedException
+from capo_sso_oidc.errors import AccessDeniedException
 
 
 async def main():

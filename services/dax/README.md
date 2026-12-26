@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_dax import AsyncDAXClient
-from capo_dax.error import ClusterAlreadyExistsFault
+from capo_dax.errors import ClusterAlreadyExistsFault
 
 
 async def main():

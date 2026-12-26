@@ -103,7 +103,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_omics import AsyncOmicsClient
-from capo_omics.error import AccessDeniedException
+from capo_omics.errors import AccessDeniedException
 
 
 async def main():

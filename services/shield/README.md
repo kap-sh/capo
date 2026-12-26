@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_shield import AsyncShieldClient
-from capo_shield.error import AccessDeniedForDependencyException
+from capo_shield.errors import AccessDeniedForDependencyException
 
 
 async def main():

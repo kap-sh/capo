@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_rekognition import AsyncRekognitionClient
-from capo_rekognition.error import AccessDeniedException
+from capo_rekognition.errors import AccessDeniedException
 
 
 async def main():

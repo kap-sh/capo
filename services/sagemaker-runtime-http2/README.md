@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker_runtime_http2 import AsyncSageMakerRuntimeHTTP2Client
-from capo_sagemaker_runtime_http2.error import InputValidationError
+from capo_sagemaker_runtime_http2.errors import InputValidationError
 
 
 async def main():

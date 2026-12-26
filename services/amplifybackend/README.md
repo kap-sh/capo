@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_amplifybackend import AsyncAmplifyBackendClient
-from capo_amplifybackend.error import BadRequestException
+from capo_amplifybackend.errors import BadRequestException
 
 
 async def main():

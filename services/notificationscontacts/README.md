@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_notificationscontacts import AsyncNotificationsContactsClient
-from capo_notificationscontacts.error import AccessDeniedException
+from capo_notificationscontacts.errors import AccessDeniedException
 
 
 async def main():

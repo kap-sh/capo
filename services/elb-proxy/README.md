@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_elb_proxy import AsyncELBProxyClient
-from capo_elb_proxy.error import InternalServerException
+from capo_elb_proxy.errors import InternalServerException
 
 
 async def main():

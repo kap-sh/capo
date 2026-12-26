@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_bcm_data_exports import AsyncBCMDataExportsClient
-from capo_bcm_data_exports.error import InternalServerException
+from capo_bcm_data_exports.errors import InternalServerException
 
 
 async def main():

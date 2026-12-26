@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_oam import AsyncOAMClient
-from capo_oam.error import ConflictException
+from capo_oam.errors import ConflictException
 
 
 async def main():

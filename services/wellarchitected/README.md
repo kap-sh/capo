@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_wellarchitected import AsyncWellArchitectedClient
-from capo_wellarchitected.error import AccessDeniedException
+from capo_wellarchitected.errors import AccessDeniedException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mediaconvert import AsyncMediaConvertClient
-from capo_mediaconvert.error import BadRequestException
+from capo_mediaconvert.errors import BadRequestException
 
 
 async def main():

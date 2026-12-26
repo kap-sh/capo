@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_elementalinference import AsyncElementalInferenceClient
-from capo_elementalinference.error import AccessDeniedException
+from capo_elementalinference.errors import AccessDeniedException
 
 
 async def main():

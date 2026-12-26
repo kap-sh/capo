@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ssm_guiconnect import AsyncSSMGuiConnectClient
-from capo_ssm_guiconnect.error import AccessDeniedException
+from capo_ssm_guiconnect.errors import AccessDeniedException
 
 
 async def main():

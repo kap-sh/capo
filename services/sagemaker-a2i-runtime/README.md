@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker_a2i_runtime import AsyncSageMakerA2IRuntimeClient
-from capo_sagemaker_a2i_runtime.error import InternalServerException
+from capo_sagemaker_a2i_runtime.errors import InternalServerException
 
 
 async def main():

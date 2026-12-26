@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ssm import AsyncSSMClient
-from capo_ssm.error import InternalServerError
+from capo_ssm.errors import InternalServerError
 
 
 async def main():

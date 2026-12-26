@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_greengrassv2 import AsyncGreengrassV2Client
-from capo_greengrassv2.error import InternalServerException
+from capo_greengrassv2.errors import InternalServerException
 
 
 async def main():

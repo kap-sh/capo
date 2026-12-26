@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_agent_registry_control import AsyncAgentRegistryControlClient
-from capo_agent_registry_control.error import AccessDeniedException
+from capo_agent_registry_control.errors import AccessDeniedException
 
 
 async def main():

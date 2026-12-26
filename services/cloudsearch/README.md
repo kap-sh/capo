@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudsearch import AsyncCloudSearchClient
-from capo_cloudsearch.error import BaseException
+from capo_cloudsearch.errors import BaseException
 
 
 async def main():

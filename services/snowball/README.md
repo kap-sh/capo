@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_snowball import AsyncSnowballClient
-from capo_snowball.error import InvalidJobStateException
+from capo_snowball.errors import InvalidJobStateException
 
 
 async def main():

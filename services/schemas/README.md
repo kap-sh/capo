@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_schemas import AsyncschemasClient
-from capo_schemas.error import BadRequestException
+from capo_schemas.errors import BadRequestException
 
 
 async def main():

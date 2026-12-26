@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_databrew import AsyncDataBrewClient
-from capo_databrew.error import ConflictException
+from capo_databrew.errors import ConflictException
 
 
 async def main():

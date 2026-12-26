@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mwaa import AsyncMWAAClient
-from capo_mwaa.error import ResourceNotFoundException
+from capo_mwaa.errors import ResourceNotFoundException
 
 
 async def main():

@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_signin import AsyncSigninClient
-from capo_signin.error import AccessDeniedException
+from capo_signin.errors import AccessDeniedException
 
 
 async def main():

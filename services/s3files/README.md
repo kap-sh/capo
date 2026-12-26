@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_s3files import AsyncS3FilesClient
-from capo_s3files.error import ThrottlingException
+from capo_s3files.errors import ThrottlingException
 
 
 async def main():

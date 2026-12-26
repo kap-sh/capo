@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudcontrol import AsyncCloudControlClient
-from capo_cloudcontrol.error import ConcurrentModificationException
+from capo_cloudcontrol.errors import ConcurrentModificationException
 
 
 async def main():

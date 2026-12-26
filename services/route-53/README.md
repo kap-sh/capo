@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_route_53 import AsyncRoute53Client
-from capo_route_53.error import ConcurrentModification
+from capo_route_53.errors import ConcurrentModification
 
 
 async def main():

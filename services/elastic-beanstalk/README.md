@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_elastic_beanstalk import AsyncElasticBeanstalkClient
-from capo_elastic_beanstalk.error import InsufficientPrivilegesException
+from capo_elastic_beanstalk.errors import InsufficientPrivilegesException
 
 
 async def main():

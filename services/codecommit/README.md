@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codecommit import AsyncCodeCommitClient
-from capo_codecommit.error import ApprovalRuleTemplateDoesNotExistException
+from capo_codecommit.errors import ApprovalRuleTemplateDoesNotExistException
 
 
 async def main():

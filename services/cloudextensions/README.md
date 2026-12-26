@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cloudextensions import AsyncCloudExtensionsClient
-from capo_cloudextensions.error import AccessDeniedException
+from capo_cloudextensions.errors import AccessDeniedException
 
 
 async def main():

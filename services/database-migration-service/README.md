@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_database_migration_service import AsyncDatabaseMigrationServiceClient
-from capo_database_migration_service.error import InvalidResourceStateFault
+from capo_database_migration_service.errors import InvalidResourceStateFault
 
 
 async def main():

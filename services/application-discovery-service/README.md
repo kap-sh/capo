@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_application_discovery_service import AsyncApplicationDiscoveryServiceClient
-from capo_application_discovery_service.error import AuthorizationErrorException
+from capo_application_discovery_service.errors import AuthorizationErrorException
 
 
 async def main():

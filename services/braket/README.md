@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_braket import AsyncBraketClient
-from capo_braket.error import InternalServiceException
+from capo_braket.errors import InternalServiceException
 
 
 async def main():

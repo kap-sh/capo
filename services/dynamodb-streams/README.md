@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_dynamodb_streams import AsyncDynamoDBStreamsClient
-from capo_dynamodb_streams.error import InternalServerError
+from capo_dynamodb_streams.errors import InternalServerError
 
 
 async def main():

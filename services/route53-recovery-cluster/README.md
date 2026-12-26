@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_route53_recovery_cluster import AsyncRoute53RecoveryClusterClient
-from capo_route53_recovery_cluster.error import AccessDeniedException
+from capo_route53_recovery_cluster.errors import AccessDeniedException
 
 
 async def main():

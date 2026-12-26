@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_iot_wireless import AsyncIoTWirelessClient
-from capo_iot_wireless.error import AccessDeniedException
+from capo_iot_wireless.errors import AccessDeniedException
 
 
 async def main():

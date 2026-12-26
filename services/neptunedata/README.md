@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_neptunedata import AsyncneptunedataClient
-from capo_neptunedata.error import BadRequestException
+from capo_neptunedata.errors import BadRequestException
 
 
 async def main():

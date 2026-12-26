@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_cleanroomsml import AsyncCleanRoomsMLClient
-from capo_cleanroomsml.error import AccessDeniedException
+from capo_cleanroomsml.errors import AccessDeniedException
 
 
 async def main():

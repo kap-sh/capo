@@ -60,7 +60,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker_geospatial import AsyncSageMakerGeospatialClient
-from capo_sagemaker_geospatial.error import AccessDeniedException
+from capo_sagemaker_geospatial.errors import AccessDeniedException
 
 
 async def main():

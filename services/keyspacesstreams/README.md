@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_keyspacesstreams import AsyncKeyspacesStreamsClient
-from capo_keyspacesstreams.error import AccessDeniedException
+from capo_keyspacesstreams.errors import AccessDeniedException
 
 
 async def main():

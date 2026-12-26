@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_amplifyuibuilder import AsyncAmplifyUIBuilderClient
-from capo_amplifyuibuilder.error import InvalidParameterException
+from capo_amplifyuibuilder.errors import InvalidParameterException
 
 
 async def main():

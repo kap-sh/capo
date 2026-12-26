@@ -29,7 +29,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_marketplace_commerce_analytics import AsyncMarketplaceCommerceAnalyticsClient
-from capo_marketplace_commerce_analytics.error import MarketplaceCommerceAnalyticsException
+from capo_marketplace_commerce_analytics.errors import MarketplaceCommerceAnalyticsException
 
 
 async def main():

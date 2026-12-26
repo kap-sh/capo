@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sns import AsyncSNSClient
-from capo_sns.error import AuthorizationErrorException
+from capo_sns.errors import AuthorizationErrorException
 
 
 async def main():

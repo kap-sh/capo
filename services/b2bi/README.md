@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_b2bi import Asyncb2biClient
-from capo_b2bi.error import AccessDeniedException
+from capo_b2bi.errors import AccessDeniedException
 
 
 async def main():

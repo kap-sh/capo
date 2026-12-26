@@ -58,7 +58,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_appconfig import AsyncAppConfigClient
-from capo_appconfig.error import BadRequestException
+from capo_appconfig.errors import BadRequestException
 
 
 async def main():

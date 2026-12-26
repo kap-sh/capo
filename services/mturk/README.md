@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_mturk import AsyncMTurkClient
-from capo_mturk.error import RequestError
+from capo_mturk.errors import RequestError
 
 
 async def main():

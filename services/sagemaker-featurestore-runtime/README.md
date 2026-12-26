@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_sagemaker_featurestore_runtime import AsyncSageMakerFeatureStoreRuntimeClient
-from capo_sagemaker_featurestore_runtime.error import AccessForbidden
+from capo_sagemaker_featurestore_runtime.errors import AccessForbidden
 
 
 async def main():

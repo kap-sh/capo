@@ -44,7 +44,7 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_docdb_elastic import AsyncDocDBElasticClient
-from capo_docdb_elastic.error import AccessDeniedException
+from capo_docdb_elastic.errors import AccessDeniedException
 
 
 async def main():
