@@ -1,5 +1,46 @@
 # AWS SDK for Python - Releases
 
+## 2026-12-26
+
+### Highlights
+
+- feat!: remove types that no operation uses (5 packages)
+
+  HealthLake, Partner Central Marketing, Transfer Family, Deadline Cloud and Payment Cryptography had 38 types between them that none of their operations take or return, such as `capo_healthlake.types.transform_data_request`. They are gone. What the operations take and return has not changed.
+- feat(s3-control)!: remove two errors that were never raised (1 package)
+
+  `ChecksumMismatch` and `ChecksumUnavailable` are gone from `capo_s3_control.errors`. Nothing in this package could raise them, so if you import or catch them, you can delete that code. `capo_s3` still has both.
+- feat(s3): check downloads by default (1 package)
+
+  `get_object` now checks the object against the checksum S3 stored for it, and raises `ChecksumMismatch` if they differ. Before, it did so only with `checksum_mode="ENABLED"`. `get_part`, `get_object_annotation` and the parts that `TransferManager` downloads are checked the same way. The error comes when the body has been read to the end, so don't rely on streamed data before that.
+
+  The output now also has the checksum S3 sent, such as `checksum_crc32`.
+
+  Some downloads are still not checked, and don't raise anything:
+
+  - Objects that only have a CRC64NVME checksum, which S3 adds when an upload comes without one. Python is slow at it, about 20 MB/s. The same goes for CRC32C, unless you install `capo-s3[crc32c]`. Pass `checksum_mode="ENABLED"` to check them anyway.
+  - Byte ranges, and whole objects that were uploaded in parts with a checksum per part. S3 has no checksum of exactly those bytes.
+
+  To check only the calls that ask for it, as before, use the new setting on the client, or for one call in `config_overrides`:
+
+  ```python
+  from capo_s3 import S3Client
+
+  s3 = S3Client(region="us-east-1", response_checksum_validation="when_required")
+  ```
+
+  The environment variable `AWS_RESPONSE_CHECKSUM_VALIDATION` and `response_checksum_validation` in your AWS profile work too, as in the other AWS SDKs.
+
+### Packages
+
+- [aws-sdk-deadline v0.22.0](services/deadline/CHANGELOG.md)
+- [aws-sdk-healthlake v0.20.0](services/healthlake/CHANGELOG.md)
+- [aws-sdk-partnercentral-marketing v0.7.0](services/partnercentral-marketing/CHANGELOG.md)
+- [aws-sdk-payment-cryptography v0.21.0](services/payment-cryptography/CHANGELOG.md)
+- [aws-sdk-s3 v0.41.0](services/s3/CHANGELOG.md)
+- [aws-sdk-s3-control v0.22.0](services/s3-control/CHANGELOG.md)
+- [aws-sdk-transfer v0.20.0](services/transfer/CHANGELOG.md)
+
 ## 2026-12-23
 
 ### Highlights

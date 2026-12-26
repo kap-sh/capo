@@ -1,5 +1,30 @@
 # aws-sdk-s3
 
+## 0.41.0
+
+### Minor Changes
+
+- 03559ef: feat(s3): check downloads by default
+
+  `get_object` now checks the object against the checksum S3 stored for it, and raises `ChecksumMismatch` if they differ. Before, it did so only with `checksum_mode="ENABLED"`. `get_part`, `get_object_annotation` and the parts that `TransferManager` downloads are checked the same way. The error comes when the body has been read to the end, so don't rely on streamed data before that.
+
+  The output now also has the checksum S3 sent, such as `checksum_crc32`.
+
+  Some downloads are still not checked, and don't raise anything:
+
+  - Objects that only have a CRC64NVME checksum, which S3 adds when an upload comes without one. Python is slow at it, about 20 MB/s. The same goes for CRC32C, unless you install `capo-s3[crc32c]`. Pass `checksum_mode="ENABLED"` to check them anyway.
+  - Byte ranges, and whole objects that were uploaded in parts with a checksum per part. S3 has no checksum of exactly those bytes.
+
+  To check only the calls that ask for it, as before, use the new setting on the client, or for one call in `config_overrides`:
+
+  ```python
+  from capo_s3 import S3Client
+
+  s3 = S3Client(region="us-east-1", response_checksum_validation="when_required")
+  ```
+
+  The environment variable `AWS_RESPONSE_CHECKSUM_VALIDATION` and `response_checksum_validation` in your AWS profile work too, as in the other AWS SDKs.
+
 ## 0.40.0
 
 ### Minor Changes
