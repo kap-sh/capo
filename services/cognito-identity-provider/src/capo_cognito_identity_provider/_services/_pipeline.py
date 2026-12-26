@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_cognito_identity_provider._async import anysleep
-from capo_cognito_identity_provider._aws import (
+from capo_cognito_identity_provider._body import Body
+from capo_cognito_identity_provider._iter import StaticAnyIterator
+from capo_cognito_identity_provider._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_cognito_identity_provider._body import Body
-from capo_cognito_identity_provider._iter import StaticAnyIterator
 from capo_cognito_identity_provider.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

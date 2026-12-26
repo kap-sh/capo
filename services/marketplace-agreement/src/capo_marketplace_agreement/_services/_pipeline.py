@@ -31,14 +31,14 @@ from zapros import (
 )
 
 from capo_marketplace_agreement._async import anysleep
-from capo_marketplace_agreement._aws import (
+from capo_marketplace_agreement._body import Body
+from capo_marketplace_agreement._iter import StaticAnyIterator
+from capo_marketplace_agreement._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_marketplace_agreement._body import Body
-from capo_marketplace_agreement._iter import StaticAnyIterator
 from capo_marketplace_agreement.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

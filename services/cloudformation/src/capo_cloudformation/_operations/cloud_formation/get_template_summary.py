@@ -22,11 +22,11 @@ import capo_cloudformation.types.resource_types
 import capo_cloudformation.types.template_summary_config
 import capo_cloudformation.types.transforms_list
 import capo_cloudformation.types.warnings
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

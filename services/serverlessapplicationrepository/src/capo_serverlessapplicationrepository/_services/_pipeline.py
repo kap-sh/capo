@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_serverlessapplicationrepository._async import anysleep
-from capo_serverlessapplicationrepository._aws import (
+from capo_serverlessapplicationrepository._body import Body
+from capo_serverlessapplicationrepository._iter import StaticAnyIterator
+from capo_serverlessapplicationrepository._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_serverlessapplicationrepository._body import Body
-from capo_serverlessapplicationrepository._iter import StaticAnyIterator
 from capo_serverlessapplicationrepository.errors import (
     ServiceError,
     UnknownServiceError,

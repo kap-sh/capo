@@ -20,8 +20,11 @@ import capo_s3_control.types.job_status
 import capo_s3_control.types.requested_job_status
 import capo_s3_control.types.update_job_status_request
 import capo_s3_control.types.update_job_status_result
-from capo_s3_control._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3_control._protocol.xml import fromstring
+from capo_s3_control._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

@@ -17,8 +17,10 @@ import capo_ec2.types.multi_availability_zone_volume_configuration_modify_reques
 import capo_ec2.types.trim_on_attach
 import capo_ec2.types.volume_modification
 import capo_ec2.types.volume_type
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

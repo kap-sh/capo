@@ -21,8 +21,11 @@ import capo_elasticache.types.time_range_filter
 import capo_elasticache.types.update_action_list
 import capo_elasticache.types.update_action_status_list
 import capo_elasticache.types.update_actions_message
-from capo_elasticache._protocol.errors import find_error_element, parse_error_metadata
-from capo_elasticache._protocol.xml import fromstring
+from capo_elasticache._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_elasticache._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_elasticache._services._pipeline import (
     AsyncOperationOptions,

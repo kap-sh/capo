@@ -14,8 +14,11 @@ import capo_ses._protocol.eventstream
 import capo_ses.errors.rule_set_does_not_exist_exception
 import capo_ses.types.set_active_receipt_rule_set_request
 import capo_ses.types.set_active_receipt_rule_set_response
-from capo_ses._protocol.errors import find_error_element, parse_error_metadata
-from capo_ses._protocol.xml import fromstring
+from capo_ses._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ses._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ses._services._pipeline import (
     AsyncOperationOptions,

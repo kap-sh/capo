@@ -16,11 +16,11 @@ import capo_cloudformation.errors.type_not_found_exception
 import capo_cloudformation.types.test_type_input
 import capo_cloudformation.types.test_type_output
 import capo_cloudformation.types.third_party_type
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

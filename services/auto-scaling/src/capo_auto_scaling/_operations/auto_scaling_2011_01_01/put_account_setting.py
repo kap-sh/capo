@@ -13,8 +13,10 @@ import capo_auto_scaling._auth._sigv4
 import capo_auto_scaling._protocol.eventstream
 import capo_auto_scaling.types.put_account_setting_answer
 import capo_auto_scaling.types.put_account_setting_type
-from capo_auto_scaling._protocol.errors import parse_error_metadata
-from capo_auto_scaling._protocol.xml import fromstring
+from capo_auto_scaling._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_auto_scaling._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_auto_scaling._services._pipeline import (
     AsyncOperationOptions,

@@ -16,8 +16,11 @@ import capo_redshift.errors.custom_cname_association_fault
 import capo_redshift.errors.custom_domain_association_not_found_fault
 import capo_redshift.errors.unsupported_operation_fault
 import capo_redshift.types.delete_custom_domain_association_message
-from capo_redshift._protocol.errors import find_error_element, parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

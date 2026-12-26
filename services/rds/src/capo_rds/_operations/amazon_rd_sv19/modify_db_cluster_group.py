@@ -20,8 +20,11 @@ import capo_rds.types.db_cluster_group
 import capo_rds.types.modify_db_cluster_group_message
 import capo_rds.types.modify_db_cluster_group_result
 import capo_rds.types.routing_endpoint_configuration
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

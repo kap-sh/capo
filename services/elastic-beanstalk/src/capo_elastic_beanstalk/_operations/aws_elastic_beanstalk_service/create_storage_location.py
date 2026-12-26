@@ -15,12 +15,10 @@ import capo_elastic_beanstalk.errors.insufficient_privileges_exception
 import capo_elastic_beanstalk.errors.s3_subscription_required_exception
 import capo_elastic_beanstalk.errors.too_many_buckets_exception
 import capo_elastic_beanstalk.types.create_storage_location_result_message
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

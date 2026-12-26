@@ -17,8 +17,11 @@ import capo_rds.types.db_instance
 import capo_rds.types.promote_read_replica_message
 import capo_rds.types.promote_read_replica_result
 import capo_rds.types.tag_specification_list
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

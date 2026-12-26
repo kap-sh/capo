@@ -21,8 +21,11 @@ import capo_cloudsearch.errors.validation_exception
 import capo_cloudsearch.types.availability_options_status
 import capo_cloudsearch.types.update_availability_options_request
 import capo_cloudsearch.types.update_availability_options_response
-from capo_cloudsearch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudsearch._protocol.xml import fromstring
+from capo_cloudsearch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudsearch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudsearch._services._pipeline import (
     AsyncOperationOptions,

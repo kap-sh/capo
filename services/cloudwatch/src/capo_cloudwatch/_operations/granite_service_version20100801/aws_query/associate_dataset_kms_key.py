@@ -18,8 +18,11 @@ import capo_cloudwatch.errors.kms_key_not_found_exception
 import capo_cloudwatch.errors.resource_not_found_exception
 import capo_cloudwatch.types.associate_dataset_kms_key_input
 import capo_cloudwatch.types.associate_dataset_kms_key_output
-from capo_cloudwatch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

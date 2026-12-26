@@ -15,12 +15,10 @@ import capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception
 import capo_elastic_load_balancing_v2.errors.rule_not_found_exception
 import capo_elastic_load_balancing_v2.types.delete_rule_input
 import capo_elastic_load_balancing_v2.types.delete_rule_output
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

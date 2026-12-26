@@ -14,8 +14,11 @@ import capo_ses._protocol.eventstream
 import capo_ses.errors.invalid_policy_exception
 import capo_ses.types.put_identity_policy_request
 import capo_ses.types.put_identity_policy_response
-from capo_ses._protocol.errors import find_error_element, parse_error_metadata
-from capo_ses._protocol.xml import fromstring
+from capo_ses._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ses._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ses._services._pipeline import (
     AsyncOperationOptions,

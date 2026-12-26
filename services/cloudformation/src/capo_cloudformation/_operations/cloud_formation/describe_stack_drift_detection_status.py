@@ -16,8 +16,10 @@ import capo_cloudformation.types.describe_stack_drift_detection_status_output
 import capo_cloudformation.types.stack_drift_detection_status
 import capo_cloudformation.types.stack_drift_status
 import capo_cloudformation.types.timestamp
-from capo_cloudformation._protocol.errors import parse_error_metadata
-from capo_cloudformation._protocol.xml import fromstring
+from capo_cloudformation._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

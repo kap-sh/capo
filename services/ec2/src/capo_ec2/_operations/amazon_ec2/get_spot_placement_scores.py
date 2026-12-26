@@ -18,8 +18,10 @@ import capo_ec2.types.instance_types
 import capo_ec2.types.region_names
 import capo_ec2.types.spot_placement_scores
 import capo_ec2.types.target_capacity_unit_type
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -16,11 +16,11 @@ import capo_cloudformation.errors.resource_scan_limit_exceeded_exception
 import capo_cloudformation.types.scan_filters
 import capo_cloudformation.types.start_resource_scan_input
 import capo_cloudformation.types.start_resource_scan_output
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

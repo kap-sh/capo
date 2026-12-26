@@ -14,8 +14,10 @@ import capo_cloudwatch._protocol.eventstream
 import capo_cloudwatch.types.list_metric_data_query_definitions_input
 import capo_cloudwatch.types.list_metric_data_query_definitions_output
 import capo_cloudwatch.types.metric_data_query_definition_summaries
-from capo_cloudwatch._protocol.errors import parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

@@ -19,11 +19,11 @@ import capo_cloudformation.types.list_stack_instance_resource_drifts_input
 import capo_cloudformation.types.list_stack_instance_resource_drifts_output
 import capo_cloudformation.types.stack_instance_resource_drifts_summaries
 import capo_cloudformation.types.stack_resource_drift_status_filters
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

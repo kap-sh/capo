@@ -18,8 +18,10 @@ import capo_docdb.types.events_message
 import capo_docdb.types.filter_list
 import capo_docdb.types.source_type
 import capo_docdb.types.t_stamp
-from capo_docdb._protocol.errors import parse_error_metadata
-from capo_docdb._protocol.xml import fromstring
+from capo_docdb._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_docdb._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_docdb._services._pipeline import (
     AsyncOperationOptions,

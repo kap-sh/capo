@@ -14,8 +14,12 @@ import capo_s3_control.errors.no_such_public_access_block_configuration
 import capo_s3_control.types.get_public_access_block_output
 import capo_s3_control.types.get_public_access_block_request
 import capo_s3_control.types.public_access_block_configuration
-from capo_s3_control._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3_control._protocol.xml import Element, fromstring
+from capo_s3_control._protocol.xml import (
+    Element,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

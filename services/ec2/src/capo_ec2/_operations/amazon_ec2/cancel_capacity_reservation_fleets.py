@@ -16,8 +16,10 @@ import capo_ec2.types.cancel_capacity_reservation_fleets_result
 import capo_ec2.types.capacity_reservation_fleet_cancellation_state_set
 import capo_ec2.types.capacity_reservation_fleet_id_set
 import capo_ec2.types.failed_capacity_reservation_fleet_cancellation_result_set
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

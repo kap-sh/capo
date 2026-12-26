@@ -15,8 +15,10 @@ import capo_ec2.types.disable_aws_network_performance_metric_subscription_reques
 import capo_ec2.types.disable_aws_network_performance_metric_subscription_result
 import capo_ec2.types.metric_type
 import capo_ec2.types.statistic_type
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -12,8 +12,13 @@ import capo_s3_control._auth._signers
 import capo_s3_control._auth._sigv4
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.put_access_point_policy_request
-from capo_s3_control._protocol.errors import parse_error_metadata
-from capo_s3_control._protocol.xml import Element, SubElement, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    SubElement,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

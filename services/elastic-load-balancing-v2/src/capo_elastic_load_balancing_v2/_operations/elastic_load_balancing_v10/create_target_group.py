@@ -23,12 +23,10 @@ import capo_elastic_load_balancing_v2.types.tag_list
 import capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum
 import capo_elastic_load_balancing_v2.types.target_groups
 import capo_elastic_load_balancing_v2.types.target_type_enum
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

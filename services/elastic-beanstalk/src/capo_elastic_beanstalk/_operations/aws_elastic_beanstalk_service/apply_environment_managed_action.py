@@ -16,12 +16,10 @@ import capo_elastic_beanstalk.errors.managed_action_invalid_state_exception
 import capo_elastic_beanstalk.types.action_type
 import capo_elastic_beanstalk.types.apply_environment_managed_action_request
 import capo_elastic_beanstalk.types.apply_environment_managed_action_result
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

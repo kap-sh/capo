@@ -15,8 +15,10 @@ import capo_ec2.types.delete_flow_logs_request
 import capo_ec2.types.delete_flow_logs_result
 import capo_ec2.types.flow_log_id_list
 import capo_ec2.types.unsuccessful_item_set
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

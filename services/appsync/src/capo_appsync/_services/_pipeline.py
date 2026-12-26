@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_appsync._async import anysleep
-from capo_appsync._aws import (
+from capo_appsync._body import Body
+from capo_appsync._iter import StaticAnyIterator
+from capo_appsync._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_appsync._body import Body
-from capo_appsync._iter import StaticAnyIterator
 from capo_appsync.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

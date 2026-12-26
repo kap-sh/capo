@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_b2bi._async import anysleep
-from capo_b2bi._aws import (
+from capo_b2bi._body import Body
+from capo_b2bi._iter import StaticAnyIterator
+from capo_b2bi._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_b2bi._body import Body
-from capo_b2bi._iter import StaticAnyIterator
 from capo_b2bi.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

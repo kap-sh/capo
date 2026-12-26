@@ -12,8 +12,10 @@ import capo_redshift._auth._signers
 import capo_redshift._auth._sigv4
 import capo_redshift._protocol.eventstream
 import capo_redshift.types.customer_storage_message
-from capo_redshift._protocol.errors import parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

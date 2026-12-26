@@ -35,8 +35,12 @@ import capo_s3.types.response_expires
 import capo_s3.types.server_side_encryption
 import capo_s3.types.storage_class
 import capo_s3.types.streaming_blob
-from capo_s3._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3._protocol.xml import Element, fromstring
+from capo_s3._protocol.xml import (
+    Element,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

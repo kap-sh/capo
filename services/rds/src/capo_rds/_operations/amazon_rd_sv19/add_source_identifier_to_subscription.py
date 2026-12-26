@@ -16,8 +16,11 @@ import capo_rds.errors.subscription_not_found_fault
 import capo_rds.types.add_source_identifier_to_subscription_message
 import capo_rds.types.add_source_identifier_to_subscription_result
 import capo_rds.types.event_subscription
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

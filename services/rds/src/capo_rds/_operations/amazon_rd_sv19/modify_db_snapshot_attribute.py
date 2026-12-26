@@ -18,8 +18,11 @@ import capo_rds.types.attribute_value_list
 import capo_rds.types.db_snapshot_attributes_result
 import capo_rds.types.modify_db_snapshot_attribute_message
 import capo_rds.types.modify_db_snapshot_attribute_result
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

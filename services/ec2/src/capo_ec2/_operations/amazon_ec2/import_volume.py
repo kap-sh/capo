@@ -16,8 +16,10 @@ import capo_ec2.types.disk_image_detail
 import capo_ec2.types.import_volume_request
 import capo_ec2.types.import_volume_result
 import capo_ec2.types.volume_detail
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

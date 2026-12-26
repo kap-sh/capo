@@ -15,8 +15,10 @@ import capo_rds.types.describe_source_regions_message
 import capo_rds.types.filter_list
 import capo_rds.types.source_region_list
 import capo_rds.types.source_region_message
-from capo_rds._protocol.errors import parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

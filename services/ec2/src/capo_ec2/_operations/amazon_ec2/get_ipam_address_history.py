@@ -15,8 +15,10 @@ import capo_ec2.types.get_ipam_address_history_request
 import capo_ec2.types.get_ipam_address_history_result
 import capo_ec2.types.ipam_address_history_record_set
 import capo_ec2.types.millisecond_date_time
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

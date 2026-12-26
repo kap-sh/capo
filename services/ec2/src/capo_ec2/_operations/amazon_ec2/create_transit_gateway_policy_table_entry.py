@@ -15,8 +15,10 @@ import capo_ec2.types.create_transit_gateway_policy_table_entry_request
 import capo_ec2.types.create_transit_gateway_policy_table_entry_result
 import capo_ec2.types.transit_gateway_policy_table_entry
 import capo_ec2.types.transit_gateway_request_policy_rule
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

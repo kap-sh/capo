@@ -16,12 +16,10 @@ import capo_elastic_load_balancing.errors.invalid_configuration_request_exceptio
 import capo_elastic_load_balancing.types.availability_zones
 import capo_elastic_load_balancing.types.remove_availability_zones_input
 import capo_elastic_load_balancing.types.remove_availability_zones_output
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

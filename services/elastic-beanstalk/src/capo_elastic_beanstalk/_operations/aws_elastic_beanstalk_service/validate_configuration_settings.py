@@ -17,12 +17,10 @@ import capo_elastic_beanstalk.types.configuration_option_settings_list
 import capo_elastic_beanstalk.types.configuration_settings_validation_messages
 import capo_elastic_beanstalk.types.validate_configuration_settings_message
 import capo_elastic_beanstalk.types.validation_messages_list
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

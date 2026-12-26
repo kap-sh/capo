@@ -15,8 +15,11 @@ import capo_rds.errors.invalid_resource_state_fault
 import capo_rds.errors.resource_not_found_fault
 import capo_rds.types.disable_http_endpoint_request
 import capo_rds.types.disable_http_endpoint_response
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

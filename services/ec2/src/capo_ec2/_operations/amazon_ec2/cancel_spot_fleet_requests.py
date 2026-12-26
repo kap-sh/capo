@@ -16,8 +16,10 @@ import capo_ec2.types.cancel_spot_fleet_requests_request
 import capo_ec2.types.cancel_spot_fleet_requests_response
 import capo_ec2.types.cancel_spot_fleet_requests_success_set
 import capo_ec2.types.spot_fleet_request_id_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_cloudwatch_logs._async import anysleep
-from capo_cloudwatch_logs._aws import (
+from capo_cloudwatch_logs._body import Body
+from capo_cloudwatch_logs._iter import StaticAnyIterator
+from capo_cloudwatch_logs._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_cloudwatch_logs._body import Body
-from capo_cloudwatch_logs._iter import StaticAnyIterator
 from capo_cloudwatch_logs.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

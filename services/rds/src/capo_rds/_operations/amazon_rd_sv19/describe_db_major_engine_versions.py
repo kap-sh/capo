@@ -14,8 +14,10 @@ import capo_rds._protocol.eventstream
 import capo_rds.types.db_major_engine_versions_list
 import capo_rds.types.describe_db_major_engine_versions_request
 import capo_rds.types.describe_db_major_engine_versions_response
-from capo_rds._protocol.errors import parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

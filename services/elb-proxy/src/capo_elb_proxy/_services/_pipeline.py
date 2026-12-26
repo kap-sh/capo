@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_elb_proxy._async import anysleep
-from capo_elb_proxy._aws import (
+from capo_elb_proxy._body import Body
+from capo_elb_proxy._iter import StaticAnyIterator
+from capo_elb_proxy._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_elb_proxy._body import Body
-from capo_elb_proxy._iter import StaticAnyIterator
 from capo_elb_proxy.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

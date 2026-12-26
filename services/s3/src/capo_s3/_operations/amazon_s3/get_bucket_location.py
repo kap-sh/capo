@@ -14,8 +14,11 @@ import capo_s3._protocol.eventstream
 import capo_s3.types.bucket_location_constraint
 import capo_s3.types.get_bucket_location_output
 import capo_s3.types.get_bucket_location_request
-from capo_s3._protocol.errors import parse_error_metadata
-from capo_s3._protocol.xml import Element, fromstring
+from capo_s3._protocol.xml import (
+    Element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

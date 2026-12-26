@@ -21,8 +21,11 @@ import capo_redshift.errors.unsupported_operation_fault
 import capo_redshift.types.restore_table_from_cluster_snapshot_message
 import capo_redshift.types.restore_table_from_cluster_snapshot_result
 import capo_redshift.types.table_restore_status
-from capo_redshift._protocol.errors import find_error_element, parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

@@ -15,8 +15,10 @@ import capo_docdb.types.describe_event_categories_message
 import capo_docdb.types.event_categories_map_list
 import capo_docdb.types.event_categories_message
 import capo_docdb.types.filter_list
-from capo_docdb._protocol.errors import parse_error_metadata
-from capo_docdb._protocol.xml import fromstring
+from capo_docdb._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_docdb._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_docdb._services._pipeline import (
     AsyncOperationOptions,

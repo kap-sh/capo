@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_migration_hub_refactor_spaces._async import anysleep
-from capo_migration_hub_refactor_spaces._aws import (
+from capo_migration_hub_refactor_spaces._body import Body
+from capo_migration_hub_refactor_spaces._iter import StaticAnyIterator
+from capo_migration_hub_refactor_spaces._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_migration_hub_refactor_spaces._body import Body
-from capo_migration_hub_refactor_spaces._iter import StaticAnyIterator
 from capo_migration_hub_refactor_spaces.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

@@ -20,11 +20,11 @@ import capo_cloudformation.types.last_updated_time
 import capo_cloudformation.types.resource_details
 import capo_cloudformation.types.template_configuration
 import capo_cloudformation.types.template_progress
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

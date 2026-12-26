@@ -18,8 +18,10 @@ import capo_rds.types.events_message
 import capo_rds.types.filter_list
 import capo_rds.types.source_type
 import capo_rds.types.t_stamp
-from capo_rds._protocol.errors import parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

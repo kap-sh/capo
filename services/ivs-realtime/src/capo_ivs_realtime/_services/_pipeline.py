@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_ivs_realtime._async import anysleep
-from capo_ivs_realtime._aws import (
+from capo_ivs_realtime._body import Body
+from capo_ivs_realtime._iter import StaticAnyIterator
+from capo_ivs_realtime._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_ivs_realtime._body import Body
-from capo_ivs_realtime._iter import StaticAnyIterator
 from capo_ivs_realtime.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

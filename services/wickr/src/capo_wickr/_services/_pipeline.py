@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_wickr._async import anysleep
-from capo_wickr._aws import (
+from capo_wickr._body import Body
+from capo_wickr._iter import StaticAnyIterator
+from capo_wickr._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_wickr._body import Body
-from capo_wickr._iter import StaticAnyIterator
 from capo_wickr.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

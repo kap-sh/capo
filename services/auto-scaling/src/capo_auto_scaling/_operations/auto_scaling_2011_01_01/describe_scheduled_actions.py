@@ -18,8 +18,11 @@ import capo_auto_scaling.types.scheduled_action_names
 import capo_auto_scaling.types.scheduled_actions_type
 import capo_auto_scaling.types.scheduled_update_group_actions
 import capo_auto_scaling.types.timestamp_type
-from capo_auto_scaling._protocol.errors import find_error_element, parse_error_metadata
-from capo_auto_scaling._protocol.xml import fromstring
+from capo_auto_scaling._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_auto_scaling._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_auto_scaling._services._pipeline import (
     AsyncOperationOptions,

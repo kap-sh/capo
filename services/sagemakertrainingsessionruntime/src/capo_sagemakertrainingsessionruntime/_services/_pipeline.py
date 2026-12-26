@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_sagemakertrainingsessionruntime._async import anysleep
-from capo_sagemakertrainingsessionruntime._aws import (
+from capo_sagemakertrainingsessionruntime._body import Body
+from capo_sagemakertrainingsessionruntime._iter import StaticAnyIterator
+from capo_sagemakertrainingsessionruntime._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_sagemakertrainingsessionruntime._body import Body
-from capo_sagemakertrainingsessionruntime._iter import StaticAnyIterator
 from capo_sagemakertrainingsessionruntime.errors import (
     ServiceError,
     UnknownServiceError,

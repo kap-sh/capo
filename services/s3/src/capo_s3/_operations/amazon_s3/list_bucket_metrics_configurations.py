@@ -14,8 +14,10 @@ import capo_s3._protocol.eventstream
 import capo_s3.types.list_bucket_metrics_configurations_output
 import capo_s3.types.list_bucket_metrics_configurations_request
 import capo_s3.types.metrics_configuration_list
-from capo_s3._protocol.errors import parse_error_metadata
-from capo_s3._protocol.xml import fromstring
+from capo_s3._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

@@ -19,8 +19,11 @@ import capo_iam.types.group_detail_list_type
 import capo_iam.types.managed_policy_detail_list_type
 import capo_iam.types.role_detail_list_type
 import capo_iam.types.user_detail_list_type
-from capo_iam._protocol.errors import find_error_element, parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

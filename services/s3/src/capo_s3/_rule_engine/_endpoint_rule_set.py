@@ -2,12 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from ._aws_functions import aws_is_virtual_hostable_s3_bucket, aws_parse_arn
 from ._aws_partition import aws_partition
 from ._endpoint_runtime import (
     Endpoint,
     EndpointError,
-    aws_is_virtual_hostable_s3_bucket,
-    aws_parse_arn,
     get_attr,
     interpolate,
     is_valid_host_label,

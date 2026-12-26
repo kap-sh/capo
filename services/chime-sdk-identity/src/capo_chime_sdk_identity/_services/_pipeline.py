@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_chime_sdk_identity._async import anysleep
-from capo_chime_sdk_identity._aws import (
+from capo_chime_sdk_identity._body import Body
+from capo_chime_sdk_identity._iter import StaticAnyIterator
+from capo_chime_sdk_identity._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_chime_sdk_identity._body import Body
-from capo_chime_sdk_identity._iter import StaticAnyIterator
 from capo_chime_sdk_identity.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

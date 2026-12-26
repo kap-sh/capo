@@ -17,12 +17,10 @@ import capo_elastic_beanstalk.types.compose_environments_message
 import capo_elastic_beanstalk.types.environment_descriptions_list
 import capo_elastic_beanstalk.types.environment_descriptions_message
 import capo_elastic_beanstalk.types.version_labels
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

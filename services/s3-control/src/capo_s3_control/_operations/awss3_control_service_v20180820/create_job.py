@@ -21,8 +21,14 @@ import capo_s3_control.types.job_manifest_generator
 import capo_s3_control.types.job_operation
 import capo_s3_control.types.job_report
 import capo_s3_control.types.s3_tag_set
-from capo_s3_control._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3_control._protocol.xml import Element, SubElement, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    SubElement,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

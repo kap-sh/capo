@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_chatbot._async import anysleep
-from capo_chatbot._aws import (
+from capo_chatbot._body import Body
+from capo_chatbot._iter import StaticAnyIterator
+from capo_chatbot._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_chatbot._body import Body
-from capo_chatbot._iter import StaticAnyIterator
 from capo_chatbot.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

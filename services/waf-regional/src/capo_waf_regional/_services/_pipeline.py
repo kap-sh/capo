@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_waf_regional._async import anysleep
-from capo_waf_regional._aws import (
+from capo_waf_regional._body import Body
+from capo_waf_regional._iter import StaticAnyIterator
+from capo_waf_regional._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_waf_regional._body import Body
-from capo_waf_regional._iter import StaticAnyIterator
 from capo_waf_regional.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

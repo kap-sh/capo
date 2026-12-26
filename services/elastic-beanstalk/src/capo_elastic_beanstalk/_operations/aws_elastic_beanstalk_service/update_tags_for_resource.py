@@ -19,12 +19,10 @@ import capo_elastic_beanstalk.errors.too_many_tags_exception
 import capo_elastic_beanstalk.types.tag_key_list
 import capo_elastic_beanstalk.types.tag_list
 import capo_elastic_beanstalk.types.update_tags_for_resource_message
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

@@ -21,12 +21,10 @@ import capo_elastic_beanstalk.types.create_platform_version_result
 import capo_elastic_beanstalk.types.platform_summary
 import capo_elastic_beanstalk.types.s3_location
 import capo_elastic_beanstalk.types.tags
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

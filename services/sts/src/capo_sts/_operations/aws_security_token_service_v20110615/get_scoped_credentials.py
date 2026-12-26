@@ -20,8 +20,11 @@ import capo_sts.types.credentials
 import capo_sts.types.get_scoped_credentials_request
 import capo_sts.types.get_scoped_credentials_response
 import capo_sts.types.scoped_session
-from capo_sts._protocol.errors import find_error_element, parse_error_metadata
-from capo_sts._protocol.xml import fromstring
+from capo_sts._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sts._services._pipeline import (
     AsyncOperationOptions,

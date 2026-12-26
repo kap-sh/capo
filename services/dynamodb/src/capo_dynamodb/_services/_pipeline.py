@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_dynamodb._async import anysleep
-from capo_dynamodb._aws import (
+from capo_dynamodb._body import Body
+from capo_dynamodb._iter import StaticAnyIterator
+from capo_dynamodb._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_dynamodb._body import Body
-from capo_dynamodb._iter import StaticAnyIterator
 from capo_dynamodb.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

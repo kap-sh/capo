@@ -17,12 +17,10 @@ import capo_elastic_beanstalk.types.application_description_message
 import capo_elastic_beanstalk.types.application_resource_lifecycle_config
 import capo_elastic_beanstalk.types.create_application_message
 import capo_elastic_beanstalk.types.tags
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

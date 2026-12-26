@@ -18,8 +18,13 @@ import capo_s3_control.types.bucket_canned_acl
 import capo_s3_control.types.create_bucket_configuration
 import capo_s3_control.types.create_bucket_request
 import capo_s3_control.types.create_bucket_result
-from capo_s3_control._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3_control._protocol.xml import Element, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

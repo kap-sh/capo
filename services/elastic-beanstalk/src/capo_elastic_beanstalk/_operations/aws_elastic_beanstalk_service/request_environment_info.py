@@ -13,9 +13,9 @@ import capo_elastic_beanstalk._auth._sigv4
 import capo_elastic_beanstalk._protocol.eventstream
 import capo_elastic_beanstalk.types.environment_info_type
 import capo_elastic_beanstalk.types.request_environment_info_message
-from capo_elastic_beanstalk._protocol.errors import parse_error_metadata
 from capo_elastic_beanstalk._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

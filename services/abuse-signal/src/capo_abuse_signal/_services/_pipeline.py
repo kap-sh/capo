@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_abuse_signal._async import anysleep
-from capo_abuse_signal._aws import (
+from capo_abuse_signal._body import Body
+from capo_abuse_signal._iter import StaticAnyIterator
+from capo_abuse_signal._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_abuse_signal._body import Body
-from capo_abuse_signal._iter import StaticAnyIterator
 from capo_abuse_signal.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

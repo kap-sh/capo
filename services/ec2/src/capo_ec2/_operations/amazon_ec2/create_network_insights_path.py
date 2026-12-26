@@ -17,8 +17,10 @@ import capo_ec2.types.network_insights_path
 import capo_ec2.types.path_request_filter
 import capo_ec2.types.protocol
 import capo_ec2.types.tag_specification_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

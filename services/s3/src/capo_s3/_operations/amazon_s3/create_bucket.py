@@ -19,8 +19,13 @@ import capo_s3.types.create_bucket_configuration
 import capo_s3.types.create_bucket_output
 import capo_s3.types.create_bucket_request
 import capo_s3.types.object_ownership
-from capo_s3._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3._protocol.xml import Element, fromstring, tostring
+from capo_s3._protocol.xml import (
+    Element,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

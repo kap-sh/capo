@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_elasticache._async import anysleep
-from capo_elasticache._aws import (
+from capo_elasticache._body import Body
+from capo_elasticache._iter import StaticAnyIterator
+from capo_elasticache._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_elasticache._body import Body
-from capo_elasticache._iter import StaticAnyIterator
 from capo_elasticache.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

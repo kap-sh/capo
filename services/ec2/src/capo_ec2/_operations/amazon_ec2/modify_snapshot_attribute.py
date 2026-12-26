@@ -17,8 +17,10 @@ import capo_ec2.types.modify_snapshot_attribute_request
 import capo_ec2.types.operation_type
 import capo_ec2.types.snapshot_attribute_name
 import capo_ec2.types.user_id_string_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -24,8 +24,11 @@ import capo_rds.types.create_data_group_result
 import capo_rds.types.data_group
 import capo_rds.types.encryption_context_map
 import capo_rds.types.tag_list
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

@@ -16,12 +16,10 @@ import capo_elastic_load_balancing.errors.invalid_end_point_exception
 import capo_elastic_load_balancing.types.deregister_end_points_input
 import capo_elastic_load_balancing.types.deregister_end_points_output
 import capo_elastic_load_balancing.types.instances
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

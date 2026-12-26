@@ -15,11 +15,11 @@ import capo_cloudformation.errors.cfn_registry_exception
 import capo_cloudformation.types.describe_type_registration_input
 import capo_cloudformation.types.describe_type_registration_output
 import capo_cloudformation.types.registration_status
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

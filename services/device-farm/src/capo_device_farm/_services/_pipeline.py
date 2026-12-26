@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_device_farm._async import anysleep
-from capo_device_farm._aws import (
+from capo_device_farm._body import Body
+from capo_device_farm._iter import StaticAnyIterator
+from capo_device_farm._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_device_farm._body import Body
-from capo_device_farm._iter import StaticAnyIterator
 from capo_device_farm.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

@@ -21,13 +21,18 @@ import capo_s3.types.scan_range
 import capo_s3.types.select_object_content_event_stream
 import capo_s3.types.select_object_content_output
 import capo_s3.types.select_object_content_request
-from capo_s3._protocol.errors import parse_error_metadata
 from capo_s3._protocol.eventstream import (
     MessageDecoder,
     async_raw_stream_to_events,
     raw_stream_to_events,
 )
-from capo_s3._protocol.xml import Element, SubElement, fromstring, tostring
+from capo_s3._protocol.xml import (
+    Element,
+    SubElement,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

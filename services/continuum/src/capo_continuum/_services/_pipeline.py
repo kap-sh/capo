@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_continuum._async import anysleep
-from capo_continuum._aws import (
+from capo_continuum._body import Body
+from capo_continuum._iter import StaticAnyIterator
+from capo_continuum._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_continuum._body import Body
-from capo_continuum._iter import StaticAnyIterator
 from capo_continuum.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

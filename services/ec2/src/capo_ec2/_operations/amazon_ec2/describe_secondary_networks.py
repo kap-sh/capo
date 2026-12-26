@@ -16,8 +16,10 @@ import capo_ec2.types.describe_secondary_networks_result
 import capo_ec2.types.filter_list
 import capo_ec2.types.secondary_network_id_list
 import capo_ec2.types.secondary_network_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -14,8 +14,10 @@ import capo_redshift._protocol.eventstream
 import capo_redshift.types.cluster_version_list
 import capo_redshift.types.cluster_versions_message
 import capo_redshift.types.describe_cluster_versions_message
-from capo_redshift._protocol.errors import parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

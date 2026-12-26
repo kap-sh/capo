@@ -12,8 +12,10 @@ import capo_route_53._auth._sigv4
 import capo_route_53._protocol.eventstream
 import capo_route_53.types.get_traffic_policy_instance_count_request
 import capo_route_53.types.get_traffic_policy_instance_count_response
-from capo_route_53._protocol.errors import parse_error_metadata
-from capo_route_53._protocol.xml import fromstring
+from capo_route_53._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_route_53._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_route_53._services._pipeline import (
     AsyncOperationOptions,

@@ -15,8 +15,10 @@ import capo_iam.types.assignment_status_type
 import capo_iam.types.list_virtual_mfa_devices_request
 import capo_iam.types.list_virtual_mfa_devices_response
 import capo_iam.types.virtual_mfa_device_list_type
-from capo_iam._protocol.errors import parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

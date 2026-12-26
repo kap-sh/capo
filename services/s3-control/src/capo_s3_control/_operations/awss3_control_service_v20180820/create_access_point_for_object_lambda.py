@@ -15,8 +15,12 @@ import capo_s3_control.types.create_access_point_for_object_lambda_request
 import capo_s3_control.types.create_access_point_for_object_lambda_result
 import capo_s3_control.types.object_lambda_access_point_alias
 import capo_s3_control.types.object_lambda_configuration
-from capo_s3_control._protocol.errors import parse_error_metadata
-from capo_s3_control._protocol.xml import Element, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

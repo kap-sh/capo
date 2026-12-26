@@ -20,8 +20,11 @@ import capo_iam.types.assertion_encryption_mode_type
 import capo_iam.types.context_provider
 import capo_iam.types.update_saml_provider_request
 import capo_iam.types.update_saml_provider_response
-from capo_iam._protocol.errors import find_error_element, parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

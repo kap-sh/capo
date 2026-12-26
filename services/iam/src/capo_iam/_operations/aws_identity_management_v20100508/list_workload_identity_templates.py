@@ -18,8 +18,11 @@ import capo_iam.types.list_workload_identity_templates_request
 import capo_iam.types.list_workload_identity_templates_response
 import capo_iam.types.workload_identity_resource_scope_type
 import capo_iam.types.workload_identity_template_summary_list_type
-from capo_iam._protocol.errors import find_error_element, parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

@@ -14,8 +14,11 @@ import capo_neptune._protocol.eventstream
 import capo_neptune.errors.db_parameter_group_not_found_fault
 import capo_neptune.errors.invalid_db_parameter_group_state_fault
 import capo_neptune.types.delete_db_parameter_group_message
-from capo_neptune._protocol.errors import find_error_element, parse_error_metadata
-from capo_neptune._protocol.xml import fromstring
+from capo_neptune._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_neptune._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_neptune._services._pipeline import (
     AsyncOperationOptions,

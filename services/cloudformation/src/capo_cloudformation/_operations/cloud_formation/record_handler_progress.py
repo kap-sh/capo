@@ -17,11 +17,11 @@ import capo_cloudformation.types.handler_error_code
 import capo_cloudformation.types.operation_status
 import capo_cloudformation.types.record_handler_progress_input
 import capo_cloudformation.types.record_handler_progress_output
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

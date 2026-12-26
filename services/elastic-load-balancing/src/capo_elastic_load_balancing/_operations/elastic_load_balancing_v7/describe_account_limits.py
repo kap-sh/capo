@@ -14,9 +14,9 @@ import capo_elastic_load_balancing._protocol.eventstream
 import capo_elastic_load_balancing.types.describe_account_limits_input
 import capo_elastic_load_balancing.types.describe_account_limits_output
 import capo_elastic_load_balancing.types.limits
-from capo_elastic_load_balancing._protocol.errors import parse_error_metadata
 from capo_elastic_load_balancing._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

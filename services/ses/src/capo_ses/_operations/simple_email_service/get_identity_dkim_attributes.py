@@ -15,8 +15,10 @@ import capo_ses.types.dkim_attributes
 import capo_ses.types.get_identity_dkim_attributes_request
 import capo_ses.types.get_identity_dkim_attributes_response
 import capo_ses.types.identity_list
-from capo_ses._protocol.errors import parse_error_metadata
-from capo_ses._protocol.xml import fromstring
+from capo_ses._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ses._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ses._services._pipeline import (
     AsyncOperationOptions,

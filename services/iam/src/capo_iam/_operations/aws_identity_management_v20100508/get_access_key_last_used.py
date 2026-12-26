@@ -14,8 +14,10 @@ import capo_iam._protocol.eventstream
 import capo_iam.types.access_key_last_used
 import capo_iam.types.get_access_key_last_used_request
 import capo_iam.types.get_access_key_last_used_response
-from capo_iam._protocol.errors import parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

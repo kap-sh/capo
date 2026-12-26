@@ -14,8 +14,10 @@ import capo_sts._auth._sigv4a
 import capo_sts._protocol.eventstream
 import capo_sts.types.get_access_key_info_request
 import capo_sts.types.get_access_key_info_response
-from capo_sts._protocol.errors import parse_error_metadata
-from capo_sts._protocol.xml import fromstring
+from capo_sts._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sts._services._pipeline import (
     AsyncOperationOptions,

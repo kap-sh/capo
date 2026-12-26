@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_sagemakerjobruntime._async import anysleep
-from capo_sagemakerjobruntime._aws import (
+from capo_sagemakerjobruntime._body import Body
+from capo_sagemakerjobruntime._iter import StaticAnyIterator
+from capo_sagemakerjobruntime._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_sagemakerjobruntime._body import Body
-from capo_sagemakerjobruntime._iter import StaticAnyIterator
 from capo_sagemakerjobruntime.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

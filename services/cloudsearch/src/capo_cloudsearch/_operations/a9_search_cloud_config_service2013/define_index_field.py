@@ -21,8 +21,11 @@ import capo_cloudsearch.types.define_index_field_request
 import capo_cloudsearch.types.define_index_field_response
 import capo_cloudsearch.types.index_field
 import capo_cloudsearch.types.index_field_status
-from capo_cloudsearch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudsearch._protocol.xml import fromstring
+from capo_cloudsearch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudsearch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudsearch._services._pipeline import (
     AsyncOperationOptions,

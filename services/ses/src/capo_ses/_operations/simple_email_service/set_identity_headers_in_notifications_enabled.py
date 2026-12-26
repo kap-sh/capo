@@ -14,8 +14,10 @@ import capo_ses._protocol.eventstream
 import capo_ses.types.notification_type
 import capo_ses.types.set_identity_headers_in_notifications_enabled_request
 import capo_ses.types.set_identity_headers_in_notifications_enabled_response
-from capo_ses._protocol.errors import parse_error_metadata
-from capo_ses._protocol.xml import fromstring
+from capo_ses._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ses._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ses._services._pipeline import (
     AsyncOperationOptions,

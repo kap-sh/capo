@@ -22,12 +22,10 @@ import capo_elastic_beanstalk.types.creation_date
 import capo_elastic_beanstalk.types.source_configuration
 import capo_elastic_beanstalk.types.tags
 import capo_elastic_beanstalk.types.update_date
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

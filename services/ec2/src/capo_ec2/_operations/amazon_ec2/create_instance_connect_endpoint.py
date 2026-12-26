@@ -17,8 +17,10 @@ import capo_ec2.types.ec2_instance_connect_endpoint
 import capo_ec2.types.ip_address_type
 import capo_ec2.types.security_group_id_string_list_request
 import capo_ec2.types.tag_specification_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

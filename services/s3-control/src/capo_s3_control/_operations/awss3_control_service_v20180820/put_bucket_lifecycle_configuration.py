@@ -14,8 +14,12 @@ import capo_s3_control._content_md5
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.lifecycle_configuration
 import capo_s3_control.types.put_bucket_lifecycle_configuration_request
-from capo_s3_control._protocol.errors import parse_error_metadata
-from capo_s3_control._protocol.xml import Element, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

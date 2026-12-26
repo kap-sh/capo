@@ -15,12 +15,10 @@ import capo_elastic_load_balancing_v2.errors.trust_store_in_use_exception
 import capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception
 import capo_elastic_load_balancing_v2.types.delete_trust_store_input
 import capo_elastic_load_balancing_v2.types.delete_trust_store_output
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

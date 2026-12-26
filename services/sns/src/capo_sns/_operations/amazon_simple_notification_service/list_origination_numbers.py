@@ -19,8 +19,11 @@ import capo_sns.errors.validation_exception
 import capo_sns.types.list_origination_numbers_request
 import capo_sns.types.list_origination_numbers_result
 import capo_sns.types.phone_number_information_list
-from capo_sns._protocol.errors import find_error_element, parse_error_metadata
-from capo_sns._protocol.xml import fromstring
+from capo_sns._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sns._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sns._services._pipeline import (
     AsyncOperationOptions,

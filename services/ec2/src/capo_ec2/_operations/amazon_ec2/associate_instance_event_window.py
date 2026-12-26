@@ -15,8 +15,10 @@ import capo_ec2.types.associate_instance_event_window_request
 import capo_ec2.types.associate_instance_event_window_result
 import capo_ec2.types.instance_event_window
 import capo_ec2.types.instance_event_window_association_request
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -17,8 +17,10 @@ import capo_ec2.types.get_instance_types_from_instance_requirements_result
 import capo_ec2.types.instance_requirements_request
 import capo_ec2.types.instance_type_info_from_instance_requirements_set
 import capo_ec2.types.virtualization_type_set
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

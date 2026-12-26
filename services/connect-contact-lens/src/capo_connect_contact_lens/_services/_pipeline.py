@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_connect_contact_lens._async import anysleep
-from capo_connect_contact_lens._aws import (
+from capo_connect_contact_lens._body import Body
+from capo_connect_contact_lens._iter import StaticAnyIterator
+from capo_connect_contact_lens._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_connect_contact_lens._body import Body
-from capo_connect_contact_lens._iter import StaticAnyIterator
 from capo_connect_contact_lens.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

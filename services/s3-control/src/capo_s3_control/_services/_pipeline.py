@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_s3_control._async import anysleep
-from capo_s3_control._aws import (
+from capo_s3_control._body import Body
+from capo_s3_control._iter import StaticAnyIterator
+from capo_s3_control._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_s3_control._body import Body
-from capo_s3_control._iter import StaticAnyIterator
 from capo_s3_control.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

@@ -15,8 +15,14 @@ import capo_cloudfront.errors.invalid_argument
 import capo_cloudfront.errors.no_such_realtime_log_config
 import capo_cloudfront.errors.realtime_log_config_in_use
 import capo_cloudfront.types.delete_realtime_log_config_request
-from capo_cloudfront._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudfront._protocol.xml import Element, SubElement, fromstring, tostring
+from capo_cloudfront._protocol.xml import (
+    Element,
+    SubElement,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_cloudfront._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudfront._services._pipeline import (
     AsyncOperationOptions,

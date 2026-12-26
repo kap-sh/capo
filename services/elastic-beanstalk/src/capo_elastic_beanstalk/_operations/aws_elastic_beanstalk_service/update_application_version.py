@@ -14,9 +14,9 @@ import capo_elastic_beanstalk._protocol.eventstream
 import capo_elastic_beanstalk.types.application_version_description
 import capo_elastic_beanstalk.types.application_version_description_message
 import capo_elastic_beanstalk.types.update_application_version_message
-from capo_elastic_beanstalk._protocol.errors import parse_error_metadata
 from capo_elastic_beanstalk._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

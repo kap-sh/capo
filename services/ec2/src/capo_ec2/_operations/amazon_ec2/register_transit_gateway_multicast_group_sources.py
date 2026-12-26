@@ -15,8 +15,10 @@ import capo_ec2.types.register_transit_gateway_multicast_group_sources_request
 import capo_ec2.types.register_transit_gateway_multicast_group_sources_result
 import capo_ec2.types.transit_gateway_multicast_registered_group_sources
 import capo_ec2.types.transit_gateway_network_interface_id_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

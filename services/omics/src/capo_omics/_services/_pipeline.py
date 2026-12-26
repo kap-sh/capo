@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_omics._async import anysleep
-from capo_omics._aws import (
+from capo_omics._body import Body
+from capo_omics._iter import StaticAnyIterator
+from capo_omics._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_omics._body import Body
-from capo_omics._iter import StaticAnyIterator
 from capo_omics.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

@@ -17,12 +17,10 @@ import capo_elastic_load_balancing.errors.invalid_security_group_exception
 import capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_input
 import capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output
 import capo_elastic_load_balancing.types.security_groups
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

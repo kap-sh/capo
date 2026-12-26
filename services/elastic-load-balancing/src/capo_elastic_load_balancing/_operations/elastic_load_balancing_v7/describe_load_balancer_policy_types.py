@@ -16,12 +16,10 @@ import capo_elastic_load_balancing.types.describe_load_balancer_policy_types_inp
 import capo_elastic_load_balancing.types.describe_load_balancer_policy_types_output
 import capo_elastic_load_balancing.types.policy_type_descriptions
 import capo_elastic_load_balancing.types.policy_type_names
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

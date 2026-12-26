@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_amplifyuibuilder._async import anysleep
-from capo_amplifyuibuilder._aws import (
+from capo_amplifyuibuilder._body import Body
+from capo_amplifyuibuilder._iter import StaticAnyIterator
+from capo_amplifyuibuilder._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_amplifyuibuilder._body import Body
-from capo_amplifyuibuilder._iter import StaticAnyIterator
 from capo_amplifyuibuilder.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

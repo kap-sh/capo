@@ -19,12 +19,10 @@ import capo_elastic_load_balancing.errors.too_many_policies_exception
 import capo_elastic_load_balancing.types.create_load_balancer_policy_input
 import capo_elastic_load_balancing.types.create_load_balancer_policy_output
 import capo_elastic_load_balancing.types.policy_attributes
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

@@ -31,14 +31,14 @@ from zapros import (
 )
 
 from capo_network_firewall._async import anysleep
-from capo_network_firewall._aws import (
+from capo_network_firewall._body import Body
+from capo_network_firewall._iter import StaticAnyIterator
+from capo_network_firewall._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_network_firewall._body import Body
-from capo_network_firewall._iter import StaticAnyIterator
 from capo_network_firewall.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

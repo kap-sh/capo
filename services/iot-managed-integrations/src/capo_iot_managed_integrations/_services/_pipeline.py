@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_iot_managed_integrations._async import anysleep
-from capo_iot_managed_integrations._aws import (
+from capo_iot_managed_integrations._body import Body
+from capo_iot_managed_integrations._iter import StaticAnyIterator
+from capo_iot_managed_integrations._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_iot_managed_integrations._body import Body
-from capo_iot_managed_integrations._iter import StaticAnyIterator
 from capo_iot_managed_integrations.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

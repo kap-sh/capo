@@ -17,8 +17,11 @@ import capo_sns.errors.invalid_parameter_exception
 import capo_sns.types.create_platform_application_input
 import capo_sns.types.create_platform_application_response
 import capo_sns.types.map_string_to_string
-from capo_sns._protocol.errors import find_error_element, parse_error_metadata
-from capo_sns._protocol.xml import fromstring
+from capo_sns._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sns._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sns._services._pipeline import (
     AsyncOperationOptions,

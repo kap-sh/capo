@@ -17,9 +17,9 @@ import capo_elastic_beanstalk.types.event_descriptions_message
 import capo_elastic_beanstalk.types.event_severity
 import capo_elastic_beanstalk.types.time_filter_end
 import capo_elastic_beanstalk.types.time_filter_start
-from capo_elastic_beanstalk._protocol.errors import parse_error_metadata
 from capo_elastic_beanstalk._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

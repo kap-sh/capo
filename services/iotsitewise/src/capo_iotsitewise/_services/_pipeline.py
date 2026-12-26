@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_iotsitewise._async import anysleep
-from capo_iotsitewise._aws import (
+from capo_iotsitewise._body import Body
+from capo_iotsitewise._iter import StaticAnyIterator
+from capo_iotsitewise._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_iotsitewise._body import Body
-from capo_iotsitewise._iter import StaticAnyIterator
 from capo_iotsitewise.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

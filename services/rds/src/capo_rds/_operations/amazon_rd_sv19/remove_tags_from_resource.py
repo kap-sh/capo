@@ -33,8 +33,11 @@ import capo_rds.errors.invalid_db_instance_state_fault
 import capo_rds.errors.tenant_database_not_found_fault
 import capo_rds.types.key_list
 import capo_rds.types.remove_tags_from_resource_message
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

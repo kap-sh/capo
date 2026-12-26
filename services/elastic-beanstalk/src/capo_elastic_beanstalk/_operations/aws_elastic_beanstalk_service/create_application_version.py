@@ -24,12 +24,10 @@ import capo_elastic_beanstalk.types.image_configuration
 import capo_elastic_beanstalk.types.s3_location
 import capo_elastic_beanstalk.types.source_build_information
 import capo_elastic_beanstalk.types.tags
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

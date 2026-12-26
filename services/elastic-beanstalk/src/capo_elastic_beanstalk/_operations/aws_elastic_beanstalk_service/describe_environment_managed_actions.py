@@ -16,12 +16,10 @@ import capo_elastic_beanstalk.types.action_status
 import capo_elastic_beanstalk.types.describe_environment_managed_actions_request
 import capo_elastic_beanstalk.types.describe_environment_managed_actions_result
 import capo_elastic_beanstalk.types.managed_actions
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

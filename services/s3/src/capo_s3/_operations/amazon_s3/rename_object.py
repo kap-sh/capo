@@ -19,8 +19,12 @@ import capo_s3.types.rename_object_output
 import capo_s3.types.rename_object_request
 import capo_s3.types.rename_source_if_modified_since
 import capo_s3.types.rename_source_if_unmodified_since
-from capo_s3._protocol.errors import find_error_element, parse_error_metadata
-from capo_s3._protocol.xml import Element, fromstring
+from capo_s3._protocol.xml import (
+    Element,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

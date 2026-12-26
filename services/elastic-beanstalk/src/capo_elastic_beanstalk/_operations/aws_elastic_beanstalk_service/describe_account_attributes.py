@@ -14,12 +14,10 @@ import capo_elastic_beanstalk._protocol.eventstream
 import capo_elastic_beanstalk.errors.insufficient_privileges_exception
 import capo_elastic_beanstalk.types.describe_account_attributes_result
 import capo_elastic_beanstalk.types.resource_quotas
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

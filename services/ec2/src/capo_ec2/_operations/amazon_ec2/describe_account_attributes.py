@@ -15,8 +15,10 @@ import capo_ec2.types.account_attribute_list
 import capo_ec2.types.account_attribute_name_string_list
 import capo_ec2.types.describe_account_attributes_request
 import capo_ec2.types.describe_account_attributes_result
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

@@ -27,8 +27,11 @@ import capo_elasticache.types.increase_replica_count_message
 import capo_elasticache.types.increase_replica_count_result
 import capo_elasticache.types.replica_configuration_list
 import capo_elasticache.types.replication_group
-from capo_elasticache._protocol.errors import find_error_element, parse_error_metadata
-from capo_elasticache._protocol.xml import fromstring
+from capo_elasticache._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_elasticache._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_elasticache._services._pipeline import (
     AsyncOperationOptions,

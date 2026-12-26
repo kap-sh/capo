@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_lambda_web._async import anysleep
-from capo_lambda_web._aws import (
+from capo_lambda_web._body import Body
+from capo_lambda_web._iter import StaticAnyIterator
+from capo_lambda_web._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_lambda_web._body import Body
-from capo_lambda_web._iter import StaticAnyIterator
 from capo_lambda_web.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

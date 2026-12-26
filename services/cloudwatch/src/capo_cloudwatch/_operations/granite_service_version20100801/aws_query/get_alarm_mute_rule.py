@@ -18,8 +18,11 @@ import capo_cloudwatch.types.get_alarm_mute_rule_output
 import capo_cloudwatch.types.mute_targets
 import capo_cloudwatch.types.rule
 import capo_cloudwatch.types.timestamp
-from capo_cloudwatch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

@@ -16,8 +16,10 @@ import capo_ec2.types.create_image_usage_report_result
 import capo_ec2.types.image_usage_report_user_id_string_list
 import capo_ec2.types.image_usage_resource_type_request_list
 import capo_ec2.types.tag_specification_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

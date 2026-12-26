@@ -23,11 +23,11 @@ import capo_cloudformation.types.managed_execution
 import capo_cloudformation.types.parameters
 import capo_cloudformation.types.permission_models
 import capo_cloudformation.types.tags
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

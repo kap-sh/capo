@@ -16,8 +16,11 @@ import capo_sts.errors.resource_not_found_exception
 import capo_sts.types.get_trust_bundles_request
 import capo_sts.types.get_trust_bundles_response
 import capo_sts.types.trust_bundle_list_type
-from capo_sts._protocol.errors import find_error_element, parse_error_metadata
-from capo_sts._protocol.xml import fromstring
+from capo_sts._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sts._services._pipeline import (
     AsyncOperationOptions,

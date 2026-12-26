@@ -19,12 +19,10 @@ import capo_elastic_load_balancing.errors.unsupported_protocol_exception
 import capo_elastic_load_balancing.types.create_load_balancer_listener_input
 import capo_elastic_load_balancing.types.create_load_balancer_listener_output
 import capo_elastic_load_balancing.types.listeners
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

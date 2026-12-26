@@ -16,8 +16,11 @@ import capo_docdb.errors.db_instance_not_found_fault
 import capo_docdb.errors.db_snapshot_not_found_fault
 import capo_docdb.types.add_tags_to_resource_message
 import capo_docdb.types.tag_list
-from capo_docdb._protocol.errors import find_error_element, parse_error_metadata
-from capo_docdb._protocol.xml import fromstring
+from capo_docdb._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_docdb._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_docdb._services._pipeline import (
     AsyncOperationOptions,

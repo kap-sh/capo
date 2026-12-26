@@ -14,8 +14,10 @@ import capo_ses._protocol.eventstream
 import capo_ses.types.verification_token_list
 import capo_ses.types.verify_domain_dkim_request
 import capo_ses.types.verify_domain_dkim_response
-from capo_ses._protocol.errors import parse_error_metadata
-from capo_ses._protocol.xml import fromstring
+from capo_ses._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ses._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ses._services._pipeline import (
     AsyncOperationOptions,

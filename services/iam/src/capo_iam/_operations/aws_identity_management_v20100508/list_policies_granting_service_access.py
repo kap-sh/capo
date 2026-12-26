@@ -17,8 +17,11 @@ import capo_iam.types.list_policies_granting_service_access_request
 import capo_iam.types.list_policies_granting_service_access_response
 import capo_iam.types.list_policy_granting_service_access_response_list_type
 import capo_iam.types.service_namespace_list_type
-from capo_iam._protocol.errors import find_error_element, parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

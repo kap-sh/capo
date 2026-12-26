@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_cleanroomsml._async import anysleep
-from capo_cleanroomsml._aws import (
+from capo_cleanroomsml._body import Body
+from capo_cleanroomsml._iter import StaticAnyIterator
+from capo_cleanroomsml._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_cleanroomsml._body import Body
-from capo_cleanroomsml._iter import StaticAnyIterator
 from capo_cleanroomsml.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

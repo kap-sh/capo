@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_taxsettings._async import anysleep
-from capo_taxsettings._aws import (
+from capo_taxsettings._body import Body
+from capo_taxsettings._iter import StaticAnyIterator
+from capo_taxsettings._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_taxsettings._body import Body
-from capo_taxsettings._iter import StaticAnyIterator
 from capo_taxsettings.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

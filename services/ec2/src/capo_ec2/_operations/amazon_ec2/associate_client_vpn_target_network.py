@@ -14,8 +14,10 @@ import capo_ec2._protocol.eventstream
 import capo_ec2.types.associate_client_vpn_target_network_request
 import capo_ec2.types.associate_client_vpn_target_network_result
 import capo_ec2.types.association_status
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

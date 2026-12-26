@@ -17,12 +17,10 @@ import capo_elastic_load_balancing.types.describe_access_points_input
 import capo_elastic_load_balancing.types.describe_access_points_output
 import capo_elastic_load_balancing.types.load_balancer_descriptions
 import capo_elastic_load_balancing.types.load_balancer_names
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

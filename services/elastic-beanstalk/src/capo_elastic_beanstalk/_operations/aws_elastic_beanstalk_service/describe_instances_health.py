@@ -18,12 +18,10 @@ import capo_elastic_beanstalk.types.describe_instances_health_result
 import capo_elastic_beanstalk.types.instance_health_list
 import capo_elastic_beanstalk.types.instances_health_attributes
 import capo_elastic_beanstalk.types.refreshed_at
-from capo_elastic_beanstalk._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_beanstalk._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

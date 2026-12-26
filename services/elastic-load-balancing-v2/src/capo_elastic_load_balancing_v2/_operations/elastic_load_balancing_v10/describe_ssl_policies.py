@@ -17,12 +17,10 @@ import capo_elastic_load_balancing_v2.types.describe_ssl_policies_output
 import capo_elastic_load_balancing_v2.types.load_balancer_type_enum
 import capo_elastic_load_balancing_v2.types.ssl_policies
 import capo_elastic_load_balancing_v2.types.ssl_policy_names
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

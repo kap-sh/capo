@@ -16,8 +16,11 @@ import capo_ses.types.bounced_recipient_info_list
 import capo_ses.types.message_dsn
 import capo_ses.types.send_bounce_request
 import capo_ses.types.send_bounce_response
-from capo_ses._protocol.errors import find_error_element, parse_error_metadata
-from capo_ses._protocol.xml import fromstring
+from capo_ses._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ses._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ses._services._pipeline import (
     AsyncOperationOptions,

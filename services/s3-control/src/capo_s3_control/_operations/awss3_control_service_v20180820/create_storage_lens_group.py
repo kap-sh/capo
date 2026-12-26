@@ -13,8 +13,12 @@ import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.create_storage_lens_group_request
 import capo_s3_control.types.storage_lens_group
 import capo_s3_control.types.tag_list
-from capo_s3_control._protocol.errors import parse_error_metadata
-from capo_s3_control._protocol.xml import Element, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

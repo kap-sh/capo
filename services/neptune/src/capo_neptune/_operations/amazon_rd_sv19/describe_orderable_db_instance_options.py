@@ -15,8 +15,10 @@ import capo_neptune.types.describe_orderable_db_instance_options_message
 import capo_neptune.types.filter_list
 import capo_neptune.types.orderable_db_instance_options_list
 import capo_neptune.types.orderable_db_instance_options_message
-from capo_neptune._protocol.errors import parse_error_metadata
-from capo_neptune._protocol.xml import fromstring
+from capo_neptune._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_neptune._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_neptune._services._pipeline import (
     AsyncOperationOptions,

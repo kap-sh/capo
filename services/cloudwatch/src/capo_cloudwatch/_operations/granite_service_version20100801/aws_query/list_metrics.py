@@ -19,8 +19,11 @@ import capo_cloudwatch.types.list_metrics_output
 import capo_cloudwatch.types.metrics
 import capo_cloudwatch.types.owning_accounts
 import capo_cloudwatch.types.recently_active
-from capo_cloudwatch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

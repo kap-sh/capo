@@ -15,9 +15,9 @@ import capo_elastic_beanstalk.types.application_version_description_list
 import capo_elastic_beanstalk.types.application_version_descriptions_message
 import capo_elastic_beanstalk.types.describe_application_versions_message
 import capo_elastic_beanstalk.types.version_labels_list
-from capo_elastic_beanstalk._protocol.errors import parse_error_metadata
 from capo_elastic_beanstalk._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

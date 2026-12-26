@@ -16,8 +16,10 @@ import capo_ec2.types.fleet_launch_template_config_list_request
 import capo_ec2.types.modify_fleet_request
 import capo_ec2.types.modify_fleet_result
 import capo_ec2.types.target_capacity_specification_request
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

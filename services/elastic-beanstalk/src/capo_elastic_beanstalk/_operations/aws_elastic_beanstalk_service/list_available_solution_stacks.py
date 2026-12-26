@@ -14,9 +14,9 @@ import capo_elastic_beanstalk._protocol.eventstream
 import capo_elastic_beanstalk.types.available_solution_stack_details_list
 import capo_elastic_beanstalk.types.available_solution_stack_names_list
 import capo_elastic_beanstalk.types.list_available_solution_stacks_result_message
-from capo_elastic_beanstalk._protocol.errors import parse_error_metadata
 from capo_elastic_beanstalk._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

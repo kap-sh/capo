@@ -16,8 +16,10 @@ import capo_ec2.types.modify_vpc_encryption_control_result
 import capo_ec2.types.vpc_encryption_control
 import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 import capo_ec2.types.vpc_encryption_control_mode
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

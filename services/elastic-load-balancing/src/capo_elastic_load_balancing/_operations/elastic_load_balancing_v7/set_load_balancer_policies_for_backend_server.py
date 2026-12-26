@@ -17,12 +17,10 @@ import capo_elastic_load_balancing.errors.policy_not_found_exception
 import capo_elastic_load_balancing.types.policy_names
 import capo_elastic_load_balancing.types.set_load_balancer_policies_for_backend_server_input
 import capo_elastic_load_balancing.types.set_load_balancer_policies_for_backend_server_output
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

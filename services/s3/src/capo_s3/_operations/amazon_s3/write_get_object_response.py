@@ -24,8 +24,10 @@ import capo_s3.types.server_side_encryption
 import capo_s3.types.storage_class
 import capo_s3.types.streaming_blob
 import capo_s3.types.write_get_object_response_request
-from capo_s3._protocol.errors import parse_error_metadata
-from capo_s3._protocol.xml import fromstring
+from capo_s3._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._rule_engine._endpoint_runtime import add_host_prefix
 from capo_s3._services._pipeline import (

@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_verifiedpermissions._async import anysleep
-from capo_verifiedpermissions._aws import (
+from capo_verifiedpermissions._body import Body
+from capo_verifiedpermissions._iter import StaticAnyIterator
+from capo_verifiedpermissions._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_verifiedpermissions._body import Body
-from capo_verifiedpermissions._iter import StaticAnyIterator
 from capo_verifiedpermissions.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

@@ -18,8 +18,11 @@ import capo_sts.types.assume_root_request
 import capo_sts.types.assume_root_response
 import capo_sts.types.credentials
 import capo_sts.types.policy_descriptor_type
-from capo_sts._protocol.errors import find_error_element, parse_error_metadata
-from capo_sts._protocol.xml import fromstring
+from capo_sts._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sts._services._pipeline import (
     AsyncOperationOptions,

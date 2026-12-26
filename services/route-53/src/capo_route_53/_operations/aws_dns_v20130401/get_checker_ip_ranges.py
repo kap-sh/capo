@@ -13,8 +13,10 @@ import capo_route_53._protocol.eventstream
 import capo_route_53.types.checker_ip_ranges
 import capo_route_53.types.get_checker_ip_ranges_request
 import capo_route_53.types.get_checker_ip_ranges_response
-from capo_route_53._protocol.errors import parse_error_metadata
-from capo_route_53._protocol.xml import fromstring
+from capo_route_53._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_route_53._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_route_53._services._pipeline import (
     AsyncOperationOptions,

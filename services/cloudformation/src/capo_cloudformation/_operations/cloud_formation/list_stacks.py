@@ -15,8 +15,10 @@ import capo_cloudformation.types.list_stacks_input
 import capo_cloudformation.types.list_stacks_output
 import capo_cloudformation.types.stack_status_filter
 import capo_cloudformation.types.stack_summaries
-from capo_cloudformation._protocol.errors import parse_error_metadata
-from capo_cloudformation._protocol.xml import fromstring
+from capo_cloudformation._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

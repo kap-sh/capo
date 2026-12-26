@@ -16,12 +16,10 @@ import capo_elastic_load_balancing_v2.errors.listener_not_found_exception
 import capo_elastic_load_balancing_v2.types.listener_attributes
 import capo_elastic_load_balancing_v2.types.modify_listener_attributes_input
 import capo_elastic_load_balancing_v2.types.modify_listener_attributes_output
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

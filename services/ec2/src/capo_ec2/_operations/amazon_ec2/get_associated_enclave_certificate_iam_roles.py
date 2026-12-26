@@ -14,8 +14,10 @@ import capo_ec2._protocol.eventstream
 import capo_ec2.types.associated_roles_list
 import capo_ec2.types.get_associated_enclave_certificate_iam_roles_request
 import capo_ec2.types.get_associated_enclave_certificate_iam_roles_result
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

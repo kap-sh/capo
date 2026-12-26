@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_arc_zonal_shift._async import anysleep
-from capo_arc_zonal_shift._aws import (
+from capo_arc_zonal_shift._body import Body
+from capo_arc_zonal_shift._iter import StaticAnyIterator
+from capo_arc_zonal_shift._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_arc_zonal_shift._body import Body
-from capo_arc_zonal_shift._iter import StaticAnyIterator
 from capo_arc_zonal_shift.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

@@ -15,8 +15,10 @@ import capo_ec2.types.ek_pub_key_format
 import capo_ec2.types.ek_pub_key_type
 import capo_ec2.types.get_instance_tpm_ek_pub_request
 import capo_ec2.types.get_instance_tpm_ek_pub_result
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

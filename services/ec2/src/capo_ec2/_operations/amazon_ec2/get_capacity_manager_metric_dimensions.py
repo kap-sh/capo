@@ -18,8 +18,10 @@ import capo_ec2.types.group_by_set
 import capo_ec2.types.metric_dimension_result_set
 import capo_ec2.types.metric_set
 import capo_ec2.types.millisecond_date_time
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

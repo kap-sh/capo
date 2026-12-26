@@ -17,8 +17,11 @@ import capo_cloudwatch.errors.missing_required_parameter_exception
 import capo_cloudwatch.types.list_managed_insight_rules_input
 import capo_cloudwatch.types.list_managed_insight_rules_output
 import capo_cloudwatch.types.managed_rule_descriptions
-from capo_cloudwatch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

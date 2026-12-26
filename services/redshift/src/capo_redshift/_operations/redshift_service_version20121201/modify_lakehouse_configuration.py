@@ -22,8 +22,11 @@ import capo_redshift.types.lakehouse_configuration
 import capo_redshift.types.lakehouse_idc_registration
 import capo_redshift.types.lakehouse_registration
 import capo_redshift.types.modify_lakehouse_configuration_message
-from capo_redshift._protocol.errors import find_error_element, parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

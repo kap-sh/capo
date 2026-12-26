@@ -33,12 +33,10 @@ import capo_elastic_load_balancing_v2.types.rule_condition_list
 import capo_elastic_load_balancing_v2.types.rule_transform_list
 import capo_elastic_load_balancing_v2.types.rules
 import capo_elastic_load_balancing_v2.types.tag_list
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

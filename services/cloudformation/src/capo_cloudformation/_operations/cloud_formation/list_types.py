@@ -20,11 +20,11 @@ import capo_cloudformation.types.registry_type
 import capo_cloudformation.types.type_filters
 import capo_cloudformation.types.type_summaries
 import capo_cloudformation.types.visibility
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

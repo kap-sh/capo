@@ -16,8 +16,10 @@ import capo_ec2.types.revoke_security_group_ingress_request
 import capo_ec2.types.revoke_security_group_ingress_result
 import capo_ec2.types.revoked_security_group_rule_list
 import capo_ec2.types.security_group_rule_id_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

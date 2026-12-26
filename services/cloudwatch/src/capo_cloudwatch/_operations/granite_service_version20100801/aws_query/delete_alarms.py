@@ -15,8 +15,11 @@ import capo_cloudwatch.errors.resource_conflict
 import capo_cloudwatch.errors.resource_not_found
 import capo_cloudwatch.types.alarm_names
 import capo_cloudwatch.types.delete_alarms_input
-from capo_cloudwatch._protocol.errors import find_error_element, parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

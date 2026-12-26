@@ -22,8 +22,11 @@ import capo_redshift.types.snapshot_sorting_entity_list
 import capo_redshift.types.t_stamp
 import capo_redshift.types.tag_key_list
 import capo_redshift.types.tag_value_list
-from capo_redshift._protocol.errors import find_error_element, parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

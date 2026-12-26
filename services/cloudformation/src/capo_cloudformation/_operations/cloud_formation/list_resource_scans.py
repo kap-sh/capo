@@ -15,8 +15,10 @@ import capo_cloudformation.types.list_resource_scans_input
 import capo_cloudformation.types.list_resource_scans_output
 import capo_cloudformation.types.resource_scan_summaries
 import capo_cloudformation.types.scan_type
-from capo_cloudformation._protocol.errors import parse_error_metadata
-from capo_cloudformation._protocol.xml import fromstring
+from capo_cloudformation._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

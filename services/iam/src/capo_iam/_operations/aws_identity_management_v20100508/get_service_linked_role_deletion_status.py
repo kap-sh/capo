@@ -18,8 +18,11 @@ import capo_iam.types.deletion_task_failure_reason_type
 import capo_iam.types.deletion_task_status_type
 import capo_iam.types.get_service_linked_role_deletion_status_request
 import capo_iam.types.get_service_linked_role_deletion_status_response
-from capo_iam._protocol.errors import find_error_element, parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

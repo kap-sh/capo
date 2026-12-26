@@ -19,11 +19,11 @@ import capo_cloudformation.types.batch_describe_type_configurations_output
 import capo_cloudformation.types.type_configuration_details_list
 import capo_cloudformation.types.type_configuration_identifiers
 import capo_cloudformation.types.unprocessed_type_configurations
-from capo_cloudformation._protocol.errors import (
+from capo_cloudformation._protocol.xml import (
     find_error_element,
+    fromstring,
     parse_error_metadata,
 )
-from capo_cloudformation._protocol.xml import fromstring
 from capo_cloudformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudformation._services._pipeline import (
     AsyncOperationOptions,

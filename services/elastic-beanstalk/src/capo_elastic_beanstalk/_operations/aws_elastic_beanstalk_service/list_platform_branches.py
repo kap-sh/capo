@@ -15,9 +15,9 @@ import capo_elastic_beanstalk.types.list_platform_branches_request
 import capo_elastic_beanstalk.types.list_platform_branches_result
 import capo_elastic_beanstalk.types.platform_branch_summary_list
 import capo_elastic_beanstalk.types.search_filters
-from capo_elastic_beanstalk._protocol.errors import parse_error_metadata
 from capo_elastic_beanstalk._protocol.xml import (
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_beanstalk._rule_engine._endpoint_rule_set import (
     EndpointParams,

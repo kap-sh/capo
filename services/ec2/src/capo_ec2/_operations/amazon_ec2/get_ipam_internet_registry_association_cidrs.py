@@ -15,8 +15,10 @@ import capo_ec2.types.filter_list
 import capo_ec2.types.get_ipam_internet_registry_association_cidrs_request
 import capo_ec2.types.get_ipam_internet_registry_association_cidrs_result
 import capo_ec2.types.ipam_internet_registry_association_cidr_set
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

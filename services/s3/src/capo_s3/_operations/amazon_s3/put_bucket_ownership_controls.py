@@ -15,8 +15,12 @@ import capo_s3._protocol.eventstream
 import capo_s3.types.checksum_algorithm
 import capo_s3.types.ownership_controls
 import capo_s3.types.put_bucket_ownership_controls_request
-from capo_s3._protocol.errors import parse_error_metadata
-from capo_s3._protocol.xml import Element, fromstring, tostring
+from capo_s3._protocol.xml import (
+    Element,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3._services._pipeline import (
     AsyncOperationOptions,

@@ -28,8 +28,11 @@ import capo_rds.types.supported_timezones_list
 import capo_rds.types.t_stamp
 import capo_rds.types.tag_list
 import capo_rds.types.valid_upgrade_target_list
-from capo_rds._protocol.errors import find_error_element, parse_error_metadata
-from capo_rds._protocol.xml import fromstring
+from capo_rds._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_rds._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_rds._services._pipeline import (
     AsyncOperationOptions,

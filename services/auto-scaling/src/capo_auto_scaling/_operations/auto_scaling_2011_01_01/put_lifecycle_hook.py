@@ -15,8 +15,11 @@ import capo_auto_scaling.errors.limit_exceeded_fault
 import capo_auto_scaling.errors.resource_contention_fault
 import capo_auto_scaling.types.put_lifecycle_hook_answer
 import capo_auto_scaling.types.put_lifecycle_hook_type
-from capo_auto_scaling._protocol.errors import find_error_element, parse_error_metadata
-from capo_auto_scaling._protocol.xml import fromstring
+from capo_auto_scaling._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_auto_scaling._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_auto_scaling._services._pipeline import (
     AsyncOperationOptions,

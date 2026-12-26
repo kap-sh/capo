@@ -24,8 +24,11 @@ import capo_sts.types.tag_list_type
 import capo_sts.types.web_identity_token_audience_list_type
 import capo_sts.types.web_identity_token_subject_mode_type
 import capo_sts.types.web_identity_token_type_type
-from capo_sts._protocol.errors import find_error_element, parse_error_metadata
-from capo_sts._protocol.xml import fromstring
+from capo_sts._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sts._services._pipeline import (
     AsyncOperationOptions,

@@ -13,8 +13,10 @@ import capo_cloudwatch._auth._sigv4
 import capo_cloudwatch._protocol.eventstream
 import capo_cloudwatch.types.delete_metric_data_query_definition_input
 import capo_cloudwatch.types.delete_metric_data_query_definition_output
-from capo_cloudwatch._protocol.errors import parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

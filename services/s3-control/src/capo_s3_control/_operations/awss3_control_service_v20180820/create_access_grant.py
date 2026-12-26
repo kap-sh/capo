@@ -19,8 +19,13 @@ import capo_s3_control.types.grantee
 import capo_s3_control.types.permission
 import capo_s3_control.types.s3_prefix_type
 import capo_s3_control.types.tag_list
-from capo_s3_control._protocol.errors import parse_error_metadata
-from capo_s3_control._protocol.xml import Element, SubElement, fromstring, tostring
+from capo_s3_control._protocol.xml import (
+    Element,
+    SubElement,
+    fromstring,
+    parse_error_metadata,
+    tostring,
+)
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,

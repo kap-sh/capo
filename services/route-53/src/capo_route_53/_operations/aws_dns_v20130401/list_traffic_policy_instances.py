@@ -16,8 +16,12 @@ import capo_route_53.types.list_traffic_policy_instances_request
 import capo_route_53.types.list_traffic_policy_instances_response
 import capo_route_53.types.rr_type
 import capo_route_53.types.traffic_policy_instances
-from capo_route_53._protocol.errors import find_error_element, parse_error_metadata
-from capo_route_53._protocol.xml import Element, fromstring
+from capo_route_53._protocol.xml import (
+    Element,
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_route_53._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_route_53._services._pipeline import (
     AsyncOperationOptions,

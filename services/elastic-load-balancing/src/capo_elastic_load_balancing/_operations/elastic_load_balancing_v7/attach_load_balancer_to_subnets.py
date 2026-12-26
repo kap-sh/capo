@@ -18,12 +18,10 @@ import capo_elastic_load_balancing.errors.subnet_not_found_exception
 import capo_elastic_load_balancing.types.attach_load_balancer_to_subnets_input
 import capo_elastic_load_balancing.types.attach_load_balancer_to_subnets_output
 import capo_elastic_load_balancing.types.subnets
-from capo_elastic_load_balancing._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing._rule_engine._endpoint_rule_set import (
     EndpointParams,

@@ -15,8 +15,10 @@ import capo_ec2.types.disable_instance_sql_ha_standby_detections_request
 import capo_ec2.types.disable_instance_sql_ha_standby_detections_result
 import capo_ec2.types.instance_id_update_string_list
 import capo_ec2.types.registered_instance_list
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

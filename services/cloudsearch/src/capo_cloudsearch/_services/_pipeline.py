@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_cloudsearch._async import anysleep
-from capo_cloudsearch._aws import (
+from capo_cloudsearch._body import Body
+from capo_cloudsearch._iter import StaticAnyIterator
+from capo_cloudsearch._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_cloudsearch._body import Body
-from capo_cloudsearch._iter import StaticAnyIterator
 from capo_cloudsearch.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

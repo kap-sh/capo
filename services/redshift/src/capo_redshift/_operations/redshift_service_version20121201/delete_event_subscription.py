@@ -14,8 +14,11 @@ import capo_redshift._protocol.eventstream
 import capo_redshift.errors.invalid_subscription_state_fault
 import capo_redshift.errors.subscription_not_found_fault
 import capo_redshift.types.delete_event_subscription_message
-from capo_redshift._protocol.errors import find_error_element, parse_error_metadata
-from capo_redshift._protocol.xml import fromstring
+from capo_redshift._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_redshift._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_redshift._services._pipeline import (
     AsyncOperationOptions,

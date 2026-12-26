@@ -16,8 +16,11 @@ import capo_sts.errors.region_disabled_exception
 import capo_sts.types.credentials
 import capo_sts.types.get_session_token_request
 import capo_sts.types.get_session_token_response
-from capo_sts._protocol.errors import find_error_element, parse_error_metadata
-from capo_sts._protocol.xml import fromstring
+from capo_sts._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sts._services._pipeline import (
     AsyncOperationOptions,

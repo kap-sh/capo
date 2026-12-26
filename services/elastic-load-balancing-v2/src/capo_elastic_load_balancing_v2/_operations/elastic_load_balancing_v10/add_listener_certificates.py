@@ -17,12 +17,10 @@ import capo_elastic_load_balancing_v2.errors.too_many_certificates_exception
 import capo_elastic_load_balancing_v2.types.add_listener_certificates_input
 import capo_elastic_load_balancing_v2.types.add_listener_certificates_output
 import capo_elastic_load_balancing_v2.types.certificate_list
-from capo_elastic_load_balancing_v2._protocol.errors import (
-    find_error_element,
-    parse_error_metadata,
-)
 from capo_elastic_load_balancing_v2._protocol.xml import (
+    find_error_element,
     fromstring,
+    parse_error_metadata,
 )
 from capo_elastic_load_balancing_v2._rule_engine._endpoint_rule_set import (
     EndpointParams,

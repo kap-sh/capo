@@ -21,8 +21,11 @@ import capo_route_53.types.list_tags_for_resource_request
 import capo_route_53.types.list_tags_for_resource_response
 import capo_route_53.types.resource_tag_set
 import capo_route_53.types.tag_resource_type
-from capo_route_53._protocol.errors import find_error_element, parse_error_metadata
-from capo_route_53._protocol.xml import fromstring
+from capo_route_53._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_route_53._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_route_53._services._pipeline import (
     AsyncOperationOptions,

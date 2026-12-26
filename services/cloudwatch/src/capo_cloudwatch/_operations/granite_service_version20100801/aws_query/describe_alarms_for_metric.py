@@ -17,8 +17,10 @@ import capo_cloudwatch.types.dimensions
 import capo_cloudwatch.types.metric_alarms
 import capo_cloudwatch.types.standard_unit
 import capo_cloudwatch.types.statistic
-from capo_cloudwatch._protocol.errors import parse_error_metadata
-from capo_cloudwatch._protocol.xml import fromstring
+from capo_cloudwatch._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_cloudwatch._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatch._services._pipeline import (
     AsyncOperationOptions,

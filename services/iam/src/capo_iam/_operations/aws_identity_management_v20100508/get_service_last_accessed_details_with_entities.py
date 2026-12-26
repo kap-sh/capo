@@ -19,8 +19,11 @@ import capo_iam.types.error_details
 import capo_iam.types.get_service_last_accessed_details_with_entities_request
 import capo_iam.types.get_service_last_accessed_details_with_entities_response
 import capo_iam.types.job_status_type
-from capo_iam._protocol.errors import find_error_element, parse_error_metadata
-from capo_iam._protocol.xml import fromstring
+from capo_iam._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_iam._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_iam._services._pipeline import (
     AsyncOperationOptions,

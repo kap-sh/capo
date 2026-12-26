@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_geo_maps._async import anysleep
-from capo_geo_maps._aws import (
+from capo_geo_maps._body import Body
+from capo_geo_maps._iter import StaticAnyIterator
+from capo_geo_maps._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_geo_maps._body import Body
-from capo_geo_maps._iter import StaticAnyIterator
 from capo_geo_maps.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:

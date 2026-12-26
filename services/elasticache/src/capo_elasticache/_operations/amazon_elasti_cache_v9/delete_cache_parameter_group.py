@@ -16,8 +16,11 @@ import capo_elasticache.errors.invalid_cache_parameter_group_state_fault
 import capo_elasticache.errors.invalid_parameter_combination_exception
 import capo_elasticache.errors.invalid_parameter_value_exception
 import capo_elasticache.types.delete_cache_parameter_group_message
-from capo_elasticache._protocol.errors import find_error_element, parse_error_metadata
-from capo_elasticache._protocol.xml import fromstring
+from capo_elasticache._protocol.xml import (
+    find_error_element,
+    fromstring,
+    parse_error_metadata,
+)
 from capo_elasticache._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_elasticache._services._pipeline import (
     AsyncOperationOptions,

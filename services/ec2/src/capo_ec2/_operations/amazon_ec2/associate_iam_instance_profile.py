@@ -15,8 +15,10 @@ import capo_ec2.types.associate_iam_instance_profile_request
 import capo_ec2.types.associate_iam_instance_profile_result
 import capo_ec2.types.iam_instance_profile_association
 import capo_ec2.types.iam_instance_profile_specification
-from capo_ec2._protocol.errors import parse_error_metadata
-from capo_ec2._protocol.xml import fromstring
+from capo_ec2._protocol.xml import (
+    fromstring,
+    parse_error_metadata,
+)
 from capo_ec2._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ec2._services._pipeline import (
     AsyncOperationOptions,

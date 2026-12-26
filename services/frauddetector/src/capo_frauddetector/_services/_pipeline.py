@@ -30,14 +30,14 @@ from zapros import (
 )
 
 from capo_frauddetector._async import anysleep
-from capo_frauddetector._aws import (
+from capo_frauddetector._body import Body
+from capo_frauddetector._iter import StaticAnyIterator
+from capo_frauddetector._retry_codes import (
     KNOWN_RETRYABLE_CODES,
     KNOWN_RETRYABLE_STATUSES,
     KNOWN_THROTTLING_CODES,
     KNOWN_THROTTLING_STATUSES,
 )
-from capo_frauddetector._body import Body
-from capo_frauddetector._iter import StaticAnyIterator
 from capo_frauddetector.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:
