@@ -1,5 +1,13 @@
 # aws-sdk-payment-cryptography
 
+## 0.21.0
+
+### Minor Changes
+
+- f2acde4: feat!: remove types that no operation uses
+
+  HealthLake, Partner Central Marketing, Transfer Family, Deadline Cloud and Payment Cryptography had 38 types between them that none of their operations take or return, such as `capo_healthlake.types.transform_data_request`. They are gone. What the operations take and return has not changed.
+
 ## 0.20.0
 
 ### Minor Changes
