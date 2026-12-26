@@ -12,6 +12,29 @@ AnomalyDetectors: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: AnomalyDetectors) -> list:
+    import capo_cloudwatch.types.anomaly_detector
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.anomaly_detector.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> AnomalyDetectors:
+    import capo_cloudwatch.types.anomaly_detector
+
+    out: AnomalyDetectors = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.anomaly_detector.deserialize_aws_json_1_0(item)
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: AnomalyDetectors, pairs: list[tuple[str, str]], prefix: str
@@ -56,29 +79,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> AnomalyDetectors:
     out: AnomalyDetectors = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.anomaly_detector.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AnomalyDetectors) -> list:
-    import capo_cloudwatch.types.anomaly_detector
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.anomaly_detector.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> AnomalyDetectors:
-    import capo_cloudwatch.types.anomaly_detector
-
-    out: AnomalyDetectors = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.anomaly_detector.deserialize_aws_json_1_0(item)
-        )
     return out
 
 

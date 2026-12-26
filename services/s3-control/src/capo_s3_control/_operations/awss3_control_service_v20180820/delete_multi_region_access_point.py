@@ -9,7 +9,7 @@ from typing_extensions import Never
 
 import capo_s3_control._auth._signers
 import capo_s3_control._auth._sigv4
-import capo_s3_control._checksums
+import capo_s3_control._content_md5
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.delete_multi_region_access_point_input
 import capo_s3_control.types.delete_multi_region_access_point_request
@@ -118,7 +118,7 @@ def build_request(
         )
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
-    capo_s3_control._checksums.set_content_md5(headers, body)
+    capo_s3_control._content_md5.set_content_md5(headers, body)
     signer = (
         None
         if options.anonymous

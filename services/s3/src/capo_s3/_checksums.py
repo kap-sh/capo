@@ -264,22 +264,6 @@ def set_request_checksum(
     return True
 
 
-def set_content_md5(headers: dict[str, str], body: object) -> None:
-    """Set ``Content-MD5`` (RFC 1864) for an ``@httpChecksumRequired`` request.
-
-    A checksum already supplied by hand -- ``Content-MD5`` or an
-    ``x-amz-checksum-*`` header -- wins. A stream cannot be hashed before it is
-    sent, so it goes without.
-    """
-    present = {key.lower() for key in headers}
-    if LEGACY_MD5_HEADER.lower() in present or present & _FLEXIBLE_HEADERS:
-        return
-    if body is None:  # an absent payload is an empty one
-        body = b""
-    if isinstance(body, (bytes, bytearray, memoryview)):
-        headers[LEGACY_MD5_HEADER] = compute("MD5", cast(Buffer, body))
-
-
 class TrailingChecksumStream(AsyncIterator[bytes], Iterator[bytes]):
     """A streaming request body in ``aws-chunked`` framing, hashed on its way out.
 

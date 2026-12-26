@@ -10,6 +10,15 @@ if TYPE_CHECKING:
 OwningAccounts: TypeAlias = list["capo_cloudwatch.types.account_id.AccountId"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: OwningAccounts) -> list:
+    return list(value)
+
+
+def deserialize_aws_json_1_0(data: list) -> OwningAccounts:
+    return [item for item in data if item is not None]
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: OwningAccounts, pairs: list[tuple[str, str]], prefix: str
@@ -43,15 +52,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> OwningAccounts:
     for child in parent.findall(tag):
         out.append(str(child.text or ""))
     return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OwningAccounts) -> list:
-    return list(value)
-
-
-def deserialize_aws_json_1_0(data: list) -> OwningAccounts:
-    return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---

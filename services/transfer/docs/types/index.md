@@ -23,8 +23,6 @@
 - [CertificateStatusType](certificate_status_type.md)
 - [CertificateType](certificate_type.md)
 - [CertificateUsageType](certificate_usage_type.md)
-- [CfnSshPublicKeys](cfn_ssh_public_keys.md)
-- [CfnUserProperties](cfn_user_properties.md)
 - [CommunicationMode](communication_mode.md)
 - [CompressionEnum](compression_enum.md)
 - [ConnectorEgressConfig](connector_egress_config.md)

@@ -8,7 +8,6 @@ from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_account_access_runtime._auth._signers
-import capo_account_access_runtime._auth._sigv4
 from capo_account_access_runtime._auth._providers import (
     BearerTokenProvider,
     StaticBearerTokenProvider,

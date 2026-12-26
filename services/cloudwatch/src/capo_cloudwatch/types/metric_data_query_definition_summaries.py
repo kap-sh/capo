@@ -12,6 +12,35 @@ MetricDataQueryDefinitionSummaries: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: MetricDataQueryDefinitionSummaries) -> list:
+    import capo_cloudwatch.types.metric_data_query_definition_summary
+
+    out: list = []
+    for item in value:
+        out.append(
+            capo_cloudwatch.types.metric_data_query_definition_summary.serialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> MetricDataQueryDefinitionSummaries:
+    import capo_cloudwatch.types.metric_data_query_definition_summary
+
+    out: MetricDataQueryDefinitionSummaries = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: MetricDataQueryDefinitionSummaries, pairs: list[tuple[str, str]], prefix: str
@@ -64,35 +93,6 @@ def deserialize_query_flat(
         out.append(
             capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_query(
                 child
-            )
-        )
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricDataQueryDefinitionSummaries) -> list:
-    import capo_cloudwatch.types.metric_data_query_definition_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.metric_data_query_definition_summary.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> MetricDataQueryDefinitionSummaries:
-    import capo_cloudwatch.types.metric_data_query_definition_summary
-
-    out: MetricDataQueryDefinitionSummaries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.metric_data_query_definition_summary.deserialize_aws_json_1_0(
-                item
             )
         )
     return out

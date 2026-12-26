@@ -12,6 +12,31 @@ AlarmHistoryItems: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: AlarmHistoryItems) -> list:
+    import capo_cloudwatch.types.alarm_history_item
+
+    out: list = []
+    for item in value:
+        out.append(
+            capo_cloudwatch.types.alarm_history_item.serialize_aws_json_1_0(item)
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> AlarmHistoryItems:
+    import capo_cloudwatch.types.alarm_history_item
+
+    out: AlarmHistoryItems = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.alarm_history_item.deserialize_aws_json_1_0(item)
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: AlarmHistoryItems, pairs: list[tuple[str, str]], prefix: str
@@ -56,31 +81,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> AlarmHistoryItems:
     out: AlarmHistoryItems = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.alarm_history_item.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmHistoryItems) -> list:
-    import capo_cloudwatch.types.alarm_history_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.alarm_history_item.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> AlarmHistoryItems:
-    import capo_cloudwatch.types.alarm_history_item
-
-    out: AlarmHistoryItems = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.alarm_history_item.deserialize_aws_json_1_0(item)
-        )
     return out
 
 

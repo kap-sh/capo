@@ -12,7 +12,6 @@
 - [CertificateSigningRequestType](certificate_signing_request_type.md)
 - [CertificateSubjectType](certificate_subject_type.md)
 - [CertificateType](certificate_type.md)
-- [CfnKeyItem](cfn_key_item.md)
 - [CreateAliasInput](create_alias_input.md)
 - [CreateAliasOutput](create_alias_output.md)
 - [CreateKeyInput](create_key_input.md)

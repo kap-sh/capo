@@ -12,6 +12,35 @@ MetricStreamStatisticsIncludeMetrics: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: MetricStreamStatisticsIncludeMetrics) -> list:
+    import capo_cloudwatch.types.metric_stream_statistics_metric
+
+    out: list = []
+    for item in value:
+        out.append(
+            capo_cloudwatch.types.metric_stream_statistics_metric.serialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> MetricStreamStatisticsIncludeMetrics:
+    import capo_cloudwatch.types.metric_stream_statistics_metric
+
+    out: MetricStreamStatisticsIncludeMetrics = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.metric_stream_statistics_metric.deserialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: MetricStreamStatisticsIncludeMetrics,
@@ -68,35 +97,6 @@ def deserialize_query_flat(
         out.append(
             capo_cloudwatch.types.metric_stream_statistics_metric.deserialize_query(
                 child
-            )
-        )
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStreamStatisticsIncludeMetrics) -> list:
-    import capo_cloudwatch.types.metric_stream_statistics_metric
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.metric_stream_statistics_metric.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> MetricStreamStatisticsIncludeMetrics:
-    import capo_cloudwatch.types.metric_stream_statistics_metric
-
-    out: MetricStreamStatisticsIncludeMetrics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.metric_stream_statistics_metric.deserialize_aws_json_1_0(
-                item
             )
         )
     return out

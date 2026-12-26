@@ -652,7 +652,6 @@
 - [StringFilterList](string_filter_list.md)
 - [StringList](string_list.md)
 - [StringListFilterExpression](string_list_filter_expression.md)
-- [StructureIdList](structure_id_list.md)
 - [Subdomain](subdomain.md)
 - [SubnetId](subnet_id.md)
 - [SubnetIdList](subnet_id_list.md)

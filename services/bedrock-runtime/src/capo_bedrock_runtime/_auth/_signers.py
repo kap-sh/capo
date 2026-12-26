@@ -28,26 +28,6 @@ class Signer(ABC, Generic[IdentityT]):
     def sign(self, req: Request) -> Request: ...
 
 
-class HttpBearerSigner(Signer[BearerToken]):
-    """smithy.api#httpBearerAuth — RFC 6750 ``Authorization: Bearer <token>``."""
-
-    async def asign(self, req: Request) -> Request:
-        t = await self.provider.aresolve_identity()
-        headers = req.headers.copy()
-        headers["Authorization"] = f"Bearer {t['token']}"
-        return Request(
-            req.url, req.method, headers, body=req.body or b"", context=req.context
-        )
-
-    def sign(self, req: Request) -> Request:
-        t = self.provider.resolve_identity()
-        headers = req.headers.copy()
-        headers["Authorization"] = f"Bearer {t['token']}"
-        return Request(
-            req.url, req.method, headers, body=req.body or b"", context=req.context
-        )
-
-
 class SigV4Signer(Signer[Credentials]):
     """aws.auth#sigv4 — AWS Signature Version 4.
 
@@ -142,4 +122,24 @@ class SigV4Signer(Signer[Credentials]):
                 )
         return sign_sigv4(
             req, ctx, unsigned_payload=unsigned_payload, event_stream=self._event_stream
+        )
+
+
+class HttpBearerSigner(Signer[BearerToken]):
+    """smithy.api#httpBearerAuth — RFC 6750 ``Authorization: Bearer <token>``."""
+
+    async def asign(self, req: Request) -> Request:
+        t = await self.provider.aresolve_identity()
+        headers = req.headers.copy()
+        headers["Authorization"] = f"Bearer {t['token']}"
+        return Request(
+            req.url, req.method, headers, body=req.body or b"", context=req.context
+        )
+
+    def sign(self, req: Request) -> Request:
+        t = self.provider.resolve_identity()
+        headers = req.headers.copy()
+        headers["Authorization"] = f"Bearer {t['token']}"
+        return Request(
+            req.url, req.method, headers, body=req.body or b"", context=req.context
         )

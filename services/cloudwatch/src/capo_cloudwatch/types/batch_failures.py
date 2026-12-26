@@ -10,6 +10,27 @@ if TYPE_CHECKING:
 BatchFailures: TypeAlias = list["capo_cloudwatch.types.partial_failure.PartialFailure"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: BatchFailures) -> list:
+    import capo_cloudwatch.types.partial_failure
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.partial_failure.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> BatchFailures:
+    import capo_cloudwatch.types.partial_failure
+
+    out: BatchFailures = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(capo_cloudwatch.types.partial_failure.deserialize_aws_json_1_0(item))
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: BatchFailures, pairs: list[tuple[str, str]], prefix: str
@@ -54,27 +75,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> BatchFailures:
     out: BatchFailures = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.partial_failure.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchFailures) -> list:
-    import capo_cloudwatch.types.partial_failure
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.partial_failure.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> BatchFailures:
-    import capo_cloudwatch.types.partial_failure
-
-    out: BatchFailures = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.partial_failure.deserialize_aws_json_1_0(item))
     return out
 
 

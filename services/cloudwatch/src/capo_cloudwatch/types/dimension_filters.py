@@ -12,6 +12,29 @@ DimensionFilters: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: DimensionFilters) -> list:
+    import capo_cloudwatch.types.dimension_filter
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.dimension_filter.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> DimensionFilters:
+    import capo_cloudwatch.types.dimension_filter
+
+    out: DimensionFilters = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.dimension_filter.deserialize_aws_json_1_0(item)
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: DimensionFilters, pairs: list[tuple[str, str]], prefix: str
@@ -56,29 +79,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> DimensionFilters:
     out: DimensionFilters = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.dimension_filter.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionFilters) -> list:
-    import capo_cloudwatch.types.dimension_filter
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.dimension_filter.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> DimensionFilters:
-    import capo_cloudwatch.types.dimension_filter
-
-    out: DimensionFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.dimension_filter.deserialize_aws_json_1_0(item)
-        )
     return out
 
 

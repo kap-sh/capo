@@ -19,9 +19,7 @@ from ._auth._providers import (
 from ._auth._providers import (
     IdentityProvider as IdentityProvider,
 )
-from ._auth._providers import (
-    SsoTokenCacheProvider as SsoTokenCacheProvider,
-)
+from ._auth._providers import SsoTokenCacheProvider as SsoTokenCacheProvider
 from ._auth._providers import (
     StaticBearerTokenProvider as StaticBearerTokenProvider,
 )

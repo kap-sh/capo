@@ -10,6 +10,27 @@ if TYPE_CHECKING:
 LogAlarms: TypeAlias = list["capo_cloudwatch.types.log_alarm.LogAlarm"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: LogAlarms) -> list:
+    import capo_cloudwatch.types.log_alarm
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.log_alarm.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> LogAlarms:
+    import capo_cloudwatch.types.log_alarm
+
+    out: LogAlarms = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(capo_cloudwatch.types.log_alarm.deserialize_aws_json_1_0(item))
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: LogAlarms, pairs: list[tuple[str, str]], prefix: str
@@ -52,27 +73,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> LogAlarms:
     out: LogAlarms = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.log_alarm.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LogAlarms) -> list:
-    import capo_cloudwatch.types.log_alarm
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.log_alarm.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> LogAlarms:
-    import capo_cloudwatch.types.log_alarm
-
-    out: LogAlarms = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.log_alarm.deserialize_aws_json_1_0(item))
     return out
 
 

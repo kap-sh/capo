@@ -2,15 +2,9 @@ from __future__ import annotations
 
 from . import _iter as _iter
 from . import _protocol as _protocol
-from ._auth._identity import (
-    BearerToken as BearerToken,
-)
-from ._auth._identity import (
-    Credentials as Credentials,
-)
-from ._auth._identity import (
-    Identity as Identity,
-)
+from ._auth._identity import BearerToken as BearerToken
+from ._auth._identity import Credentials as Credentials
+from ._auth._identity import Identity as Identity
 from ._auth._providers import (
     AssumeRoleCredentialsProvider as AssumeRoleCredentialsProvider,
 )
@@ -56,9 +50,7 @@ from ._auth._providers import (
 from ._auth._providers import (
     SSOError as SSOError,
 )
-from ._auth._providers import (
-    SsoTokenCacheProvider as SsoTokenCacheProvider,
-)
+from ._auth._providers import SsoTokenCacheProvider as SsoTokenCacheProvider
 from ._auth._providers import (
     StaticAwsCredentialsProvider as StaticAwsCredentialsProvider,
 )
@@ -68,15 +60,9 @@ from ._auth._providers import (
 from ._auth._providers import (
     WebIdentityCredentialsProvider as WebIdentityCredentialsProvider,
 )
-from ._auth._signers import (
-    HttpBearerSigner as HttpBearerSigner,
-)
-from ._auth._signers import (
-    Signer as Signer,
-)
-from ._auth._signers import (
-    SigV4Signer as SigV4Signer,
-)
+from ._auth._signers import HttpBearerSigner as HttpBearerSigner
+from ._auth._signers import Signer as Signer
+from ._auth._signers import SigV4Signer as SigV4Signer
 from ._body import Body as Body
 from ._services._pipeline import (
     AsyncOperationOptions as AsyncOperationOptions,

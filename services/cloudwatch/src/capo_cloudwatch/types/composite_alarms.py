@@ -12,6 +12,27 @@ CompositeAlarms: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: CompositeAlarms) -> list:
+    import capo_cloudwatch.types.composite_alarm
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.composite_alarm.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> CompositeAlarms:
+    import capo_cloudwatch.types.composite_alarm
+
+    out: CompositeAlarms = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(capo_cloudwatch.types.composite_alarm.deserialize_aws_json_1_0(item))
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: CompositeAlarms, pairs: list[tuple[str, str]], prefix: str
@@ -56,27 +77,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> CompositeAlarms:
     out: CompositeAlarms = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.composite_alarm.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CompositeAlarms) -> list:
-    import capo_cloudwatch.types.composite_alarm
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.composite_alarm.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> CompositeAlarms:
-    import capo_cloudwatch.types.composite_alarm
-
-    out: CompositeAlarms = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.composite_alarm.deserialize_aws_json_1_0(item))
     return out
 
 

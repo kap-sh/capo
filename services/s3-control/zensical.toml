@@ -255,8 +255,6 @@ nav = [
     "errors/BadRequestException.md",
     "errors/BucketAlreadyExists.md",
     "errors/BucketAlreadyOwnedByYou.md",
-    "errors/ChecksumMismatch.md",
-    "errors/ChecksumUnavailable.md",
     "errors/DeserializationError.md",
     "errors/IdempotencyException.md",
     "errors/InternalServiceException.md",

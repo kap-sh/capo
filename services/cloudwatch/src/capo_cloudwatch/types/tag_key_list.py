@@ -10,6 +10,15 @@ if TYPE_CHECKING:
 TagKeyList: TypeAlias = list["capo_cloudwatch.types.tag_key.TagKey"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: TagKeyList) -> list:
+    return list(value)
+
+
+def deserialize_aws_json_1_0(data: list) -> TagKeyList:
+    return [item for item in data if item is not None]
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: TagKeyList, pairs: list[tuple[str, str]], prefix: str
@@ -43,15 +52,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> TagKeyList:
     for child in parent.findall(tag):
         out.append(str(child.text or ""))
     return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagKeyList) -> list:
-    return list(value)
-
-
-def deserialize_aws_json_1_0(data: list) -> TagKeyList:
-    return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---

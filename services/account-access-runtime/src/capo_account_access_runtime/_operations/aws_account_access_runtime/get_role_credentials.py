@@ -9,7 +9,6 @@ import zapros
 from typing_extensions import Never
 
 import capo_account_access_runtime._auth._signers
-import capo_account_access_runtime._auth._sigv4
 import capo_account_access_runtime._protocol.eventstream
 import capo_account_access_runtime.errors.access_denied_exception
 import capo_account_access_runtime.errors.internal_server_exception

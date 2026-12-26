@@ -28,53 +28,6 @@ EvaluationWindow: TypeAlias = (
 )
 
 
-# --- awsQuery ser/de ---
-def serialize_query(
-    value: EvaluationWindow, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EvaluationWindow: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "WallClockWindow" in value:
-        import capo_cloudwatch.types.wall_clock_window
-
-        capo_cloudwatch.types.wall_clock_window.serialize_query(
-            value["WallClockWindow"], pairs, f"{prefix}.WallClockWindow"
-        )
-    elif "SlidingWindow" in value:
-        import capo_cloudwatch.types.sliding_window
-
-        capo_cloudwatch.types.sliding_window.serialize_query(
-            value["SlidingWindow"], pairs, f"{prefix}.SlidingWindow"
-        )
-    else:
-        raise SerializationError("EvaluationWindow: no variant present")
-
-
-def deserialize_query(el: Element) -> EvaluationWindow:
-    for child in el:
-        if child.tag == "WallClockWindow":
-            import capo_cloudwatch.types.wall_clock_window
-
-            return {
-                "WallClockWindow": capo_cloudwatch.types.wall_clock_window.deserialize_query(
-                    child
-                )
-            }
-        elif child.tag == "SlidingWindow":
-            import capo_cloudwatch.types.sliding_window
-
-            return {
-                "SlidingWindow": capo_cloudwatch.types.sliding_window.deserialize_query(
-                    child
-                )
-            }
-        else:
-            return {"$unknown": {"name": child.tag}}
-    raise DeserializationError("EvaluationWindow: no recognized variant element")
-
-
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: EvaluationWindow) -> dict:
     if "$unknown" in value:
@@ -125,6 +78,53 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluationWindow:
         if name is not None:
             return {"$unknown": {"name": name}}
         raise DeserializationError("EvaluationWindow: no recognized variant key")
+
+
+# --- awsQuery ser/de ---
+def serialize_query(
+    value: EvaluationWindow, pairs: list[tuple[str, str]], prefix: str
+) -> None:
+    if "$unknown" in value:
+        raise SerializationError(
+            f"EvaluationWindow: cannot serialize unknown variant {value['$unknown']['name']!r}"
+        )
+    elif "WallClockWindow" in value:
+        import capo_cloudwatch.types.wall_clock_window
+
+        capo_cloudwatch.types.wall_clock_window.serialize_query(
+            value["WallClockWindow"], pairs, f"{prefix}.WallClockWindow"
+        )
+    elif "SlidingWindow" in value:
+        import capo_cloudwatch.types.sliding_window
+
+        capo_cloudwatch.types.sliding_window.serialize_query(
+            value["SlidingWindow"], pairs, f"{prefix}.SlidingWindow"
+        )
+    else:
+        raise SerializationError("EvaluationWindow: no variant present")
+
+
+def deserialize_query(el: Element) -> EvaluationWindow:
+    for child in el:
+        if child.tag == "WallClockWindow":
+            import capo_cloudwatch.types.wall_clock_window
+
+            return {
+                "WallClockWindow": capo_cloudwatch.types.wall_clock_window.deserialize_query(
+                    child
+                )
+            }
+        elif child.tag == "SlidingWindow":
+            import capo_cloudwatch.types.sliding_window
+
+            return {
+                "SlidingWindow": capo_cloudwatch.types.sliding_window.deserialize_query(
+                    child
+                )
+            }
+        else:
+            return {"$unknown": {"name": child.tag}}
+    raise DeserializationError("EvaluationWindow: no recognized variant element")
 
 
 # --- rpcv2Cbor ser/de ---

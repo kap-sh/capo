@@ -12,6 +12,31 @@ EntityMetricDataList: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: EntityMetricDataList) -> list:
+    import capo_cloudwatch.types.entity_metric_data
+
+    out: list = []
+    for item in value:
+        out.append(
+            capo_cloudwatch.types.entity_metric_data.serialize_aws_json_1_0(item)
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> EntityMetricDataList:
+    import capo_cloudwatch.types.entity_metric_data
+
+    out: EntityMetricDataList = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.entity_metric_data.deserialize_aws_json_1_0(item)
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: EntityMetricDataList, pairs: list[tuple[str, str]], prefix: str
@@ -56,31 +81,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> EntityMetricDataList:
     out: EntityMetricDataList = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.entity_metric_data.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EntityMetricDataList) -> list:
-    import capo_cloudwatch.types.entity_metric_data
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.entity_metric_data.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> EntityMetricDataList:
-    import capo_cloudwatch.types.entity_metric_data
-
-    out: EntityMetricDataList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.entity_metric_data.deserialize_aws_json_1_0(item)
-        )
     return out
 
 

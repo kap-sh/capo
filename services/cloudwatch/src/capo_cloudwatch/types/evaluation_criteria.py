@@ -21,39 +21,6 @@ EvaluationCriteria: TypeAlias = (
 )
 
 
-# --- awsQuery ser/de ---
-def serialize_query(
-    value: EvaluationCriteria, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EvaluationCriteria: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "PromQLCriteria" in value:
-        import capo_cloudwatch.types.alarm_prom_ql_criteria
-
-        capo_cloudwatch.types.alarm_prom_ql_criteria.serialize_query(
-            value["PromQLCriteria"], pairs, f"{prefix}.PromQLCriteria"
-        )
-    else:
-        raise SerializationError("EvaluationCriteria: no variant present")
-
-
-def deserialize_query(el: Element) -> EvaluationCriteria:
-    for child in el:
-        if child.tag == "PromQLCriteria":
-            import capo_cloudwatch.types.alarm_prom_ql_criteria
-
-            return {
-                "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.deserialize_query(
-                    child
-                )
-            }
-        else:
-            return {"$unknown": {"name": child.tag}}
-    raise DeserializationError("EvaluationCriteria: no recognized variant element")
-
-
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: EvaluationCriteria) -> dict:
     if "$unknown" in value:
@@ -88,6 +55,39 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluationCriteria:
         if name is not None:
             return {"$unknown": {"name": name}}
         raise DeserializationError("EvaluationCriteria: no recognized variant key")
+
+
+# --- awsQuery ser/de ---
+def serialize_query(
+    value: EvaluationCriteria, pairs: list[tuple[str, str]], prefix: str
+) -> None:
+    if "$unknown" in value:
+        raise SerializationError(
+            f"EvaluationCriteria: cannot serialize unknown variant {value['$unknown']['name']!r}"
+        )
+    elif "PromQLCriteria" in value:
+        import capo_cloudwatch.types.alarm_prom_ql_criteria
+
+        capo_cloudwatch.types.alarm_prom_ql_criteria.serialize_query(
+            value["PromQLCriteria"], pairs, f"{prefix}.PromQLCriteria"
+        )
+    else:
+        raise SerializationError("EvaluationCriteria: no variant present")
+
+
+def deserialize_query(el: Element) -> EvaluationCriteria:
+    for child in el:
+        if child.tag == "PromQLCriteria":
+            import capo_cloudwatch.types.alarm_prom_ql_criteria
+
+            return {
+                "PromQLCriteria": capo_cloudwatch.types.alarm_prom_ql_criteria.deserialize_query(
+                    child
+                )
+            }
+        else:
+            return {"$unknown": {"name": child.tag}}
+    raise DeserializationError("EvaluationCriteria: no recognized variant element")
 
 
 # --- rpcv2Cbor ser/de ---

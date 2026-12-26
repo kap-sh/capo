@@ -162,28 +162,12 @@ class CredentialsProvider(IdentityProvider[Credentials]):
         raise NotImplementedError
 
 
-class BearerTokenProvider(IdentityProvider[BearerToken]):
-    """Base class for providers that resolve a `BearerToken`."""
-
-    @abstractmethod
-    def resolve_identity(self) -> BearerToken:
-        raise NotImplementedError
-
-
 class StaticAwsCredentialsProvider(CredentialsProvider):
     def __init__(self, credentials: Credentials) -> None:
         self._credentials = credentials
 
     def resolve_identity(self) -> Credentials:
         return self._credentials
-
-
-class StaticBearerTokenProvider(BearerTokenProvider):
-    def __init__(self, token: str) -> None:
-        self._token: BearerToken = {"token": token}
-
-    def resolve_identity(self) -> BearerToken:
-        return self._token
 
 
 class EnvCredentialsProvider(CredentialsProvider):
@@ -978,6 +962,64 @@ def credentials_from_sts(
     }
 
 
+def _parse_iso8601(value: str) -> datetime:
+    # tolerate trailing 'Z'
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _credentials_from_json(
+    data: dict[str, object], *, token_key: str = "Token"
+) -> Credentials:
+    # ECS and IMDS name the session token Token; credential_process names it SessionToken
+    ak = data.get("AccessKeyId")
+    sk = data.get("SecretAccessKey")
+    if not isinstance(ak, str) or not isinstance(sk, str):
+        raise IdentityNotFound(
+            "credentials response missing AccessKeyId/SecretAccessKey"
+        )
+    out: Credentials = {"access_key": ak, "secret_key": sk}
+    token = data.get(token_key)
+    if isinstance(token, str):
+        out["session_token"] = token
+    exp = data.get("Expiration")
+    if isinstance(exp, str):
+        out["expiration"] = _parse_iso8601(exp)
+    return out
+
+
+def default_aws_credentials_chain(
+    client: Client | AsyncClient, region: str | None = None
+) -> IdentityProvider[Credentials]:
+    return CachedProvider(
+        ChainedProvider(
+            EnvCredentialsProvider(),
+            AssumeRoleCredentialsProvider(client, region=region),
+            WebIdentityCredentialsProvider(client, region=region),
+            SsoCredentialsProvider(client),
+            ProfileCredentialsProvider(),
+            ProcessCredentialsProvider(),
+            EcsContainerCredentialsProvider(client),
+            Ec2InstanceMetadataProvider(client),
+        )
+    )
+
+
+class BearerTokenProvider(IdentityProvider[BearerToken]):
+    """Base class for providers that resolve a `BearerToken`."""
+
+    @abstractmethod
+    def resolve_identity(self) -> BearerToken:
+        raise NotImplementedError
+
+
+class StaticBearerTokenProvider(BearerTokenProvider):
+    def __init__(self, token: str) -> None:
+        self._token: BearerToken = {"token": token}
+
+    def resolve_identity(self) -> BearerToken:
+        return self._token
+
+
 class SsoTokenCacheProvider(BearerTokenProvider):
     """Read a token cached by `aws sso login` from ~/.aws/sso/cache/."""
 
@@ -1020,48 +1062,6 @@ class SsoTokenCacheProvider(BearerTokenProvider):
         if not candidates:
             return None
         return max(candidates, key=lambda x: x[0])[1]
-
-
-def _parse_iso8601(value: str) -> datetime:
-    # tolerate trailing 'Z'
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
-
-
-def _credentials_from_json(
-    data: dict[str, object], *, token_key: str = "Token"
-) -> Credentials:
-    # ECS and IMDS name the session token Token; credential_process names it SessionToken
-    ak = data.get("AccessKeyId")
-    sk = data.get("SecretAccessKey")
-    if not isinstance(ak, str) or not isinstance(sk, str):
-        raise IdentityNotFound(
-            "credentials response missing AccessKeyId/SecretAccessKey"
-        )
-    out: Credentials = {"access_key": ak, "secret_key": sk}
-    token = data.get(token_key)
-    if isinstance(token, str):
-        out["session_token"] = token
-    exp = data.get("Expiration")
-    if isinstance(exp, str):
-        out["expiration"] = _parse_iso8601(exp)
-    return out
-
-
-def default_aws_credentials_chain(
-    client: Client | AsyncClient, region: str | None = None
-) -> IdentityProvider[Credentials]:
-    return CachedProvider(
-        ChainedProvider(
-            EnvCredentialsProvider(),
-            AssumeRoleCredentialsProvider(client, region=region),
-            WebIdentityCredentialsProvider(client, region=region),
-            SsoCredentialsProvider(client),
-            ProfileCredentialsProvider(),
-            ProcessCredentialsProvider(),
-            EcsContainerCredentialsProvider(client),
-            Ec2InstanceMetadataProvider(client),
-        )
-    )
 
 
 def default_bearer_token_provider() -> IdentityProvider[BearerToken]:

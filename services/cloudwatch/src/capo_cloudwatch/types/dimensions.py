@@ -10,6 +10,27 @@ if TYPE_CHECKING:
 Dimensions: TypeAlias = list["capo_cloudwatch.types.dimension.Dimension"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: Dimensions) -> list:
+    import capo_cloudwatch.types.dimension
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.dimension.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> Dimensions:
+    import capo_cloudwatch.types.dimension
+
+    out: Dimensions = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(capo_cloudwatch.types.dimension.deserialize_aws_json_1_0(item))
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: Dimensions, pairs: list[tuple[str, str]], prefix: str
@@ -52,27 +73,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> Dimensions:
     out: Dimensions = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.dimension.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Dimensions) -> list:
-    import capo_cloudwatch.types.dimension
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.dimension.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> Dimensions:
-    import capo_cloudwatch.types.dimension
-
-    out: Dimensions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.dimension.deserialize_aws_json_1_0(item))
     return out
 
 

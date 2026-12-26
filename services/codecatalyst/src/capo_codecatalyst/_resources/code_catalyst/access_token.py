@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Optional
 
 import capo_codecatalyst._auth._signers
-import capo_codecatalyst._auth._sigv4
 from capo_codecatalyst._services._pipeline import (
     AsyncOperationRequest,
     AsyncOperationResponse,

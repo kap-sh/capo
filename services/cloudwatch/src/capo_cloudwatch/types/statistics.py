@@ -10,6 +10,27 @@ if TYPE_CHECKING:
 Statistics: TypeAlias = list["capo_cloudwatch.types.statistic.Statistic"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: Statistics) -> list:
+    import capo_cloudwatch.types.statistic
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.statistic.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> Statistics:
+    import capo_cloudwatch.types.statistic
+
+    out: Statistics = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(capo_cloudwatch.types.statistic.deserialize_aws_json_1_0(item))
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: Statistics, pairs: list[tuple[str, str]], prefix: str
@@ -52,27 +73,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> Statistics:
     out: Statistics = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.statistic.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Statistics) -> list:
-    import capo_cloudwatch.types.statistic
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.statistic.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> Statistics:
-    import capo_cloudwatch.types.statistic
-
-    out: Statistics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.statistic.deserialize_aws_json_1_0(item))
     return out
 
 

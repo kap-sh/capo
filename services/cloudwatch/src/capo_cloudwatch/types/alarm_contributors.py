@@ -12,6 +12,29 @@ AlarmContributors: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: AlarmContributors) -> list:
+    import capo_cloudwatch.types.alarm_contributor
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.alarm_contributor.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> AlarmContributors:
+    import capo_cloudwatch.types.alarm_contributor
+
+    out: AlarmContributors = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.alarm_contributor.deserialize_aws_json_1_0(item)
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: AlarmContributors, pairs: list[tuple[str, str]], prefix: str
@@ -56,29 +79,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> AlarmContributors:
     out: AlarmContributors = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.alarm_contributor.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmContributors) -> list:
-    import capo_cloudwatch.types.alarm_contributor
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.alarm_contributor.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> AlarmContributors:
-    import capo_cloudwatch.types.alarm_contributor
-
-    out: AlarmContributors = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.alarm_contributor.deserialize_aws_json_1_0(item)
-        )
     return out
 
 

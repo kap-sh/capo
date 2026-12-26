@@ -9,7 +9,7 @@ from typing_extensions import Never
 
 import capo_s3_control._auth._signers
 import capo_s3_control._auth._sigv4
-import capo_s3_control._checksums
+import capo_s3_control._content_md5
 import capo_s3_control._protocol.eventstream
 import capo_s3_control.types.creation_timestamp
 import capo_s3_control.types.put_access_grants_instance_resource_policy_request
@@ -114,7 +114,7 @@ def build_request(
         SubElement(root, "Organization").text = input_["organization"]
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
-    capo_s3_control._checksums.set_content_md5(headers, body)
+    capo_s3_control._content_md5.set_content_md5(headers, body)
     signer = (
         None
         if options.anonymous

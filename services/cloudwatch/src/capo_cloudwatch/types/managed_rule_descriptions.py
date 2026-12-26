@@ -12,6 +12,33 @@ ManagedRuleDescriptions: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: ManagedRuleDescriptions) -> list:
+    import capo_cloudwatch.types.managed_rule_description
+
+    out: list = []
+    for item in value:
+        out.append(
+            capo_cloudwatch.types.managed_rule_description.serialize_aws_json_1_0(item)
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> ManagedRuleDescriptions:
+    import capo_cloudwatch.types.managed_rule_description
+
+    out: ManagedRuleDescriptions = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.managed_rule_description.deserialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: ManagedRuleDescriptions, pairs: list[tuple[str, str]], prefix: str
@@ -59,33 +86,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> ManagedRuleDescriptions
     for child in parent.findall(tag):
         out.append(
             capo_cloudwatch.types.managed_rule_description.deserialize_query(child)
-        )
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedRuleDescriptions) -> list:
-    import capo_cloudwatch.types.managed_rule_description
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.managed_rule_description.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ManagedRuleDescriptions:
-    import capo_cloudwatch.types.managed_rule_description
-
-    out: ManagedRuleDescriptions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.managed_rule_description.deserialize_aws_json_1_0(
-                item
-            )
         )
     return out
 

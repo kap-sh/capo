@@ -3,8 +3,6 @@
 - [BadRequestException](BadRequestException.md)
 - [BucketAlreadyExists](BucketAlreadyExists.md)
 - [BucketAlreadyOwnedByYou](BucketAlreadyOwnedByYou.md)
-- [ChecksumMismatch](ChecksumMismatch.md)
-- [ChecksumUnavailable](ChecksumUnavailable.md)
 - [DeserializationError](DeserializationError.md)
 - [IdempotencyException](IdempotencyException.md)
 - [InternalServiceException](InternalServiceException.md)

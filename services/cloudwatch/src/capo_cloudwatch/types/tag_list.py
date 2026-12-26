@@ -10,6 +10,27 @@ if TYPE_CHECKING:
 TagList: TypeAlias = list["capo_cloudwatch.types.tag.Tag"]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: TagList) -> list:
+    import capo_cloudwatch.types.tag
+
+    out: list = []
+    for item in value:
+        out.append(capo_cloudwatch.types.tag.serialize_aws_json_1_0(item))
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> TagList:
+    import capo_cloudwatch.types.tag
+
+    out: TagList = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(capo_cloudwatch.types.tag.deserialize_aws_json_1_0(item))
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(value: TagList, pairs: list[tuple[str, str]], prefix: str) -> None:
     import capo_cloudwatch.types.tag
@@ -48,27 +69,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> TagList:
     out: TagList = []
     for child in parent.findall(tag):
         out.append(capo_cloudwatch.types.tag.deserialize_query(child))
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagList) -> list:
-    import capo_cloudwatch.types.tag
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.tag.serialize_aws_json_1_0(item))
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> TagList:
-    import capo_cloudwatch.types.tag
-
-    out: TagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.tag.deserialize_aws_json_1_0(item))
     return out
 
 

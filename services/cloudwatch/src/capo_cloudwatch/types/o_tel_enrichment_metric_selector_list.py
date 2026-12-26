@@ -12,6 +12,35 @@ OTelEnrichmentMetricSelectorList: TypeAlias = list[
 ]
 
 
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: OTelEnrichmentMetricSelectorList) -> list:
+    import capo_cloudwatch.types.o_tel_enrichment_metric_selector
+
+    out: list = []
+    for item in value:
+        out.append(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector.serialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
+def deserialize_aws_json_1_0(data: list) -> OTelEnrichmentMetricSelectorList:
+    import capo_cloudwatch.types.o_tel_enrichment_metric_selector
+
+    out: OTelEnrichmentMetricSelectorList = []
+    for item in data:
+        if item is None:
+            continue
+        out.append(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_aws_json_1_0(
+                item
+            )
+        )
+    return out
+
+
 # --- awsQuery ser/de ---
 def serialize_query(
     value: OTelEnrichmentMetricSelectorList, pairs: list[tuple[str, str]], prefix: str
@@ -64,35 +93,6 @@ def deserialize_query_flat(
         out.append(
             capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_query(
                 child
-            )
-        )
-    return out
-
-
-# --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OTelEnrichmentMetricSelectorList) -> list:
-    import capo_cloudwatch.types.o_tel_enrichment_metric_selector
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: list) -> OTelEnrichmentMetricSelectorList:
-    import capo_cloudwatch.types.o_tel_enrichment_metric_selector
-
-    out: OTelEnrichmentMetricSelectorList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector.deserialize_aws_json_1_0(
-                item
             )
         )
     return out

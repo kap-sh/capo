@@ -9,7 +9,6 @@ from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
 import capo_codecatalyst._auth._signers
-import capo_codecatalyst._auth._sigv4
 from capo_codecatalyst._auth._providers import (
     BearerTokenProvider,
     StaticBearerTokenProvider,
