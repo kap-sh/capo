@@ -141,6 +141,7 @@ def build_request(
             ("failonwarnings", "true" if input_["fail_on_warnings"] else "false")
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = input_["body"]
     headers["content-type"] = "application/octet-stream"
     signer = (

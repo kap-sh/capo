@@ -137,6 +137,7 @@ def build_request(
     url = url.replace("{statusCode}", quote(input_["status_code"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.update_method_response_request.serialize_json(input_),
         allow_nan=False,

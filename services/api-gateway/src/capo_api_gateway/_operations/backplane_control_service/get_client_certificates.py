@@ -121,6 +121,7 @@ def build_request(
     if "limit" in input_:
         params.append(("limit", str(input_["limit"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = None
     signer = (
         None

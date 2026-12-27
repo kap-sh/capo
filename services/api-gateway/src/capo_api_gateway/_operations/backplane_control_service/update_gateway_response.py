@@ -145,6 +145,7 @@ def build_request(
     )
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.update_gateway_response_request.serialize_json(input_),
         allow_nan=False,

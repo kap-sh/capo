@@ -130,6 +130,7 @@ def build_request(
     url = url.replace("{apiKey}", quote(input_["api_key"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.update_api_key_request.serialize_json(input_),
         allow_nan=False,

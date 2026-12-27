@@ -125,6 +125,7 @@ def build_request(
     if "name_query" in input_:
         params.append(("name", input_["name_query"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = None
     signer = (
         None

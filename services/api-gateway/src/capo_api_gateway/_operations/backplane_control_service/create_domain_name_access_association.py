@@ -119,6 +119,7 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/domainnameaccessassociations"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.create_domain_name_access_association_request.serialize_json(
             input_

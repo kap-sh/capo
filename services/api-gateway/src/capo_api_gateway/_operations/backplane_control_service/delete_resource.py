@@ -101,6 +101,7 @@ def build_request(
     url = url.replace("{resourceId}", quote(input_["resource_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = None
     signer = (
         None

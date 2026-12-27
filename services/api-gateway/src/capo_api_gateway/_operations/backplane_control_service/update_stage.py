@@ -135,6 +135,7 @@ def build_request(
     url = url.replace("{stageName}", quote(input_["stage_name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.update_stage_request.serialize_json(input_),
         allow_nan=False,

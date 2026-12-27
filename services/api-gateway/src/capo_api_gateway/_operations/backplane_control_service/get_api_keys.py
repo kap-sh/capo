@@ -130,6 +130,7 @@ def build_request(
             ("includeValues", "true" if input_["include_values"] else "false")
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = None
     signer = (
         None

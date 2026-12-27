@@ -132,6 +132,7 @@ def build_request(
     url = url.replace("{vpcLinkId}", quote(input_["vpc_link_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.update_vpc_link_request.serialize_json(input_),
         allow_nan=False,

@@ -148,6 +148,7 @@ def build_request(
             else:
                 params.append((k, v))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     if "accepts" in input_:
         headers["Accept"] = input_["accepts"]
     body: bytes | None = None

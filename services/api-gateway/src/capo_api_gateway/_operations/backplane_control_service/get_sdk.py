@@ -148,6 +148,7 @@ def build_request(
             else:
                 params.append((k, v))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = None
     signer = (
         None

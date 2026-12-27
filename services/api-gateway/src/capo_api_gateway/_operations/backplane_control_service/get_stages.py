@@ -129,6 +129,7 @@ def build_request(
     if "deployment_id" in input_:
         params.append(("deploymentId", input_["deployment_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = None
     signer = (
         None

@@ -107,6 +107,7 @@ def build_request(
     if "domain_name_arn" in input_:
         params.append(("domainNameArn", input_["domain_name_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = b""
     signer = (
         None

@@ -130,6 +130,7 @@ def build_request(
     url = url.replace("{parentId}", quote(input_["parent_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.create_resource_request.serialize_json(input_),
         allow_nan=False,

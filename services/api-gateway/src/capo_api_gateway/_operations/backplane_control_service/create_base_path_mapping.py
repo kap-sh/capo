@@ -130,6 +130,7 @@ def build_request(
     if "domain_name_id" in input_:
         params.append(("domainNameId", input_["domain_name_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    headers["Accept"] = "application/json"
     body: bytes | None = json.dumps(
         capo_api_gateway.types.create_base_path_mapping_request.serialize_json(input_),
         allow_nan=False,
