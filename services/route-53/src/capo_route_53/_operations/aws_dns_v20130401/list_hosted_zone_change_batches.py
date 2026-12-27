@@ -117,9 +117,14 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.list_hosted_zone_change_batches_request.ListHostedZoneChangeBatchesRequest,
 ) -> zapros.Request:
-    input_["hosted_zone_id"] = input_["hosted_zone_id"].split("/")[-1]
+    input_["hosted_zone_id"] = (
+        input_["hosted_zone_id"].split("/")[-1] or input_["hosted_zone_id"]
+    )
     if "start_after_change_id" in input_:
-        input_["start_after_change_id"] = input_["start_after_change_id"].split("/")[-1]
+        input_["start_after_change_id"] = (
+            input_["start_after_change_id"].split("/")[-1]
+            or input_["start_after_change_id"]
+        )
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

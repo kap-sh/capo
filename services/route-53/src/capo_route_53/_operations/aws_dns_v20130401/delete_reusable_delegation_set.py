@@ -111,7 +111,7 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.delete_reusable_delegation_set_request.DeleteReusableDelegationSetRequest,
 ) -> zapros.Request:
-    input_["id"] = input_["id"].split("/")[-1]
+    input_["id"] = input_["id"].split("/")[-1] or input_["id"]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

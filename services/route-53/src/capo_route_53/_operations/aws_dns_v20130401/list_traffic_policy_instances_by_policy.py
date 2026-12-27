@@ -112,7 +112,10 @@ def build_request(
     input_: capo_route_53.types.list_traffic_policy_instances_by_policy_request.ListTrafficPolicyInstancesByPolicyRequest,
 ) -> zapros.Request:
     if "hosted_zone_id_marker" in input_:
-        input_["hosted_zone_id_marker"] = input_["hosted_zone_id_marker"].split("/")[-1]
+        input_["hosted_zone_id_marker"] = (
+            input_["hosted_zone_id_marker"].split("/")[-1]
+            or input_["hosted_zone_id_marker"]
+        )
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

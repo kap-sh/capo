@@ -116,7 +116,9 @@ def build_request(
     input_: capo_route_53.types.list_hosted_zones_request.ListHostedZonesRequest,
 ) -> zapros.Request:
     if "delegation_set_id" in input_:
-        input_["delegation_set_id"] = input_["delegation_set_id"].split("/")[-1]
+        input_["delegation_set_id"] = (
+            input_["delegation_set_id"].split("/")[-1] or input_["delegation_set_id"]
+        )
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,
