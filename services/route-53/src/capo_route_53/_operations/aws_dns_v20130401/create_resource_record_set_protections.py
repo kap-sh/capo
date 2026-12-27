@@ -123,6 +123,7 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.create_resource_record_set_protections_request.CreateResourceRecordSetProtectionsRequest,
 ) -> zapros.Request:
+    input_["hosted_zone_id"] = input_["hosted_zone_id"].split("/")[-1]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

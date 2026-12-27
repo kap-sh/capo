@@ -110,6 +110,8 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.list_query_logging_configs_request.ListQueryLoggingConfigsRequest,
 ) -> zapros.Request:
+    if "hosted_zone_id" in input_:
+        input_["hosted_zone_id"] = input_["hosted_zone_id"].split("/")[-1]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

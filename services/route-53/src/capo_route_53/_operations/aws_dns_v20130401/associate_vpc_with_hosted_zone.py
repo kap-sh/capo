@@ -139,6 +139,7 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.associate_vpc_with_hosted_zone_request.AssociateVPCWithHostedZoneRequest,
 ) -> zapros.Request:
+    input_["hosted_zone_id"] = input_["hosted_zone_id"].split("/")[-1]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

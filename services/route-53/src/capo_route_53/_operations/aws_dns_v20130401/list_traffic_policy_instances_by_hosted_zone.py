@@ -111,6 +111,7 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.list_traffic_policy_instances_by_hosted_zone_request.ListTrafficPolicyInstancesByHostedZoneRequest,
 ) -> zapros.Request:
+    input_["hosted_zone_id"] = input_["hosted_zone_id"].split("/")[-1]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

@@ -113,6 +113,7 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.update_hosted_zone_comment_request.UpdateHostedZoneCommentRequest,
 ) -> zapros.Request:
+    input_["id"] = input_["id"].split("/")[-1]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,

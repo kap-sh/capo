@@ -116,6 +116,7 @@ def build_request(
     options: OperationOptions | AsyncOperationOptions,
     input_: capo_route_53.types.get_dnssec_request.GetDNSSECRequest,
 ) -> zapros.Request:
+    input_["hosted_zone_id"] = input_["hosted_zone_id"].split("/")[-1]
     endpoint = resolve(
         EndpointParams(
             UseDualStack=options.use_dual_stack,
