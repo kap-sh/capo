@@ -40,85 +40,85 @@ def test_validate_dp_endpoint_in_region__us_east_():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__2():
     """Validate CP endpoint in region: us-east-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.us-east-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__2():
     """Validate DP endpoint in region: us-east-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-1', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__3():
     """Validate CP endpoint in region: us-east-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-east-1.api.aws'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__3():
     """Validate DP endpoint in region: us-east-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-east-1.on.aws'
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__4():
     """Validate CP endpoint in region: us-east-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-east-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__4():
     """Validate DP endpoint in region: us-east-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://us-east-1.neptune-graph.amazonaws.com'
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__5():
     """Validate CP endpoint in region: us-east-2, useFipsEndpoint: true, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-2', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.us-east-2.api.aws'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__5():
     """Validate DP endpoint in region: us-east-2, useFipsEndpoint: true, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-2', UseFIPS=True, UseDualStack=True)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__6():
     """Validate CP endpoint in region: us-east-2, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-2', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.us-east-2.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__6():
     """Validate DP endpoint in region: us-east-2, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-2', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__7():
     """Validate CP endpoint in region: us-east-2, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-east-2.api.aws'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__7():
     """Validate DP endpoint in region: us-east-2, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-east-2.on.aws'
 
-def test_validate_cp_endpoint_in_region__us_east_():
+def test_validate_cp_endpoint_in_region__us_east__8():
     """Validate CP endpoint in region: us-east-2, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-east-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-east-2.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__us_east_():
+def test_validate_dp_endpoint_in_region__us_east__8():
     """Validate DP endpoint in region: us-east-2, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='us-east-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -136,37 +136,37 @@ def test_validate_dp_endpoint_in_region__us_west_():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__us_west_():
+def test_validate_cp_endpoint_in_region__us_west__2():
     """Validate CP endpoint in region: us-west-2, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-west-2', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.us-west-2.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__us_west_():
+def test_validate_dp_endpoint_in_region__us_west__2():
     """Validate DP endpoint in region: us-west-2, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='us-west-2', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__us_west_():
+def test_validate_cp_endpoint_in_region__us_west__3():
     """Validate CP endpoint in region: us-west-2, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-west-2.api.aws'
 
-def test_validate_dp_endpoint_in_region__us_west_():
+def test_validate_dp_endpoint_in_region__us_west__3():
     """Validate DP endpoint in region: us-west-2, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='us-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-west-2.on.aws'
 
-def test_validate_cp_endpoint_in_region__us_west_():
+def test_validate_cp_endpoint_in_region__us_west__4():
     """Validate CP endpoint in region: us-west-2, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='us-west-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.us-west-2.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__us_west_():
+def test_validate_dp_endpoint_in_region__us_west__4():
     """Validate DP endpoint in region: us-west-2, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='us-west-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -184,85 +184,85 @@ def test_validate_dp_endpoint_in_region__eu_west_():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__2():
     """Validate CP endpoint in region: eu-west-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.eu-west-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__2():
     """Validate DP endpoint in region: eu-west-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-1', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__3():
     """Validate CP endpoint in region: eu-west-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-west-1.api.aws'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__3():
     """Validate DP endpoint in region: eu-west-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-west-1.on.aws'
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__4():
     """Validate CP endpoint in region: eu-west-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-west-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__4():
     """Validate DP endpoint in region: eu-west-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://eu-west-1.neptune-graph.amazonaws.com'
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__5():
     """Validate CP endpoint in region: eu-west-2, useFipsEndpoint: true, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-2', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.eu-west-2.api.aws'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__5():
     """Validate DP endpoint in region: eu-west-2, useFipsEndpoint: true, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-2', UseFIPS=True, UseDualStack=True)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__6():
     """Validate CP endpoint in region: eu-west-2, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-2', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.eu-west-2.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__6():
     """Validate DP endpoint in region: eu-west-2, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-2', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__7():
     """Validate CP endpoint in region: eu-west-2, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-west-2.api.aws'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__7():
     """Validate DP endpoint in region: eu-west-2, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-west-2.on.aws'
 
-def test_validate_cp_endpoint_in_region__eu_west_():
+def test_validate_cp_endpoint_in_region__eu_west__8():
     """Validate CP endpoint in region: eu-west-2, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-west-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-west-2.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__eu_west_():
+def test_validate_dp_endpoint_in_region__eu_west__8():
     """Validate DP endpoint in region: eu-west-2, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-west-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -280,37 +280,37 @@ def test_validate_dp_endpoint_in_region__eu_centr():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__eu_centr():
+def test_validate_cp_endpoint_in_region__eu_centr_2():
     """Validate CP endpoint in region: eu-central-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-central-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.eu-central-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__eu_centr():
+def test_validate_dp_endpoint_in_region__eu_centr_2():
     """Validate DP endpoint in region: eu-central-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-central-1', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__eu_centr():
+def test_validate_cp_endpoint_in_region__eu_centr_3():
     """Validate CP endpoint in region: eu-central-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-central-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-central-1.api.aws'
 
-def test_validate_dp_endpoint_in_region__eu_centr():
+def test_validate_dp_endpoint_in_region__eu_centr_3():
     """Validate DP endpoint in region: eu-central-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-central-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-central-1.on.aws'
 
-def test_validate_cp_endpoint_in_region__eu_centr():
+def test_validate_cp_endpoint_in_region__eu_centr_4():
     """Validate CP endpoint in region: eu-central-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='eu-central-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.eu-central-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__eu_centr():
+def test_validate_dp_endpoint_in_region__eu_centr_4():
     """Validate DP endpoint in region: eu-central-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='eu-central-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -328,37 +328,37 @@ def test_validate_dp_endpoint_in_region__ap_south():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__ap_south():
+def test_validate_cp_endpoint_in_region__ap_south_2():
     """Validate CP endpoint in region: ap-southeast-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='ap-southeast-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.ap-southeast-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__ap_south():
+def test_validate_dp_endpoint_in_region__ap_south_2():
     """Validate DP endpoint in region: ap-southeast-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='ap-southeast-1', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__ap_south():
+def test_validate_cp_endpoint_in_region__ap_south_3():
     """Validate CP endpoint in region: ap-southeast-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='ap-southeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.ap-southeast-1.api.aws'
 
-def test_validate_dp_endpoint_in_region__ap_south():
+def test_validate_dp_endpoint_in_region__ap_south_3():
     """Validate DP endpoint in region: ap-southeast-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='ap-southeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.ap-southeast-1.on.aws'
 
-def test_validate_cp_endpoint_in_region__ap_south():
+def test_validate_cp_endpoint_in_region__ap_south_4():
     """Validate CP endpoint in region: ap-southeast-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='ap-southeast-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.ap-southeast-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__ap_south():
+def test_validate_dp_endpoint_in_region__ap_south_4():
     """Validate DP endpoint in region: ap-southeast-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='ap-southeast-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -376,37 +376,37 @@ def test_validate_dp_endpoint_in_region__ap_north():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__ap_north():
+def test_validate_cp_endpoint_in_region__ap_north_2():
     """Validate CP endpoint in region: ap-northeast-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='ap-northeast-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph-fips.ap-northeast-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__ap_north():
+def test_validate_dp_endpoint_in_region__ap_north_2():
     """Validate DP endpoint in region: ap-northeast-1, useFipsEndpoint: true, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='ap-northeast-1', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: fips endpoint is not supported for this API')):
         resolve(params)
 
-def test_validate_cp_endpoint_in_region__ap_north():
+def test_validate_cp_endpoint_in_region__ap_north_3():
     """Validate CP endpoint in region: ap-northeast-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='ControlPlane', Region='ap-northeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.ap-northeast-1.api.aws'
 
-def test_validate_dp_endpoint_in_region__ap_north():
+def test_validate_dp_endpoint_in_region__ap_north_3():
     """Validate DP endpoint in region: ap-northeast-1, useFipsEndpoint: false, useDualStackEndpoint: true"""
     params = EndpointParams(ApiType='DataPlane', Region='ap-northeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.ap-northeast-1.on.aws'
 
-def test_validate_cp_endpoint_in_region__ap_north():
+def test_validate_cp_endpoint_in_region__ap_north_4():
     """Validate CP endpoint in region: ap-northeast-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='ControlPlane', Region='ap-northeast-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://neptune-graph.ap-northeast-1.amazonaws.com'
 
-def test_validate_dp_endpoint_in_region__ap_north():
+def test_validate_dp_endpoint_in_region__ap_north_4():
     """Validate DP endpoint in region: ap-northeast-1, useFipsEndpoint: false, useDualStackEndpoint: false"""
     params = EndpointParams(ApiType='DataPlane', Region='ap-northeast-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)

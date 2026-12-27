@@ -74,7 +74,7 @@ def test_gov_cloud_with_fips_cn_north_1():
     with pytest.raises(EndpointError, match=re.escape('Partition does not support FIPS')):
         resolve(params)
 
-def test_govcloud_with_fips___arn_region_us_gov_w():
+def test_govcloud_with_fips___arn_region_us_gov_w_2():
     """govcloud with fips + arn region@us-gov-west-1"""
     params = EndpointParams(AccessPointName='arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint', AccountId='123456789012', Region='us-gov-west-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -98,7 +98,7 @@ def test_gov_cloud_with_fips_af_south_1():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_govcloud_with_fips___arn_region_us_gov_w():
+def test_govcloud_with_fips___arn_region_us_gov_w_3():
     """govcloud with fips + arn region@us-gov-west-1"""
     params = EndpointParams(AccessPointName='arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint', AccountId='123456789012', Region='us-gov-west-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -150,7 +150,7 @@ def test_outpost_access_points_support_dualstack_():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_outpost_access_points_support_dualstack_():
+def test_outpost_access_points_support_dualstack__2():
     """outpost access points support dualstack@af-south-1"""
     params = EndpointParams(AccessPointName='arn:aws:s3-outposts:af-south-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint', AccountId='123456789012', Region='af-south-1', RequiresAccountId=True, UseDualStack=True, UseFIPS=False)
     result = resolve(params)
@@ -256,7 +256,7 @@ def test_listregionalbucket___outpostid___fips___():
     result = resolve(params)
     assert result.url == 'https://beta.example.com'
 
-def test_listregionalbucket___outpostid___fips___():
+def test_listregionalbucket___outpostid___fips____2():
     """ListRegionalBucket + OutpostId + fips + dualstack@us-east-2"""
     params = EndpointParams(AccountId='123456789012', OutpostId='op-123', Region='us-east-2', RequiresAccountId=True, UseDualStack=True, UseFIPS=True)
     result = resolve(params)
@@ -330,7 +330,7 @@ def test_vanilla_bucket_arn_requires_account_id_c():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_with_usearnregion___true__arn():
+def test_bucket_arn_with_usearnregion___true__arn_2():
     """bucket arn with UseArnRegion = true (arn region supercedes client configured region)@us-west-2"""
     params = EndpointParams(Bucket='arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-west-2', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -338,7 +338,7 @@ def test_bucket_arn_with_usearnregion___true__arn():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_in_gov_partition__non_fips__u():
+def test_bucket_arn_in_gov_partition__non_fips__u_2():
     """bucket ARN in gov partition (non-fips)@us-gov-east-1"""
     params = EndpointParams(Bucket='arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-gov-east-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -346,7 +346,7 @@ def test_bucket_arn_in_gov_partition__non_fips__u():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_in_gov_partition_with_fips_us():
+def test_bucket_arn_in_gov_partition_with_fips_us_2():
     """bucket ARN in gov partition with FIPS@us-gov-west-1"""
     params = EndpointParams(Bucket='arn:aws-us-gov:s3-outposts:us-gov-west-1:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-gov-west-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -354,7 +354,7 @@ def test_bucket_arn_in_gov_partition_with_fips_us():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_in_aws_partition_with_fips_us():
+def test_bucket_arn_in_aws_partition_with_fips_us_2():
     """bucket ARN in aws partition with FIPS@us-east-2"""
     params = EndpointParams(Bucket='arn:aws:s3-outposts:us-east-2:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-east-2', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -378,7 +378,7 @@ def test_vanilla_bucket_arn_requires_account_id_a():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_with_usearnregion___true__arn():
+def test_bucket_arn_with_usearnregion___true__arn_3():
     """bucket arn with UseArnRegion = true (arn region supercedes client configured region)@us-west-2"""
     params = EndpointParams(Bucket='arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-west-2', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -386,7 +386,7 @@ def test_bucket_arn_with_usearnregion___true__arn():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_in_gov_partition__non_fips__u():
+def test_bucket_arn_in_gov_partition__non_fips__u_3():
     """bucket ARN in gov partition (non-fips)@us-gov-east-1"""
     params = EndpointParams(Bucket='arn:aws-us-gov:s3-outposts:us-gov-east-1:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-gov-east-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -394,7 +394,7 @@ def test_bucket_arn_in_gov_partition__non_fips__u():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_in_gov_partition_with_fips_us():
+def test_bucket_arn_in_gov_partition_with_fips_us_3():
     """bucket ARN in gov partition with FIPS@us-gov-west-1"""
     params = EndpointParams(Bucket='arn:aws-us-gov:s3-outposts:us-gov-west-1:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-gov-west-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -402,7 +402,7 @@ def test_bucket_arn_in_gov_partition_with_fips_us():
     assert result.headers.get('x-amz-account-id') == ['123456789012']
     assert result.headers.get('x-amz-outpost-id') == ['op-01234567890123456']
 
-def test_bucket_arn_in_aws_partition_with_fips_us():
+def test_bucket_arn_in_aws_partition_with_fips_us_3():
     """bucket ARN in aws partition with FIPS@us-east-2"""
     params = EndpointParams(Bucket='arn:aws:s3-outposts:us-east-2:123456789012:outpost:op-01234567890123456:bucket:mybucket', Region='us-east-2', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -506,7 +506,7 @@ def test_invalid_account_id_prefix__us_east_1():
     with pytest.raises(EndpointError, match=re.escape('AccountId must only contain a-z, A-Z, 0-9 and `-`.')):
         resolve(params)
 
-def test_custom_account_id_prefix_with_fips_us_ea():
+def test_custom_account_id_prefix_with_fips_us_ea_2():
     """custom account id prefix with fips@us-east-1"""
     params = EndpointParams(AccountId='123456789012', Region='us-east-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -554,7 +554,7 @@ def test_custom_endpoint__fips():
     result = resolve(params)
     assert result.url == 'https://example.com'
 
-def test_custom_endpoint__fips():
+def test_custom_endpoint__fips_2():
     """custom endpoint, fips"""
     params = EndpointParams(Region='us-east-1', Endpoint='https://example.com', UseFIPS=True)
     result = resolve(params)
@@ -766,7 +766,7 @@ def test_tagging_on_express_ap_routed_to_s3expres():
     result = resolve(params)
     assert result.url == 'https://s3express-control.us-east-1.amazonaws.com'
 
-def test_tagging_on_express_bucket_routed_to_s3ex():
+def test_tagging_on_express_bucket_routed_to_s3ex_2():
     """Tagging on express bucket routed to s3express-control FIPS when FIPS enabled"""
     params = EndpointParams(ResourceArn='arn:aws:s3express:us-east-1:871317572157:bucket/crachlintest--use1-az4--x-s3', AccountId='871317572157', Region='us-east-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
@@ -778,7 +778,7 @@ def test_tagging_on_express_bucket_cn_routed_to_s():
     result = resolve(params)
     assert result.url == 'https://s3express-control.cn-north-1.amazonaws.com.cn'
 
-def test_tagging_on_express_bucket_cn_routed_to_s():
+def test_tagging_on_express_bucket_cn_routed_to_s_2():
     """Tagging on express bucket cn routed to s3express-control china endpoint with FIPS"""
     params = EndpointParams(ResourceArn='arn:aws-cn:s3express:cn-north-1:871317572157:bucket/crachlintest--use1-az4--x-s3', AccountId='871317572157', Region='cn-north-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     with pytest.raises(EndpointError, match=re.escape('Partition does not support FIPS')):
@@ -808,31 +808,31 @@ def test_access_point_apis_on_express_bucket_rout():
     result = resolve(params)
     assert result.url == 'https://s3express-control.us-east-1.amazonaws.com'
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_2():
     """Access Point APIs on express bucket routed to s3express-control for List"""
     params = EndpointParams(AccountId='871317572157', Region='us-east-1', UseS3ExpressControlEndpoint=True, RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
     assert result.url == 'https://s3express-control.us-east-1.amazonaws.com'
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_3():
     """Access Point APIs on express bucket routed to s3express-control for FIPS"""
     params = EndpointParams(AccountId='871317572157', AccessPointName='myaccesspoint--abcd-ab1--xa-s3', Region='us-east-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
     assert result.url == 'https://s3express-control-fips.us-east-1.amazonaws.com'
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_4():
     """Access Point APIs on express bucket routed to s3express-control for FIPS for List"""
     params = EndpointParams(AccountId='871317572157', Region='us-east-1', UseS3ExpressControlEndpoint=True, RequiresAccountId=True, UseDualStack=False, UseFIPS=True)
     result = resolve(params)
     assert result.url == 'https://s3express-control-fips.us-east-1.amazonaws.com'
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_5():
     """Access Point APIs on express bucket routed to s3express-control for china region"""
     params = EndpointParams(AccessPointName='myaccesspoint--abcd-ab1--xa-s3', AccountId='871317572157', Region='cn-north-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
     assert result.url == 'https://s3express-control.cn-north-1.amazonaws.com.cn'
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_6():
     """Access Point APIs on express bucket routed to s3express-control for china region for List"""
     params = EndpointParams(AccountId='871317572157', Region='cn-north-1', UseS3ExpressControlEndpoint=True, RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -850,13 +850,13 @@ def test_error_access_point_apis_on_express_bucke():
     with pytest.raises(EndpointError, match=re.escape('Unrecognized S3Express Access Point name format.')):
         resolve(params)
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_7():
     """Access Point APIs on express bucket routed to custom endpoint if provided"""
     params = EndpointParams(AccountId='871317572157', AccessPointName='myaccesspoint--abcd-ab1--xa-s3', Endpoint='https://my-endpoint.express-control.s3.aws.dev', Region='us-east-1', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
     assert result.url == 'https://my-endpoint.express-control.s3.aws.dev'
 
-def test_access_point_apis_on_express_bucket_rout():
+def test_access_point_apis_on_express_bucket_rout_8():
     """Access Point APIs on express bucket routed to custom endpoint if provided for List"""
     params = EndpointParams(AccountId='871317572157', Region='us-east-1', UseS3ExpressControlEndpoint=True, Endpoint='https://my-endpoint.express-control.s3.aws.dev', RequiresAccountId=True, UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -868,19 +868,19 @@ def test_error_on_access_point_apis_on_express_bu():
     with pytest.raises(EndpointError, match=re.escape('S3Express does not support Dual-stack.')):
         resolve(params)
 
-def test_error_access_point_apis_on_express_bucke():
+def test_error_access_point_apis_on_express_bucke_2():
     """Error Access Point APIs on express bucket for dual stack for List"""
     params = EndpointParams(AccountId='871317572157', Region='us-east-1', UseS3ExpressControlEndpoint=True, RequiresAccountId=True, UseDualStack=True, UseFIPS=False)
     with pytest.raises(EndpointError, match=re.escape('S3Express does not support Dual-stack.')):
         resolve(params)
 
-def test_error_on_access_point_apis_on_express_bu():
+def test_error_on_access_point_apis_on_express_bu_2():
     """Error on Access Point APIs on express bucket for custom endpoint and dual stack"""
     params = EndpointParams(AccountId='871317572157', AccessPointName='myaccesspoint--abcd-ab1--xa-s3', Endpoint='https://my-endpoint.express-control.s3.aws.dev', Region='us-east-1', RequiresAccountId=True, UseDualStack=True, UseFIPS=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: DualStack and custom endpoint are not supported')):
         resolve(params)
 
-def test_error_access_point_apis_on_express_bucke():
+def test_error_access_point_apis_on_express_bucke_3():
     """Error Access Point APIs on express bucket for custom endpoint and dual stack for List"""
     params = EndpointParams(AccountId='871317572157', Region='us-east-1', UseS3ExpressControlEndpoint=True, Endpoint='https://my-endpoint.express-control.s3.aws.dev', RequiresAccountId=True, UseDualStack=True, UseFIPS=False)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: DualStack and custom endpoint are not supported')):

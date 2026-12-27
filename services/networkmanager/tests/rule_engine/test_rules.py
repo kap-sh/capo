@@ -52,43 +52,43 @@ def test_networkmanager_case__aws_partition__regi():
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-west-2.amazonaws.com'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_2():
     """NetworkManager case: AWS partition, region=us-east-1, dualstack = true, fips = false."""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-west-2.api.aws'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_3():
     """NetworkManager case: AWS partition, region=us-east-1, dualstack = false, fips = true."""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager-fips.us-west-2.amazonaws.com'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_4():
     """NetworkManager case: AWS partition, region=us-east-1, dualstack = true, fips = true."""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager-fips.us-west-2.api.aws'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_5():
     """NetworkManager case: AWS partition, region=us-west-2, dualstack = false, fips = false."""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-west-2.amazonaws.com'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_6():
     """NetworkManager case: AWS partition, region=us-west-2, dualstack = true, fips = false."""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-west-2.api.aws'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_7():
     """NetworkManager case: AWS partition, region=us-west-2, dualstack = false, fips = true."""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager-fips.us-west-2.amazonaws.com'
 
-def test_networkmanager_case__aws_partition__regi():
+def test_networkmanager_case__aws_partition__regi_8():
     """NetworkManager case: AWS partition, region=us-west-2, dualstack = true, fips = true."""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -100,43 +100,43 @@ def test_networkmanager_case__govcloud_partition_():
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.amazonaws.com'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__2():
     """NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = true, fips = false."""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.api.aws'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__3():
     """NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = false, fips = true."""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.amazonaws.com'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__4():
     """NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = true, fips = true."""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.api.aws'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__5():
     """NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = false, fips = false."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.amazonaws.com'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__6():
     """NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = true, fips = false."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.api.aws'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__7():
     """NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = false, fips = true."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-gov-west-1.amazonaws.com'
 
-def test_networkmanager_case__govcloud_partition_():
+def test_networkmanager_case__govcloud_partition__8():
     """NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = true, fips = true."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -148,19 +148,19 @@ def test_networkmanager_case__china_partition__re():
     result = resolve(params)
     assert result.url == 'https://networkmanager.cn-northwest-1.amazonaws.com.cn'
 
-def test_networkmanager_case__china_partition__re():
+def test_networkmanager_case__china_partition__re_2():
     """NetworkManager case: China partition, region=cn-north-1, dualstack = true, fips = false."""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_networkmanager_case__china_partition__re():
+def test_networkmanager_case__china_partition__re_3():
     """NetworkManager case: China partition, region=cn-north-1, dualstack = false, fips = true."""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_networkmanager_case__china_partition__re():
+def test_networkmanager_case__china_partition__re_4():
     """NetworkManager case: China partition, region=cn-north-1, dualstack = true, fips = true."""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -184,7 +184,7 @@ def test_networkscope_operation_in_us_east_1__fip():
     result = resolve(params)
     assert result.url == 'https://networkmanager-fips.us-east-1.amazonaws.com'
 
-def test_networkscope_operation_in_us_east_1__fip():
+def test_networkscope_operation_in_us_east_1__fip_2():
     """NetworkScope operation in us-east-1 (fips+dualstack)"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, NetworkAgentRegional=True)
     result = resolve(params)
@@ -196,19 +196,19 @@ def test_tag_operation_on_a_network_scope_arn_in_():
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-east-1.amazonaws.com'
 
-def test_tag_operation_on_a_network_scope_arn_in_():
+def test_tag_operation_on_a_network_scope_arn_in__2():
     """tag operation on a network-scope ARN in us-east-1 (dualstack)"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='TAGGING', ResourceARN='arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0')
     result = resolve(params)
     assert result.url == 'https://networkmanager.us-east-1.api.aws'
 
-def test_tag_operation_on_a_network_scope_arn_in_():
+def test_tag_operation_on_a_network_scope_arn_in__3():
     """tag operation on a network-scope ARN in us-east-1 (fips)"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='TAGGING', ResourceARN='arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0')
     result = resolve(params)
     assert result.url == 'https://networkmanager-fips.us-east-1.amazonaws.com'
 
-def test_tag_operation_on_a_network_scope_arn_in_():
+def test_tag_operation_on_a_network_scope_arn_in__4():
     """tag operation on a network-scope ARN in us-east-1 (fips+dualstack)"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='TAGGING', ResourceARN='arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0')
     result = resolve(params)
@@ -220,7 +220,7 @@ def test_networkscope_operation_in_a_region_with_():
     result = resolve(params)
     assert result.url == 'https://networkmanager.ca-central-1.amazonaws.com'
 
-def test_tag_operation_on_a_network_scope_arn_in_():
+def test_tag_operation_on_a_network_scope_arn_in__5():
     """tag operation on a network-scope ARN in a Region with no front end yet still resolves regionally"""
     params = EndpointParams(Region='ca-central-1', UseFIPS=False, UseDualStack=False, OperationType='TAGGING', ResourceARN='arn:aws:networkmanager:ca-central-1:123456789012:network-scope/network-scope-0123456789abcdef0')
     result = resolve(params)

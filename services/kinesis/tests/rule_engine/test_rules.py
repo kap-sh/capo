@@ -160,13 +160,13 @@ def test_for_region_us_west_2_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-west-2.amazonaws.com'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -190,13 +190,13 @@ def test_for_region_cn_north_1_with_fips_enabled_():
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
+def test_for_region_cn_north_1_with_fips_enabled__2():
     """For region cn-north-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.cn-north-1.amazonaws.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
+def test_for_region_cn_north_1_with_fips_disabled_2():
     """For region cn-north-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -226,13 +226,13 @@ def test_for_region_us_gov_west_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://kinesis.us-gov-west-1.amazonaws.com'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
+def test_for_region_us_gov_east_1_with_fips_enabl_2():
     """For region us-gov-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_disab():
+def test_for_region_us_gov_east_1_with_fips_disab_2():
     """For region us-gov-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -340,7 +340,7 @@ def test_invalid_arn__invalid_account_id():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_invalid_arn__invalid_account_id():
+def test_invalid_arn__invalid_account_id_2():
     """Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, StreamARN='arn:aws:kinesis:us-east-1:   :stream/testStream', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
@@ -418,37 +418,37 @@ def test_account_endpoint_with_fips_enabled():
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_account_endpoint_with_fips_and_dualstack():
+def test_account_endpoint_with_fips_and_dualstack_2():
     """Account endpoint with FIPS and DualStack enabled for cn regions."""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=True, OperationType='data', StreamARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_account_endpoint_targeting_control_opera():
+def test_account_endpoint_targeting_control_opera_2():
     """Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', StreamARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_account_endpoint_targeting_control_opera():
+def test_account_endpoint_targeting_control_opera_3():
     """Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', StreamARN='arn:aws-iso:kinesis:us-iso-west-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-west-1.c2s.ic.gov'
 
-def test_account_endpoint_targeting_data_operatio():
+def test_account_endpoint_targeting_data_operatio_2():
     """Account endpoint targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', StreamARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-isob-east-1.sc2s.sgov.gov'
 
-def test_account_endpoint_with_fips_targeting_con():
+def test_account_endpoint_with_fips_targeting_con_2():
     """Account endpoint with fips targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', StreamARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-iso-east-1.c2s.ic.gov'
 
-def test_account_endpoint_with_fips_targeting_dat():
+def test_account_endpoint_with_fips_targeting_dat_2():
     """Account endpoint with fips targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', StreamARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -466,145 +466,145 @@ def test_invalid_consumerarn__partition_missing_f():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Failed to parse ARN.')):
         resolve(params)
 
-def test_invalid_arn__partitions_mismatch_():
+def test_invalid_arn__partitions_mismatch__2():
     """Invalid ARN: partitions mismatch."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis:us-west-2:123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape("Partition: aws from ARN doesn't match with partition name: aws-us-gov.")):
         resolve(params)
 
-def test_invalid_arn__not_kinesis():
+def test_invalid_arn__not_kinesis_2():
     """Invalid ARN: Not Kinesis"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:s3:us-west-2:123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The ARN was not for the Kinesis service, found: s3.')):
         resolve(params)
 
-def test_invalid_arn__region_is_missing_in_arn():
+def test_invalid_arn__region_is_missing_in_arn_2():
     """Invalid ARN: Region is missing in ARN"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis::123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid region.')):
         resolve(params)
 
-def test_invalid_arn__region_is_empty_string_in_a():
+def test_invalid_arn__region_is_empty_string_in_a_2():
     """Invalid ARN: Region is empty string in ARN"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis:  :123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid region.')):
         resolve(params)
 
-def test_invalid_arn__invalid_account_id():
+def test_invalid_arn__invalid_account_id_3():
     """Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis:us-east-1::stream/testStream/consumer/test-consumer:1525898737', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_invalid_arn__invalid_account_id():
+def test_invalid_arn__invalid_account_id_4():
     """Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis:us-east-1:   :stream/testStream/consumer/test-consumer:1525898737', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_invalid_arn__kinesis_arns_only_support_s():
+def test_invalid_arn__kinesis_arns_only_support_s_2():
     """Invalid ARN: Kinesis ARNs only support stream arn/consumer arn types"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis:us-east-1:123:accesspoint/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape("Invalid ARN: Kinesis ARNs don't support `accesspoint` arn types.")):
         resolve(params)
 
-def test_operationtype_not_set():
+def test_operationtype_not_set_2():
     """OperationType not set"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ConsumerARN='arn:aws:kinesis:us-east-1:123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Operation Type is not set. Please contact service team for resolution.')):
         resolve(params)
 
-def test_custom_endpoint_is_specified():
+def test_custom_endpoint_is_specified_2():
     """Custom Endpoint is specified"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737', Endpoint='https://example.com')
     result = resolve(params)
     assert result.url == 'https://example.com'
 
-def test_account_endpoint_targeting_control_opera():
+def test_account_endpoint_targeting_control_opera_4():
     """Account endpoint targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-east-1.amazonaws.com'
 
-def test_account_endpoint_targeting_data_operatio():
+def test_account_endpoint_targeting_data_operatio_3():
     """Account endpoint targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-east-1.amazonaws.com'
 
-def test_account_endpoint_with_fips_targeting_dat():
+def test_account_endpoint_with_fips_targeting_dat_3():
     """Account endpoint with fips targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_account_endpoint_with_fips_targeting_con():
+def test_account_endpoint_with_fips_targeting_con_3():
     """Account endpoint with fips targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_account_endpoint_with_dual_stack_and_fip():
+def test_account_endpoint_with_dual_stack_and_fip_2():
     """Account endpoint with Dual Stack and FIPS enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-east-1.api.aws'
 
-def test_account_endpoint_with_dual_stack_enabled():
+def test_account_endpoint_with_dual_stack_enabled_2():
     """Account endpoint with Dual Stack enabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=True, OperationType='data', ConsumerARN='arn:aws:kinesis:us-west-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-west-1.api.aws'
 
-def test_account_endpoint_with_fips_and_dualstack():
+def test_account_endpoint_with_fips_and_dualstack_3():
     """Account endpoint with FIPS and DualStack disabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws:kinesis:us-west-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-west-1.amazonaws.com'
 
-def test_regionmismatch__client_region_should_be_():
+def test_regionmismatch__client_region_should_be__2():
     """RegionMismatch: client region should be used for endpoint region"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ConsumerARN='arn:aws:kinesis:us-west-1:123:stream/testStream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-east-1.amazonaws.com'
 
-def test_account_endpoint_with_fips_enabled():
+def test_account_endpoint_with_fips_enabled_2():
     """Account endpoint with FIPS enabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=False, OperationType='data', ConsumerARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_account_endpoint_with_fips_and_dualstack():
+def test_account_endpoint_with_fips_and_dualstack_4():
     """Account endpoint with FIPS and DualStack enabled for cn regions."""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=True, OperationType='data', ConsumerARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_account_endpoint_targeting_control_opera():
+def test_account_endpoint_targeting_control_opera_5():
     """Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_account_endpoint_targeting_control_opera():
+def test_account_endpoint_targeting_control_opera_6():
     """Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws-iso:kinesis:us-iso-west-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-west-1.c2s.ic.gov'
 
-def test_account_endpoint_targeting_data_operatio():
+def test_account_endpoint_targeting_data_operatio_4():
     """Account endpoint targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ConsumerARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-isob-east-1.sc2s.sgov.gov'
 
-def test_account_endpoint_with_fips_targeting_con():
+def test_account_endpoint_with_fips_targeting_con_4():
     """Account endpoint with fips targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ConsumerARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-iso-east-1.c2s.ic.gov'
 
-def test_account_endpoint_with_fips_targeting_dat():
+def test_account_endpoint_with_fips_targeting_dat_4():
     """Account endpoint with fips targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', ConsumerARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
@@ -634,43 +634,43 @@ def test_resourcearn_as_streamarn_test__invalid_a():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Failed to parse ARN.')):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_2():
     """ResourceARN as StreamARN test: Invalid ARN: partitions mismatch."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-west-2:123456789012:stream/testStream')
     with pytest.raises(EndpointError, match=re.escape("Partition: aws from ARN doesn't match with partition name: aws-us-gov.")):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_3():
     """ResourceARN as StreamARN test: Invalid ARN: Not Kinesis"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:s3:us-west-2:123456789012:stream/testStream')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The ARN was not for the Kinesis service, found: s3.')):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_4():
     """ResourceARN as StreamARN test: Invalid ARN: Region is missing in ARN"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis::123456789012:stream/testStream')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid region.')):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_5():
     """ResourceARN as StreamARN test: Invalid ARN: Region is empty string in ARN"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:  :123456789012:stream/testStream')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid region.')):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_6():
     """ResourceARN as StreamARN test: Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-east-1::stream/testStream', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_7():
     """ResourceARN as StreamARN test: Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-east-1:   :stream/testStream', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_resourcearn_as_streamarn_test__invalid_a():
+def test_resourcearn_as_streamarn_test__invalid_a_8():
     """ResourceARN as StreamARN test: Invalid ARN: Kinesis ARNs only support stream arn types"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-east-1:123:accesspoint/testStream')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Unsupported resource type `accesspoint`. Expected: stream, channel, or queue.')):
@@ -694,37 +694,37 @@ def test_resourcearn_as_streamarn_test__account_e():
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_2():
     """ResourceARN as StreamARN test: Account endpoint targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_3():
     """ResourceARN as StreamARN test: Account endpoint with fips targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_4():
     """ResourceARN as StreamARN test: Account endpoint with fips targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_5():
     """ResourceARN as StreamARN test: Account endpoint with Dual Stack and FIPS enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-east-1.api.aws'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_6():
     """ResourceARN as StreamARN test: Account endpoint with Dual Stack enabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=True, OperationType='data', ResourceARN='arn:aws:kinesis:us-west-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-west-1.api.aws'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_7():
     """ResourceARN as StreamARN test: Account endpoint with FIPS and DualStack disabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-west-1:123:stream/test-stream')
     result = resolve(params)
@@ -736,43 +736,43 @@ def test_resourcearn_as_streamarn_test__regionmis():
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_8():
     """ResourceARN as StreamARN test: Account endpoint with FIPS enabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=False, OperationType='data', ResourceARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_9():
     """ResourceARN as StreamARN test: Account endpoint with FIPS and DualStack enabled for cn regions."""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=True, OperationType='data', ResourceARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_10():
     """ResourceARN as StreamARN test: Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_11():
     """ResourceARN as StreamARN test: Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-west-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-west-1.c2s.ic.gov'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_12():
     """ResourceARN as StreamARN test: Account endpoint targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ResourceARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-isob-east-1.sc2s.sgov.gov'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_13():
     """ResourceARN as StreamARN test: Account endpoint with fips targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-iso-east-1.c2s.ic.gov'
 
-def test_resourcearn_as_streamarn_test__account_e():
+def test_resourcearn_as_streamarn_test__account_e_14():
     """ResourceARN as StreamARN test: Account endpoint with fips targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', ResourceARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -784,43 +784,43 @@ def test_resourcearn_as_consumerarn_test__invalid():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Failed to parse ARN.')):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_2():
     """ResourceARN as ConsumerARN test: Invalid ARN: partitions mismatch."""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-west-2:123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape("Partition: aws from ARN doesn't match with partition name: aws-us-gov.")):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_3():
     """ResourceARN as ConsumerARN test: Invalid ARN: Not Kinesis"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:s3:us-west-2:123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The ARN was not for the Kinesis service, found: s3.')):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_4():
     """ResourceARN as ConsumerARN test: Invalid ARN: Region is missing in ARN"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis::123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid region.')):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_5():
     """ResourceARN as ConsumerARN test: Invalid ARN: Region is empty string in ARN"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:  :123456789012:stream/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid region.')):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_6():
     """ResourceARN as ConsumerARN test: Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-east-1::stream/testStream/consumer/test-consumer:1525898737', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_7():
     """ResourceARN as ConsumerARN test: Invalid ARN: Invalid account id"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-east-1:   :stream/testStream/consumer/test-consumer:1525898737', OperationType='control')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid account id.')):
         resolve(params)
 
-def test_resourcearn_as_consumerarn_test__invalid():
+def test_resourcearn_as_consumerarn_test__invalid_8():
     """ResourceARN as ConsumerARN test: Invalid ARN: Kinesis ARNs only support stream arn/consumer arn types"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ResourceARN='arn:aws:kinesis:us-east-1:123:accesspoint/testStream/consumer/test-consumer:1525898737')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Unsupported resource type `accesspoint`. Expected: stream, channel, or queue.')):
@@ -844,37 +844,37 @@ def test_resourcearn_as_consumerarn_test__account():
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_2():
     """ResourceARN as ConsumerARN test: Account endpoint targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_3():
     """ResourceARN as ConsumerARN test: Account endpoint with fips targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_4():
     """ResourceARN as ConsumerARN test: Account endpoint with fips targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_5():
     """ResourceARN as ConsumerARN test: Account endpoint with Dual Stack and FIPS enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-east-1.api.aws'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_6():
     """ResourceARN as ConsumerARN test: Account endpoint with Dual Stack enabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=True, OperationType='data', ResourceARN='arn:aws:kinesis:us-west-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-west-1.api.aws'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_7():
     """ResourceARN as ConsumerARN test: Account endpoint with FIPS and DualStack disabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-west-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
@@ -886,43 +886,43 @@ def test_resourcearn_as_consumerarn_test__regionm():
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_8():
     """ResourceARN as ConsumerARN test: Account endpoint with FIPS enabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=False, OperationType='data', ResourceARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_9():
     """ResourceARN as ConsumerARN test: Account endpoint with FIPS and DualStack enabled for cn regions."""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=True, OperationType='data', ResourceARN='arn:aws-cn:kinesis:cn-northwest-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://123.data-kinesis-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_10():
     """ResourceARN as ConsumerARN test: Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_11():
     """ResourceARN as ConsumerARN test: Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-west-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-west-1.c2s.ic.gov'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_12():
     """ResourceARN as ConsumerARN test: Account endpoint targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', ResourceARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-isob-east-1.sc2s.sgov.gov'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_13():
     """ResourceARN as ConsumerARN test: Account endpoint with fips targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-iso-east-1.c2s.ic.gov'
 
-def test_resourcearn_as_consumerarn_test__account():
+def test_resourcearn_as_consumerarn_test__account_14():
     """ResourceARN as ConsumerARN test: Account endpoint with fips targeting data operation type in ADC regions"""
     params = EndpointParams(Region='us-isob-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', ResourceARN='arn:aws-iso-b:kinesis:us-isob-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
@@ -934,13 +934,13 @@ def test_resourcearn_as_channelarn_test__invalid_():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Unsupported resource type `accesspoint`. Expected: stream, channel, or queue.')):
         resolve(params)
 
-def test_resourcearn_as_channelarn_test__invalid_():
+def test_resourcearn_as_channelarn_test__invalid__2():
     """ResourceARN as ChannelARN test: Invalid ARN: Not Kinesis"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:s3:us-east-1:298091445058:channel/apu0zt8ge6utbndxe')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The ARN was not for the Kinesis service, found: s3.')):
         resolve(params)
 
-def test_resourcearn_as_channelarn_test__invalid_():
+def test_resourcearn_as_channelarn_test__invalid__3():
     """ResourceARN as ChannelARN test: Invalid ARN: partitions mismatch"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-west-2:298091445058:channel/apu0zt8ge6utbndxe')
     with pytest.raises(EndpointError, match=re.escape("Partition: aws from ARN doesn't match with partition name: aws-us-gov.")):
@@ -958,7 +958,7 @@ def test_resourcearn_as_channelarn_test__missing_():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Missing channel id.')):
         resolve(params)
 
-def test_resourcearn_as_channelarn_test__invalid_():
+def test_resourcearn_as_channelarn_test__invalid__4():
     """ResourceARN as ChannelARN test: Invalid channel id (subdomains not allowed)"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:298091445058:channel/apu0zt8.ge6utbndxe')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid channel id.')):
@@ -976,19 +976,19 @@ def test_resourcearn_as_channelarn_test__endpoint():
     result = resolve(params)
     assert result.url == 'https://apu0zt8ge6utbndxe.control-kinesis.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_channelarn_test__endpoint():
+def test_resourcearn_as_channelarn_test__endpoint_2():
     """ResourceARN as ChannelARN test: endpoint with fips targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:298091445058:channel/apu0zt8ge6utbndxe')
     result = resolve(params)
     assert result.url == 'https://apu0zt8ge6utbndxe.control-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_resourcearn_as_channelarn_test__endpoint():
+def test_resourcearn_as_channelarn_test__endpoint_3():
     """ResourceARN as ChannelARN test: endpoint with Dual Stack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:298091445058:channel/apu0zt8ge6utbndxe')
     result = resolve(params)
     assert result.url == 'https://apu0zt8ge6utbndxe.control-kinesis.us-east-1.api.aws'
 
-def test_resourcearn_as_channelarn_test__endpoint():
+def test_resourcearn_as_channelarn_test__endpoint_4():
     """ResourceARN as ChannelARN test: endpoint with Dual Stack and FIPS enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', ResourceARN='arn:aws:kinesis:us-east-1:298091445058:channel/apu0zt8ge6utbndxe')
     result = resolve(params)
@@ -1006,19 +1006,19 @@ def test_resourcearn_as_channelarn_test__account_():
     result = resolve(params)
     assert result.url == 'https://apu0zt8ge6utbndxe.control-kinesis-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_resourcearn_as_channelarn_test__account_():
+def test_resourcearn_as_channelarn_test__account__2():
     """ResourceARN as ChannelARN test: Account endpoint with FIPS and DualStack enabled for cn regions"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=True, OperationType='control', ResourceARN='arn:aws-cn:kinesis:cn-northwest-1:298091445058:channel/apu0zt8ge6utbndxe')
     result = resolve(params)
     assert result.url == 'https://apu0zt8ge6utbndxe.control-kinesis-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_resourcearn_as_channelarn_test__account_():
+def test_resourcearn_as_channelarn_test__account__3():
     """ResourceARN as ChannelARN test: Account endpoint targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:298091445058:channel/apu0zt8ge6utbndxe')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_resourcearn_as_channelarn_test__account_():
+def test_resourcearn_as_channelarn_test__account__4():
     """ResourceARN as ChannelARN test: Account endpoint with fips targeting control operation type in ADC regions"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:298091445058:channel/apu0zt8ge6utbndxe')
     result = resolve(params)
@@ -1036,7 +1036,7 @@ def test_streamid_test__stream_endpoint_targeting():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_targeting():
+def test_streamid_test__stream_endpoint_targeting_2():
     """StreamId test: Stream endpoint targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', StreamARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -1048,7 +1048,7 @@ def test_streamid_test__stream_endpoint_with_fips():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_with_fips():
+def test_streamid_test__stream_endpoint_with_fips_2():
     """StreamId test: Stream endpoint with fips targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', StreamId='af4lwng4k01746835071-xyz', StreamARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -1060,13 +1060,13 @@ def test_streamid_test__stream_endpoint_with_dual():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-fips.us-east-1.api.aws'
 
-def test_streamid_test__stream_endpoint_with_dual():
+def test_streamid_test__stream_endpoint_with_dual_2():
     """StreamId test: Stream endpoint with Dual Stack enabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=True, OperationType='data', StreamId='af4lwng4k01746835071-xyz', StreamARN='arn:aws:kinesis:us-west-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis.us-west-1.api.aws'
 
-def test_streamid_test__stream_endpoint_with_fips():
+def test_streamid_test__stream_endpoint_with_fips_3():
     """StreamId test: Stream endpoint with FIPS and DualStack disabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=False, OperationType='control', StreamId='af4lwng4k01746835071-xyz', StreamARN='arn:aws:kinesis:us-west-1:123:stream/test-stream')
     result = resolve(params)
@@ -1078,37 +1078,37 @@ def test_streamid_test__stream_endpoint_fips_and_():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-pod1.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_targeting():
+def test_streamid_test__stream_endpoint_targeting_3():
     """StreamId test: Stream endpoint targeting data operation type with endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-pod1.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_with_fips():
+def test_streamid_test__stream_endpoint_with_fips_4():
     """StreamId test: Stream endpoint with fips targeting data operation type with endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-pod1-fips.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_with_fips():
+def test_streamid_test__stream_endpoint_with_fips_5():
     """StreamId test: Stream endpoint with fips targeting control operation type with endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', StreamId='af4lwng4k01746835071-xyz', Endpoint='kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-pod1-fips.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_with_dual():
+def test_streamid_test__stream_endpoint_with_dual_3():
     """StreamId test: Stream endpoint with Dual Stack and FIPS enabled with endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', StreamId='af4lwng4k01746835071-xyz', Endpoint='kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-pod1-fips.us-east-1.api.aws'
 
-def test_streamid_test__stream_endpoint_with_dual():
+def test_streamid_test__stream_endpoint_with_dual_4():
     """StreamId test: Stream endpoint with Dual Stack enabled with endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-pod1.us-east-1.api.aws'
 
-def test_streamid_test__stream_endpoint_targeting():
+def test_streamid_test__stream_endpoint_targeting_4():
     """StreamId test: Stream endpoint targeting data operation type with https endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
@@ -1120,7 +1120,7 @@ def test_streamid_test__https_endpoint_with_fips_():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-pod1-fips.us-east-1.amazonaws.com'
 
-def test_streamid_test__https_endpoint_with_fips_():
+def test_streamid_test__https_endpoint_with_fips__2():
     """StreamId test: HTTPS endpoint with FIPS enabled targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
@@ -1132,31 +1132,31 @@ def test_streamid_test__https_endpoint_with_duals():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-pod1.us-east-1.api.aws'
 
-def test_streamid_test__https_endpoint_with_duals():
+def test_streamid_test__https_endpoint_with_duals_2():
     """StreamId test: HTTPS endpoint with DualStack enabled targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-pod1.us-east-1.api.aws'
 
-def test_streamid_test__https_endpoint_with_fips_():
+def test_streamid_test__https_endpoint_with_fips__3():
     """StreamId test: HTTPS endpoint with FIPS and DualStack enabled targeting control operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis-pod1-fips.us-east-1.api.aws'
 
-def test_streamid_test__https_endpoint_with_fips_():
+def test_streamid_test__https_endpoint_with_fips__4():
     """StreamId test: HTTPS endpoint with FIPS and DualStack enabled targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod1.us-east-1.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-pod1-fips.us-east-1.api.aws'
 
-def test_streamid_test__https_endpoint_with_fips_():
+def test_streamid_test__https_endpoint_with_fips__5():
     """StreamId test: HTTPS endpoint with FIPS enabled in different region"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod2.us-west-2.amazonaws.com')
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.data-kinesis-pod2-fips.us-west-2.amazonaws.com'
 
-def test_streamid_test__https_endpoint_with_duals():
+def test_streamid_test__https_endpoint_with_duals_3():
     """StreamId test: HTTPS endpoint with DualStack enabled in different region"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=True, OperationType='control', StreamId='af4lwng4k01746835071-xyz', Endpoint='https://kinesis-pod2.us-west-2.amazonaws.com')
     result = resolve(params)
@@ -1168,7 +1168,7 @@ def test_streamid_test__stream_endpoint_with_cons():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_with_cons():
+def test_streamid_test__stream_endpoint_with_cons_2():
     """StreamId test: Stream endpoint with ConsumerARN targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', ConsumerARN='arn:aws:kinesis:us-east-1:123:stream/test-stream/consumer/test-consumer:1525898737')
     result = resolve(params)
@@ -1180,7 +1180,7 @@ def test_streamid_test__stream_endpoint_with_reso():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis.us-east-1.amazonaws.com'
 
-def test_streamid_test__stream_endpoint_with_reso():
+def test_streamid_test__stream_endpoint_with_reso_2():
     """StreamId test: Stream endpoint with ResourceARN targeting data operation type"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='data', StreamId='af4lwng4k01746835071-xyz', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -1204,7 +1204,7 @@ def test_streamid_test__invalid_streamid():
     result = resolve(params)
     assert result.url == 'https://kinesis.us-west-2.amazonaws.com'
 
-def test_streamid_test__invalid_streamid_with_cus():
+def test_streamid_test__invalid_streamid_with_cus_2():
     """StreamId test: Invalid streamId with custom endpoint and ARN"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, OperationType='control', StreamId='af4lwng4k01746835071=xyz', Endpoint='https://kinesis-pod2.us-west-2.amazonaws.com', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -1222,13 +1222,13 @@ def test_streamid_test__invalid_streamid_with_sho():
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-west-2.amazonaws.com'
 
-def test_streamid_test__invalid_streamid_with_lon():
+def test_streamid_test__invalid_streamid_with_lon_2():
     """StreamId test: Invalid streamId with longer suffix"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, OperationType='control', StreamId='af4lwng4k01746835071-wxyz', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-west-2.amazonaws.com'
 
-def test_streamid_test__invalid_streamid_with_sho():
+def test_streamid_test__invalid_streamid_with_sho_2():
     """StreamId test: Invalid streamId with shorter suffix"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, OperationType='control', StreamId='af4lwng4k01746835071-yz', ResourceARN='arn:aws:kinesis:us-east-1:123:stream/test-stream')
     result = resolve(params)
@@ -1306,7 +1306,7 @@ def test_invalid_channelarn__channel_id_starts_wi():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid channel id.')):
         resolve(params)
 
-def test_invalid_channelarn__channel_id_contains_():
+def test_invalid_channelarn__channel_id_contains__2():
     """Invalid ChannelARN: channel id contains an invalid character"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', ChannelARN='arn:aws:kinesis:us-east-1:298091445058:channel/apu0zt8_ge6utbndxe')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Invalid channel id.')):
@@ -1330,13 +1330,13 @@ def test_accountid_test__account_id_present_with_():
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis-fips.us-west-2.amazonaws.com'
 
-def test_accountid_test__account_id_present_with_():
+def test_accountid_test__account_id_present_with__2():
     """AccountId test: Account Id present with dual stack"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=True, OperationType='control', AccountId='123', AccountIdEndpointMode='preferred')
     result = resolve(params)
     assert result.url == 'https://123.control-kinesis.us-west-2.api.aws'
 
-def test_accountid_test__account_id_present_with_():
+def test_accountid_test__account_id_present_with__3():
     """AccountId test: Account Id present with fips and dual stack"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1426,13 +1426,13 @@ def test_account_id_missing_with_account_id_endpo():
     with pytest.raises(EndpointError, match=re.escape('AccountIdEndpointMode is required but no AccountID was provided or able to be loaded')):
         resolve(params)
 
-def test_account_id_missing_with_account_id_endpo():
+def test_account_id_missing_with_account_id_endpo_2():
     """Account Id missing with account id endpoint mode required, fips and dual stack enabled"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True, OperationType='control', AccountIdEndpointMode='required')
     with pytest.raises(EndpointError, match=re.escape('AccountIdEndpointMode is required but no AccountID was provided or able to be loaded')):
         resolve(params)
 
-def test_account_id_missing_with_account_id_endpo():
+def test_account_id_missing_with_account_id_endpo_3():
     """Account Id missing with account id endpoint mode required in ADC region"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', AccountIdEndpointMode='required')
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this partition')):
@@ -1444,13 +1444,13 @@ def test_account_id_present_with_account_id_endpo():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this partition')):
         resolve(params)
 
-def test_account_id_present_with_account_id_endpo():
+def test_account_id_present_with_account_id_endpo_2():
     """Account Id present with account id endpoint mode preferred in ADC region"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_account_id_missing_with_account_id_endpo():
+def test_account_id_missing_with_account_id_endpo_4():
     """Account Id missing with account id endpoint mode required and endpoint override"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, OperationType='control', Endpoint='https://kinesis-pod1.us-west-2.amazonaws.com', AccountIdEndpointMode='required')
     result = resolve(params)
@@ -1468,13 +1468,13 @@ def test_account_id_missing_with_streamid_and_acc():
     result = resolve(params)
     assert result.url == 'https://af4lwng4k01746835071.xyz.control-kinesis.us-west-2.amazonaws.com'
 
-def test_account_id_missing_with_account_id_endpo():
+def test_account_id_missing_with_account_id_endpo_5():
     """Account Id missing with account id endpoint mode preferred"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, OperationType='control', AccountIdEndpointMode='preferred')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-west-2.amazonaws.com'
 
-def test_account_id_missing_with_account_id_endpo():
+def test_account_id_missing_with_account_id_endpo_6():
     """Account Id missing with account id endpoint mode disabled"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, OperationType='control', AccountIdEndpointMode='disabled')
     result = resolve(params)
@@ -1486,7 +1486,7 @@ def test_createstream__control_operation_type_wit():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-east-1.amazonaws.com'
 
-def test_createstream__control_operation_type_wit():
+def test_createstream__control_operation_type_wit_2():
     """CreateStream: control operation type with FIPS and AccountId"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1498,7 +1498,7 @@ def test_liststreams__control_operation_type_with():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-west-2.amazonaws.com'
 
-def test_liststreams__control_operation_type_with():
+def test_liststreams__control_operation_type_with_2():
     """ListStreams: control operation type with FIPS and DualStack"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1510,7 +1510,7 @@ def test_describelimits__control_operation_type_w():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-east-1.amazonaws.com'
 
-def test_describelimits__control_operation_type_w():
+def test_describelimits__control_operation_type_w_2():
     """DescribeLimits: control operation type with FIPS"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1522,7 +1522,7 @@ def test_describeaccountsettings__control_operati():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-west-2.amazonaws.com'
 
-def test_describeaccountsettings__control_operati():
+def test_describeaccountsettings__control_operati_2():
     """DescribeAccountSettings: control operation type with FIPS and DualStack"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1534,7 +1534,7 @@ def test_updateaccountsettings__control_operation():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-east-1.amazonaws.com'
 
-def test_updateaccountsettings__control_operation():
+def test_updateaccountsettings__control_operation_2():
     """UpdateAccountSettings: control operation type with FIPS"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1570,19 +1570,19 @@ def test_updateaccountsettings__account_id_endpoi():
     result = resolve(params)
     assert result.url == 'https://kinesis.us-east-1.amazonaws.com'
 
-def test_createstream__account_id_endpoint_mode_d():
+def test_createstream__account_id_endpoint_mode_d_2():
     """CreateStream: account id endpoint mode disabled with FIPS falls back to regional FIPS endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled')
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-east-1.amazonaws.com'
 
-def test_createstream__account_id_endpoint_mode_d():
+def test_createstream__account_id_endpoint_mode_d_3():
     """CreateStream: account id endpoint mode disabled with DualStack falls back to regional DualStack endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-east-1.api.aws'
 
-def test_createstream__account_id_endpoint_mode_d():
+def test_createstream__account_id_endpoint_mode_d_4():
     """CreateStream: account id endpoint mode disabled with FIPS and DualStack falls back to regional FIPS DualStack endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled')
     result = resolve(params)
@@ -1594,19 +1594,19 @@ def test_createchannel__control_operation_type_wi():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-east-1.amazonaws.com'
 
-def test_createchannel__control_operation_type_wi():
+def test_createchannel__control_operation_type_wi_2():
     """CreateChannel: control operation type with FIPS and AccountId"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis-fips.us-east-1.amazonaws.com'
 
-def test_createchannel__control_operation_type_wi():
+def test_createchannel__control_operation_type_wi_3():
     """CreateChannel: control operation type with DualStack and AccountId"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-east-1.api.aws'
 
-def test_createchannel__control_operation_type_wi():
+def test_createchannel__control_operation_type_wi_4():
     """CreateChannel: control operation type with FIPS and DualStack and AccountId"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1618,19 +1618,19 @@ def test_createchannel__account_id_endpoint_mode_():
     result = resolve(params)
     assert result.url == 'https://kinesis.us-east-1.amazonaws.com'
 
-def test_createchannel__account_id_endpoint_mode_():
+def test_createchannel__account_id_endpoint_mode__2():
     """CreateChannel: account id endpoint mode disabled with FIPS falls back to regional FIPS endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled')
     result = resolve(params)
     assert result.url == 'https://kinesis-fips.us-east-1.amazonaws.com'
 
-def test_createchannel__account_id_endpoint_mode_():
+def test_createchannel__account_id_endpoint_mode__3():
     """CreateChannel: account id endpoint mode disabled with DualStack falls back to regional DualStack endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled')
     result = resolve(params)
     assert result.url == 'https://kinesis.us-east-1.api.aws'
 
-def test_createchannel__account_id_endpoint_mode_():
+def test_createchannel__account_id_endpoint_mode__4():
     """CreateChannel: account id endpoint mode disabled with FIPS and DualStack falls back to regional FIPS DualStack endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled')
     result = resolve(params)
@@ -1642,7 +1642,7 @@ def test_listchannels__control_operation_type_wit():
     result = resolve(params)
     assert result.url == 'https://123456789012.control-kinesis.us-west-2.amazonaws.com'
 
-def test_listchannels__control_operation_type_wit():
+def test_listchannels__control_operation_type_wit_2():
     """ListChannels: control operation type with FIPS and DualStack"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)
@@ -1768,7 +1768,7 @@ def test_queue_accountid__disabled_mode_with_dual():
     result = resolve(params)
     assert result.url == 'https://kinesis-queues.us-east-1.api.aws'
 
-def test_queue_accountid__disabled_mode_with_fips():
+def test_queue_accountid__disabled_mode_with_fips_2():
     """Queue AccountId: disabled mode with FIPS and DualStack falls back to regional queue FIPS DualStack endpoint"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled', ResourceType='queue')
     result = resolve(params)
@@ -1888,25 +1888,25 @@ def test_queuearn__aws_iso_region_with_fips_and_d():
     result = resolve(params)
     assert result.url == 'https://kinesis-queues-fips.us-iso-east-1.api.aws.ic.gov'
 
-def test_resourcearn_with_queue_type_in_aws_iso_w():
+def test_resourcearn_with_queue_type_in_aws_iso_w_2():
     """ResourceARN with queue type in aws-iso with DualStack: falls back to regional queue DualStack endpoint"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=True, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123456789012:queue/myQueueId')
     result = resolve(params)
     assert result.url == 'https://kinesis-queues.us-iso-east-1.api.aws.ic.gov'
 
-def test_resourcearn_with_queue_type_in_aws_iso_w():
+def test_resourcearn_with_queue_type_in_aws_iso_w_3():
     """ResourceARN with queue type in aws-iso with FIPS and DualStack: falls back to regional queue FIPS DualStack endpoint"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=True, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123456789012:queue/myQueueId')
     result = resolve(params)
     assert result.url == 'https://kinesis-queues-fips.us-iso-east-1.api.aws.ic.gov'
 
-def test_queue_accountid_in_aws_iso__preferred_mo():
+def test_queue_accountid_in_aws_iso__preferred_mo_2():
     """Queue AccountId in aws-iso: preferred mode with FIPS falls back to regional queue FIPS endpoint"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='preferred', ResourceType='queue')
     result = resolve(params)
     assert result.url == 'https://kinesis-queues-fips.us-iso-east-1.c2s.ic.gov'
 
-def test_queue_accountid_in_aws_iso__disabled_mod():
+def test_queue_accountid_in_aws_iso__disabled_mod_2():
     """Queue AccountId in aws-iso: disabled mode with FIPS falls back to regional queue FIPS endpoint"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', AccountId='123456789012', AccountIdEndpointMode='disabled', ResourceType='queue')
     result = resolve(params)
@@ -1918,7 +1918,7 @@ def test_resourcearn_with_channel_type_in_aws_iso():
     result = resolve(params)
     assert result.url == 'https://kinesis.us-iso-east-1.c2s.ic.gov'
 
-def test_resourcearn_with_channel_type_in_aws_iso():
+def test_resourcearn_with_channel_type_in_aws_iso_2():
     """ResourceARN with channel type in aws-iso with FIPS: falls back to default kinesis FIPS endpoint"""
     params = EndpointParams(Region='us-iso-east-1', UseFIPS=True, UseDualStack=False, OperationType='control', ResourceARN='arn:aws-iso:kinesis:us-iso-east-1:123456789012:channel/myChannelId')
     result = resolve(params)

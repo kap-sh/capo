@@ -28,7 +28,7 @@ def test_for_region_us_east_1_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://s3tables-fips.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -40,7 +40,7 @@ def test_for_region_us_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://s3tables.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -52,7 +52,7 @@ def test_for_region_cn_northwest_1_with_fips_enab():
     result = resolve(params)
     assert result.url == 'https://s3tables-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_northwest_1_with_fips_enab():
+def test_for_region_cn_northwest_1_with_fips_enab_2():
     """For region cn-northwest-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -64,7 +64,7 @@ def test_for_region_cn_northwest_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://s3tables.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_northwest_1_with_fips_disa():
+def test_for_region_cn_northwest_1_with_fips_disa_2():
     """For region cn-northwest-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -136,7 +136,7 @@ def test_for_region_us_gov_west_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://s3tables-fips.us-gov-west-1.api.aws'
 
-def test_for_region_us_gov_west_1_with_fips_enabl():
+def test_for_region_us_gov_west_1_with_fips_enabl_2():
     """For region us-gov-west-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -148,7 +148,7 @@ def test_for_region_us_gov_west_1_with_fips_disab():
     result = resolve(params)
     assert result.url == 'https://s3tables.us-gov-west-1.api.aws'
 
-def test_for_region_us_gov_west_1_with_fips_disab():
+def test_for_region_us_gov_west_1_with_fips_disab_2():
     """For region us-gov-west-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -178,7 +178,7 @@ def test_putrows_data_plane_operation_in_the_aws_():
     result = resolve(params)
     assert result.url == 'https://111122223333.putrows.s3tables-data.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_putrows_data_plane_operation_in_the_aws_():
+def test_putrows_data_plane_operation_in_the_aws__2():
     """PutRows data-plane operation in the aws-us-gov partition (non-FIPS)"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False, IsPutRowsEndpoint=True, TableResourceArn='arn:aws-us-gov:s3tables:us-gov-west-1:111122223333:bucket/example-bucket')
     result = resolve(params)
@@ -190,7 +190,7 @@ def test_putrows_data_plane_operation_with_fips_r():
     result = resolve(params)
     assert result.url == 'https://111122223333.putrows.s3tables-data-fips.us-gov-west-1.api.aws'
 
-def test_putrows_data_plane_operation_with_fips_r():
+def test_putrows_data_plane_operation_with_fips_r_2():
     """PutRows data-plane operation with FIPS resolves to the -fips host (commercial aws)"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, IsPutRowsEndpoint=True, TableResourceArn='arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table')
     result = resolve(params)

@@ -142,7 +142,7 @@ def test_implicit_path_style_bucket___dualstack():
     result = resolve(params)
     assert result.url == 'https://s3.dualstack.us-west-2.amazonaws.com/99_ab'
 
-def test_implicit_path_style_bucket___dualstack():
+def test_implicit_path_style_bucket___dualstack_2():
     """implicit path style bucket + dualstack"""
     params = EndpointParams(Accelerate=False, Bucket='99_ab', Region='us-west-2', UseDualStack=True, UseFIPS=False, Endpoint='http://abc.com')
     with pytest.raises(EndpointError, match=re.escape('Cannot set dual-stack in combination with a custom endpoint.')):
@@ -196,13 +196,13 @@ def test_vanilla_access_point_arn_with_region_mis():
     with pytest.raises(EndpointError, match=re.escape('Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`')):
         resolve(params)
 
-def test_vanilla_access_point_arn_with_region_mis():
+def test_vanilla_access_point_arn_with_region_mis_2():
     """vanilla access point arn with region mismatch and UseArnRegion unset"""
     params = EndpointParams(Accelerate=False, Bucket='arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint', ForcePathStyle=False, Region='us-east-1', UseDualStack=False, UseFIPS=False)
     result = resolve(params)
     assert result.url == 'https://myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com'
 
-def test_vanilla_access_point_arn_with_region_mis():
+def test_vanilla_access_point_arn_with_region_mis_3():
     """vanilla access point arn with region mismatch and UseArnRegion=true"""
     params = EndpointParams(Accelerate=False, Bucket='arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint', ForcePathStyle=False, UseArnRegion=True, Region='us-east-1', UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -262,37 +262,37 @@ def test_useglobalendpoints_true__region_cn_north():
     result = resolve(params)
     assert result.url == 'https://s3.cn-north-1.amazonaws.com.cn'
 
-def test_useglobalendpoints_true__region_us_east_():
+def test_useglobalendpoints_true__region_us_east__2():
     """UseGlobalEndpoints=true, region=us-east-1, fips=true uses the regional endpoint with fips"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, UseFIPS=True, UseDualStack=False, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://s3-fips.us-east-1.amazonaws.com'
 
-def test_useglobalendpoints_true__region_us_east_():
+def test_useglobalendpoints_true__region_us_east__3():
     """UseGlobalEndpoints=true, region=us-east-1, dualstack=true uses the regional endpoint with dualstack"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, UseFIPS=False, UseDualStack=True, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://s3.dualstack.us-east-1.amazonaws.com'
 
-def test_useglobalendpoints_true__region_us_east_():
+def test_useglobalendpoints_true__region_us_east__4():
     """UseGlobalEndpoints=true, region=us-east-1, dualstack and fips uses the regional endpoint with fips/dualstack"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, UseFIPS=True, UseDualStack=True, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://s3-fips.dualstack.us-east-1.amazonaws.com'
 
-def test_useglobalendpoints_true__region_us_east_():
+def test_useglobalendpoints_true__region_us_east__5():
     """UseGlobalEndpoints=true, region=us-east-1 with custom endpoint, uses custom"""
     params = EndpointParams(Region='us-east-1', Endpoint='https://example.com', UseGlobalEndpoint=True, UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://example.com'
 
-def test_useglobalendpoints_true__region_us_west_():
+def test_useglobalendpoints_true__region_us_west__2():
     """UseGlobalEndpoints=true, region=us-west-2 with custom endpoint, uses custom"""
     params = EndpointParams(Region='us-west-2', Endpoint='https://example.com', UseGlobalEndpoint=True, UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://example.com'
 
-def test_useglobalendpoints_true__region_us_east_():
+def test_useglobalendpoints_true__region_us_east__6():
     """UseGlobalEndpoints=true, region=us-east-1 with accelerate on non bucket case uses the global endpoint and ignores accelerate"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, UseFIPS=False, UseDualStack=False, Accelerate=True)
     result = resolve(params)
@@ -346,37 +346,37 @@ def test_virtual_addressing__aws_global_region_wi():
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3.amazonaws.com'
 
-def test_virtual_addressing__aws_global_region_wi():
+def test_virtual_addressing__aws_global_region_wi_2():
     """virtual addressing, aws-global region with Copy Source, and Key uses the global endpoint. Copy Source and Key parameters should not be used in endpoint evaluation."""
     params = EndpointParams(Region='aws-global', Bucket='bucket-name', UseFIPS=False, UseDualStack=False, Accelerate=False, CopySource='/copy/source', Key='key')
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3.amazonaws.com'
 
-def test_virtual_addressing__aws_global_region_wi():
+def test_virtual_addressing__aws_global_region_wi_3():
     """virtual addressing, aws-global region with fips uses the regional fips endpoint"""
     params = EndpointParams(Region='aws-global', Bucket='bucket-name', UseFIPS=True, UseDualStack=False, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3-fips.us-east-1.amazonaws.com'
 
-def test_virtual_addressing__aws_global_region_wi():
+def test_virtual_addressing__aws_global_region_wi_4():
     """virtual addressing, aws-global region with dualstack uses the regional dualstack endpoint"""
     params = EndpointParams(Region='aws-global', Bucket='bucket-name', UseFIPS=False, UseDualStack=True, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3.dualstack.us-east-1.amazonaws.com'
 
-def test_virtual_addressing__aws_global_region_wi():
+def test_virtual_addressing__aws_global_region_wi_5():
     """virtual addressing, aws-global region with fips/dualstack uses the regional fips/dualstack endpoint"""
     params = EndpointParams(Region='aws-global', Bucket='bucket-name', UseFIPS=True, UseDualStack=True, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3-fips.dualstack.us-east-1.amazonaws.com'
 
-def test_virtual_addressing__aws_global_region_wi():
+def test_virtual_addressing__aws_global_region_wi_6():
     """virtual addressing, aws-global region with accelerate uses the global accelerate endpoint"""
     params = EndpointParams(Region='aws-global', Bucket='bucket-name', UseFIPS=False, UseDualStack=False, Accelerate=True)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3-accelerate.amazonaws.com'
 
-def test_virtual_addressing__aws_global_region_wi():
+def test_virtual_addressing__aws_global_region_wi_7():
     """virtual addressing, aws-global region with custom endpoint"""
     params = EndpointParams(Region='aws-global', Endpoint='https://example.com', Bucket='bucket-name', UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
@@ -388,31 +388,31 @@ def test_virtual_addressing__useglobalendpoint_an():
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3.amazonaws.com'
 
-def test_virtual_addressing__useglobalendpoint_an():
+def test_virtual_addressing__useglobalendpoint_an_2():
     """virtual addressing, UseGlobalEndpoint and us-west-2 region uses the regional endpoint"""
     params = EndpointParams(Region='us-west-2', UseGlobalEndpoint=True, Bucket='bucket-name', UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3.us-west-2.amazonaws.com'
 
-def test_virtual_addressing__useglobalendpoint_an():
+def test_virtual_addressing__useglobalendpoint_an_3():
     """virtual addressing, UseGlobalEndpoint and us-east-1 region and fips uses the regional fips endpoint"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, Bucket='bucket-name', UseFIPS=True, UseDualStack=False, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3-fips.us-east-1.amazonaws.com'
 
-def test_virtual_addressing__useglobalendpoint_an():
+def test_virtual_addressing__useglobalendpoint_an_4():
     """virtual addressing, UseGlobalEndpoint and us-east-1 region and dualstack uses the regional dualstack endpoint"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, Bucket='bucket-name', UseFIPS=False, UseDualStack=True, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3.dualstack.us-east-1.amazonaws.com'
 
-def test_virtual_addressing__useglobalendpoint_an():
+def test_virtual_addressing__useglobalendpoint_an_5():
     """virtual addressing, UseGlobalEndpoint and us-east-1 region and accelerate uses the global accelerate endpoint"""
     params = EndpointParams(Region='us-east-1', UseGlobalEndpoint=True, Bucket='bucket-name', UseFIPS=False, UseDualStack=False, Accelerate=True)
     result = resolve(params)
     assert result.url == 'https://bucket-name.s3-accelerate.amazonaws.com'
 
-def test_virtual_addressing__useglobalendpoint_an():
+def test_virtual_addressing__useglobalendpoint_an_6():
     """virtual addressing, UseGlobalEndpoint and us-east-1 region with custom endpoint"""
     params = EndpointParams(Region='us-east-1', Endpoint='https://example.com', UseGlobalEndpoint=True, Bucket='bucket-name', UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
@@ -454,13 +454,13 @@ def test_forcepathstyle__useglobalendpoint_us_wes():
     result = resolve(params)
     assert result.url == 'https://s3.us-west-2.amazonaws.com/bucket-name'
 
-def test_forcepathstyle__useglobalendpoint_us_eas():
+def test_forcepathstyle__useglobalendpoint_us_eas_2():
     """ForcePathStyle, UseGlobalEndpoint us-east-1 region, dualstack uses the regional dualstack endpoint"""
     params = EndpointParams(Region='us-east-1', Bucket='bucket-name', UseGlobalEndpoint=True, ForcePathStyle=True, UseFIPS=False, UseDualStack=True, Accelerate=False)
     result = resolve(params)
     assert result.url == 'https://s3.dualstack.us-east-1.amazonaws.com/bucket-name'
 
-def test_forcepathstyle__useglobalendpoint_us_eas():
+def test_forcepathstyle__useglobalendpoint_us_eas_3():
     """ForcePathStyle, UseGlobalEndpoint us-east-1 region custom endpoint uses the custom endpoint"""
     params = EndpointParams(Region='us-east-1', Bucket='bucket-name', Endpoint='https://example.com', UseGlobalEndpoint=True, ForcePathStyle=True, UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
@@ -484,7 +484,7 @@ def test_endpoint_override__accesspoint_with_http():
     result = resolve(params)
     assert result.url == 'http://myendpoint-123456789012.beta.example.com:1234'
 
-def test_endpoint_override__accesspoint_with_http():
+def test_endpoint_override__accesspoint_with_http_2():
     """Endpoint override, accesspoint with http, path, query, and port"""
     params = EndpointParams(Region='us-west-2', Bucket='arn:aws:s3:us-west-2:123456789012:accesspoint:myendpoint', Endpoint='http://beta.example.com:1234/path', UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
@@ -676,7 +676,7 @@ def test_aws_global_signs_as_us_east_1():
     result = resolve(params)
     assert result.url == 'https://s3-fips.dualstack.us-east-1.amazonaws.com/bucket%21'
 
-def test_aws_global_signs_as_us_east_1():
+def test_aws_global_signs_as_us_east_1_2():
     """aws-global signs as us-east-1"""
     params = EndpointParams(Region='aws-global', Bucket='bucket', UseDualStack=False, UseFIPS=False, Accelerate=False, Endpoint='https://foo.com')
     result = resolve(params)
@@ -772,19 +772,19 @@ def test_invalid_region():
     with pytest.raises(EndpointError, match=re.escape('Invalid region: region was not a valid DNS name.')):
         resolve(params)
 
-def test_invalid_region():
+def test_invalid_region_2():
     """invalid region"""
     params = EndpointParams(Region='us-east-2!', Bucket='bucket', Endpoint='http://foo.com')
     with pytest.raises(EndpointError, match=re.escape('Invalid region: region was not a valid DNS name.')):
         resolve(params)
 
-def test_empty_arn_type():
+def test_empty_arn_type_2():
     """empty arn type"""
     params = EndpointParams(Region='us-east-2', Bucket='arn:aws:s3::123456789012:accesspoint:my_endpoint')
     with pytest.raises(EndpointError, match=re.escape('Invalid Access Point Name')):
         resolve(params)
 
-def test_empty_arn_type():
+def test_empty_arn_type_3():
     """empty arn type"""
     params = EndpointParams(Region='us-east-2', Bucket='arn:aws:s3:cn-north-1:123456789012:accesspoint:my-endpoint', UseArnRegion=True)
     with pytest.raises(EndpointError, match=re.escape('Client was configured for partition `aws` but ARN (`arn:aws:s3:cn-north-1:123456789012:accesspoint:my-endpoint`) has `aws-cn`')):
@@ -808,7 +808,7 @@ def test_invalid_arn():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: expected an access point name')):
         resolve(params)
 
-def test_invalid_arn():
+def test_invalid_arn_2():
     """invalid ARN"""
     params = EndpointParams(Region='us-east-2', Bucket='arn:aws:s3-outposts:us-east-1:123456789012:outpost/op-01234567890123456')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Expected a 4-component resource')):
@@ -820,19 +820,19 @@ def test_invalid_outpost_type():
     with pytest.raises(EndpointError, match=re.escape('Expected an outpost type `accesspoint`, found not-accesspoint')):
         resolve(params)
 
-def test_invalid_outpost_type():
+def test_invalid_outpost_type_2():
     """invalid outpost type"""
     params = EndpointParams(Region='us-east-2', Bucket='arn:aws:s3-outposts:us-east_1:123456789012:outpost/op-01234567890123456/not-accesspoint/reports')
     with pytest.raises(EndpointError, match=re.escape('Invalid region in ARN: `us-east_1` (invalid DNS name)')):
         resolve(params)
 
-def test_invalid_outpost_type():
+def test_invalid_outpost_type_3():
     """invalid outpost type"""
     params = EndpointParams(Region='us-east-2', Bucket='arn:aws:s3-outposts:us-east-1:12345_789012:outpost/op-01234567890123456/not-accesspoint/reports')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The account id may only contain a-z, A-Z, 0-9 and `-`. Found: `12345_789012`')):
         resolve(params)
 
-def test_invalid_outpost_type():
+def test_invalid_outpost_type_4():
     """invalid outpost type"""
     params = EndpointParams(Region='us-east-2', Bucket='arn:aws:s3-outposts:us-east-1:12345789012:outpost')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The Outpost Id was not set')):
@@ -850,13 +850,13 @@ def test_global_endpoint___ip_address():
     result = resolve(params)
     assert result.url == 'http://192.168.0.1/bucket'
 
-def test_invalid_outpost_type():
+def test_invalid_outpost_type_5():
     """invalid outpost type"""
     params = EndpointParams(Region='us-east-2', Bucket='bucket!', UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://s3.us-east-2.amazonaws.com/bucket%21'
 
-def test_invalid_outpost_type():
+def test_invalid_outpost_type_6():
     """invalid outpost type"""
     params = EndpointParams(Region='us-east-2', Bucket='bucket', Accelerate=True, UseGlobalEndpoint=True)
     result = resolve(params)
@@ -1312,13 +1312,13 @@ def test_outposts_arn_with_region_mismatch__custo():
     with pytest.raises(EndpointError, match=re.escape('Invalid configuration: region from ARN `us-east-1` does not match client region `us-west-2` and UseArnRegion is `false`')):
         resolve(params)
 
-def test_outposts_arn_with_region_mismatch_and_us():
+def test_outposts_arn_with_region_mismatch_and_us_2():
     """outposts arn with region mismatch and UseArnRegion=true"""
     params = EndpointParams(Accelerate=False, Bucket='arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint', ForcePathStyle=False, UseArnRegion=True, Region='us-west-2', UseDualStack=False, UseFIPS=False)
     result = resolve(params)
     assert result.url == 'https://myaccesspoint-123456789012.op-01234567890123456.s3-outposts.us-east-1.amazonaws.com'
 
-def test_outposts_arn_with_region_mismatch_and_us():
+def test_outposts_arn_with_region_mismatch_and_us_3():
     """outposts arn with region mismatch and UseArnRegion unset"""
     params = EndpointParams(Accelerate=False, Bucket='arn:aws:s3-outposts:us-east-1:123456789012:outpost:op-01234567890123456:accesspoint:myaccesspoint', ForcePathStyle=False, Region='us-west-2', UseDualStack=False, UseFIPS=False)
     result = resolve(params)
@@ -1390,25 +1390,25 @@ def test_object_lambda__us_east_1__client_region_():
     result = resolve(params)
     assert result.url == 'https://mybanner-123456789012.s3-object-lambda.us-east-1.amazonaws.com'
 
-def test_object_lambda__us_east_1__client_region_():
+def test_object_lambda__us_east_1__client_region__2():
     """object lambda @us-east-1, client region s3-external-1, useArnRegion=true"""
     params = EndpointParams(Region='s3-external-1', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=True, Bucket='arn:aws:s3-object-lambda:us-east-1:123456789012:accesspoint/mybanner')
     result = resolve(params)
     assert result.url == 'https://mybanner-123456789012.s3-object-lambda.us-east-1.amazonaws.com'
 
-def test_object_lambda__us_east_1__client_region_():
+def test_object_lambda__us_east_1__client_region__3():
     """object lambda @us-east-1, client region s3-external-1, useArnRegion=false"""
     params = EndpointParams(Region='s3-external-1', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=False, Bucket='arn:aws:s3-object-lambda:us-east-1:123456789012:accesspoint/mybanner')
     with pytest.raises(EndpointError, match=re.escape('Invalid configuration: region from ARN `us-east-1` does not match client region `s3-external-1` and UseArnRegion is `false`')):
         resolve(params)
 
-def test_object_lambda__us_east_1__client_region_():
+def test_object_lambda__us_east_1__client_region__4():
     """object lambda @us-east-1, client region aws-global, useArnRegion=true"""
     params = EndpointParams(Region='aws-global', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=True, Bucket='arn:aws:s3-object-lambda:us-east-1:123456789012:accesspoint/mybanner')
     result = resolve(params)
     assert result.url == 'https://mybanner-123456789012.s3-object-lambda.us-east-1.amazonaws.com'
 
-def test_object_lambda__us_east_1__client_region_():
+def test_object_lambda__us_east_1__client_region__5():
     """object lambda @us-east-1, client region aws-global, useArnRegion=false"""
     params = EndpointParams(Region='aws-global', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=False, Bucket='arn:aws:s3-object-lambda:us-east-1:123456789012:accesspoint/mybanner')
     with pytest.raises(EndpointError, match=re.escape('Invalid configuration: region from ARN `us-east-1` does not match client region `aws-global` and UseArnRegion is `false`')):
@@ -1468,7 +1468,7 @@ def test_object_lambda_with_invalid_arn___missing():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: bucket ARN is missing a region')):
         resolve(params)
 
-def test_object_lambda_with_invalid_arn___missing():
+def test_object_lambda_with_invalid_arn___missing_2():
     """object lambda with invalid arn - missing account-id"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=True, Bucket='arn:aws:s3-object-lambda:us-west-2::accesspoint/mybanner')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Missing account id')):
@@ -1480,7 +1480,7 @@ def test_object_lambda_with_invalid_arn___account():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The account id may only contain a-z, A-Z, 0-9 and `-`. Found: `123.45678.9012`')):
         resolve(params)
 
-def test_object_lambda_with_invalid_arn___missing():
+def test_object_lambda_with_invalid_arn___missing_3():
     """object lambda with invalid arn - missing access point name"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=True, Bucket='arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: Expected a resource of the format `accesspoint:<accesspoint name>` but no name was provided')):
@@ -1492,13 +1492,13 @@ def test_object_lambda_with_invalid_arn___access_():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The access point name may only contain a-z, A-Z, 0-9 and `-`. Found: `*`')):
         resolve(params)
 
-def test_object_lambda_with_invalid_arn___access_():
+def test_object_lambda_with_invalid_arn___access__2():
     """object lambda with invalid arn - access point name contains invalid character: ."""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=True, Bucket='arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:my.bucket')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The access point name may only contain a-z, A-Z, 0-9 and `-`. Found: `my.bucket`')):
         resolve(params)
 
-def test_object_lambda_with_invalid_arn___access_():
+def test_object_lambda_with_invalid_arn___access__3():
     """object lambda with invalid arn - access point name contains sub resources"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, Accelerate=False, UseArnRegion=True, Bucket='arn:aws:s3-object-lambda:us-west-2:123456789012:accesspoint:mybucket:object:foo')
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The ARN may only contain a single resource component after `accesspoint`.')):
@@ -1576,7 +1576,7 @@ def test_s3_outposts_bucketalias_real_outpost_pro():
     result = resolve(params)
     assert result.url == 'https://test-accessp-o0b1d075431d83bebde8xz5w8ijx1qzlbp3i3kuse10--op-s3.op-0b1d075431d83bebd.s3-outposts.us-west-1.amazonaws.com'
 
-def test_s3_outposts_bucketalias_real_outpost_pro():
+def test_s3_outposts_bucketalias_real_outpost_pro_2():
     """S3 Outposts bucketAlias Real Outpost Prod ap-east-1"""
     params = EndpointParams(Region='ap-east-1', Bucket='test-accessp-o0b1d075431d83bebde8xz5w8ijx1qzlbp3i3kuse10--op-s3', UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
@@ -1588,7 +1588,7 @@ def test_s3_outposts_bucketalias_ec2_outpost_prod():
     result = resolve(params)
     assert result.url == 'https://test-accessp-e0000075431d83bebde8xz5w8ijx1qzlbp3i3kuse10--op-s3.ec2.s3-outposts.us-east-1.amazonaws.com'
 
-def test_s3_outposts_bucketalias_ec2_outpost_prod():
+def test_s3_outposts_bucketalias_ec2_outpost_prod_2():
     """S3 Outposts bucketAlias Ec2 Outpost Prod me-south-1"""
     params = EndpointParams(Region='me-south-1', Bucket='test-accessp-e0000075431d83bebde8xz5w8ijx1qzlbp3i3kuse10--op-s3', UseFIPS=False, UseDualStack=False, Accelerate=False)
     result = resolve(params)
@@ -1630,7 +1630,7 @@ def test_s3_outposts_bucketalias_special_characte():
     with pytest.raises(EndpointError, match=re.escape('Invalid ARN: The outpost Id must only contain a-z, A-Z, 0-9 and `-`.')):
         resolve(params)
 
-def test_s3_outposts_bucketalias___no_endpoint_se():
+def test_s3_outposts_bucketalias___no_endpoint_se_2():
     """S3 Outposts bucketAlias - No endpoint set for beta"""
     params = EndpointParams(Region='us-east-1', Bucket='test-accessp-e0b1d075431d83bebde8xz5w8ijx1qzlbp3i3ebeta0--op-s3', UseFIPS=False, UseDualStack=False, Accelerate=False)
     with pytest.raises(EndpointError, match=re.escape('Expected a endpoint to be specified but no endpoint was found')):
@@ -1690,7 +1690,7 @@ def test_data_plane_with_short_zone_names__13_cha():
     result = resolve(params)
     assert result.url == 'https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_with_short_zone_names__13_cha():
+def test_data_plane_with_short_zone_names__13_cha_2():
     """Data Plane with short zone names (13 chars) with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test-zone-ab1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -1702,7 +1702,7 @@ def test_data_plane_with_medium_zone_names__14_ch():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_with_medium_zone_names__14_ch():
+def test_data_plane_with_medium_zone_names__14_ch_2():
     """Data Plane with medium zone names (14 chars) with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-zone-ab1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -1714,7 +1714,7 @@ def test_data_plane_with_long_zone_names__20_char():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_with_long_zone_names__20_char():
+def test_data_plane_with_long_zone_names__20_char_2():
     """Data Plane with long zone names (20 chars)"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-long1-zone-ab1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -1750,7 +1750,7 @@ def test_data_plane_with_short_zone__13_chars__fi():
     result = resolve(params)
     assert result.url == 'https://mybucket--test-zone-ab1--x-s3.s3express-fips-test-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_with_short_zone__13_chars__fi():
+def test_data_plane_with_short_zone__13_chars__fi_2():
     """Data Plane with short zone (13 chars) fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -1762,7 +1762,7 @@ def test_data_plane_with_medium_zone__14_chars__f():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-zone-ab1--x-s3.s3express-fips-test1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_with_medium_zone__14_chars__f():
+def test_data_plane_with_medium_zone__14_chars__f_2():
     """Data Plane with medium zone (14 chars) fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -1774,7 +1774,7 @@ def test_data_plane_with_long_zone__20_chars__fip():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_with_long_zone__20_chars__fip():
+def test_data_plane_with_long_zone__20_chars__fip_2():
     """Data Plane with long zone (20 chars) fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-long1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -1822,7 +1822,7 @@ def test_control_plane_with_short_az_bucket_and_f():
     result = resolve(params)
     assert result.url == 'https://s3express-control-fips.us-east-1.amazonaws.com/mybucket--test-ab1--x-s3'
 
-def test_control_plane_with_short_az_bucket_and_f():
+def test_control_plane_with_short_az_bucket_and_f_2():
     """Control plane with short AZ bucket and fips china region"""
     params = EndpointParams(Region='cn-north-1', Bucket='mybucket--test-ab1--x-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=True, DisableS3ExpressSessionAuth=False)
     with pytest.raises(EndpointError, match=re.escape('Partition does not support FIPS')):
@@ -1858,7 +1858,7 @@ def test_data_plane_sigv4_auth_with_short_zone__1():
     result = resolve(params)
     assert result.url == 'https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_short_zone__1():
+def test_data_plane_sigv4_auth_with_short_zone__1_2():
     """Data Plane sigv4 auth with short zone (13 chars) with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test-zone-ab1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -1870,19 +1870,19 @@ def test_data_plane_sigv4_auth_with_short_az_fips():
     result = resolve(params)
     assert result.url == 'https://mybucket--usw2-az1--x-s3.s3express-fips-usw2-az1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_short_az_fips():
+def test_data_plane_sigv4_auth_with_short_az_fips_2():
     """Data Plane sigv4 auth with short AZ fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--usw2-az1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--usw2-az1--xa-s3.s3express-fips-usw2-az1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_short_zone__1():
+def test_data_plane_sigv4_auth_with_short_zone__1_3():
     """Data Plane sigv4 auth with short zone (13 chars) fips"""
     params = EndpointParams(Region='us-west-2', Bucket='mybucket--test-zone-ab1--x-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
     assert result.url == 'https://mybucket--test-zone-ab1--x-s3.s3express-fips-test-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_short_zone__1():
+def test_data_plane_sigv4_auth_with_short_zone__1_4():
     """Data Plane sigv4 auth with short zone (13 chars) fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -1906,7 +1906,7 @@ def test_data_plane_sigv4_auth_with_medium_zone_1():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_medium_zone_1():
+def test_data_plane_sigv4_auth_with_medium_zone_1_2():
     """Data Plane sigv4 auth with medium zone(14 chars) with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-zone-ab1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -1918,7 +1918,7 @@ def test_data_plane_sigv4_auth_with_long_zone_20_():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_long_zone_20_():
+def test_data_plane_sigv4_auth_with_long_zone_20__2():
     """Data Plane sigv4 auth with long zone(20 chars) with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-long1-zone-ab1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -1942,7 +1942,7 @@ def test_data_plane_sigv4_auth_with_medium_zone__():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-zone-ab1--x-s3.s3express-fips-test1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_medium_zone__():
+def test_data_plane_sigv4_auth_with_medium_zone___2():
     """Data Plane sigv4 auth with medium zone (14 chars) fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -1954,7 +1954,7 @@ def test_data_plane_sigv4_auth_with_long_zone__20():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_long_zone__20():
+def test_data_plane_sigv4_auth_with_long_zone__20_2():
     """Data Plane sigv4 auth with long zone (20 chars) fips with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-long1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=False, Accelerate=False, UseS3ExpressControlEndpoint=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -1984,7 +1984,7 @@ def test_data_plane_host_override_non_virtual_ses():
     result = resolve(params)
     assert result.url == 'https://10.0.0.1/mybucket--usw2-az1--x-s3'
 
-def test_data_plane_host_override_non_virtual_ses():
+def test_data_plane_host_override_non_virtual_ses_2():
     """Data plane host override non virtual session auth with AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--usw2-az1--xa-s3', UseFIPS=False, UseDualStack=False, Accelerate=False, Endpoint='https://10.0.0.1')
     result = resolve(params)
@@ -2128,7 +2128,7 @@ def test_data_plane_sigv4_auth_with_short_az_and_():
     result = resolve(params)
     assert result.url == 'https://mybucket--usw2-az1--x-s3.s3express-usw2-az1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_short_az_and_():
+def test_data_plane_sigv4_auth_with_short_az_and__2():
     """Data Plane sigv4 auth with short AZ and FIPS with dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='mybucket--usw2-az1--x-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2176,7 +2176,7 @@ def test_data_plane_sigv4_auth_with_13_char_zone_():
     result = resolve(params)
     assert result.url == 'https://mybucket--test-zone-ab1--x-s3.s3express-test-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_13_char_zone_():
+def test_data_plane_sigv4_auth_with_13_char_zone__2():
     """Data Plane sigv4 auth with 13-char zone and FIPS with dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='mybucket--test-zone-ab1--x-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2200,7 +2200,7 @@ def test_data_plane_sigv4_auth_with_14_char_zone_():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-zone-ab1--x-s3.s3express-test1-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_14_char_zone_():
+def test_data_plane_sigv4_auth_with_14_char_zone__2():
     """Data Plane sigv4 auth with 14-char zone and FIPS with dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='mybucket--test1-zone-ab1--x-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2218,13 +2218,13 @@ def test_data_plane_with_long_zone__20_char__and_():
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-long1-zone-ab1--x-s3.s3express-fips-test1-long1-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_long_zone__20():
+def test_data_plane_sigv4_auth_with_long_zone__20_3():
     """Data Plane sigv4 auth with long zone (20 char) and dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='mybucket--test1-long1-zone-ab1--x-s3', UseFIPS=False, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
     assert result.url == 'https://mybucket--test1-long1-zone-ab1--x-s3.s3express-test1-long1-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_long_zone__20():
+def test_data_plane_sigv4_auth_with_long_zone__20_4():
     """Data Plane sigv4 auth with long zone (20 char) and FIPS with dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='mybucket--test1-long1-zone-ab1--x-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2242,13 +2242,13 @@ def test_data_plane_with_zone_and_dualstack_and_a():
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--usw2-az1--xa-s3.s3express-usw2-az1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_with_zone_and_fips_with_duals():
+def test_data_plane_with_zone_and_fips_with_duals_2():
     """Data plane with zone and FIPS with dualstack and AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--usw2-az1--xa-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--usw2-az1--xa-s3.s3express-fips-usw2-az1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with_zone_and_dual():
+def test_data_plane_sigv4_auth_with_zone_and_dual_2():
     """Data Plane sigv4 auth with zone and dualstack and AP"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--usw2-az1--xa-s3', UseFIPS=False, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2290,7 +2290,7 @@ def test_data_plane_with_zone__13_char__and_ap_wi():
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--test-zone-ab1--xa-s3.s3express-test-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_with_zone__13_char__and_ap_wi():
+def test_data_plane_with_zone__13_char__and_ap_wi_2():
     """Data Plane with zone (13 char) and AP with FIPS and dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -2302,7 +2302,7 @@ def test_data_plane_sigv4_auth_with__13_char__zon():
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--test-zone-ab1--xa-s3.s3express-test-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_sigv4_auth_with__13_char__zon():
+def test_data_plane_sigv4_auth_with__13_char__zon_2():
     """Data Plane sigv4 auth with (13 char) zone with AP and FIPS and dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2314,7 +2314,7 @@ def test_data_plane_with__14_char__zone_and_ap_wi():
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-test1-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_with__14_char__zone_and_ap_wi():
+def test_data_plane_with__14_char__zone_and_ap_wi_2():
     """Data Plane with (14 char) zone and AP with FIPS and dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)
@@ -2326,7 +2326,7 @@ def test_data_plane_sigv4_auth_with__14_char__zon():
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--test1-zone-ab1--xa-s3.s3express-test1-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_with__14_char__zone_and_ap_wi():
+def test_data_plane_with__14_char__zone_and_ap_wi_3():
     """Data Plane with (14 char) zone and AP with FIPS and dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, DisableS3ExpressSessionAuth=True)
     result = resolve(params)
@@ -2338,7 +2338,7 @@ def test_data_plane_with__20_char__zone_and_ap_wi():
     result = resolve(params)
     assert result.url == 'https://myaccesspoint--test1-long1-zone-ab1--xa-s3.s3express-test1-long1-zone-ab1.dualstack.us-west-2.amazonaws.com'
 
-def test_data_plane_with__20_char__zone_and_ap_wi():
+def test_data_plane_with__20_char__zone_and_ap_wi_2():
     """Data Plane with (20 char) zone and AP with FIPS and dualstack"""
     params = EndpointParams(Region='us-west-2', Bucket='myaccesspoint--test1-long1-zone-ab1--xa-s3', UseFIPS=True, UseDualStack=True, Accelerate=False, UseS3ExpressControlEndpoint=False)
     result = resolve(params)

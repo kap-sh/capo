@@ -10,7 +10,7 @@ def test_for_region_ap_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.ap-east-1.amazonaws.com'
 
-def test_for_region_ap_east_1_with_fips_disabled_():
+def test_for_region_ap_east_1_with_fips_disabled__2():
     """For region ap-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -22,7 +22,7 @@ def test_for_region_ap_northeast_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.ap-northeast-1.amazonaws.com'
 
-def test_for_region_ap_northeast_1_with_fips_disa():
+def test_for_region_ap_northeast_1_with_fips_disa_2():
     """For region ap-northeast-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-northeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -34,7 +34,7 @@ def test_for_region_ap_northeast_2_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.ap-northeast-2.amazonaws.com'
 
-def test_for_region_ap_northeast_2_with_fips_disa():
+def test_for_region_ap_northeast_2_with_fips_disa_2():
     """For region ap-northeast-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-northeast-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -46,7 +46,7 @@ def test_for_region_ap_south_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.ap-south-1.amazonaws.com'
 
-def test_for_region_ap_south_1_with_fips_disabled():
+def test_for_region_ap_south_1_with_fips_disabled_2():
     """For region ap-south-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-south-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -58,7 +58,7 @@ def test_for_region_ap_southeast_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.ap-southeast-1.amazonaws.com'
 
-def test_for_region_ap_southeast_1_with_fips_disa():
+def test_for_region_ap_southeast_1_with_fips_disa_2():
     """For region ap-southeast-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-southeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -70,7 +70,7 @@ def test_for_region_ap_southeast_2_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.ap-southeast-2.amazonaws.com'
 
-def test_for_region_ap_southeast_2_with_fips_disa():
+def test_for_region_ap_southeast_2_with_fips_disa_2():
     """For region ap-southeast-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-southeast-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -88,13 +88,13 @@ def test_for_region_ca_central_1_with_fips_enable():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.ca-central-1.amazonaws.com'
 
-def test_for_region_ca_central_1_with_fips_disabl():
+def test_for_region_ca_central_1_with_fips_disabl_2():
     """For region ca-central-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ca-central-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.ca-central-1.api.aws'
 
-def test_for_region_ca_central_1_with_fips_enable():
+def test_for_region_ca_central_1_with_fips_enable_2():
     """For region ca-central-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='ca-central-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -106,7 +106,7 @@ def test_for_region_eu_central_1_with_fips_disabl():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.eu-central-1.amazonaws.com'
 
-def test_for_region_eu_central_1_with_fips_disabl():
+def test_for_region_eu_central_1_with_fips_disabl_2():
     """For region eu-central-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-central-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -118,7 +118,7 @@ def test_for_region_eu_north_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.eu-north-1.amazonaws.com'
 
-def test_for_region_eu_north_1_with_fips_disabled():
+def test_for_region_eu_north_1_with_fips_disabled_2():
     """For region eu-north-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-north-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -130,7 +130,7 @@ def test_for_region_eu_west_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.eu-west-1.amazonaws.com'
 
-def test_for_region_eu_west_1_with_fips_disabled_():
+def test_for_region_eu_west_1_with_fips_disabled__2():
     """For region eu-west-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -142,7 +142,7 @@ def test_for_region_eu_west_2_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.eu-west-2.amazonaws.com'
 
-def test_for_region_eu_west_2_with_fips_disabled_():
+def test_for_region_eu_west_2_with_fips_disabled__2():
     """For region eu-west-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -154,7 +154,7 @@ def test_for_region_eu_west_3_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.eu-west-3.amazonaws.com'
 
-def test_for_region_eu_west_3_with_fips_disabled_():
+def test_for_region_eu_west_3_with_fips_disabled__2():
     """For region eu-west-3 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-west-3', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -166,7 +166,7 @@ def test_for_region_me_central_1_with_fips_disabl():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.me-central-1.amazonaws.com'
 
-def test_for_region_me_central_1_with_fips_disabl():
+def test_for_region_me_central_1_with_fips_disabl_2():
     """For region me-central-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='me-central-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -178,7 +178,7 @@ def test_for_region_me_south_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.me-south-1.amazonaws.com'
 
-def test_for_region_me_south_1_with_fips_disabled():
+def test_for_region_me_south_1_with_fips_disabled_2():
     """For region me-south-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='me-south-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -190,7 +190,7 @@ def test_for_region_sa_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.sa-east-1.amazonaws.com'
 
-def test_for_region_sa_east_1_with_fips_disabled_():
+def test_for_region_sa_east_1_with_fips_disabled__2():
     """For region sa-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='sa-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -208,13 +208,13 @@ def test_for_region_us_east_1_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.us-east-1.amazonaws.com'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -232,13 +232,13 @@ def test_for_region_us_east_2_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.us-east-2.amazonaws.com'
 
-def test_for_region_us_east_2_with_fips_disabled_():
+def test_for_region_us_east_2_with_fips_disabled__2():
     """For region us-east-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.us-east-2.api.aws'
 
-def test_for_region_us_east_2_with_fips_enabled_a():
+def test_for_region_us_east_2_with_fips_enabled_a_2():
     """For region us-east-2 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-2', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -256,13 +256,13 @@ def test_for_region_us_west_1_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.us-west-1.amazonaws.com'
 
-def test_for_region_us_west_1_with_fips_disabled_():
+def test_for_region_us_west_1_with_fips_disabled__2():
     """For region us-west-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.us-west-1.api.aws'
 
-def test_for_region_us_west_1_with_fips_enabled_a():
+def test_for_region_us_west_1_with_fips_enabled_a_2():
     """For region us-west-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-west-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -280,13 +280,13 @@ def test_for_region_us_west_2_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.us-west-2.amazonaws.com'
 
-def test_for_region_us_west_2_with_fips_disabled_():
+def test_for_region_us_west_2_with_fips_disabled__2():
     """For region us-west-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.us-west-2.api.aws'
 
-def test_for_region_us_west_2_with_fips_enabled_a():
+def test_for_region_us_west_2_with_fips_enabled_a_2():
     """For region us-west-2 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-west-2', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -298,7 +298,7 @@ def test_for_region_cn_north_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.cn-north-1.amazonaws.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
+def test_for_region_cn_north_1_with_fips_disabled_2():
     """For region cn-north-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -310,7 +310,7 @@ def test_for_region_cn_northwest_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot.cn-northwest-1.amazonaws.com.cn'
 
-def test_for_region_cn_northwest_1_with_fips_disa():
+def test_for_region_cn_northwest_1_with_fips_disa_2():
     """For region cn-northwest-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -322,7 +322,7 @@ def test_for_region_cn_north_1_with_fips_enabled_():
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling-fips.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
+def test_for_region_cn_north_1_with_fips_enabled__2():
     """For region cn-north-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -340,13 +340,13 @@ def test_for_region_us_gov_east_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.us-gov-east-1.amazonaws.com'
 
-def test_for_region_us_gov_east_1_with_fips_disab():
+def test_for_region_us_gov_east_1_with_fips_disab_2():
     """For region us-gov-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
+def test_for_region_us_gov_east_1_with_fips_enabl_2():
     """For region us-gov-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -364,13 +364,13 @@ def test_for_region_us_gov_west_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://api.tunneling.iot-fips.us-gov-west-1.amazonaws.com'
 
-def test_for_region_us_gov_west_1_with_fips_disab():
+def test_for_region_us_gov_west_1_with_fips_disab_2():
     """For region us-gov-west-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://api.iot-tunneling.us-gov-west-1.api.aws'
 
-def test_for_region_us_gov_west_1_with_fips_enabl():
+def test_for_region_us_gov_west_1_with_fips_enabl_2():
     """For region us-gov-west-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)

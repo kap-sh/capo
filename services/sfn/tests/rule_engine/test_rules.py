@@ -34,7 +34,7 @@ def test_for_region_us_east_1_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://states-fips.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -46,7 +46,7 @@ def test_for_region_us_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://states.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -58,7 +58,7 @@ def test_for_region_cn_northwest_1_with_fips_enab():
     result = resolve(params)
     assert result.url == 'https://states-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_northwest_1_with_fips_enab():
+def test_for_region_cn_northwest_1_with_fips_enab_2():
     """For region cn-northwest-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -70,7 +70,7 @@ def test_for_region_cn_northwest_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://states.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_northwest_1_with_fips_disa():
+def test_for_region_cn_northwest_1_with_fips_disa_2():
     """For region cn-northwest-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='cn-northwest-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -136,7 +136,7 @@ def test_for_region_us_isof_south_1_with_fips_dis():
     result = resolve(params)
     assert result.url == 'https://states.us-isof-south-1.csp.hci.ic.gov'
 
-def test_for_region_us_gov_west_1_with_fips_enabl():
+def test_for_region_us_gov_west_1_with_fips_enabl_2():
     """For region us-gov-west-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -148,7 +148,7 @@ def test_for_region_us_gov_west_1_with_fips_disab():
     result = resolve(params)
     assert result.url == 'https://states-fips.us-gov-west-1.api.aws'
 
-def test_for_region_us_gov_west_1_with_fips_disab():
+def test_for_region_us_gov_west_1_with_fips_disab_2():
     """For region us-gov-west-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)

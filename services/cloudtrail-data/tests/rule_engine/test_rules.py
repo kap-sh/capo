@@ -10,7 +10,7 @@ def test_for_region_us_east_1_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://cloudtrail-data-fips.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -22,7 +22,7 @@ def test_for_region_us_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://cloudtrail-data.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -34,7 +34,7 @@ def test_for_region_cn_north_1_with_fips_enabled_():
     result = resolve(params)
     assert result.url == 'https://cloudtrail-data-fips.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
+def test_for_region_cn_north_1_with_fips_enabled__2():
     """For region cn-north-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -46,7 +46,7 @@ def test_for_region_cn_north_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://cloudtrail-data.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
+def test_for_region_cn_north_1_with_fips_disabled_2():
     """For region cn-north-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -58,7 +58,7 @@ def test_for_region_us_gov_east_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://cloudtrail-data-fips.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
+def test_for_region_us_gov_east_1_with_fips_enabl_2():
     """For region us-gov-east-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -70,7 +70,7 @@ def test_for_region_us_gov_east_1_with_fips_disab():
     result = resolve(params)
     assert result.url == 'https://cloudtrail-data.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_disab():
+def test_for_region_us_gov_east_1_with_fips_disab_2():
     """For region us-gov-east-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)

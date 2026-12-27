@@ -166,13 +166,13 @@ def test_for_region_us_west_2_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://sts-fips.us-west-2.amazonaws.com'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://sts-fips.us-east-1.api.aws'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -196,13 +196,13 @@ def test_for_region_cn_north_1_with_fips_enabled_():
     result = resolve(params)
     assert result.url == 'https://sts-fips.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
+def test_for_region_cn_north_1_with_fips_enabled__2():
     """For region cn-north-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
     assert result.url == 'https://sts-fips.cn-north-1.amazonaws.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
+def test_for_region_cn_north_1_with_fips_disabled_2():
     """For region cn-north-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -232,13 +232,13 @@ def test_for_region_us_gov_west_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://sts.us-gov-west-1.amazonaws.com'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
+def test_for_region_us_gov_east_1_with_fips_enabl_2():
     """For region us-gov-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://sts-fips.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_disab():
+def test_for_region_us_gov_east_1_with_fips_disab_2():
     """For region us-gov-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -310,19 +310,19 @@ def test_useglobalendpoint_with_legacy_region__ap():
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__ap():
+def test_useglobalendpoint_with_legacy_region__ap_2():
     """UseGlobalEndpoint with legacy region `ap-south-1`"""
     params = EndpointParams(Region='ap-south-1', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__ap():
+def test_useglobalendpoint_with_legacy_region__ap_3():
     """UseGlobalEndpoint with legacy region `ap-southeast-1`"""
     params = EndpointParams(Region='ap-southeast-1', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__ap():
+def test_useglobalendpoint_with_legacy_region__ap_4():
     """UseGlobalEndpoint with legacy region `ap-southeast-2`"""
     params = EndpointParams(Region='ap-southeast-2', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
@@ -346,25 +346,25 @@ def test_useglobalendpoint_with_legacy_region__eu():
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__eu():
+def test_useglobalendpoint_with_legacy_region__eu_2():
     """UseGlobalEndpoint with legacy region `eu-north-1`"""
     params = EndpointParams(Region='eu-north-1', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__eu():
+def test_useglobalendpoint_with_legacy_region__eu_3():
     """UseGlobalEndpoint with legacy region `eu-west-1`"""
     params = EndpointParams(Region='eu-west-1', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__eu():
+def test_useglobalendpoint_with_legacy_region__eu_4():
     """UseGlobalEndpoint with legacy region `eu-west-2`"""
     params = EndpointParams(Region='eu-west-2', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__eu():
+def test_useglobalendpoint_with_legacy_region__eu_5():
     """UseGlobalEndpoint with legacy region `eu-west-3`"""
     params = EndpointParams(Region='eu-west-3', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
@@ -382,19 +382,19 @@ def test_useglobalendpoint_with_legacy_region__us():
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__us():
+def test_useglobalendpoint_with_legacy_region__us_2():
     """UseGlobalEndpoint with legacy region `us-east-2`"""
     params = EndpointParams(Region='us-east-2', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__us():
+def test_useglobalendpoint_with_legacy_region__us_3():
     """UseGlobalEndpoint with legacy region `us-west-1`"""
     params = EndpointParams(Region='us-west-1', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)
     assert result.url == 'https://sts.amazonaws.com'
 
-def test_useglobalendpoint_with_legacy_region__us():
+def test_useglobalendpoint_with_legacy_region__us_4():
     """UseGlobalEndpoint with legacy region `us-west-2`"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, UseGlobalEndpoint=True)
     result = resolve(params)

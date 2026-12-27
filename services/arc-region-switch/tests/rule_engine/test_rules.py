@@ -70,7 +70,7 @@ def test_control_plane_operation_with_endpoint_se():
     result = resolve(params)
     assert result.url == 'https://amazonaws.com'
 
-def test_control_plane_operation_with_endpoint_se():
+def test_control_plane_operation_with_endpoint_se_2():
     """Control plane operation with endpoint set in us-west-2 routes to provided endpoint"""
     params = EndpointParams(Region='us-west-2', UseControlPlaneEndpoint=True, Endpoint='https://amazonaws.com')
     result = resolve(params)
@@ -112,7 +112,7 @@ def test_control_plane_operation_with_fips_in_us_():
     result = resolve(params)
     assert result.url == 'https://arc-region-switch-control-plane-fips.us-east-1.api.aws'
 
-def test_control_plane_operation_with_fips_in_us_():
+def test_control_plane_operation_with_fips_in_us__2():
     """Control plane operation with FIPS in us-east-1 routes to us-east-1 FIPS endpoint"""
     params = EndpointParams(Region='us-east-1', UseControlPlaneEndpoint=True, UseFIPS=True)
     result = resolve(params)
@@ -124,13 +124,13 @@ def test_control_plane_operation_with_fips_in_cn_():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS is not supported in this partition')):
         resolve(params)
 
-def test_control_plane_operation_with_endpoint_se():
+def test_control_plane_operation_with_endpoint_se_3():
     """Control plane operation with endpoint set using FIPS in us-east-1 errors"""
     params = EndpointParams(Region='us-east-1', UseControlPlaneEndpoint=True, UseFIPS=True, Endpoint='https://amazonaws.com')
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS and custom endpoint are not supported')):
         resolve(params)
 
-def test_control_plane_operation_with_endpoint_se():
+def test_control_plane_operation_with_endpoint_se_4():
     """Control plane operation with endpoint set using FIPS in us-west-2 routes to provided endpoint"""
     params = EndpointParams(Region='us-west-2', UseControlPlaneEndpoint=True, UseFIPS=True, Endpoint='https://amazonaws.com')
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS and custom endpoint are not supported')):

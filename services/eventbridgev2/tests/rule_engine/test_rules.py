@@ -52,7 +52,7 @@ def test_fips_account_based_endpoint_from_the_cre():
     result = resolve(params)
     assert result.url == 'https://123456789012.eventsv2-fips.us-east-1.amazonaws.com'
 
-def test_fips___dualstack_account_based_endpoint_():
+def test_fips___dualstack_account_based_endpoint__2():
     """FIPS + DualStack account-based endpoint from the credentials-sourced account."""
     params = EndpointParams(Region='us-east-1', AccountId='123456789012', AccountIdEndpointMode='preferred', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -184,7 +184,7 @@ def test_required_mode_succeeds_through_the_bus_a():
     result = resolve(params)
     assert result.url == 'https://210987654321.eventsv2.us-east-1.amazonaws.com'
 
-def test_account_based_endpoint_in_the_aws_cn_par():
+def test_account_based_endpoint_in_the_aws_cn_par_2():
     """Account-based endpoint in the aws-cn partition when mode is preferred, composing the cn DNS suffix."""
     params = EndpointParams(Region='cn-north-1', AccountId='123456789012', AccountIdEndpointMode='preferred')
     result = resolve(params)

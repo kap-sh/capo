@@ -10,7 +10,7 @@ def test_for_region_ap_northeast_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://query.timestream.ap-northeast-1.amazonaws.com'
 
-def test_for_region_ap_northeast_1_with_fips_disa():
+def test_for_region_ap_northeast_1_with_fips_disa_2():
     """For region ap-northeast-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-northeast-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -22,7 +22,7 @@ def test_for_region_ap_south_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://query.timestream.ap-south-1.amazonaws.com'
 
-def test_for_region_ap_south_1_with_fips_disabled():
+def test_for_region_ap_south_1_with_fips_disabled_2():
     """For region ap-south-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-south-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -34,7 +34,7 @@ def test_for_region_ap_southeast_2_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://query.timestream.ap-southeast-2.amazonaws.com'
 
-def test_for_region_ap_southeast_2_with_fips_disa():
+def test_for_region_ap_southeast_2_with_fips_disa_2():
     """For region ap-southeast-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='ap-southeast-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -46,7 +46,7 @@ def test_for_region_eu_central_1_with_fips_disabl():
     result = resolve(params)
     assert result.url == 'https://query.timestream.eu-central-1.amazonaws.com'
 
-def test_for_region_eu_central_1_with_fips_disabl():
+def test_for_region_eu_central_1_with_fips_disabl_2():
     """For region eu-central-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-central-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -58,7 +58,7 @@ def test_for_region_eu_west_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://query.timestream.eu-west-1.amazonaws.com'
 
-def test_for_region_eu_west_1_with_fips_disabled_():
+def test_for_region_eu_west_1_with_fips_disabled__2():
     """For region eu-west-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='eu-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -70,7 +70,7 @@ def test_for_region_us_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://query.timestream.us-east-1.amazonaws.com'
 
-def test_for_region_us_east_1_with_fips_disabled_():
+def test_for_region_us_east_1_with_fips_disabled__2():
     """For region us-east-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -88,7 +88,7 @@ def test_for_region_us_east_2_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://query.timestream.us-east-2.amazonaws.com'
 
-def test_for_region_us_east_2_with_fips_disabled_():
+def test_for_region_us_east_2_with_fips_disabled__2():
     """For region us-east-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -106,7 +106,7 @@ def test_for_region_us_west_2_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://query.timestream.us-west-2.amazonaws.com'
 
-def test_for_region_us_west_2_with_fips_disabled_():
+def test_for_region_us_west_2_with_fips_disabled__2():
     """For region us-west-2 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -118,7 +118,7 @@ def test_for_region_us_west_2_with_fips_enabled_a():
     result = resolve(params)
     assert result.url == 'https://timestream-query-fips.us-west-2.api.aws'
 
-def test_for_region_us_east_1_with_fips_enabled_a():
+def test_for_region_us_east_1_with_fips_enabled_a_2():
     """For region us-east-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -130,7 +130,7 @@ def test_for_region_cn_north_1_with_fips_enabled_():
     result = resolve(params)
     assert result.url == 'https://query.timestream-fips.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
+def test_for_region_cn_north_1_with_fips_enabled__2():
     """For region cn-north-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -142,7 +142,7 @@ def test_for_region_cn_north_1_with_fips_disabled():
     result = resolve(params)
     assert result.url == 'https://query.timestream.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
+def test_for_region_cn_north_1_with_fips_disabled_2():
     """For region cn-north-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
@@ -160,13 +160,13 @@ def test_for_region_us_gov_west_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://query.timestream.us-gov-west-1.amazonaws.com'
 
-def test_for_region_us_gov_west_1_with_fips_disab():
+def test_for_region_us_gov_west_1_with_fips_disab_2():
     """For region us-gov-west-1 with FIPS disabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://timestream-query.us-gov-west-1.api.aws'
 
-def test_for_region_us_gov_west_1_with_fips_enabl():
+def test_for_region_us_gov_west_1_with_fips_enabl_2():
     """For region us-gov-west-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
@@ -178,7 +178,7 @@ def test_for_region_us_gov_east_1_with_fips_enabl():
     result = resolve(params)
     assert result.url == 'https://timestream-query.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
+def test_for_region_us_gov_east_1_with_fips_enabl_2():
     """For region us-gov-east-1 with FIPS enabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
@@ -190,7 +190,7 @@ def test_for_region_us_gov_east_1_with_fips_disab():
     result = resolve(params)
     assert result.url == 'https://timestream-query.us-gov-east-1.api.aws'
 
-def test_for_region_us_gov_east_1_with_fips_disab():
+def test_for_region_us_gov_east_1_with_fips_disab_2():
     """For region us-gov-east-1 with FIPS disabled and DualStack disabled"""
     params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)

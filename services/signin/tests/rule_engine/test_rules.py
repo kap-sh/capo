@@ -64,13 +64,13 @@ def test_dualstack_falls_through_to_default_sdk_e():
     result = resolve(params)
     assert result.url == 'https://signin.us-east-1.api.aws'
 
-def test_dualstack_falls_through_to_default_sdk_e():
+def test_dualstack_falls_through_to_default_sdk_e_2():
     """DualStack falls through to default SDK endpoint in cn-north-1 (aws-cn partition)"""
     params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
     assert result.url == 'https://signin.cn-north-1.api.amazonwebservices.com.cn'
 
-def test_dualstack_falls_through_to_default_sdk_e():
+def test_dualstack_falls_through_to_default_sdk_e_3():
     """DualStack falls through to default SDK endpoint in us-gov-west-1 (aws-us-gov partition)"""
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
@@ -112,19 +112,19 @@ def test_oauth_endpoint_with_fips_returns_an_erro():
     with pytest.raises(EndpointError, match=re.escape('FIPS endpoints are not supported for OAuth operations. Disable FIPS or use a non-OAuth operation.')):
         resolve(params)
 
-def test_oauth_endpoint_with_fips_returns_an_erro():
+def test_oauth_endpoint_with_fips_returns_an_erro_2():
     """OAuth endpoint with FIPS returns an error in us-west-2 (aws partition)"""
     params = EndpointParams(IsOAuthEndpoint=True, Region='us-west-2', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('FIPS endpoints are not supported for OAuth operations. Disable FIPS or use a non-OAuth operation.')):
         resolve(params)
 
-def test_oauth_endpoint_with_fips_returns_an_erro():
+def test_oauth_endpoint_with_fips_returns_an_erro_3():
     """OAuth endpoint with FIPS returns an error in cn-north-1 (non-aws partition, error is partition-agnostic)"""
     params = EndpointParams(IsOAuthEndpoint=True, Region='cn-north-1', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('FIPS endpoints are not supported for OAuth operations. Disable FIPS or use a non-OAuth operation.')):
         resolve(params)
 
-def test_oauth_endpoint_with_fips_returns_an_erro():
+def test_oauth_endpoint_with_fips_returns_an_erro_4():
     """OAuth endpoint with FIPS returns an error even with a custom SDK endpoint override"""
     params = EndpointParams(IsOAuthEndpoint=True, Region='us-east-1', Endpoint='https://custom.signin.example.com', UseFIPS=True, UseDualStack=False)
     with pytest.raises(EndpointError, match=re.escape('FIPS endpoints are not supported for OAuth operations. Disable FIPS or use a non-OAuth operation.')):

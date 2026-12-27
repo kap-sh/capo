@@ -46,7 +46,7 @@ def test_cloudfront_keyvaluestore_is_not_supporte():
     with pytest.raises(EndpointError, match=re.escape('CloudFront-KeyValueStore is not supported in partition `aws-cn`')):
         resolve(params)
 
-def test_cloudfront_keyvaluestore_is_not_supporte():
+def test_cloudfront_keyvaluestore_is_not_supporte_2():
     """CloudFront-KeyValueStore is not supported in partition `aws-us-gov`"""
     params = EndpointParams(KvsARN='arn:aws-us-gov:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba')
     with pytest.raises(EndpointError, match=re.escape('CloudFront-KeyValueStore is not supported in partition `aws-us-gov`')):
@@ -88,7 +88,7 @@ def test_fips_with_a_custom_sdk_endpoint_override():
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS and custom endpoint are not supported')):
         resolve(params)
 
-def test_fips_with_a_custom_sdk_endpoint_override():
+def test_fips_with_a_custom_sdk_endpoint_override_2():
     """FIPS with a custom sdk endpoint override, without SDK region, should error"""
     params = EndpointParams(KvsARN='arn:aws:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba', Endpoint='https://my-override.example.com', UseFIPS=True)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS and custom endpoint are not supported')):
@@ -136,7 +136,7 @@ def test_valid_account_based_endpoint_in_aws_eusc():
     result = resolve(params)
     assert result.url == 'https://123456789012.cloudfront-kvs.global.api.amazonwebservices.eu'
 
-def test_valid_account_based_endpoint_in_aws_eusc():
+def test_valid_account_based_endpoint_in_aws_eusc_2():
     """Valid account based endpoint in aws-eusc, with SDK region"""
     params = EndpointParams(KvsARN='arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba', Region='eusc-de-east-1')
     result = resolve(params)
@@ -148,7 +148,7 @@ def test_valid_aws_eusc_arn__aws_sdk_region__shou():
     with pytest.raises(EndpointError, match=re.escape('Client was configured for partition `aws` but Kvs ARN has `aws-eusc`')):
         resolve(params)
 
-def test_valid_account_based_endpoint_in_aws_eusc():
+def test_valid_account_based_endpoint_in_aws_eusc_3():
     """Valid account based endpoint in aws-eusc with FIPS, should error"""
     params = EndpointParams(KvsARN='arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba', Region='eusc-de-east-1', UseFIPS=True)
     with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore.')):
@@ -166,7 +166,7 @@ def test_custom_sdk_endpoint_override_in_aws_eusc():
     result = resolve(params)
     assert result.url == 'https://123456789012.my-override.example.com'
 
-def test_custom_sdk_endpoint_override_with_path_a():
+def test_custom_sdk_endpoint_override_with_path_a_2():
     """Custom sdk endpoint override with path and http in aws-eusc"""
     params = EndpointParams(KvsARN='arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba', Endpoint='http://my-override.example.com/custom-path')
     result = resolve(params)
