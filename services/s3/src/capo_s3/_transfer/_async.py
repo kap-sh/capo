@@ -671,6 +671,7 @@ class AsyncUpload:
                 ):
                     raise ValueError("Invalid part size in upload checkpoint")
                 self._parts = checkpoint.setdefault("parts", [])
+                await self._update_parts()
         if (
             self.upload_id is None
             and self.total_bytes
@@ -735,6 +736,88 @@ class AsyncUpload:
         ).__aenter__()
         self._active = True
         return self
+
+    async def _update_parts(self) -> None:
+        """Makes the recorded parts the ones S3 has: a checkpoint saved before a crash is behind.
+
+        This only saves sending parts again: a list that fails is ignored, and a part in doubt is sent again.
+        """
+        assert self.upload_id is not None
+        recorded = {part.get("part_number"): part for part in self._parts}
+        kept: dict[int, capo_s3.types.completed_part.CompletedPart] = {}
+        missed: dict[int, capo_s3.types.completed_part.CompletedPart] = {}
+        differs = False
+        try:
+            async with self._budget.slot():
+                async for sent in self._client.iter_list_parts(
+                    bucket=self._bucket,
+                    key=self._key,
+                    upload_id=self.upload_id,
+                    config_overrides=self._config_overrides,
+                    sse_customer_algorithm=self._sse_customer_algorithm,
+                    sse_customer_key=self._sse_customer_key,
+                    sse_customer_key_md5=self._sse_customer_key_md5,
+                    request_payer=self._request_payer,
+                    expected_bucket_owner=self._expected_bucket_owner,
+                ):
+                    assert "part_number" in sent
+                    number = sent["part_number"]
+                    assert "e_tag" in sent
+                    part: capo_s3.types.completed_part.CompletedPart = {
+                        "part_number": number,
+                        "e_tag": sent["e_tag"],
+                    }
+                    if self._checksum_algorithm is not None:
+                        # the upload declared this algorithm, so S3 wants each part's checksum back
+                        if "checksum_crc32" in sent:
+                            part["checksum_crc32"] = sent["checksum_crc32"]
+                        if "checksum_crc32_c" in sent:
+                            part["checksum_crc32_c"] = sent["checksum_crc32_c"]
+                        if "checksum_crc64_nvme" in sent:
+                            part["checksum_crc64_nvme"] = sent["checksum_crc64_nvme"]
+                        if "checksum_sha1" in sent:
+                            part["checksum_sha1"] = sent["checksum_sha1"]
+                        if "checksum_sha256" in sent:
+                            part["checksum_sha256"] = sent["checksum_sha256"]
+                        if "checksum_sha512" in sent:
+                            part["checksum_sha512"] = sent["checksum_sha512"]
+                        if "checksum_md5" in sent:
+                            part["checksum_md5"] = sent["checksum_md5"]
+                        if "checksum_xxhash64" in sent:
+                            part["checksum_xxhash64"] = sent["checksum_xxhash64"]
+                        if "checksum_xxhash3" in sent:
+                            part["checksum_xxhash3"] = sent["checksum_xxhash3"]
+                        if "checksum_xxhash128" in sent:
+                            part["checksum_xxhash128"] = sent["checksum_xxhash128"]
+                    known = recorded.get(number)
+                    if known is not None:
+                        # it has its checksum, which some S3-compatible stores don't list
+                        if known.get("e_tag") == sent["e_tag"]:
+                            kept[number] = known
+                        else:
+                            differs = True
+                    elif (
+                        sent["e_tag"]
+                        and sent.get("size")
+                        == min(
+                            self._part_size,
+                            self.total_bytes - (number - 1) * self._part_size,
+                        )
+                        and (
+                            self._checksum_algorithm is None
+                            or any(
+                                value
+                                for name, value in part.items()
+                                if name.startswith("checksum_")
+                            )
+                        )
+                    ):
+                        missed[number] = part
+        except Exception:
+            # A policy may not allow the list, or a store not have it: go by the checkpoint.
+            return
+        # With another ETag for a recorded part, the ones of the missed parts are in doubt too.
+        self._parts[:] = [*kept.values(), *([] if differs else missed.values())]
 
     async def __aiter__(self) -> AsyncIterator[Transferred]:
         if not self._active:

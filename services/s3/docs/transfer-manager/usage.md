@@ -577,7 +577,9 @@ request, then each part as it is done.
 
 The checkpoint holds plain values, so it can be saved as JSON and resumed by another
 process. `resume_upload` needs nothing else: it reads the file, bucket, key and arguments
-from the checkpoint, and sends only the parts S3 does not have yet.
+from the checkpoint, and sends only the parts S3 does not have yet. It asks S3 which ones
+it has, so a checkpoint you saved some time before a crash works too. If S3 can't tell, for
+example because `s3:ListMultipartUploadParts` is not allowed, it goes by the parts in the checkpoint.
 
 === "Async"
 
