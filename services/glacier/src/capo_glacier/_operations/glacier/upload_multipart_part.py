@@ -14,6 +14,7 @@ import capo_glacier._auth._signers
 import capo_glacier._auth._sigv4
 import capo_glacier._body
 import capo_glacier._protocol.eventstream
+import capo_glacier._tree_hash
 import capo_glacier.errors.invalid_parameter_value_exception
 import capo_glacier.errors.missing_parameter_value_exception
 import capo_glacier.errors.no_longer_supported_exception
@@ -156,6 +157,7 @@ def build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
+    capo_glacier._tree_hash.set_tree_hash(headers, body)
     signer = (
         None
         if options.anonymous
@@ -214,6 +216,7 @@ async def async_build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
+    capo_glacier._tree_hash.set_tree_hash(headers, body)
     signer = (
         None
         if options.anonymous
