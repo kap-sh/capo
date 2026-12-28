@@ -1,6 +1,7 @@
 # Errors
 
 - [AliasLimitExceededException](AliasLimitExceededException.md)
+- [BodyNotReplayableError](BodyNotReplayableError.md)
 - [CallbackTimeoutException](CallbackTimeoutException.md)
 - [CapacityProviderLimitExceededException](CapacityProviderLimitExceededException.md)
 - [CodeArtifactUserDeletedException](CodeArtifactUserDeletedException.md)

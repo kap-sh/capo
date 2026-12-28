@@ -1,5 +1,6 @@
 # Errors
 
+- [BodyNotReplayableError](BodyNotReplayableError.md)
 - [DeserializationError](DeserializationError.md)
 - [GlacierError](GlacierError.md)
 - [InsufficientCapacityException](InsufficientCapacityException.md)

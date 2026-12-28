@@ -13,6 +13,7 @@ from typing_extensions import Never
 import capo_lambda._auth._signers
 import capo_lambda._auth._sigv4
 import capo_lambda._body
+import capo_lambda._payload_hash
 import capo_lambda._protocol.eventstream
 import capo_lambda.errors.ec2_access_denied_exception
 import capo_lambda.errors.ec2_throttled_exception
@@ -260,6 +261,10 @@ def build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
+    if isinstance(payload := input_.get("invoke_args"), capo_lambda._body.Body):
+        body = capo_lambda._payload_hash.set_payload_hash(
+            headers, cast(capo_lambda._body.Body[Iterator[bytes]], payload)
+        )
     signer = (
         None
         if options.anonymous
@@ -309,6 +314,10 @@ async def async_build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
+    if isinstance(payload := input_.get("invoke_args"), capo_lambda._body.Body):
+        body = await capo_lambda._payload_hash.aset_payload_hash(
+            headers, cast(capo_lambda._body.Body[AsyncIterator[bytes]], payload)
+        )
     signer = (
         None
         if options.anonymous

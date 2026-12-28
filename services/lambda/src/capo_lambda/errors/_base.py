@@ -97,3 +97,7 @@ class WaiterTimeoutError(LambdaError):
         )
         self.waiter_name = waiter_name
         self.max_wait_time = max_wait_time
+
+
+class BodyNotReplayableError(LambdaError):
+    """Raised when a ``Body`` can be opened only once. This service needs its hash first, so it is opened once to be read, and again to be sent."""

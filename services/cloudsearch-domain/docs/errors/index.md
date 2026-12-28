@@ -1,5 +1,6 @@
 # Errors
 
+- [BodyNotReplayableError](BodyNotReplayableError.md)
 - [CloudSearchDomainError](CloudSearchDomainError.md)
 - [DeserializationError](DeserializationError.md)
 - [DocumentServiceException](DocumentServiceException.md)

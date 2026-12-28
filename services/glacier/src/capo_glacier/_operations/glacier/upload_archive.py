@@ -161,7 +161,12 @@ def build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
-    capo_glacier._tree_hash.set_tree_hash(headers, body)
+    if isinstance(payload := input_.get("body"), capo_glacier._body.Body):
+        body = capo_glacier._tree_hash.set_stream_hashes(
+            headers, cast(capo_glacier._body.Body[Iterator[bytes]], payload)
+        )
+    elif isinstance(body, bytes):
+        capo_glacier._tree_hash.set_hashes(headers, body)
     signer = (
         None
         if options.anonymous
@@ -216,7 +221,12 @@ async def async_build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
-    capo_glacier._tree_hash.set_tree_hash(headers, body)
+    if isinstance(payload := input_.get("body"), capo_glacier._body.Body):
+        body = await capo_glacier._tree_hash.aset_stream_hashes(
+            headers, cast(capo_glacier._body.Body[AsyncIterator[bytes]], payload)
+        )
+    elif isinstance(body, bytes):
+        capo_glacier._tree_hash.set_hashes(headers, body)
     signer = (
         None
         if options.anonymous

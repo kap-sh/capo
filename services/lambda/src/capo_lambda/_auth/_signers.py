@@ -72,6 +72,7 @@ class SigV4Signer(Signer[Credentials]):
             and not self._event_stream
             and req.body is not None
             and not isinstance(req.body, bytes)
+            and "x-amz-content-sha256" not in req.headers
         ):
             if self._auth_scheme["signingName"] in S3_SIGNING_NAMES:
                 # S3 accepts UNSIGNED-PAYLOAD for any operation; streamed bodies rely on it.
@@ -107,6 +108,7 @@ class SigV4Signer(Signer[Credentials]):
             and not self._event_stream
             and req.body is not None
             and not isinstance(req.body, bytes)
+            and "x-amz-content-sha256" not in req.headers
         ):
             if self._auth_scheme["signingName"] in S3_SIGNING_NAMES:
                 # S3 accepts UNSIGNED-PAYLOAD for any operation; streamed bodies rely on it.

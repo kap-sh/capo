@@ -12,6 +12,7 @@ from typing_extensions import Never
 import capo_cloudsearch_domain._auth._signers
 import capo_cloudsearch_domain._auth._sigv4
 import capo_cloudsearch_domain._body
+import capo_cloudsearch_domain._payload_hash
 import capo_cloudsearch_domain._protocol.eventstream
 import capo_cloudsearch_domain.errors.document_service_exception
 import capo_cloudsearch_domain.types.blob
@@ -133,6 +134,12 @@ def build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
+    if isinstance(
+        payload := input_.get("documents"), capo_cloudsearch_domain._body.Body
+    ):
+        body = capo_cloudsearch_domain._payload_hash.set_payload_hash(
+            headers, cast(capo_cloudsearch_domain._body.Body[Iterator[bytes]], payload)
+        )
     signer = (
         None
         if options.anonymous
@@ -189,6 +196,13 @@ async def async_build_request(
         header.lower() for header in headers
     ]:
         raise ValueError("Content-Length is required for streaming input")
+    if isinstance(
+        payload := input_.get("documents"), capo_cloudsearch_domain._body.Body
+    ):
+        body = await capo_cloudsearch_domain._payload_hash.aset_payload_hash(
+            headers,
+            cast(capo_cloudsearch_domain._body.Body[AsyncIterator[bytes]], payload),
+        )
     signer = (
         None
         if options.anonymous

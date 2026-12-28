@@ -116,6 +116,7 @@ nav = [
   { "Types" = "types/index.md" },
   { "Errors" = [
     "errors/index.md",
+    "errors/BodyNotReplayableError.md",
     "errors/DeserializationError.md",
     "errors/GlacierError.md",
     "errors/InsufficientCapacityException.md",

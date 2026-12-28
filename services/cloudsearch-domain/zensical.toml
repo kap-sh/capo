@@ -36,6 +36,7 @@ nav = [
   { "Types" = "types/index.md" },
   { "Errors" = [
     "errors/index.md",
+    "errors/BodyNotReplayableError.md",
     "errors/CloudSearchDomainError.md",
     "errors/DeserializationError.md",
     "errors/DocumentServiceException.md",

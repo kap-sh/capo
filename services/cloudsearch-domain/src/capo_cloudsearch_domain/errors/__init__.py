@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 from ._base import (
+    BodyNotReplayableError as BodyNotReplayableError,
+)
+from ._base import (
     CloudSearchDomainError as CloudSearchDomainError,
 )
 from ._base import (
