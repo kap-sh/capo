@@ -1,0 +1,40 @@
+$version: "2.0"
+
+namespace com.amazonaws.glacier
+
+use capo#clientDefault
+
+// "-" is the account of the caller
+apply AbortMultipartUploadInput$accountId @clientDefault("-")
+apply AbortVaultLockInput$accountId @clientDefault("-")
+apply AddTagsToVaultInput$accountId @clientDefault("-")
+apply CompleteMultipartUploadInput$accountId @clientDefault("-")
+apply CompleteVaultLockInput$accountId @clientDefault("-")
+apply CreateVaultInput$accountId @clientDefault("-")
+apply DeleteArchiveInput$accountId @clientDefault("-")
+apply DeleteVaultAccessPolicyInput$accountId @clientDefault("-")
+apply DeleteVaultInput$accountId @clientDefault("-")
+apply DeleteVaultNotificationsInput$accountId @clientDefault("-")
+apply DescribeJobInput$accountId @clientDefault("-")
+apply DescribeVaultInput$accountId @clientDefault("-")
+apply GetDataRetrievalPolicyInput$accountId @clientDefault("-")
+apply GetJobOutputInput$accountId @clientDefault("-")
+apply GetVaultAccessPolicyInput$accountId @clientDefault("-")
+apply GetVaultLockInput$accountId @clientDefault("-")
+apply GetVaultNotificationsInput$accountId @clientDefault("-")
+apply InitiateJobInput$accountId @clientDefault("-")
+apply InitiateMultipartUploadInput$accountId @clientDefault("-")
+apply InitiateVaultLockInput$accountId @clientDefault("-")
+apply ListJobsInput$accountId @clientDefault("-")
+apply ListMultipartUploadsInput$accountId @clientDefault("-")
+apply ListPartsInput$accountId @clientDefault("-")
+apply ListProvisionedCapacityInput$accountId @clientDefault("-")
+apply ListTagsForVaultInput$accountId @clientDefault("-")
+apply ListVaultsInput$accountId @clientDefault("-")
+apply PurchaseProvisionedCapacityInput$accountId @clientDefault("-")
+apply RemoveTagsFromVaultInput$accountId @clientDefault("-")
+apply SetDataRetrievalPolicyInput$accountId @clientDefault("-")
+apply SetVaultAccessPolicyInput$accountId @clientDefault("-")
+apply SetVaultNotificationsInput$accountId @clientDefault("-")
+apply UploadArchiveInput$accountId @clientDefault("-")
+apply UploadMultipartPartInput$accountId @clientDefault("-")

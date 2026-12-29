@@ -37,3 +37,15 @@ What gets a position is what a reader expects there without looking it up:
 If in doubt, leave it out. A name can be added at the end of a list later, but to remove or move one breaks the callers' code.
 
 For now only the services people use most have lists.
+
+## `@clientDefault`
+
+What the client sends for an argument the caller leaves out:
+
+```smithy
+apply ListVaultsInput$accountId @clientDefault("-")
+```
+
+This makes it `account_id: str = "-"`, also if AWS requires it.
+
+Use it only for a value that is part of the API and won't change, like `-` for the caller's own account. Not for the defaults AWS documents, like a page size: the service fills those in, and AWS can change them.

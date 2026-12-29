@@ -13,3 +13,11 @@ namespace capo
 list positional {
     member: String
 }
+
+/// The value a client sends for an argument the caller leaves out. In languages that have such a
+/// thing, it is the argument's default.
+///
+/// Smithy's `@default` can't do this: clients ignore it on an operation's input, so that the service
+/// can change it. This one is for a value that is part of the API and stays.
+@trait(selector: "operation -[input]-> structure > member :test(> :is(string, number, boolean))")
+document clientDefault
