@@ -36,6 +36,8 @@ sso = [
     "capo-sso-oidc>=0.2.0",
     "capo-sts>=0.3.0",
 ]
+# Verifying messages with SNSMessageVerifier
+message-verifier = ["cryptography>=42.0"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

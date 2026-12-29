@@ -55,6 +55,12 @@ from ._auth._providers import (
 from ._auth._signers import Signer as Signer
 from ._auth._signers import SigV4Signer as SigV4Signer
 from ._body import Body as Body
+from ._message_verifier import AsyncSNSMessageVerifier as AsyncSNSMessageVerifier
+from ._message_verifier import Notification as Notification
+from ._message_verifier import SNSMessage as SNSMessage
+from ._message_verifier import SNSMessageVerifier as SNSMessageVerifier
+from ._message_verifier import SubscriptionConfirmation as SubscriptionConfirmation
+from ._message_verifier import UnsubscribeConfirmation as UnsubscribeConfirmation
 from ._services._pipeline import (
     AsyncOperationOptions as AsyncOperationOptions,
 )

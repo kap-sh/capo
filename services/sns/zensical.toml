@@ -144,6 +144,7 @@ nav = [
     "errors/FilterPolicyLimitExceededException.md",
     "errors/InternalErrorException.md",
     "errors/InvalidBatchEntryIdException.md",
+    "errors/InvalidMessageError.md",
     "errors/InvalidParameterException.md",
     "errors/InvalidParameterValueException.md",
     "errors/InvalidSecurityException.md",

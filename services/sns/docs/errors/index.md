@@ -10,6 +10,7 @@
 - [FilterPolicyLimitExceededException](FilterPolicyLimitExceededException.md)
 - [InternalErrorException](InternalErrorException.md)
 - [InvalidBatchEntryIdException](InvalidBatchEntryIdException.md)
+- [InvalidMessageError](InvalidMessageError.md)
 - [InvalidParameterException](InvalidParameterException.md)
 - [InvalidParameterValueException](InvalidParameterValueException.md)
 - [InvalidSecurityException](InvalidSecurityException.md)

@@ -97,3 +97,7 @@ class WaiterTimeoutError(SNSError):
         )
         self.waiter_name = waiter_name
         self.max_wait_time = max_wait_time
+
+
+class InvalidMessageError(SNSError):
+    """Raised when a message is not one that SNS sent, or not from an expected topic. Don't use it."""
